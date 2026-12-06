@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أكاديمية الأماني</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF2F8;--card:#fff;--ink:#14213D;--mute:#5B6478;--line:#E3E8F2;--soft:#F4F7FC;--navy:#13306B;--deep:#0B1F4B;--gold:#D9A441;--ok:#1E8E5A;--okbg:#E3F4EC;--bad:#B4441A;--badbg:#FCEBE2;--goldbg:#FFF4DD;--green:#1F5C4A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Cairo',system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{background:var(--deep);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:10px max(3vw,14px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.brand small{display:block;font-size:12px;font-weight:600;color:#AFC0E3}
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin-inline-start:auto}
+.nav button{background:transparent;border:0;color:#DCE5F7;padding:8px 14px;border-radius:10px;font-weight:700;min-height:44px;cursor:pointer}
+.nav button[aria-current=page]{background:var(--gold);color:var(--deep)}
+.wrap{padding:16px max(3vw,14px) 48px;max-width:1100px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px}
+.card h2{margin:0 0 10px;font-size:18px}
+.btn{min-height:44px;padding:0 16px;border-radius:11px;border:1px solid var(--line);background:var(--card);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.pri{background:var(--navy);border-color:var(--navy);color:#fff}.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--deep)}
+.btn.grn{background:var(--green);border-color:var(--green);color:#fff}.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:focus-visible,.nav button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sp{justify-content:space-between}
+input,select,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--soft);padding:8px 12px;font-size:16px}
+textarea{min-height:80px}
+label{display:block;font-size:14px;font-weight:700;margin:8px 0 4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.pill{display:inline-block;border-radius:999px;padding:1px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.p-ok{background:var(--okbg);color:#14583D}.p-bad{background:var(--badbg);color:#8A3410}.p-gold{background:var(--goldbg);color:#7A4E00}.p-mute{background:var(--soft);color:var(--mute)}.p-blue{background:#E6ECF8;color:var(--navy)}
+.muted{color:var(--mute);font-size:14px}
+.msg{min-height:22px;font-weight:700;font-size:14px}.msg.err{color:var(--bad)}.msg.good{color:var(--ok)}
+.it{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:6px;background:var(--card)}
+.it .t{flex:1 1 220px}.it .t small{display:block;color:var(--mute);font-size:13px}
+.it.now{border:2px solid var(--gold)}.it.lock{opacity:.6}
+.stg{margin:16px 0 6px;color:var(--navy);font-weight:800}
+.dayh{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;font-size:14px;margin:10px 0 4px;font-weight:700}
+.inl{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.inl input,.inl select{width:auto;flex:1 1 120px;min-height:36px;padding:4px 10px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:8px}.steps div{font-size:11.5px;text-align:center;color:var(--mute)}
+.steps i{display:block;height:6px;border-radius:6px;background:var(--line);margin-bottom:4px}.steps .d i{background:var(--gold)}.steps .c i{background:var(--navy)}.steps .c{color:var(--ink);font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:right;font-size:13px;color:var(--mute);padding:6px}td{padding:8px 6px;border-top:1px solid var(--line);vertical-align:middle}
+.scroll{overflow-x:auto}
+.people button{width:100%;display:flex;justify-content:space-between;gap:8px;align-items:center;text-align:right;min-height:48px;border:1px solid var(--line);border-radius:11px;background:var(--card);padding:6px 12px;margin-bottom:6px;cursor:pointer}
+.people button[aria-pressed=true]{border:2px solid var(--gold);background:var(--goldbg)}
+.cols{display:flex;flex-wrap:wrap;gap:14px}.cols>.a{flex:1 1 260px}.cols>.b{flex:999 1 520px}
+.player{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}.player iframe,.player video,.player>div{position:absolute;inset:0;width:100%;height:100%;border:0}
+.bar{height:10px;border-radius:10px;background:var(--line);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;width:0;background:var(--green)}
+.q{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.q label{display:flex;gap:10px;align-items:center;font-weight:600;font-size:15px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;cursor:pointer;min-height:44px}
+.q input{width:20px;min-height:20px;height:20px}
+.login{max-width:420px;margin:6vh auto}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 30 L20 8 L34 30" fill="none" stroke="#D9A441" stroke-width="4" stroke-linejoin="round"/><path d="M13 30 L20 19 L27 30" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
+    <span>أكاديمية الأماني<small id="who">تسجيل الدخول</small></span>
+  </div>
+  <nav class="nav" id="nav" aria-label="القوائم"></nav>
+</header>
+
+<main class="wrap">
+  <!-- تسجيل الدخول -->
+  <section id="v-login" class="login" hidden>
+    <div class="card">
+      <h2 id="lgTitle">تسجيل الدخول</h2>
+      <form id="lgForm">
+        <div id="suFields" hidden>
+          <label for="suName">الاسم الكامل</label><input id="suName" autocomplete="name">
+        </div>
+        <label for="lgPhone">رقم الموبايل</label><input id="lgPhone" inputmode="tel" autocomplete="username" placeholder="07XXXXXXXXX" dir="ltr">
+        <label for="lgPass">كلمة السر</label><input id="lgPass" type="password" autocomplete="current-password" dir="ltr">
+        <p class="msg" id="lgMsg" role="status"></p>
+        <button type="button" class="btn pri" style="width:100%" id="lgBtn">دخول</button>
+      </form>
+      <p class="muted" style="margin:12px 0 0">أول مرة تفتح النظام؟ <button class="btn sm" id="suToggle" type="button">إنشاء حساب المدير</button></p>
+    </div>
+  </section>
+
+  <section id="v-main" hidden></section>
+</main>
+
+<script>
+window.addEventListener('error', e => { const m = document.getElementById('lgMsg'); if (m) { m.className = 'msg err'; m.textContent = 'خطأ تقني: ' + (e.message || e.type) + ' — صوّر هالرسالة ودزها'; } }, true);
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+if (!window.supabase) { const m = document.getElementById('lgMsg'); m.className = 'msg err'; m.textContent = 'مكتبة Supabase ما حمّلت. تأكد من الإنترنت، وافتح الموقع من رابط GitHub مو من ملف بالحاسبة.'; document.getElementById('v-login').hidden = false; }
+</script>
+<script>
+{
+/* ===== الإعدادات ===== */
+const SUPABASE_URL = 'https://hclfbchtpubtffppewxn.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_BU8cBth8glT_7vsYW9vTTg_kncbtIkE';
+const EMAIL_DOMAIN = 'alamani-academy.com';
+
+document.getElementById('v-login').hidden = false;
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const digits = p => String(p || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g, '');
+const toEmail = p => String(p).includes('@') ? String(p).trim() : digits(p) + '@' + EMAIL_DOMAIN;
+const STG = ['الاستقطاب', 'التأسيسي', 'التقييم والانتقال', 'العملي', 'التقييم النهائي'];
+const STGF = ['المرحلة الأولى: الاستقطاب', 'المرحلة الثانية: التدريب التأسيسي', 'المرحلة الثالثة: التقييم والانتقال', 'المرحلة الرابعة: التدريب العملي', 'المرحلة الخامسة: التقييم النهائي'];
+const ROLE = {admin: 'مدير الأكاديمية', trainer: 'مدرب', trainee: 'متدرب'};
+const KIND = {hall: 'جلسة قاعة', individual: 'فيديو فردي', religious: 'تدريب ديني'};
+
+let me = null, view = '', signup = false;
+const st = {people: [], sel: null, items: [], posts: [], lectures: [], tests: []};
+
+/* ===== أدوات ===== */
+const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const todayStr = () => ymd(new Date());
+function itemDate(start, day, posts) {
+  if (!start) return null;
+  const [y, m, d] = start.split('-').map(Number);
+  const x = new Date(y, m - 1, d);
+  x.setDate(x.getDate() + (day - 1) + posts.filter(p => p.from_day <= day).length);
+  return x;
+}
+const showDate = d => d ? d.toLocaleDateString('ar-IQ', {weekday: 'long', day: 'numeric', month: 'numeric'}) : '';
+function isAvail(it, items, start, posts) {
+  if (it.status === 'done') return false;
+  const d = itemDate(start, it.day, posts);
+  if (!d || ymd(d) > todayStr()) return false;
+  return items.every(j => j === it || j.status === 'done' || j.day > it.day || (j.day === it.day && j.sort >= it.sort));
+}
+function curDay(start, items, posts) {
+  let n = 0;
+  for (const it of items) { const d = itemDate(start, it.day, posts); if (d && ymd(d) <= todayStr()) n = Math.max(n, it.day); }
+  return n;
+}
+const curStage = items => { const f = items.find(x => x.status !== 'done'); return f ? f.stage : 6; };
+const lastDay = items => Math.max(0, ...items.map(x => x.day));
+function msg(el, text, ok) { el.textContent = text; el.className = 'msg ' + (ok ? 'good' : 'err'); }
+const err = e => (e && (e.message || e.error_description)) || 'صار خطأ، حاول مرة ثانية';
+async function log(action, details) { await sb.from('audit_log').insert({action, details}); }
+function ytId(u) { const m = String(u || '').match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/); return m ? m[1] : null; }
+
+/* ===== الدخول ===== */
+$('#suToggle').onclick = () => {
+  signup = !signup;
+  $('#suFields').hidden = !signup;
+  $('#lgTitle').textContent = signup ? 'إنشاء حساب المدير' : 'تسجيل الدخول';
+  $('#lgBtn').textContent = signup ? 'إنشاء الحساب' : 'دخول';
+  $('#suToggle').textContent = signup ? 'رجوع لتسجيل الدخول' : 'إنشاء حساب المدير';
+  $('#lgMsg').textContent = signup ? 'أول حساب يتسجل يصير مدير. الحسابات اللي بعده يسويها المدير من داخل النظام.' : '';
+  $('#lgMsg').className = 'msg';
+};
+const doLogin = async () => {
+  const phone = $('#lgPhone').value, pass = $('#lgPass').value, m = $('#lgMsg');
+  if (digits(phone).length < 10 && !phone.includes('@')) return msg(m, 'اكتب رقم الموبايل كامل');
+  if (pass.length < 6) return msg(m, 'كلمة السر لازم 6 أحرف أو أكثر');
+  $('#lgBtn').disabled = true; msg(m, 'لحظة...', true);
+  try {
+    if (signup) {
+      const name = $('#suName').value.trim(); if (!name) throw {message: 'اكتب اسمك'};
+      const {error} = await sb.auth.signUp({email: toEmail(phone), password: pass, options: {data: {full_name: name, phone: digits(phone)}}});
+      if (error) throw error;
+    } else {
+      const {error} = await sb.auth.signInWithPassword({email: toEmail(phone), password: pass});
+      if (error) throw (error.message.includes('Invalid') ? {message: 'الرقم أو كلمة السر غلط'} : error);
+    }
+    await boot();
+  } catch (x) { msg(m, err(x)); }
+  $('#lgBtn').disabled = false;
+};
+$('#lgBtn').onclick = doLogin;
+$('#lgForm').onsubmit = e => { e.preventDefault(); doLogin(); };
+$('#lgPass').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); doLogin(); } };
+
+async function boot() {
+  const {data: {session}} = await sb.auth.getSession();
+  if (!session) { me = null; $('#v-login').hidden = false; $('#v-main').hidden = true; $('#nav').innerHTML = ''; $('#who').textContent = 'تسجيل الدخول'; return; }
+  const {data, error} = await sb.from('profiles').select('*').eq('id', session.user.id).single();
+  if (error || !data) { $('#v-login').hidden = false; msg($('#lgMsg'), 'ما لگينا ملفك. تأكد إن كود قاعدة البيانات انلصق بـ Supabase.'); return; }
+  me = data;
+  $('#who').textContent = me.full_name + ' · ' + ROLE[me.role];
+  $('#v-login').hidden = true; $('#v-main').hidden = false;
+  const tabs = me.role === 'trainee' ? [['track', 'مساري']] : [['people', 'المتدربون'], ['lectures', 'الفيديوهات'], ['tests', 'الاختبارات'], ['audit', 'سجل العمليات']];
+  $('#nav').innerHTML = tabs.map(t => '<button type="button" data-v="' + t[0] + '">' + t[1] + '</button>').join('') + '<button type="button" id="out">خروج</button>';
+  document.querySelectorAll('#nav [data-v]').forEach(b => b.onclick = () => go(b.dataset.v));
+  $('#out').onclick = async () => { await sb.auth.signOut(); boot(); };
+  go(tabs[0][0]);
+}
+function go(v) {
+  view = v;
+  document.querySelectorAll('#nav [data-v]').forEach(b => b.setAttribute('aria-current', b.dataset.v === v ? 'page' : 'false'));
+  ({track: vTrack, people: vPeople, lectures: vLectures, tests: vTests, audit: vAudit})[v]();
+}
+const M = () => $('#v-main');
+const loading = () => { M().innerHTML = '<div class="card muted">جاري التحميل...</div>'; };
+
+/* ===== المتدرب: مساري ===== */
+async function vTrack() {
+  loading();
+  const [a, b, c] = await Promise.all([
+    sb.from('trainee_items').select('*').eq('trainee_id', me.id).order('day').order('sort'),
+    sb.from('postponements').select('*').eq('trainee_id', me.id),
+    sb.from('lectures').select('id,title,kind,video_url')]);
+  const items = a.data || [], posts = b.data || [];
+  st.lectures = c.data || [];
+  if (!items.length) { M().innerHTML = '<div class="card"><h2>هلا ' + esc(me.full_name) + '</h2><p class="muted">مسارك بعده ما انفتح. المدرب راح يفتحه إلك.</p></div>'; return; }
+  const cs = curStage(items), cd = curDay(me.start_date, items, posts), N = lastDay(items);
+  let h = '<div class="card"><div class="row sp"><h2 style="margin:0">هلا ' + esc(me.full_name) + '</h2><span class="pill p-gold">' + (me.status === 'معتمد' ? 'معتمد' : 'اليوم ' + cd + ' من ' + N) + '</span></div>'
+    + '<div class="steps">' + STG.map((n, i) => '<div class="' + (i + 1 < cs ? 'd' : i + 1 === cs ? 'c' : '') + '"><i></i>' + n + '</div>').join('') + '</div></div>';
+  h += '<div class="card">';
+  let lastStage = 0, lastD = -1;
+  items.forEach(it => {
+    if (it.stage !== lastStage) { lastStage = it.stage; h += '<div class="stg">' + STGF[it.stage - 1] + '</div>'; }
+    if (it.day !== lastD) { lastD = it.day; if (it.day > 0) h += '<div class="dayh"><span>يوم ' + it.day + ' · ' + showDate(itemDate(me.start_date, it.day, posts)) + '</span></div>'; }
+    const av = isAvail(it, items, me.start_date, posts);
+    let act;
+    if (it.status === 'done') act = '<span class="pill p-ok">مكتمل</span> <small class="muted">' + esc(it.grade) + '</small>';
+    else if (it.status === 'failed' && it.attempts_used >= it.attempts_allowed) act = '<span class="pill p-bad">' + esc(it.grade) + ' · راجع المدرب</span>';
+    else if (!av) act = '<span class="pill p-mute">مقفول</span>';
+    else if (it.type === 'religious' || (it.type === 'lecture' && it.mode !== 'جلسة قاعة')) act = '<button class="btn ' + (it.type === 'religious' ? 'grn' : 'pri') + ' sm" data-watch="' + it.id + '">شاهد</button>';
+    else if (it.type === 'test' && it.test_id) act = '<button class="btn gold sm" data-test="' + it.id + '">ابدأ الاختبار</button>';
+    else act = '<span class="pill p-gold">بانتظار المدرب</span>';
+    h += '<div class="it ' + (av ? 'now' : it.status !== 'done' ? 'lock' : '') + '"><div class="t"><b>' + esc(it.title) + '</b><small>' + esc(it.mode) + '</small></div>' + act + '</div>';
+  });
+  M().innerHTML = h + '</div>';
+  document.querySelectorAll('[data-watch]').forEach(b => b.onclick = () => vWatch(items.find(x => x.id == b.dataset.watch)));
+  document.querySelectorAll('[data-test]').forEach(b => b.onclick = () => vTest(items.find(x => x.id == b.dataset.test)));
+}
+
+/* ===== مشاهدة فيديو ===== */
+let ytReady = null, timer = null;
+function loadYT() {
+  if (ytReady) return ytReady;
+  ytReady = new Promise(res => { window.onYouTubeIframeAPIReady = res; const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s); });
+  return ytReady;
+}
+async function vWatch(it) {
+  clearInterval(timer);
+  const lec = st.lectures.find(l => l.id === it.lecture_id) || {};
+  const url = lec.video_url, id = ytId(url);
+  M().innerHTML = '<div class="card"><div class="row sp"><h2 style="margin:0">' + esc(it.title) + '</h2><button class="btn sm" id="back">رجوع لمساري</button></div>'
+    + (it.type === 'religious' ? '<p class="muted" style="margin:4px 0 10px">التدريب الديني العملي</p>' : '<p class="muted" style="margin:4px 0 10px">' + esc(it.mode) + '</p>')
+    + (url ? '<div class="player" id="pl">' + (id ? '<div id="yt"></div>' : '<video id="vd" controls playsinline controlslist="nodownload noplaybackrate" disablepictureinpicture src="' + esc(url) + '"></video>') + '</div>'
+           : '<div class="card muted" style="background:var(--soft)">الفيديو مال هالدرس بعده ما انرفع. بلّغ المدرب.</div>')
+    + '<div style="margin-top:12px"><div class="row sp"><b>نسبة المشاهدة</b><b id="pct">0%</b></div><div class="bar"><i id="bar"></i></div>'
+    + '<p class="muted" style="margin:6px 0 0">ما تگدر تقدّم الفيديو لگدام. الدرس يكتمل من تشوف 90% منه على الأقل.</p></div>'
+    + '<p class="msg" id="wMsg" role="status"></p><button class="btn grn" id="done" disabled>إنهاء الدرس</button></div>';
+  $('#back').onclick = () => { clearInterval(timer); vTrack(); };
+  let max = 0, dur = 0;
+  const upd = () => { const p = dur ? Math.min(100, Math.round(100 * max / dur)) : 0; $('#pct').textContent = p + '%'; $('#bar').style.width = p + '%'; $('#done').disabled = p < 90; return p; };
+  if (url && id) {
+    await loadYT();
+    const pl = new YT.Player('yt', {videoId: id, playerVars: {rel: 0, modestbranding: 1, playsinline: 1}});
+    timer = setInterval(() => {
+      if (!pl.getCurrentTime) return;
+      const t = pl.getCurrentTime(); dur = pl.getDuration() || dur;
+      if (t > max + 3) pl.seekTo(max, true); else if (t > max) max = t;
+      if (pl.getPlayerState && pl.getPlayerState() === 0) max = dur;
+      upd();
+    }, 1000);
+  } else if (url) {
+    const v = $('#vd');
+    v.ontimeupdate = () => { dur = v.duration || 0; if (v.currentTime > max && v.currentTime - max < 2) max = v.currentTime; upd(); };
+    v.onseeking = () => { if (v.currentTime > max + 1) v.currentTime = max; };
+    v.onended = () => { max = v.duration; upd(); };
+  }
+  $('#done').onclick = async () => {
+    const p = upd(); $('#done').disabled = true;
+    const {error} = await sb.rpc('complete_video', {p_item: it.id, p_pct: p});
+    if (error) { msg($('#wMsg'), err(error)); $('#done').disabled = false; return; }
+    clearInterval(timer); vTrack();
+  };
+}
+
+/* ===== الاختبار ===== */
+async function vTest(it) {
+  clearInterval(timer); loading();
+  const {data, error} = await sb.rpc('get_test', {p_item: it.id});
+  if (error) { M().innerHTML = '<div class="card"><p class="msg err">' + esc(err(error)) + '</p><button class="btn" id="back">رجوع</button></div>'; $('#back').onclick = vTrack; return; }
+  let left = data.minutes * 60;
+  M().innerHTML = '<div class="card"><div class="row sp"><h2 style="margin:0">' + esc(data.title) + '</h2><span class="pill p-gold">الوقت الباقي <b id="tl"></b></span></div>'
+    + '<p class="muted">النجاح من ' + data.pass_mark + ' / ' + data.max_mark + ' · المحاولة ' + (it.attempts_used + 1) + ' من ' + it.attempts_allowed + '</p>'
+    + '<form id="tf">' + data.questions.map((q, i) => '<fieldset class="q" style="margin:0 0 10px"><legend style="font-weight:800">' + (i + 1) + '. ' + esc(q.question) + '</legend>'
+      + q.options.map((o, k) => '<label><input type="radio" name="q' + q.id + '" value="' + k + '"> ' + esc(o) + '</label>').join('') + '</fieldset>').join('')
+    + '<p class="msg" id="tMsg" role="status"></p><button type="button" class="btn pri" id="sub">تسليم الاختبار</button></form></div>';
+  const tick = () => { $('#tl').textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'); if (left-- <= 0) send(true); };
+  const send = async auto => {
+    const ans = {}; data.questions.forEach(q => { const c = document.querySelector('input[name=q' + q.id + ']:checked'); if (c) ans[q.id] = +c.value; });
+    if (!auto && Object.keys(ans).length < data.questions.length) { msg($('#tMsg'), 'باقي ' + (data.questions.length - Object.keys(ans).length) + ' أسئلة بدون جواب. جاوبها أو اضغط تسليم مرة ثانية.'); if (!send.warned) { send.warned = true; return; } }
+    clearInterval(timer); $('#sub').disabled = true;
+    const r = await sb.rpc('submit_test', {p_item: it.id, p_answers: ans});
+    if (r.error) { msg($('#tMsg'), err(r.error)); return; }
+    const x = r.data;
+    M().innerHTML = '<div class="card" style="text-align:center"><h2>' + (x.passed ? 'مبروك، نجحت' : 'ما نجحت هالمرة') + '</h2><p style="font-size:34px;font-weight:800;margin:6px 0">' + x.score + ' / ' + x.max + '</p><p class="muted">جاوبت صح ' + x.right + ' من ' + x.total + '. ' + (x.passed ? '' : 'المدرب يقرر إذا تعيد الاختبار.') + '</p><button class="btn pri" id="back">رجوع لمساري</button></div>';
+    $('#back').onclick = vTrack;
+  };
+  $('#tf').onsubmit = e => { e.preventDefault(); send(false); }; $('#sub').onclick = () => send(false);
+  tick(); timer = setInterval(tick, 1000);
+}
+
+/* ===== المدرب: المتدربون ===== */
+async function vPeople() {
+  clearInterval(timer); loading();
+  const {data} = await sb.from('profiles').select('*').order('created_at');
+  st.people = data || [];
+  const trainees = st.people.filter(p => p.role === 'trainee'), staff = st.people.filter(p => p.role !== 'trainee');
+  M().innerHTML = '<div class="cols"><div class="a"><div class="card"><div class="row sp"><h2 style="margin:0">المتدربون (' + trainees.length + ')</h2><button class="btn gold sm" id="addT">+ متدرب جديد</button></div>'
+    + '<div id="addBox" hidden style="margin-top:10px"><form id="addF"><label for="aName">الاسم الكامل</label><input id="aName" required>'
+    + '<label for="aPhone">رقم الموبايل</label><input id="aPhone" inputmode="tel" dir="ltr" placeholder="07XXXXXXXXX" required>'
+    + '<label for="aPass">كلمة سر مؤقتة (6 أحرف أو أكثر)</label><input id="aPass" dir="ltr" required>'
+    + '<label for="aDep">القسم المرشح له</label><input id="aDep" placeholder="مثلاً: المبيعات">'
+    + '<label for="aStart">تاريخ بدء التدريب</label><input id="aStart" type="date" value="' + todayStr() + '">'
+    + '<p class="msg" id="aMsg" role="status"></p><button type="button" id="addBtn" class="btn pri" style="width:100%">إضافة وفتح المسار</button></form></div>'
+    + '<div class="people" style="margin-top:12px" id="plist">' + (trainees.length ? trainees.map(p => '<button type="button" data-p="' + p.id + '" aria-pressed="' + (p.id === st.sel) + '"><span>' + esc(p.full_name) + '<br><small class="muted">' + esc(p.department || '') + '</small></span><span class="pill ' + (p.status === 'معتمد' ? 'p-ok' : 'p-blue') + '">' + esc(p.status) + '</span></button>').join('') : '<p class="muted">ماكو متدربين بعد.</p>') + '</div></div>'
+    + '<div class="card"><h2>الكادر</h2>' + staff.map(p => '<div class="row sp" style="margin-bottom:6px"><span>' + esc(p.full_name) + '</span><span class="pill p-gold">' + ROLE[p.role] + '</span></div>').join('') + '<p class="muted" style="margin:8px 0 0">حتى تضيف مدرب: ضيفه كمتدرب، وبعدين من ملفه غيّر صلاحيته لـ «مدرب».</p></div></div>'
+    + '<div class="b" id="file"><div class="card muted">اختار متدرب حتى تشوف مساره.</div></div></div>';
+  $('#addT').onclick = () => { $('#addBox').hidden = !$('#addBox').hidden; };
+  $('#addF').onsubmit = addTrainee; $('#addBtn').onclick = addTrainee;
+  document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { st.sel = b.dataset.p; document.querySelectorAll('[data-p]').forEach(x => x.setAttribute('aria-pressed', x === b)); vFile(); });
+  if (st.sel && trainees.some(p => p.id === st.sel)) vFile();
+}
+async function addTrainee(e) {
+  if (e) e.preventDefault();
+  const m = $('#aMsg'), name = $('#aName').value.trim(), phone = digits($('#aPhone').value), pass = $('#aPass').value, start = $('#aStart').value;
+  if (!name || phone.length < 10) return msg(m, 'اكتب الاسم والرقم كامل');
+  if (pass.length < 6) return msg(m, 'كلمة السر لازم 6 أحرف أو أكثر');
+  msg(m, 'لحظة...', true);
+  const tmp = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {auth: {persistSession: false, autoRefreshToken: false, storageKey: 'tmp-signup'}});
+  const {data, error} = await tmp.auth.signUp({email: toEmail(phone), password: pass, options: {data: {full_name: name, phone, department: $('#aDep').value.trim()}}});
+  if (error) return msg(m, error.message.includes('registered') ? 'هذا الرقم مسجل من گبل' : err(error));
+  const uid = data.user && data.user.id;
+  const r = await sb.rpc('assign_track', {p_trainee: uid, p_start: start});
+  if (r.error) return msg(m, 'انضاف الحساب بس المسار ما انفتح: ' + err(r.error));
+  st.sel = uid; vPeople();
+}
+async function vFile() {
+  const p = st.people.find(x => x.id === st.sel); if (!p) return;
+  const box = $('#file'); box.innerHTML = '<div class="card muted">جاري التحميل...</div>';
+  const [a, b] = await Promise.all([
+    sb.from('trainee_items').select('*').eq('trainee_id', p.id).order('day').order('sort'),
+    sb.from('postponements').select('*').eq('trainee_id', p.id).order('created_at')]);
+  const items = a.data || [], posts = b.data || [];
+  const cd = curDay(p.start_date, items, posts);
+  let h = '<div class="card"><div class="row sp"><h2 style="margin:0">' + esc(p.full_name) + '</h2><span class="pill p-gold">' + (items.length ? 'اليوم ' + cd + ' من ' + lastDay(items) : 'بدون مسار') + '</span></div>'
+    + '<p class="muted" style="margin:4px 0">الموبايل: <span dir="ltr">' + esc(p.phone) + '</span> · القسم: ' + esc(p.department || '—') + ' · بدأ: ' + esc(p.start_date || '—') + '</p>'
+    + '<div class="inl" style="margin-top:8px">' + (me.role === 'admin' ? '<select id="role" aria-label="الصلاحية"><option value="trainee">متدرب</option><option value="trainer">مدرب</option><option value="admin">مدير</option></select><button class="btn sm" id="saveRole">حفظ الصلاحية</button>' : '')
+    + '<input type="date" id="reStart" value="' + (p.start_date || todayStr()) + '" aria-label="تاريخ البدء"><button class="btn sm" id="reAssign">إعادة فتح المسار من البداية</button></div><p class="msg" id="fMsg" role="status"></p>';
+  let lastStage = 0, lastD = -1;
+  items.forEach(it => {
+    if (it.stage !== lastStage) { lastStage = it.stage; h += '<div class="stg">' + STGF[it.stage - 1] + '</div>'; }
+    if (it.day !== lastD) { lastD = it.day; if (it.day > 0) h += '<div class="dayh"><span>يوم ' + it.day + ' · ' + showDate(itemDate(p.start_date, it.day, posts)) + '</span>' + (it.day >= cd ? '<span class="inl"><input id="pp' + it.day + '" placeholder="سبب التأجيل" aria-label="سبب التأجيل"><button class="btn sm" data-post="' + it.day + '">تأجيل يوم</button></span>' : '') + '</div>'; }
+    h += '<div class="it ' + (isAvail(it, items, p.start_date, posts) ? 'now' : '') + '"><div class="t"><b>' + esc(it.title) + '</b><small>' + esc(it.mode) + (it.note ? ' · ' + esc(it.note) : '') + '</small></div>' + ctl(it, items, p, posts) + '</div>';
+  });
+  if (posts.length) h += '<div class="stg">التأجيلات</div>' + posts.map(z => '<p class="muted" style="margin:2px 0">من يوم ' + z.from_day + ': ' + esc(z.reason) + '</p>').join('');
+  box.innerHTML = h + '</div>';
+  if ($('#role')) { $('#role').value = p.role; $('#saveRole').onclick = async () => { const r = await sb.from('profiles').update({role: $('#role').value}).eq('id', p.id); if (r.error) return msg($('#fMsg'), err(r.error)); await log('تغيير صلاحية', p.full_name + ' ← ' + ROLE[$('#role').value]); vPeople(); }; }
+  $('#reAssign').onclick = async () => { if ($('#reAssign').dataset.sure !== '1') { $('#reAssign').dataset.sure = '1'; $('#reAssign').textContent = 'متأكد؟ اضغط مرة ثانية (يمسح التقدم)'; return; } const r = await sb.rpc('assign_track', {p_trainee: p.id, p_start: $('#reStart').value}); if (r.error) return msg($('#fMsg'), err(r.error)); vPeople(); };
+  box.querySelectorAll('[data-post]').forEach(b => b.onclick = async () => {
+    const d = +b.dataset.post, inp = $('#pp' + d), reason = inp.value.trim();
+    if (!reason) { inp.focus(); inp.placeholder = 'السبب مطلوب'; return; }
+    const r = await sb.from('postponements').insert({trainee_id: p.id, from_day: d, reason});
+    if (r.error) return msg($('#fMsg'), err(r.error));
+    await log('تأجيل يوم', p.full_name + ' · من يوم ' + d + ' · ' + reason); vFile();
+  });
+  box.querySelectorAll('[data-act]').forEach(b => b.onclick = () => act(b.dataset.act, +b.dataset.id, items, p));
+}
+function ctl(it, items, p, posts) {
+  if (it.status === 'done') return '<span class="pill p-ok">تم</span> <small class="muted">' + esc(it.grade) + '</small>';
+  const av = isAvail(it, items, p.start_date, posts), i = it.id;
+  if (it.status === 'failed') return '<div class="inl"><span class="pill p-bad">راسب ' + esc(it.grade) + '</span><input type="number" min="1" max="5" value="1" id="rt' + i + '" aria-label="عدد مرات الإعادة" style="max-width:70px"><button class="btn sm" data-act="retake" data-id="' + i + '">اسمح بإعادة</button></div>';
+  if (!av) return '<span class="pill p-mute">مقفول</span>';
+  if (it.type === 'test' && it.test_id) return '<span class="pill p-gold">بانتظار المتدرب يختبر</span>';
+  if (it.type === 'test') return '<div class="inl"><input type="number" min="0" max="10" id="g' + i + '" placeholder="الدرجة من 10" aria-label="الدرجة"><button class="btn pri sm" data-act="grade" data-id="' + i + '">تسجيل</button></div>';
+  if (it.type === 'decision' || it.type === 'final') return '<div class="inl"><button class="btn pri sm" data-act="pass" data-id="' + i + '">' + (it.type === 'final' ? 'معتمد' : 'ينتقل للعملي') + '</button><input type="number" min="1" max="10" value="1" id="x' + i + '" aria-label="أيام التدريب الإضافي" style="max-width:70px"><button class="btn sm" data-act="extra" data-id="' + i + '">تدريب إضافي (أيام)</button></div>';
+  const wait = (it.type === 'religious' || (it.type === 'lecture' && it.mode !== 'جلسة قاعة')) ? '<small class="muted">المتدرب يكمله بالمشاهدة، أو</small> ' : '';
+  return '<div class="inl">' + wait + '<input id="n' + i + '" placeholder="ملاحظة (اختياري)" aria-label="ملاحظة"><button class="btn pri sm" data-act="ok" data-id="' + i + '">اعتماد</button></div>';
+}
+async function act(a, id, items, p) {
+  const it = items.find(x => x.id === id), m = $('#fMsg'); let r;
+  const done = extra => sb.from('trainee_items').update({status: 'done', done_by: me.id, done_at: new Date().toISOString(), ...extra}).eq('id', id);
+  if (a === 'ok') { r = await done({note: $('#n' + id).value.trim()}); if (!r.error) await log('اعتماد', p.full_name + ' · ' + it.title); }
+  if (a === 'grade') { const v = $('#g' + id).value; if (v === '' || v < 0 || v > 10) return $('#g' + id).focus(); r = await done({grade: v + ' / 10'}); if (!r.error) await log('تسجيل درجة', p.full_name + ' · ' + it.title + ' · ' + v); }
+  if (a === 'retake') r = await sb.rpc('allow_retake', {p_item: id, p_times: +$('#rt' + id).value || 1});
+  if (a === 'pass') { r = await done({grade: it.type === 'final' ? 'معتمد' : 'ينتقل للعملي'}); if (!r.error) { if (it.type === 'final') await sb.from('profiles').update({status: 'معتمد'}).eq('id', p.id); await log(it.title, p.full_name + ' · ' + (it.type === 'final' ? 'معتمد' : 'ينتقل للعملي')); } }
+  if (a === 'extra') r = await sb.rpc('add_extra_days', {p_item: id, p_days: +$('#x' + id).value || 1});
+  if (r && r.error) return msg(m, err(r.error));
+  if (a === 'pass' && it.type === 'final') return vPeople();
+  vFile();
+}
+
+/* ===== الفيديوهات ===== */
+async function vLectures() {
+  loading();
+  const {data} = await sb.from('lectures').select('*').order('kind').order('day');
+  st.lectures = data || [];
+  M().innerHTML = '<div class="card"><h2>الفيديوهات والمحاضرات</h2><p class="muted">ارفع الفيديو على يوتيوب كـ «غير مُدرج» (Unlisted)، وانسخ رابطه والصقه هنا. يشتغل هم رابط مباشر لملف MP4.</p>'
+    + '<div class="scroll"><table><thead><tr><th>المحاضرة</th><th>النوع</th><th>اليوم</th><th style="min-width:260px">رابط الفيديو</th><th></th></tr></thead><tbody>'
+    + st.lectures.map(l => '<tr><td>' + esc(l.title) + '</td><td>' + KIND[l.kind] + '</td><td>' + l.day + '</td><td><input id="u' + l.id + '" dir="ltr" value="' + esc(l.video_url || '') + '" placeholder="https://youtu.be/..." aria-label="رابط فيديو ' + esc(l.title) + '"></td><td><button class="btn pri sm" data-save="' + l.id + '">حفظ</button> <span id="s' + l.id + '">' + (l.video_url ? '<span class="pill p-ok">✓</span>' : '') + '</span></td></tr>').join('')
+    + '</tbody></table></div></div>';
+  document.querySelectorAll('[data-save]').forEach(b => b.onclick = async () => {
+    const id = +b.dataset.save, u = $('#u' + id).value.trim(), l = st.lectures.find(x => x.id === id);
+    const r = await sb.from('lectures').update({video_url: u || null}).eq('id', id);
+    $('#s' + id).innerHTML = r.error ? '<span class="pill p-bad">' + esc(err(r.error)) + '</span>' : '<span class="pill p-ok">انحفظ</span>';
+    if (!r.error) log('رابط فيديو', l.title);
+  });
+}
+
+/* ===== الاختبارات ===== */
+async function vTests(selId) {
+  loading();
+  const {data} = await sb.from('tests').select('*').order('id');
+  st.tests = data || [];
+  const t = st.tests.find(x => x.id === selId) || st.tests[0];
+  let qs = [];
+  if (t) { const r = await sb.from('test_questions').select('*').eq('test_id', t.id).order('id'); qs = r.data || []; }
+  M().innerHTML = '<div class="card"><div class="row sp"><h2 style="margin:0">الاختبارات</h2>' + (st.tests.length > 1 ? '<select id="tSel" style="width:auto" aria-label="اختار اختبار">' + st.tests.map(x => '<option value="' + x.id + '"' + (t && x.id === t.id ? ' selected' : '') + '>' + esc(x.title) + '</option>').join('') + '</select>' : '') + '</div>'
+    + (t ? '<div class="grid" style="margin-top:10px"><div><label for="tTitle">اسم الاختبار</label><input id="tTitle" value="' + esc(t.title) + '"></div><div><label for="tPass">درجة النجاح (من ' + t.max_mark + ')</label><input id="tPass" type="number" value="' + t.pass_mark + '"></div><div><label for="tMin">الوقت (دقائق)</label><input id="tMin" type="number" value="' + t.minutes + '"></div></div><button class="btn sm" id="tSave" style="margin-top:8px">حفظ الإعدادات</button>'
+      + '<h2 style="margin-top:18px">الأسئلة (' + qs.length + ')</h2>' + qs.map((q, i) => '<div class="q"><div class="row sp"><b>' + (i + 1) + '. ' + esc(q.question) + '</b><button class="btn sm" data-del="' + q.id + '">حذف</button></div><ol style="margin:6px 0 0">' + q.options.map((o, k) => '<li' + (k === q.correct ? ' style="color:var(--ok);font-weight:800"' : '') + '>' + esc(o) + (k === q.correct ? ' ✓' : '') + '</li>').join('') + '</ol></div>').join('')
+      + '<h2 style="margin-top:18px">إضافة سؤال</h2><label for="nq">السؤال</label><input id="nq"><div class="grid">' + [0, 1, 2, 3].map(k => '<div><label for="no' + k + '">الخيار ' + (k + 1) + '</label><input id="no' + k + '"></div>').join('') + '</div>'
+      + '<label for="nc">الجواب الصحيح</label><select id="nc" style="max-width:200px"><option value="0">الخيار 1</option><option value="1">الخيار 2</option><option value="2">الخيار 3</option><option value="3">الخيار 4</option></select>'
+      + '<p class="msg" id="qMsg" role="status"></p><button class="btn pri" id="addQ">أضف السؤال</button>' : '<p class="muted">ماكو اختبارات.</p>') + '</div>';
+  if (!t) return;
+  if ($('#tSel')) $('#tSel').onchange = e => vTests(+e.target.value);
+  $('#tSave').onclick = async () => { const r = await sb.from('tests').update({title: $('#tTitle').value.trim(), pass_mark: +$('#tPass').value, minutes: +$('#tMin').value}).eq('id', t.id); msg($('#qMsg'), r.error ? err(r.error) : 'انحفظت الإعدادات', !r.error); };
+  document.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'متأكد؟'; return; } await sb.from('test_questions').delete().eq('id', +b.dataset.del); vTests(t.id); });
+  $('#addQ').onclick = async () => {
+    const opts = [0, 1, 2, 3].map(k => $('#no' + k).value.trim()).filter(Boolean), q = $('#nq').value.trim(), c = +$('#nc').value;
+    if (!q || opts.length < 2) return msg($('#qMsg'), 'اكتب السؤال وخيارين على الأقل');
+    if (c >= opts.length) return msg($('#qMsg'), 'الجواب الصحيح لازم يكون من الخيارات المكتوبة');
+    const r = await sb.from('test_questions').insert({test_id: t.id, question: q, options: opts, correct: c});
+    if (r.error) return msg($('#qMsg'), err(r.error));
+    log('إضافة سؤال', t.title); vTests(t.id);
+  };
+}
+
+/* ===== سجل العمليات ===== */
+async function vAudit() {
+  loading();
+  const {data} = await sb.from('audit_log').select('*, profiles(full_name)').order('created_at', {ascending: false}).limit(300);
+  M().innerHTML = '<div class="card"><h2>سجل العمليات</h2><div class="scroll"><table><thead><tr><th>الوقت</th><th>المنفذ</th><th>العملية</th><th>التفاصيل</th></tr></thead><tbody>'
+    + (data || []).map(a => '<tr><td style="white-space:nowrap">' + new Date(a.created_at).toLocaleString('ar-IQ', {dateStyle: 'short', timeStyle: 'short'}) + '</td><td>' + esc(a.profiles && a.profiles.full_name) + '</td><td><b>' + esc(a.action) + '</b></td><td>' + esc(a.details) + '</td></tr>').join('')
+    + '</tbody></table></div></div>';
+}
+
+boot().catch(x => { $('#v-login').hidden = false; msg($('#lgMsg'), 'ما گدرنا نتصل بـ Supabase: ' + err(x)); });
+}
+</script>
+</body>
+</html>
