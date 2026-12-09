@@ -56,13 +56,13 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:right;fon
 <div id="pub" hidden>
   <header class="pub-top">
     <div class="logo"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 31 L20 7 L35 31" fill="none" stroke="#D9A441" stroke-width="4.5" stroke-linejoin="round"/><path d="M12.5 31 L20 19 L27.5 31" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/></svg><span><b>أكاديمية شركة الأماني</b><small>معاً .. نحقق المزيد</small></span></div>
-    <button class="btn gold" data-login>تسجيل الدخول</button>
+    <div class="row"><button class="btn ghost" data-tlogin>دخول المدربين</button><button class="btn gold" data-login>تسجيل الدخول</button></div>
   </header>
   <section class="hero">
     <div class="txt">
       <h1>معاً نبني فريقاً أكثر تميزاً</h1>
       <p>أكاديمية الأماني هي بوابة التدريب والتأهيل لموظفي شركة الأماني للتجارة العامة. مسار واضح من أول يوم: محاضرات تفاعلية، وتدريب تخصصي وديني عملي، واختبارات، ومتابعة يومية من المدرب لحد الاعتماد.</p>
-      <div class="row"><button class="btn gold" data-login>دخول المتدربين والمدربين</button><a class="btn ghost" href="#about">شلون يمشي المسار؟</a></div>
+      <div class="row"><button class="btn gold" data-login>دخول المتدربين</button><button class="btn ghost" data-tlogin>دخول المدربين</button><a class="btn ghost" href="#about">شلون يمشي المسار؟</a></div>
     </div>
     <svg class="pic" viewBox="0 0 520 340" role="img" aria-label="رسم لمبنى الشركة">
       <defs><linearGradient id="gl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6F96E0"/><stop offset="1" stop-color="#1F3F86"/></linearGradient><linearGradient id="gd" x1="0" x2="1"><stop offset="0" stop-color="#E9B95A"/><stop offset="1" stop-color="#C48A24"/></linearGradient></defs>
@@ -120,7 +120,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:right;fon
       <h2 id="lgTitle">تسجيل الدخول</h2>
       <form id="lgForm">
         <div id="suFields" hidden><label for="suName">الاسم الكامل</label><input id="suName" autocomplete="name"></div>
-        <div class="row" id="lgModes" style="margin-bottom:6px"><button type="button" class="btn sm pri" id="mPhone">متدرب أو إدارة</button><button type="button" class="btn sm" id="mCode">دخول المدرب برمز</button></div>
+        <div class="row" id="lgModes" style="margin-bottom:6px" hidden><button type="button" class="btn sm pri" id="mPhone">متدرب أو إدارة</button><button type="button" class="btn sm" id="mCode">دخول المدرب برمز</button></div>
         <div id="codeFields" hidden><label for="lgCode">رمز دخول المدرب</label><input id="lgCode" dir="ltr" autocomplete="one-time-code" placeholder="مثلاً: K7MX4Q9P" style="text-transform:uppercase;letter-spacing:3px;font-size:20px;text-align:center"></div>
         <div id="phoneFields">
         <label for="lgPhone">رقم الموبايل</label><div class="inp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><input id="lgPhone" inputmode="tel" autocomplete="username" placeholder="07XXXXXXXXX" dir="ltr"></div>
@@ -130,6 +130,28 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:right;fon
         <button type="button" class="btn pri" style="width:100%" id="lgBtn">تسجيل الدخول</button>
       </form>
       <p class="muted" style="margin:14px 0 0;text-align:center">أول مرة تفتح النظام؟ <button class="btn sm" id="suToggle" type="button">إنشاء حساب المدير</button></p>
+    </div></div>
+  </div>
+</div>
+
+<!-- ================= واجهة دخول المدربين ================= -->
+<div id="tlogin" hidden>
+  <div class="login-wrap">
+    <div class="login-side" style="background:linear-gradient(160deg,#0B1F4B,#13306B 60%,#7A4E00)">
+      <div class="logo"><svg width="48" height="48" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 31 L20 7 L35 31" fill="none" stroke="#D9A441" stroke-width="4.5" stroke-linejoin="round"/><path d="M12.5 31 L20 19 L27.5 31" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/></svg><span><b style="font-size:24px">شركة الأماني</b><small>معاً .. نحقق المزيد</small></span></div>
+      <h1>بوابة المدربين</h1><p>هاي الواجهة خاصة بمدربي أكاديمية شركة الأماني. اكتب اسمك والرمز اللي استلمته من إدارة الأكاديمية.</p>
+      <button class="btn ghost" id="tlBack" style="align-self:flex-start">رجوع للصفحة الرئيسية</button>
+    </div>
+    <div class="login-form"><div class="card" style="border-top:5px solid #D9A441">
+      <div style="text-align:center;margin-bottom:8px"><span class="pill p-gold" style="font-size:15px">دخول المدرب</span></div>
+      <h2 style="text-align:center">أهلاً بيك أستاذ</h2>
+      <form id="tlForm">
+        <label for="tlName">اسمك</label><input id="tlName" autocomplete="name" placeholder="مثلاً: كرار ميثم">
+        <label for="tlCode">رمز الدخول</label><input id="tlCode" dir="ltr" autocomplete="one-time-code" placeholder="K7MX4Q9P" style="text-transform:uppercase;letter-spacing:4px;font-size:22px;text-align:center">
+        <p class="msg" id="tlMsg" role="status"></p>
+        <button type="submit" class="btn gold" style="width:100%" id="tlBtn">دخول</button>
+      </form>
+      <p class="muted" style="margin:14px 0 0;text-align:center">ما عندك رمز؟ اطلبه من إدارة الأكاديمية.</p>
     </div></div>
   </div>
 </div>
@@ -343,9 +365,29 @@ function donut(parts, center) {
 }
 
 /* ---------- التنقل العام ---------- */
-function show(which) { ['pub', 'login', 'app', 'hall'].forEach(x => $('#' + x).hidden = x !== which); }
+function show(which) { ['pub', 'login', 'tlogin', 'app', 'hall'].forEach(x => $('#' + x).hidden = x !== which); }
 $$('[data-login]').forEach(b => b.onclick = () => { show('login'); $('#lgPhone').focus(); });
 $('#toPub').onclick = () => show('pub');
+$$('[data-tlogin]').forEach(b => b.onclick = () => { location.hash = 'trainer'; show('tlogin'); $('#tlName').focus(); });
+$('#tlBack').onclick = () => { history.replaceState(null, '', location.pathname); show('pub'); };
+const normName = s => String(s || '').replace(/[ً-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, '').trim();
+$('#tlForm').onsubmit = async e => {
+  e.preventDefault();
+  const m = $('#tlMsg'), name = $('#tlName').value.trim(), c = $('#tlCode').value.trim();
+  if (name.length < 3) return msg(m, 'اكتب اسمك');
+  if (c.replace(/[^A-Za-z0-9]/g, '').length < 6) return msg(m, 'اكتب الرمز كامل');
+  $('#tlBtn').disabled = true; msg(m, 'لحظة...', true);
+  try {
+    const {data, error} = await sb.auth.signInWithPassword(codeCreds(c));
+    if (error) throw {message: 'الرمز غلط أو منتهي. راجع إدارة الأكاديمية'};
+    const {data: p} = await sb.from('profiles').select('full_name,role').eq('id', data.user.id).single();
+    const a = normName(name), b = normName(p && p.full_name);
+    if (!p || !b || !(a === b || b.includes(a) || a.includes(b))) { await sb.auth.signOut(); throw {message: 'الاسم ما يطابق الرمز. اكتب اسمك مثل ما سجلته الإدارة'}; }
+    history.replaceState(null, '', location.pathname);
+    await boot();
+  } catch (x) { msg(m, err(x)); }
+  $('#tlBtn').disabled = false;
+};
 $('#suToggle').onclick = () => {
   signup = !signup; $('#suFields').hidden = !signup;
   $('#lgTitle').textContent = signup ? 'إنشاء حساب المدير' : 'تسجيل الدخول';
@@ -388,7 +430,7 @@ const MENUS = {
 };
 async function boot() {
   const {data: {session}} = await sb.auth.getSession();
-  if (!session) { me = null; show(['#login', '#join'].includes(location.hash) ? 'login' : 'pub'); return; }
+  if (!session) { me = null; show(location.hash === '#trainer' ? 'tlogin' : ['#login', '#join'].includes(location.hash) ? 'login' : 'pub'); return; }
   const {data, error} = await sb.from('profiles').select('*').eq('id', session.user.id).single();
   if (error || !data) { show('login'); msg($('#lgMsg'), 'ما لگينا ملفك. ' + (error ? err(error) : '')); return; }
   me = data; show('app'); renderShell();
@@ -755,7 +797,7 @@ async function vPerms() {
   C().innerHTML = '<div class="card"><h2>' + ic('shield', '#13306B') + ' ' + (me.role === 'admin' ? 'الصلاحيات وسجل التدقيق' : 'سجل العمليات') + '</h2>'
     + '<div class="cols"><div class="card" style="box-shadow:none"><div class="row"><span class="pill p-ok">✓</span><b>مستوى الوصول: ' + ROLE[me.role] + '</b></div><ul class="muted" style="margin:10px 0 0;padding-inline-start:18px"><li>عرض ملفات كل المتدربين ومساراتهم</li><li>اعتماد العناصر، والتأجيل، وإعادة الاختبار</li><li>إدارة الفيديوهات والاختبارات والجلسات التفاعلية</li>' + (me.role === 'admin' ? '<li>تغيير صلاحيات المستخدمين</li>' : '') + '</ul></div>'
     + '<div class="card" style="box-shadow:none"><b>الكادر</b>' + staff.map(p => '<div class="row sp" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>' + esc(p.full_name) + '</span><span class="pill p-gold">' + ROLE[p.role] + '</span></div>').join('') + '<p class="muted" style="margin:8px 0 0">حتى تضيف مدرب: ضيفه كمتدرب، وبعدين من ملفه غيّر صلاحيته.</p></div></div>'
-    + (me.role === 'admin' ? '<div class="card" style="box-shadow:none;margin-top:16px;border:2px solid #E8C77E"><h3 style="margin:0 0 6px">إضافة مدرب برمز دخول خاص</h3><p class="muted" style="margin:0 0 8px">المدرب يدخل بالرمز بس، بدون رقم موبايل وكلمة سر.</p><div class="grid"><div><label for="tnN">اسم المدرب</label><input id="tnN"></div><div><label for="tnD">القسم</label><input id="tnD" placeholder="مثلاً: المبيعات"></div></div><button class="btn gold" id="tnGo" style="margin-top:10px">أصدر رمز دخول</button><div id="tnOut" style="margin-top:10px"></div>'
+    + (me.role === 'admin' ? '<div class="card" style="box-shadow:none;margin-top:16px;border:2px solid #E8C77E"><h3 style="margin:0 0 6px">إضافة مدرب برمز دخول خاص</h3><p class="muted" style="margin:0 0 8px">المدرب يدخل من «بوابة المدربين» باسمه والرمز، بدون رقم موبايل وكلمة سر.</p><div class="grid"><div><label for="tnN">اسم المدرب</label><input id="tnN"></div><div><label for="tnD">القسم</label><input id="tnD" placeholder="مثلاً: المبيعات"></div></div><button class="btn gold" id="tnGo" style="margin-top:10px">أصدر رمز دخول</button><div id="tnOut" style="margin-top:10px"></div>'
       + (codes.length ? '<h4 style="margin:16px 0 6px">رموز المدربين</h4>' + codes.map(c => '<div class="row sp" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>' + esc((D.people.find(p => p.id === c.user_id) || {}).full_name || '') + '</span><code dir="ltr" style="font-size:18px;letter-spacing:2px;font-weight:800">' + esc(c.code) + '</code></div>').join('') : '') + '</div>' : '')
     + '<h3 style="margin:18px 0 8px">سجل التدقيق الأخير</h3>' + auditTable(data) + '</div>';
   if ($('#tnGo')) $('#tnGo').onclick = addTrainerCode;
@@ -773,7 +815,7 @@ async function addTrainerCode() {
   const r2 = await sb.from('trainer_codes').insert({user_id: uid, code});
   if (r1.error || r2.error) return out.innerHTML = '<p class="msg err">' + esc(err(r1.error || r2.error)) + '</p>';
   await log('إصدار رمز مدرب', name);
-  out.innerHTML = '<div class="aibox" style="text-align:center;white-space:normal">رمز دخول <b>' + esc(name) + '</b><div dir="ltr" style="font-size:34px;font-weight:800;letter-spacing:6px;margin:8px 0">' + code + '</div><span class="muted">ينحفظ بالقائمة تحت. المدرب يفتح الموقع، ويضغط «دخول المدرب برمز».</span></div>';
+  out.innerHTML = '<div class="aibox" style="text-align:center;white-space:normal">رمز دخول <b>' + esc(name) + '</b><div dir="ltr" style="font-size:34px;font-weight:800;letter-spacing:6px;margin:8px 0">' + code + '</div><span class="muted">ينحفظ بالقائمة تحت. دز للمدرب هالرابط: <b dir="ltr">' + esc(SITE.replace(/#.*$/, '') + '#trainer') + '</b> ويكتب اسمه والرمز.</span></div>';
   setTimeout(vPerms, 6000);
 }
 
