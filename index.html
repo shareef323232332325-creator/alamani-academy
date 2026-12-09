@@ -148,6 +148,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:right;fon
       <form id="tlForm">
         <label for="tlName">اسمك</label><input id="tlName" autocomplete="name" placeholder="مثلاً: كرار ميثم">
         <label for="tlCode">رمز الدخول</label><input id="tlCode" dir="ltr" autocomplete="one-time-code" placeholder="K7MX4Q9P" style="text-transform:uppercase;letter-spacing:4px;font-size:22px;text-align:center">
+        <p class="muted" id="tlNow" hidden style="background:#FFF4DD;border-radius:10px;padding:8px 10px">إنت داخل حالياً بحساب ثاني. إذا تكتب اسمك والرمز هنا، يطلعك منه ويدخلك كمدرب. <button type="button" class="btn sm" id="tlGoApp">رجوع للنظام</button></p>
         <p class="msg" id="tlMsg" role="status"></p>
         <button type="submit" class="btn gold" style="width:100%" id="tlBtn">دخول</button>
       </form>
@@ -369,7 +370,9 @@ function show(which) { ['pub', 'login', 'tlogin', 'app', 'hall'].forEach(x => $(
 $$('[data-login]').forEach(b => b.onclick = () => { show('login'); $('#lgPhone').focus(); });
 $('#toPub').onclick = () => show('pub');
 $$('[data-tlogin]').forEach(b => b.onclick = () => { location.hash = 'trainer'; show('tlogin'); $('#tlName').focus(); });
-$('#tlBack').onclick = () => { history.replaceState(null, '', location.pathname); show('pub'); };
+$('#tlBack').onclick = () => { history.replaceState(null, '', location.pathname); boot(); };
+window.addEventListener('hashchange', () => { if (location.hash === '#trainer') boot(); });
+$('#tlGoApp').onclick = () => { history.replaceState(null, '', location.pathname); boot(); };
 const normName = s => String(s || '').replace(/[ً-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, '').trim();
 $('#tlForm').onsubmit = async e => {
   e.preventDefault();
@@ -378,6 +381,7 @@ $('#tlForm').onsubmit = async e => {
   if (c.replace(/[^A-Za-z0-9]/g, '').length < 6) return msg(m, 'اكتب الرمز كامل');
   $('#tlBtn').disabled = true; msg(m, 'لحظة...', true);
   try {
+    await sb.auth.signOut();
     const {data, error} = await sb.auth.signInWithPassword(codeCreds(c));
     if (error) throw {message: 'الرمز غلط أو منتهي. راجع إدارة الأكاديمية'};
     const {data: p} = await sb.from('profiles').select('full_name,role').eq('id', data.user.id).single();
@@ -430,6 +434,7 @@ const MENUS = {
 };
 async function boot() {
   const {data: {session}} = await sb.auth.getSession();
+  if (location.hash === '#trainer') { show('tlogin'); $('#tlNow').hidden = !session; if (!session) $('#tlName').focus(); return; }
   if (!session) { me = null; show(location.hash === '#trainer' ? 'tlogin' : ['#login', '#join'].includes(location.hash) ? 'login' : 'pub'); return; }
   const {data, error} = await sb.from('profiles').select('*').eq('id', session.user.id).single();
   if (error || !data) { show('login'); msg($('#lgMsg'), 'ما لگينا ملفك. ' + (error ? err(error) : '')); return; }
@@ -797,7 +802,7 @@ async function vPerms() {
   C().innerHTML = '<div class="card"><h2>' + ic('shield', '#13306B') + ' ' + (me.role === 'admin' ? 'الصلاحيات وسجل التدقيق' : 'سجل العمليات') + '</h2>'
     + '<div class="cols"><div class="card" style="box-shadow:none"><div class="row"><span class="pill p-ok">✓</span><b>مستوى الوصول: ' + ROLE[me.role] + '</b></div><ul class="muted" style="margin:10px 0 0;padding-inline-start:18px"><li>عرض ملفات كل المتدربين ومساراتهم</li><li>اعتماد العناصر، والتأجيل، وإعادة الاختبار</li><li>إدارة الفيديوهات والاختبارات والجلسات التفاعلية</li>' + (me.role === 'admin' ? '<li>تغيير صلاحيات المستخدمين</li>' : '') + '</ul></div>'
     + '<div class="card" style="box-shadow:none"><b>الكادر</b>' + staff.map(p => '<div class="row sp" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>' + esc(p.full_name) + '</span><span class="pill p-gold">' + ROLE[p.role] + '</span></div>').join('') + '<p class="muted" style="margin:8px 0 0">حتى تضيف مدرب: ضيفه كمتدرب، وبعدين من ملفه غيّر صلاحيته.</p></div></div>'
-    + (me.role === 'admin' ? '<div class="card" style="box-shadow:none;margin-top:16px;border:2px solid #E8C77E"><h3 style="margin:0 0 6px">إضافة مدرب برمز دخول خاص</h3><p class="muted" style="margin:0 0 8px">المدرب يدخل من «بوابة المدربين» باسمه والرمز، بدون رقم موبايل وكلمة سر.</p><div class="grid"><div><label for="tnN">اسم المدرب</label><input id="tnN"></div><div><label for="tnD">القسم</label><input id="tnD" placeholder="مثلاً: المبيعات"></div></div><button class="btn gold" id="tnGo" style="margin-top:10px">أصدر رمز دخول</button><div id="tnOut" style="margin-top:10px"></div>'
+    + (me.role === 'admin' ? '<div class="card" style="box-shadow:none;margin-top:16px;border:2px solid #E8C77E"><div class="row sp"><h3 style="margin:0 0 6px">إضافة مدرب برمز دخول خاص</h3><a class="btn sm" href="#trainer" target="_blank">افتح بوابة المدربين</a></div><p class="muted" style="margin:0 0 8px">المدرب يدخل من «بوابة المدربين» باسمه والرمز، بدون رقم موبايل وكلمة سر.</p><div class="grid"><div><label for="tnN">اسم المدرب</label><input id="tnN"></div><div><label for="tnD">القسم</label><input id="tnD" placeholder="مثلاً: المبيعات"></div></div><button class="btn gold" id="tnGo" style="margin-top:10px">أصدر رمز دخول</button><div id="tnOut" style="margin-top:10px"></div>'
       + (codes.length ? '<h4 style="margin:16px 0 6px">رموز المدربين</h4>' + codes.map(c => '<div class="row sp" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>' + esc((D.people.find(p => p.id === c.user_id) || {}).full_name || '') + '</span><code dir="ltr" style="font-size:18px;letter-spacing:2px;font-weight:800">' + esc(c.code) + '</code></div>').join('') : '') + '</div>' : '')
     + '<h3 style="margin:18px 0 8px">سجل التدقيق الأخير</h3>' + auditTable(data) + '</div>';
   if ($('#tnGo')) $('#tnGo').onclick = addTrainerCode;
