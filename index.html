@@ -180,6 +180,16 @@ fieldset.q input{width:20px;min-height:20px;height:20px}
 .ans{display:flex;flex-direction:column;gap:8px}.ans button{min-height:56px;text-align:right;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:8px 12px;display:flex;gap:10px;align-items:center;cursor:pointer;font-size:16px}
 .ans button[aria-pressed=true]{border-color:var(--gold);background:var(--goldbg)}
 .lt{width:38px;height:38px;flex:none;border-radius:10px;background:var(--gold);color:var(--deep);display:flex;align-items:center;justify-content:center;font-weight:800}
+#tnav{display:none;gap:6px;flex-wrap:wrap;width:100%;order:9}
+#tnav button{background:rgba(255,255,255,.08);border:0;color:#DCE5F7;padding:8px 16px;border-radius:10px;font-weight:700;min-height:44px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+#tnav button[aria-current=page]{background:var(--gold);color:var(--deep)}
+.trainer .side{display:none}.trainer #tnav{display:flex}.trainer .topbar{background:var(--deep)}.trainer .tlabel{display:block}
+.tlabel{display:none;font-weight:800;font-size:18px}.tlabel small{display:block;color:#F0C46A;font-size:12px}
+.cam{background:#0B1F4B;border-radius:16px;aspect-ratio:16/9;position:relative;display:flex;align-items:center;justify-content:center;color:#DCE5F7;text-align:center;overflow:hidden;padding:16px}
+.cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cam .tag{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.5);border-radius:8px;padding:3px 10px;font-size:13px;font-weight:700;z-index:1}
+.aibox{background:linear-gradient(135deg,#F1EEFB,#EEF3FC);border:1px solid #DCD5F5;border-radius:16px;padding:14px 16px;white-space:pre-wrap;line-height:1.8}
+.prog{height:8px;border-radius:8px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;background:var(--gold)}
+.tcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
 @media (max-width:900px){.shell{flex-direction:column}.side{width:auto;height:auto;position:static;flex-direction:row;overflow-x:auto;padding:8px;border:0;border-bottom:1px solid var(--line)}.side .logo{display:none}.mi{width:auto;white-space:nowrap;flex:none}.side>nav{display:flex!important;gap:4px}.user .nm{display:none}}
 @media print{.side,.topbar,.no-print{display:none!important}.content{padding:0}}
 </style>
@@ -191,9 +201,11 @@ fieldset.q input{width:20px;min-height:20px;height:20px}
     </aside>
     <div class="mainc">
       <header class="topbar">
+        <div class="tlabel">لوحة المدرب<small>أكاديمية الأماني</small></div>
         <div class="search" id="searchBox"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#AFC0E3" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" placeholder="ابحث عن متدرب ..." aria-label="بحث"><div class="sres" id="sres" hidden></div></div>
         <div class="user"><button class="bell" id="bell" aria-label="الإشعارات"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg><span id="bellN" hidden></span></button>
           <div class="nm" style="text-align:left"><small style="color:#AFC0E3">أهلاً وسهلاً</small><br><b id="meName"></b></div><span class="av" id="meAv"></span></div>
+        <nav id="tnav" aria-label="قوائم المدرب"></nav>
       </header>
       <main class="content" id="C"></main>
     </div>
@@ -227,7 +239,7 @@ fieldset.q input{width:20px;min-height:20px;height:20px}
       <div class="ai"><div class="row sp"><b>مساعد الأكاديمية</b><span class="pill p-mute" id="aiSt">بالانتظار</span></div><p id="aiLine">أهلاً بيكم بأكاديمية الأماني.</p></div>
       <div class="dk" id="hQs"><b>أسئلة المتدربين</b><p style="margin:6px 0 0;color:#AFC0E3">ماكو أسئلة بعد.</p></div>
       <div class="dk"><b>الانضمام</b><p style="margin:6px 0 0;color:#DCE5F7">ادخل الموقع من موبايلك، واختار <b>الجلسة المباشرة</b>.</p></div>
-      <div class="row"><button class="btn sm" id="hVoice">صوت المساعد: يشتغل</button><button class="btn sm" id="hExit">خروج من وضع القاعة</button></div>
+      <div class="row"><button class="btn sm" id="hCam">تشغيل كاميرا القاعة</button><button class="btn sm" id="hVoice">صوت المساعد: يشتغل</button><button class="btn sm" id="hExit">خروج من وضع القاعة</button></div><video id="camV" hidden muted playsinline></video><canvas id="camC" width="320" height="180" hidden></canvas>
     </aside>
   </div>
 </div>
@@ -282,6 +294,19 @@ function msg(el, text, ok) { if (!el) return; el.textContent = text; el.classNam
 const err = e => (e && (e.message || e.error_description)) || 'صار خطأ، حاول مرة ثانية';
 async function log(action, details) { await sb.from('audit_log').insert({action, details}); }
 function ytId(u) { const m = String(u || '').match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/); return m ? m[1] : null; }
+async function vsrc(l) {
+  if (l && l.video_path) { const {data} = await sb.storage.from('videos').createSignedUrl(l.video_path, 4 * 3600); if (data) return {url: data.signedUrl}; }
+  const y = ytId(l && l.video_url); if (y) return {yt: y};
+  if (l && l.video_url) return {url: l.video_url};
+  return null;
+}
+async function ai(action, payload, ms = 25000) {
+  const call = sb.functions.invoke('ai', {body: {action, ...(payload || {})}}).then(async ({data, error}) => {
+    if (error) { let m = error.message; try { const j = await error.context.json(); m = j.error || m; } catch (e) {} throw {message: m}; }
+    if (data && data.error) throw {message: data.error}; return data;
+  });
+  return Promise.race([call, new Promise((_, rej) => setTimeout(() => rej({message: 'المساعد تأخر بالرد'}), ms))]);
+}
 const fmt = t => { t = Math.max(0, Math.floor(t)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
 const parseT = s => { const p = String(s).split(':').map(Number); return p.length > 1 ? p[0] * 60 + (p[1] || 0) : (p[0] || 0); };
 function donut(parts, center) {
@@ -318,8 +343,8 @@ $('#lgBtn').onclick = doLogin; $('#lgForm').onsubmit = e => { e.preventDefault()
 $('#lgPass').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); doLogin(); } };
 
 const MENUS = {
-  admin: [['dash', 'الرئيسية', 'home'], ['people', 'المتدربون', 'people'], ['live', 'الجلسة التفاعلية', 'live'], ['lectures', 'المحاضرات والفيديو', 'video'], ['tests', 'الاختبارات', 'test'], ['perms', 'الصلاحيات والتدقيق', 'shield']],
-  trainer: [['dash', 'الرئيسية', 'home'], ['people', 'المتدربون', 'people'], ['live', 'الجلسة التفاعلية', 'live'], ['lectures', 'المحاضرات والفيديو', 'video'], ['tests', 'الاختبارات', 'test'], ['perms', 'سجل العمليات', 'log']],
+  admin: [['dash', 'الرئيسية', 'home'], ['people', 'المتدربون', 'people'], ['live', 'الجلسة التفاعلية', 'live'], ['lectures', 'المحاضرات والفيديو', 'video'], ['tests', 'الاختبارات', 'test'], ['tai', 'المساعد الذكي', 'star'], ['perms', 'الصلاحيات والتدقيق', 'shield']],
+  trainer: [['tday', 'يومي', 'home'], ['tmine', 'متدربيني', 'people'], ['live', 'الجلسة المباشرة', 'live'], ['lectures', 'المحاضرات والفيديو', 'video'], ['tests', 'الاختبارات', 'test'], ['tai', 'المساعد الذكي', 'star']],
   trainee: [['track', 'مساري', 'track'], ['tlive', 'الجلسة المباشرة', 'live'], ['results', 'نتائجي', 'star'], ['profile', 'ملفي', 'user']]
 };
 async function boot() {
@@ -331,7 +356,10 @@ async function boot() {
   $('#meName').textContent = me.full_name; $('#meAv').textContent = initials(me.full_name);
   $('#searchBox').style.display = me.role === 'trainee' ? 'none' : '';
   $('#menu').innerHTML = MENUS[me.role].map(m => '<button class="mi" data-p="' + m[0] + '">' + ic(m[2]) + m[1] + '</button>').join('') + '<button class="mi" id="out" style="margin-top:auto">' + ic('out') + 'تسجيل الخروج</button>';
-  $$('#menu [data-p]').forEach(b => b.onclick = () => go(b.dataset.p));
+  $('#app').classList.toggle('trainer', me.role === 'trainer');
+  $('#tnav').innerHTML = me.role === 'trainer' ? MENUS.trainer.map(m => '<button data-p="' + m[0] + '">' + ic(m[2], 'currentColor', 18) + m[1] + '</button>').join('') + '<button id="out2">' + ic('out', 'currentColor', 18) + 'خروج</button>' : '';
+  $$('#menu [data-p], #tnav [data-p]').forEach(b => b.onclick = () => go(b.dataset.p));
+  if ($('#out2')) $('#out2').onclick = async () => { await sb.auth.signOut(); me = null; show('pub'); };
   $('#out').onclick = async () => { await sb.auth.signOut(); me = null; show('pub'); };
   go(MENUS[me.role][0][0]);
 }
@@ -339,8 +367,8 @@ const C = () => $('#C');
 const loading = () => { C().innerHTML = '<div class="card muted">جاري التحميل...</div>'; };
 function go(p, arg) {
   clearInterval(timer); stopLive(); page = p;
-  $$('#menu [data-p]').forEach(b => b.setAttribute('aria-current', b.dataset.p === p ? 'page' : 'false'));
-  ({dash: vDash, people: vPeople, person: vPerson, live: vLive, lectures: vLectures, tests: vTests, perms: vPerms, track: vTrack, tlive: vTLive, results: vResults, profile: vProfile})[p](arg);
+  $$('#menu [data-p], #tnav [data-p]').forEach(b => b.setAttribute('aria-current', b.dataset.p === p ? 'page' : 'false'));
+  ({tday: vTDay, tmine: vTMine, tai: vTAI, dash: vDash, people: vPeople, person: vPerson, live: vLive, lectures: vLectures, tests: vTests, perms: vPerms, track: vTrack, tlive: vTLive, results: vResults, profile: vProfile})[p](arg);
 }
 
 /* ---------- تحميل بيانات الكادر ---------- */
@@ -349,7 +377,7 @@ async function loadAll() {
   D.people = a.data || []; D.items = b.data || []; D.posts = c.data || []; D.lectures = d.data || [];
   const waiting = D.people.filter(p => p.role === 'trainee').reduce((n, p) => n + itemsOf(p.id).filter(it => isAvail(it, itemsOf(p.id), p.start_date, postsOf(p.id)) && !['lecture', 'religious'].includes(it.type) && !(it.type === 'test' && it.test_id)).length, 0);
   $('#bellN').hidden = !waiting; $('#bellN').textContent = waiting;
-  $('#bell').onclick = () => go('people');
+  $('#bell').onclick = () => go(me.role === 'trainer' ? 'tday' : 'people');
 }
 const itemsOf = id => D.items.filter(x => x.trainee_id === id);
 const postsOf = id => D.posts.filter(x => x.trainee_id === id);
@@ -427,7 +455,7 @@ async function vPerson(id) {
     + '<div class="row"><button class="btn sm ghost" id="edit">تعديل</button><button class="btn sm ghost" id="pdf">تصدير PDF</button><button class="btn sm ghost" id="prt">طباعة</button></div></div>'
     + '<div class="row" style="gap:20px;margin-top:10px"><span class="av big">' + esc(initials(p.full_name)) + '</span><div><h2 style="margin:0;font-size:24px">' + esc(p.full_name) + '</h2><p class="muted" style="margin:2px 0 8px">' + ROLE[p.role] + (p.department ? ' · ' + esc(p.department) : '') + '</p><span class="pill ' + (p.status === 'معتمد' ? 'p-ok' : 'p-blue') + '">● ' + esc(p.status) + '</span></div></div>'
     + '<div class="tabs" role="tablist">' + [['info', 'المعلومات العامة'], ['track', 'المسار التدريبي'], ['tests', 'الاختبارات'], ['log', 'سجل التعديلات']].map(t => '<button role="tab" data-tab="' + t[0] + '" aria-selected="' + (D.tab === t[0]) + '">' + t[1] + '</button>').join('') + '</div><div id="tabC"></div></div>';
-  $('#back').onclick = () => go('people'); $('#prt').onclick = () => window.print(); $('#pdf').onclick = () => window.print();
+  $('#back').onclick = () => go(me.role === 'trainer' ? 'tmine' : 'people'); $('#prt').onclick = () => window.print(); $('#pdf').onclick = () => window.print();
   $('#edit').onclick = () => { D.tab = 'info'; vPerson(); setTimeout(() => editInfo(p), 0); };
   $$('[data-tab]').forEach(b => b.onclick = () => { D.tab = b.dataset.tab; vPerson(); });
   const T = $('#tabC');
@@ -499,18 +527,36 @@ async function vLectures(openId) {
   const [{data}, qd] = await Promise.all([sb.from('lectures').select('*').order('kind').order('day'), sb.from('lecture_questions').select('*').order('at_seconds')]);
   D.lectures = data || []; const qs = qd.data || [];
   const sel = D.lectures.find(l => l.id === openId);
-  C().innerHTML = '<div class="card"><h2>المحاضرات والفيديوهات</h2><p class="muted">ارفع الفيديو على يوتيوب كـ «غير مُدرج» (Unlisted) والصق رابطه هنا. يشتغل هم رابط مباشر لملف MP4.</p>'
-    + '<div class="scroll"><table><thead><tr><th>المحاضرة</th><th>النوع</th><th>اليوم</th><th style="min-width:240px">رابط الفيديو</th><th>أسئلة تفاعلية</th><th></th></tr></thead><tbody>'
-    + D.lectures.map(l => '<tr><td><b>' + esc(l.title) + '</b></td><td>' + KIND[l.kind] + '</td><td>' + l.day + '</td><td><input id="u' + l.id + '" dir="ltr" value="' + esc(l.video_url || '') + '" placeholder="https://youtu.be/..." aria-label="رابط فيديو ' + esc(l.title) + '"></td><td>' + qs.filter(q => q.lecture_id === l.id).length + '</td><td class="row" style="flex-wrap:nowrap"><button class="btn pri sm" data-save="' + l.id + '">حفظ</button><button class="btn sm" data-qs="' + l.id + '">الأسئلة</button><span id="s' + l.id + '"></span></td></tr>').join('')
-    + '</tbody></table></div></div>'
-    + (sel ? '<div class="card" id="qEd"><h2>الأسئلة التفاعلية: ' + esc(sel.title) + '</h2><p class="muted">بالجلسة التفاعلية الفيديو يوگف بهالأوقات ويطرح السؤال على موبايلات المتدربين.</p>'
+  const has = l => l.video_path ? '<span class="pill p-ok">مرفوع</span>' : l.video_url ? '<span class="pill p-blue">رابط</span>' : '<span class="pill p-mute">ماكو</span>';
+  C().innerHTML = '<div class="card"><h2>المحاضرات والفيديوهات</h2><p class="muted">ارفع الفيديو مباشرة من جهازك (MP4، أقل من 50 ميگا). إذا ملفك أكبر، اضغطه أو قسّمه لأجزاء. ويبقى خيار رابط يوتيوب موجود.</p>'
+    + '<div class="scroll"><table><thead><tr><th>المحاضرة</th><th>النوع</th><th>اليوم</th><th>الفيديو</th><th style="min-width:230px">رفع فيديو</th><th>أسئلة</th><th></th></tr></thead><tbody>'
+    + D.lectures.map(l => '<tr><td><b>' + esc(l.title) + '</b></td><td>' + KIND[l.kind] + '</td><td>' + l.day + '</td><td id="s' + l.id + '">' + has(l) + '</td><td><input type="file" accept="video/mp4,video/webm,video/quicktime" data-up="' + l.id + '" aria-label="رفع فيديو ' + esc(l.title) + '" style="min-height:36px;padding:4px"></td><td>' + qs.filter(q => q.lecture_id === l.id).length + '</td><td><button class="btn sm" data-qs="' + l.id + '">التفاصيل</button></td></tr>').join('')
+    + '</tbody></table></div><p class="msg" id="upMsg" role="status"></p></div>'
+    + (sel ? '<div class="card" id="qEd"><h2>' + esc(sel.title) + '</h2>'
+      + '<label for="lUrl">أو رابط يوتيوب (اختياري)</label><div class="inl"><input id="lUrl" dir="ltr" value="' + esc(sel.video_url || '') + '" placeholder="https://youtu.be/..."><button class="btn sm" id="lUrlS">حفظ الرابط</button></div>'
+      + '<label for="lSum">ملخص محتوى المحاضرة (المساعد الذكي يجاوب المتدربين ويولّد الأسئلة من هذا النص بس)</label><textarea id="lSum" style="min-height:120px">' + esc(sel.summary || '') + '</textarea><div class="row"><button class="btn sm" id="lSumS">حفظ الملخص</button><button class="btn sm grn" id="aiGen">' + ic('star', '#fff', 16) + 'ولّد أسئلة تفاعلية بالذكاء</button></div><div id="aiOut"></div>'
+      + '<h3 style="margin:18px 0 6px">الأسئلة التفاعلية</h3><p class="muted">بالجلسة التفاعلية الفيديو يوگف بهالأوقات ويطرح السؤال على موبايلات المتدربين.</p>'
       + (qs.filter(q => q.lecture_id === sel.id).map(q => '<div class="it"><div class="t"><b>' + fmt(q.at_seconds) + ' · ' + esc(q.question) + '</b><small>' + q.options.map((o, k) => (k === q.correct ? '✓ ' : '') + esc(o)).join(' · ') + '</small></div><button class="btn sm" data-dq="' + q.id + '">حذف</button></div>').join('') || '<p class="muted">ماكو أسئلة بعد.</p>')
       + '<div class="grid"><div><label for="qT">الوقت بالفيديو (دقيقة:ثانية)</label><input id="qT" dir="ltr" value="1:00"></div><div><label for="qC">الجواب الصحيح</label><select id="qC"><option value="0">الخيار 1</option><option value="1">الخيار 2</option><option value="2">الخيار 3</option><option value="3">الخيار 4</option></select></div></div>'
       + '<label for="qQ">السؤال</label><input id="qQ"><div class="grid">' + [0, 1, 2, 3].map(k => '<div><label for="qo' + k + '">الخيار ' + (k + 1) + '</label><input id="qo' + k + '"></div>').join('') + '</div>'
       + '<label for="qE">الشرح اللي يگوله المساعد بعد النتيجة</label><input id="qE"><p class="msg" id="qMsg" role="status"></p><button class="btn pri" id="addQ">أضف السؤال</button></div>' : '');
-  $$('[data-save]').forEach(b => b.onclick = async () => { const id = +b.dataset.save, u = $('#u' + id).value.trim(), l = D.lectures.find(x => x.id === id); const r = await sb.from('lectures').update({video_url: u || null}).eq('id', id); $('#s' + id).innerHTML = r.error ? '<span class="pill p-bad">' + esc(err(r.error)) + '</span>' : '<span class="pill p-ok">انحفظ</span>'; if (!r.error) log('رابط فيديو', l.title); });
+  $$('[data-up]').forEach(inp => inp.onchange = async () => {
+    const f = inp.files[0], id = +inp.dataset.up, l = D.lectures.find(x => x.id === id), m = $('#upMsg'); if (!f) return;
+    if (f.size > 50 * 1024 * 1024) { msg(m, 'حجم الملف ' + Math.round(f.size / 1048576) + ' ميگا. الحد 50 ميگا. اضغط الفيديو أو قسّمه لأجزاء.'); inp.value = ''; return; }
+    $('#s' + id).innerHTML = '<span class="pill p-gold">جاري الرفع...</span>'; msg(m, 'جاري رفع ' + f.name + '... لا تسد الصفحة', true);
+    const path = 'lec-' + id + '-' + Date.now() + '.' + (f.name.split('.').pop() || 'mp4').toLowerCase();
+    const up = await sb.storage.from('videos').upload(path, f, {contentType: f.type || 'video/mp4', upsert: false});
+    if (up.error) { $('#s' + id).innerHTML = has(l); return msg(m, 'ما انرفع: ' + err(up.error)); }
+    if (l.video_path) await sb.storage.from('videos').remove([l.video_path]);
+    const r = await sb.from('lectures').update({video_path: path}).eq('id', id);
+    if (r.error) return msg(m, err(r.error));
+    l.video_path = path; $('#s' + id).innerHTML = has(l); msg(m, 'انرفع فيديو «' + l.title + '»', true); log('رفع فيديو', l.title);
+  });
   $$('[data-qs]').forEach(b => b.onclick = () => vLectures(+b.dataset.qs).then(() => $('#qEd') && $('#qEd').scrollIntoView({behavior: 'smooth'})));
   if (!sel) return;
+  $('#lUrlS').onclick = async () => { const r = await sb.from('lectures').update({video_url: $('#lUrl').value.trim() || null}).eq('id', sel.id); msg($('#qMsg'), r.error ? err(r.error) : 'انحفظ الرابط', !r.error); };
+  $('#lSumS').onclick = async () => { const r = await sb.from('lectures').update({summary: $('#lSum').value.trim()}).eq('id', sel.id); msg($('#qMsg'), r.error ? err(r.error) : 'انحفظ الملخص', !r.error); if (!r.error) sel.summary = $('#lSum').value.trim(); };
+  $('#aiGen').onclick = () => aiQuestions(sel, $('#aiOut'), () => vLectures(sel.id));
   $$('[data-dq]').forEach(b => b.onclick = async () => { if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'متأكد؟'; return; } await sb.from('lecture_questions').delete().eq('id', +b.dataset.dq); vLectures(sel.id); });
   $('#addQ').onclick = async () => {
     const opts = [0, 1, 2, 3].map(k => $('#qo' + k).value.trim()).filter(Boolean), q = $('#qQ').value.trim(), c = +$('#qC').value;
@@ -519,11 +565,30 @@ async function vLectures(openId) {
     if (r.error) return msg($('#qMsg'), err(r.error)); log('سؤال تفاعلي', sel.title); vLectures(sel.id);
   };
 }
+/* توليد أسئلة بالذكاء ومراجعتها قبل الإضافة */
+async function aiQuestions(lec, box, after, toTest) {
+  const sum = ($('#lSum') && $('#lSum').value.trim()) || lec.summary;
+  if (!sum || sum.length < 40) { box.innerHTML = '<p class="msg err">اكتب ملخص المحاضرة أول (سطرين على الأقل) واحفظه، حتى يولّد المساعد الأسئلة منه.</p>'; return; }
+  box.innerHTML = '<div class="aibox">المساعد يكتب الأسئلة...</div>';
+  try {
+    const r = await ai('gen_questions', {lecture_id: lec.id, summary: sum, n: 4});
+    const list = r.questions || [];
+    box.innerHTML = '<div class="aibox" style="white-space:normal"><b>اقتراحات المساعد</b> (راجعها، وأشّر اللي تريده، وعدّل الوقت):' + list.map((q, i) => '<div class="it" style="margin-top:8px"><input type="checkbox" id="gq' + i + '" checked style="width:22px;min-height:22px"><div class="t"><label for="gq' + i + '" style="margin:0">' + esc(q.question) + '</label><small>' + q.options.map((o, k) => (k === q.correct ? '✓ ' : '') + esc(o)).join(' · ') + '</small><small>' + esc(q.explanation || '') + '</small></div>' + (toTest ? '' : '<input id="gt' + i + '" dir="ltr" value="' + fmt(60 + i * 90) + '" aria-label="الوقت" style="width:80px;min-height:36px">') + '</div>').join('') + '<button class="btn grn sm" id="gAdd" style="margin-top:8px">أضف المؤشر عليها</button></div>';
+    $('#gAdd').onclick = async () => {
+      const rows = list.map((q, i) => $('#gq' + i).checked ? (toTest ? {test_id: toTest, question: q.question, options: q.options, correct: q.correct} : {lecture_id: lec.id, at_seconds: parseT($('#gt' + i).value), question: q.question, options: q.options, correct: q.correct, explanation: q.explanation || ''}) : null).filter(Boolean);
+      if (!rows.length) return;
+      const ins = await sb.from(toTest ? 'test_questions' : 'lecture_questions').insert(rows);
+      if (ins.error) return box.insertAdjacentHTML('beforeend', '<p class="msg err">' + esc(err(ins.error)) + '</p>');
+      log('أسئلة من المساعد الذكي', (lec.title || '') + ' · ' + rows.length); after();
+    };
+  } catch (x) { box.innerHTML = '<p class="msg err">' + esc(aiErr(x)) + '</p>'; }
+}
+const aiErr = x => { const m = err(x); return /GEMINI|Failed to send|not found|404|FunctionsFetch|relay/i.test(m) ? 'المساعد الذكي بعده ما متصل. لازم نكمّل خطوة مفتاح Gemini.' : 'المساعد ما گدر يرد: ' + m; };
 
 /* ================= الاختبارات ================= */
 async function vTests(selId) {
   loading();
-  const {data} = await sb.from('tests').select('*').order('id'); D.tests = data || [];
+  const [{data}, ld] = await Promise.all([sb.from('tests').select('*').order('id'), sb.from('lectures').select('id,title,summary').order('day')]); D.tests = data || []; const lecs = (ld.data || []).filter(l => (l.summary || '').length >= 40);
   const t = D.tests.find(x => x.id === selId) || D.tests[0]; let qs = [];
   if (t) { const r = await sb.from('test_questions').select('*').eq('test_id', t.id).order('id'); qs = r.data || []; }
   C().innerHTML = '<div class="card"><div class="row sp"><h2 style="margin:0">الاختبارات</h2>' + (D.tests.length > 1 ? '<select id="tSel" style="width:auto" aria-label="اختار اختبار">' + D.tests.map(x => '<option value="' + x.id + '"' + (t && x.id === t.id ? ' selected' : '') + '>' + esc(x.title) + '</option>').join('') + '</select>' : '') + '</div>'
@@ -531,12 +596,61 @@ async function vTests(selId) {
       + '<h2 style="margin-top:18px">الأسئلة (' + qs.length + ')</h2>' + qs.map((q, i) => '<div class="it"><div class="t"><b>' + (i + 1) + '. ' + esc(q.question) + '</b><small>' + q.options.map((o, k) => (k === q.correct ? '✓ ' : '') + esc(o)).join(' · ') + '</small></div><button class="btn sm" data-del="' + q.id + '">حذف</button></div>').join('')
       + '<h2 style="margin-top:18px">إضافة سؤال</h2><label for="nq">السؤال</label><input id="nq"><div class="grid">' + [0, 1, 2, 3].map(k => '<div><label for="no' + k + '">الخيار ' + (k + 1) + '</label><input id="no' + k + '"></div>').join('') + '</div>'
       + '<label for="nc">الجواب الصحيح</label><select id="nc" style="max-width:200px"><option value="0">الخيار 1</option><option value="1">الخيار 2</option><option value="2">الخيار 3</option><option value="3">الخيار 4</option></select>'
-      + '<p class="msg" id="qMsg" role="status"></p><button class="btn pri" id="addQ">أضف السؤال</button>' : '<p class="muted">ماكو اختبارات.</p>') + '</div>';
+      + '<p class="msg" id="qMsg" role="status"></p><button class="btn pri" id="addQ">أضف السؤال</button>'
+      + '<h2 style="margin-top:22px">' + ic('star', '#6D5BD0') + ' توليد أسئلة بالمساعد الذكي</h2>' + (lecs.length ? '<div class="inl"><select id="aiLec" aria-label="المحاضرة">' + lecs.map(l => '<option value="' + l.id + '">' + esc(l.title) + '</option>').join('') + '</select><button class="btn grn sm" id="aiT">ولّد من هالمحاضرة</button></div>' : '<p class="muted">اكتب ملخص لمحاضرة من «المحاضرات والفيديو»، وبعدها المساعد يولّد منه أسئلة.</p>') + '<div id="aiOut"></div>' : '<p class="muted">ماكو اختبارات.</p>') + '</div>';
   if (!t) return;
+  if ($('#aiT')) $('#aiT').onclick = () => aiQuestions(lecs.find(l => l.id === +$('#aiLec').value), $('#aiOut'), () => vTests(t.id), t.id);
   if ($('#tSel')) $('#tSel').onchange = e => vTests(+e.target.value);
   $('#tSave').onclick = async () => { const r = await sb.from('tests').update({title: $('#tTitle').value.trim(), pass_mark: +$('#tPass').value, minutes: +$('#tMin').value}).eq('id', t.id); msg($('#qMsg'), r.error ? err(r.error) : 'انحفظت الإعدادات', !r.error); };
   $$('[data-del]').forEach(b => b.onclick = async () => { if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'متأكد؟'; return; } await sb.from('test_questions').delete().eq('id', +b.dataset.del); vTests(t.id); });
   $('#addQ').onclick = async () => { const opts = [0, 1, 2, 3].map(k => $('#no' + k).value.trim()).filter(Boolean), q = $('#nq').value.trim(), c = +$('#nc').value; if (!q || opts.length < 2) return msg($('#qMsg'), 'اكتب السؤال وخيارين على الأقل'); if (c >= opts.length) return msg($('#qMsg'), 'الجواب الصحيح لازم يكون من الخيارات المكتوبة'); const r = await sb.from('test_questions').insert({test_id: t.id, question: q, options: opts, correct: c}); if (r.error) return msg($('#qMsg'), err(r.error)); log('إضافة سؤال', t.title); vTests(t.id); };
+}
+
+/* ================= واجهة المدرب ================= */
+const needsStaff = it => !['lecture', 'religious'].includes(it.type) && !(it.type === 'test' && it.test_id);
+function myTrainees() { const tr = D.people.filter(p => p.role === 'trainee'); const mine = tr.filter(p => p.trainer_id === me.id); return mine.length ? mine : tr; }
+async function vTDay() {
+  loading(); await loadAll();
+  const tr = myTrainees(); const pend = [], late = [];
+  tr.forEach(p => { const it = itemsOf(p.id), ps = postsOf(p.id); if (!it.length || p.status === 'معتمد') return;
+    it.forEach(x => { if (isAvail(x, it, p.start_date, ps) && needsStaff(x)) pend.push({p, x}); });
+    const first = it.find(x => x.status !== 'done'), cd = curDay(p.start_date, it, ps); if (first && first.day > 0 && cd - first.day >= 1) late.push({p, behind: cd - first.day, x: first}); });
+  const sess = await activeSession();
+  C().innerHTML = '<div class="banner"><div><h3>هلا ' + esc(me.full_name.split(' ')[0]) + '</h3><p class="muted" style="margin:6px 0 0">' + new Date().toLocaleDateString('ar-IQ', {weekday: 'long', day: 'numeric', month: 'long'}) + (sess ? ' · <b style="color:#B83227">أكو جلسة مباشرة شغّالة</b>' : '') + '</p></div><button class="btn pri" id="goLive">' + ic('live', '#fff') + (sess ? 'تابع الجلسة' : 'ابدأ جلسة') + '</button></div>'
+    + '<div class="kpis"><div class="kpi a"><span>متدربيني</span><b>' + tr.length + '</b></div><div class="kpi d"><span>بانتظار اعتمادك</span><b>' + pend.length + '</b></div><div class="kpi c"><span>متأخرين</span><b>' + late.length + '</b></div><div class="kpi b"><span>معتمدين</span><b>' + tr.filter(p => p.status === 'معتمد').length + '</b></div></div>'
+    + '<div class="cols"><div class="card"><h2>بانتظار اعتمادك</h2>' + (pend.map(({p, x}) => '<div class="it"><div class="t"><b>' + esc(p.full_name) + '</b><small>' + esc(x.title) + ' · يوم ' + x.day + '</small></div>' + (['special', 'eval', 'lecture'].includes(x.type) ? '<div class="inl"><input id="qn' + x.id + '" placeholder="ملاحظة" aria-label="ملاحظة" style="max-width:160px"><button class="btn pri sm" data-qa="' + x.id + '" data-pid="' + p.id + '">اعتماد</button></div>' : '<button class="btn sm" data-of="' + p.id + '">فتح الملف</button>') + '</div>').join('') || '<p class="muted">ماكو شي بانتظارك. عاشت إيدك.</p>') + '</div>'
+    + '<div class="card"><h2>المتأخرين</h2>' + (late.map(({p, behind, x}) => '<div class="it"><div class="t"><b>' + esc(p.full_name) + '</b><small>متأخر ' + behind + ' يوم · واگف على: ' + esc(x.title) + '</small></div><button class="btn sm" data-of="' + p.id + '">فتح الملف</button></div>').join('') || '<p class="muted">ماكو متأخرين.</p>') + '</div></div>'
+    + '<div class="card"><div class="row sp"><h2 style="margin:0">' + ic('star', '#6D5BD0') + ' ملخص اليوم من المساعد الذكي</h2><button class="btn grn sm" id="brief">اكتب الملخص</button></div><div id="briefOut" style="margin-top:10px"></div></div>';
+  $('#goLive').onclick = () => go('live');
+  $$('[data-of]').forEach(b => b.onclick = () => go('person', b.dataset.of));
+  $$('[data-qa]').forEach(b => b.onclick = async () => { const id = +b.dataset.qa, p = D.people.find(x => x.id === b.dataset.pid), x = D.items.find(i => i.id === id); b.disabled = true;
+    const r = await sb.from('trainee_items').update({status: 'done', note: $('#qn' + id).value.trim(), done_by: me.id, done_at: new Date().toISOString()}).eq('id', id);
+    if (r.error) { b.disabled = false; return alertMsg(err(r.error)); } await log('اعتماد', p.full_name + ' · ' + x.title); vTDay(); });
+  $('#brief').onclick = async () => { const o = $('#briefOut'); o.innerHTML = '<div class="aibox">المساعد يكتب...</div>';
+    const data = tr.map((p, i) => { const it = itemsOf(p.id); return {n: 'متدرب ' + (i + 1), stage: STG[Math.min(curStage(it), 5) - 1], day: curDay(p.start_date, it, postsOf(p.id)), done: it.filter(x => x.status === 'done').length, total: it.length, failed: it.filter(x => x.status === 'failed').map(x => x.title), grades: it.filter(x => x.grade).map(x => x.title + ': ' + x.grade)}; });
+    try { const r = await ai('brief', {data, pending: pend.length, late: late.length}); o.innerHTML = '<div class="aibox">' + esc(r.text) + '</div><p class="muted">الأسماء ما تنرسل للمساعد. «متدرب 1» هو أول واحد بقائمة متدربيني.</p>'; } catch (x) { o.innerHTML = '<p class="msg err">' + esc(aiErr(x)) + '</p>'; } };
+}
+async function vTMine() {
+  loading(); await loadAll();
+  const tr = myTrainees();
+  C().innerHTML = '<div class="row sp"><h2 style="margin:0">متدربيني (' + tr.length + ')</h2><button class="btn gold" id="addT2">+ متدرب جديد</button></div><div class="tcards">' + (tr.map(p => { const it = itemsOf(p.id), ps = postsOf(p.id), d = it.filter(x => x.status === 'done').length, pc = it.length ? Math.round(100 * d / it.length) : 0, w = it.filter(x => isAvail(x, it, p.start_date, ps) && needsStaff(x)).length;
+    return '<div class="card"><div class="row" style="flex-wrap:nowrap"><span class="av sm">' + esc(initials(p.full_name)) + '</span><div style="flex:1"><b>' + esc(p.full_name) + '</b><br><small class="muted">' + esc(p.department || 'بدون قسم') + ' · ' + (it.length ? STG[Math.min(curStage(it), 5) - 1] : '—') + '</small></div><span class="pill ' + (p.status === 'معتمد' ? 'p-ok' : 'p-blue') + '">' + esc(p.status) + '</span></div>'
+      + '<div class="row sp" style="margin:12px 0 4px;font-size:14px"><span>اليوم ' + (it.length ? curDay(p.start_date, it, ps) + ' من ' + lastDay(it) : '—') + '</span><b>' + pc + '%</b></div><div class="prog"><i style="width:' + pc + '%"></i></div>'
+      + '<div class="row sp" style="margin-top:12px">' + (w ? '<span class="pill p-gold">' + w + ' بانتظارك</span>' : '<span></span>') + '<button class="btn sm pri" data-of="' + p.id + '">فتح الملف</button></div></div>'; }).join('') || '<div class="card muted">ماكو متدربين بعد.</div>') + '</div>';
+  $$('[data-of]').forEach(b => b.onclick = () => go('person', b.dataset.of));
+  $('#addT2').onclick = () => go('people');
+}
+async function vTAI() {
+  loading(); await loadAll();
+  const tr = myTrainees(); const {data: lecs} = await sb.from('lectures').select('*').order('day');
+  C().innerHTML = '<div class="banner"><div><h3>المساعد الذكي</h3><p class="muted" style="margin:6px 0 0">يشتغل بالخلفية: يجاوب أسئلة المتدربين بالجلسة، ويعلّق على النتائج، ويولّد الأسئلة، ويكتب التقارير. كل شي يقترحه يمر عليك قبل ما ينحفظ.</p></div></div>'
+    + '<div class="cols"><div class="card"><h2>تقرير عن متدرب</h2><div class="inl"><select id="rP" aria-label="المتدرب">' + tr.map(p => '<option value="' + p.id + '">' + esc(p.full_name) + '</option>').join('') + '</select><button class="btn grn sm" id="rGo">اكتب التقرير</button></div><div id="rOut" style="margin-top:10px"></div></div>'
+    + '<div class="card"><h2>أسئلة تفاعلية لمحاضرة</h2><div class="inl"><select id="gL" aria-label="المحاضرة">' + (lecs || []).map(l => '<option value="' + l.id + '">' + esc(l.title) + '</option>').join('') + '</select><button class="btn grn sm" id="gGo">ولّد</button></div><div id="aiOut" style="margin-top:10px"></div></div></div>'
+    + '<div class="card"><h2>اسأل المساعد</h2><p class="muted">سؤال عن التدريب أو طريقة الشرح أو صياغة ملاحظة لمتدرب.</p><textarea id="fQ" placeholder="مثلاً: شلون أشرح الرد على اعتراض السعر لمتدرب جديد؟"></textarea><button class="btn grn sm" id="fGo" style="margin-top:8px">أرسل</button><div id="fOut" style="margin-top:10px"></div></div>';
+  if ($('#rGo')) $('#rGo').onclick = async () => { const p = D.people.find(x => x.id === $('#rP').value); if (!p) return; const o = $('#rOut'); o.innerHTML = '<div class="aibox">المساعد يكتب...</div>'; const it = itemsOf(p.id);
+    try { const r = await ai('report', {data: {stage: STG[Math.min(curStage(it), 5) - 1], day: curDay(p.start_date, it, postsOf(p.id)), department: p.department, items: it.map(x => ({t: x.title, s: x.status, g: x.grade, n: x.note}))}}); o.innerHTML = '<div class="aibox">' + esc(r.text) + '</div>'; } catch (x) { o.innerHTML = '<p class="msg err">' + esc(aiErr(x)) + '</p>'; } };
+  if ($('#gGo')) $('#gGo').onclick = () => aiQuestions((lecs || []).find(l => l.id === +$('#gL').value), $('#aiOut'), () => { $('#aiOut').innerHTML = '<p class="msg good">انضافت الأسئلة للمحاضرة.</p>'; });
+  $('#fGo').onclick = async () => { const q = $('#fQ').value.trim(); if (!q) return; const o = $('#fOut'); o.innerHTML = '<div class="aibox">المساعد يكتب...</div>'; try { const r = await ai('free', {question: q}); o.innerHTML = '<div class="aibox">' + esc(r.text) + '</div>'; } catch (x) { o.innerHTML = '<p class="msg err">' + esc(aiErr(x)) + '</p>'; } };
 }
 
 /* ================= الصلاحيات وسجل التدقيق ================= */
@@ -553,7 +667,7 @@ async function vPerms() {
 
 /* ================= المتدرب ================= */
 async function myData() {
-  const [a, b, c] = await Promise.all([sb.from('trainee_items').select('*').eq('trainee_id', me.id).order('day').order('sort'), sb.from('postponements').select('*').eq('trainee_id', me.id), sb.from('lectures').select('id,title,kind,video_url')]);
+  const [a, b, c] = await Promise.all([sb.from('trainee_items').select('*').eq('trainee_id', me.id).order('day').order('sort'), sb.from('postponements').select('*').eq('trainee_id', me.id), sb.from('lectures').select('id,title,kind,video_url,video_path')]);
   return {items: a.data || [], posts: b.data || [], lectures: c.data || []};
 }
 async function vTrack() {
@@ -585,16 +699,16 @@ let ytReady = null;
 function loadYT() { if (ytReady) return ytReady; ytReady = new Promise(res => { window.onYouTubeIframeAPIReady = res; const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s); }); return ytReady; }
 async function vWatch(it) {
   clearInterval(timer);
-  const lec = D.lectures.find(l => l.id === it.lecture_id) || {}, url = lec.video_url, id = ytId(url);
+  const lec = D.lectures.find(l => l.id === it.lecture_id) || {}, src = await vsrc(lec), url = src && (src.url || src.yt), id = src && src.yt;
   C().innerHTML = '<div class="card"><div class="row sp"><h2 style="margin:0">' + esc(it.title) + '</h2><button class="btn sm" id="back">رجوع لمساري</button></div><p class="muted" style="margin:4px 0 10px">' + (it.type === 'religious' ? 'التدريب الديني العملي' : esc(it.mode)) + '</p>'
-    + (url ? '<div class="player">' + (id ? '<div id="yt"></div>' : '<video id="vd" controls playsinline controlslist="nodownload noplaybackrate" disablepictureinpicture src="' + esc(url) + '"></video>') + '</div>' : '<div class="card muted" style="background:var(--soft)">الفيديو مال هالدرس بعده ما انرفع. بلّغ المدرب.</div>')
+    + (url ? '<div class="player">' + (id ? '<div id="yt"></div>' : '<video id="vd" controls playsinline controlslist="nodownload noplaybackrate" disablepictureinpicture></video>') + '</div>' : '<div class="card muted" style="background:var(--soft)">الفيديو مال هالدرس بعده ما انرفع. بلّغ المدرب.</div>')
     + '<div style="margin-top:12px"><div class="row sp"><b>نسبة المشاهدة</b><b id="pct">0%</b></div><div class="bar"><i id="bar"></i></div><p class="muted" style="margin:6px 0 0">ما تگدر تقدّم الفيديو لگدام. الدرس يكتمل من تشوف 90% منه على الأقل.</p></div>'
     + '<p class="msg" id="wMsg" role="status"></p><button class="btn grn" id="done" disabled>إنهاء الدرس</button></div>';
   $('#back').onclick = () => go('track');
   let max = 0, dur = 0;
   const upd = () => { const p = dur ? Math.min(100, Math.round(100 * max / dur)) : 0; $('#pct').textContent = p + '%'; $('#bar').style.width = p + '%'; $('#done').disabled = p < 90; return p; };
   if (url && id) { await loadYT(); const pl = new YT.Player('yt', {videoId: id, playerVars: {rel: 0, playsinline: 1}}); timer = setInterval(() => { if (!pl.getCurrentTime) return; const t = pl.getCurrentTime(); dur = pl.getDuration() || dur; if (t > max + 3) pl.seekTo(max, true); else if (t > max) max = t; if (pl.getPlayerState && pl.getPlayerState() === 0) max = dur; upd(); }, 1000); }
-  else if (url) { const v = $('#vd'); v.ontimeupdate = () => { dur = v.duration || 0; if (v.currentTime > max && v.currentTime - max < 2) max = v.currentTime; upd(); }; v.onseeking = () => { if (v.currentTime > max + 1) v.currentTime = max; }; v.onended = () => { max = v.duration; upd(); }; }
+  else if (url) { const v = $('#vd'); v.src = src.url; v.ontimeupdate = () => { dur = v.duration || 0; if (v.currentTime > max && v.currentTime - max < 2) max = v.currentTime; upd(); }; v.onseeking = () => { if (v.currentTime > max + 1) v.currentTime = max; }; v.onended = () => { max = v.duration; upd(); }; }
   $('#done').onclick = async () => { const p = upd(); $('#done').disabled = true; const {error} = await sb.rpc('complete_video', {p_item: it.id, p_pct: p}); if (error) { msg($('#wMsg'), err(error)); $('#done').disabled = false; return; } go('track'); };
 }
 async function vTest(it) {
@@ -636,87 +750,104 @@ function vProfile() {
 let LV = {ch: [], sess: null};
 function stopLive() { LV.ch.forEach(c => sb.removeChannel(c)); LV.ch = []; clearInterval(LV.t); }
 async function activeSession() { const since = new Date(Date.now() - 8 * 3600e3).toISOString(); const {data} = await sb.from('sessions').select('*').is('ended_at', null).gte('started_at', since).order('started_at', {ascending: false}).limit(1); return data && data[0]; }
+const STATUS = {ready: 'بانتظار البدء', playing: 'الفيديو يشتغل', question: 'سؤال مطروح', results: 'عرض النتائج', paused: 'متوقف مؤقتاً', message: 'رسالتك على الشاشة', ended: 'انتهت'};
 
 /* المدرب: تشغيل ومتابعة */
 async function vLive() {
   loading();
   const [{data: lecs}, {data: qs}, sess] = await Promise.all([sb.from('lectures').select('*').order('day'), sb.from('lecture_questions').select('id,lecture_id'), activeSession()]);
-  const people = (await sb.from('profiles').select('id,full_name,role')).data || [];
-  const tr = people.filter(p => p.role === 'trainee');
   if (!sess) {
-    const ok = (lecs || []).filter(l => l.video_url);
-    C().innerHTML = '<div class="banner"><div><h3>الجلسة التفاعلية</h3><p class="muted" style="margin:6px 0 0">افتح شاشة القاعة على حاسبة البروجكتر. الفيديو يوگف بأوقات الأسئلة، والمتدربين يجاوبون من موبايلاتهم.</p></div></div>'
-      + '<div class="card"><h2>ابدأ جلسة جديدة</h2>' + (ok.length ? '<label for="lecSel">اختار المحاضرة</label><select id="lecSel">' + ok.map(l => '<option value="' + l.id + '">' + esc(l.title) + ' (' + (qs || []).filter(q => q.lecture_id === l.id).length + ' أسئلة)</option>').join('') + '</select><p class="muted">الشاشة تنفتح بهذا الجهاز. إذا تريد تتابع من جهاز ثاني، افتح الموقع عليه واختار «الجلسة التفاعلية».</p><button class="btn gold" id="startH">' + ic('live', '#0B1F4B') + 'افتح شاشة القاعة وابدأ</button>' : '<p class="muted">ماكو محاضرة بيها رابط فيديو. روح لـ «المحاضرات والفيديو» والصق رابط يوتيوب، وضيف أسئلة تفاعلية.</p>') + '</div>';
+    const ok = (lecs || []).filter(l => l.video_path || l.video_url);
+    C().innerHTML = '<div class="banner"><div><h3>الجلسة التفاعلية</h3><p class="muted" style="margin:6px 0 0">افتح شاشة القاعة على حاسبة البروجكتر. الفيديو يوگف بأوقات الأسئلة، والمتدربين يجاوبون من موبايلاتهم، والمساعد الذكي يعلّق ويجاوب.</p></div></div>'
+      + '<div class="card"><h2>ابدأ جلسة جديدة</h2>' + (ok.length ? '<label for="lecSel">اختار المحاضرة</label><select id="lecSel">' + ok.map(l => '<option value="' + l.id + '">' + esc(l.title) + ' (' + (qs || []).filter(q => q.lecture_id === l.id).length + ' أسئلة)</option>').join('') + '</select><p class="muted">شاشة القاعة تنفتح بهذا الجهاز. وإنت تگدر تتابع من جهاز ثاني: افتح الموقع عليه واختار «الجلسة المباشرة».</p><button class="btn gold" id="startH">' + ic('live', '#0B1F4B') + 'افتح شاشة القاعة وابدأ</button>' : '<p class="muted">ماكو محاضرة بيها فيديو. روح لـ «المحاضرات والفيديو» وارفع فيديو، وضيف أسئلة تفاعلية.</p>') + '</div>';
     if ($('#startH')) $('#startH').onclick = () => startHall(+$('#lecSel').value);
     return;
   }
   const lec = (lecs || []).find(l => l.id === sess.lecture_id) || {};
-  const {data: lq} = await sb.from('lecture_questions').select('*').eq('lecture_id', lec.id).order('at_seconds');
-  const {data: an} = await sb.from('session_answers').select('*').eq('session_id', sess.id);
-  const A = {}; (an || []).forEach(a => { (A[a.question_id] = A[a.question_id] || {})[a.trainee_id] = a.choice; });
-  const asks = [];
-  const render = () => {
-    const s = sess.state || {};
-    C().innerHTML = '<div class="banner"><div><h3>' + esc(lec.title) + '</h3><p class="muted" style="margin:6px 0 0">الحالة: <b>' + ({playing: 'الفيديو يشتغل', question: 'سؤال مطروح', results: 'عرض النتائج', paused: 'متوقف مؤقتاً', message: 'رسالتك على الشاشة', ended: 'انتهت'}[s.status] || 'بانتظار البدء') + '</b></p></div><span class="live"><i></i>مباشر</span></div>'
-      + '<div class="cols"><div class="card"><h2>التحكم بالقاعة</h2><div class="row"><button class="btn red" data-cmd="pause">إيقاف مؤقت</button><button class="btn" data-cmd="resume">استئناف</button><button class="btn" data-cmd="next">اطرح السؤال القادم الآن</button><button class="btn" data-cmd="back">رجوع دقيقة</button><button class="btn" data-cmd="hall">افتح شاشة القاعة هنا</button></div>'
-      + '<label for="msgT">رسالة على شاشة القاعة</label><div class="inl"><input id="msgT" placeholder="مثلاً: شباب ركزوا على هالنقطة"><button class="btn gold sm" data-cmd="msg">اعرض</button><button class="btn sm" data-cmd="end">إنهاء الجلسة</button></div></div>'
-      + '<div class="card"><h2>أسئلة المتدربين</h2><div id="asks">' + (asks.map(a => '<div class="it"><div class="t"><b>' + esc(a.name) + '</b><small>' + esc(a.text) + '</small></div></div>').join('') || '<p class="muted">ماكو أسئلة بعد.</p>') + '</div></div></div>'
-      + '<div class="card"><h2>إجابات المتدربين</h2><div class="scroll"><table><thead><tr><th>المتدرب</th>' + (lq || []).map((q, i) => '<th>س' + (i + 1) + '</th>').join('') + '<th>الدرجة</th></tr></thead><tbody>'
-      + tr.map(p => { let sc = 0; const cells = (lq || []).map(q => { const c = (A[q.id] || {})[p.id]; if (c === undefined) return '<td><span class="pill p-mute">—</span></td>'; if (c === q.correct) { sc++; return '<td><span class="pill p-ok">صح</span></td>'; } return '<td><span class="pill p-bad">خطأ</span></td>'; }).join(''); return '<tr><td>' + esc(p.full_name) + '</td>' + cells + '<td><b>' + sc + '/' + (lq || []).length + '</b></td></tr>'; }).join('') + '</tbody></table></div></div>';
-    $$('[data-cmd]').forEach(b => b.onclick = () => {
-      const c = b.dataset.cmd;
-      if (c === 'hall') return startHall(lec.id, sess);
-      const payload = {cmd: c}; if (c === 'msg') payload.text = $('#msgT').value.trim();
-      ctrl.send({type: 'broadcast', event: 'cmd', payload}); log('تحكم بالجلسة', lec.title + ' · ' + c);
-    });
+  const [{data: lq}, {data: an}, {data: ppl}] = await Promise.all([sb.from('lecture_questions').select('*').eq('lecture_id', lec.id).order('at_seconds'), sb.from('session_answers').select('*').eq('session_id', sess.id), sb.from('profiles').select('id,full_name,role')]);
+  const tr = (ppl || []).filter(p => p.role === 'trainee'), A = {}, asks = [];
+  (an || []).forEach(a => { (A[a.question_id] = A[a.question_id] || {})[a.trainee_id] = a.choice; });
+  C().innerHTML = '<div class="banner"><div><h3>' + esc(lec.title) + '</h3><p class="muted" style="margin:6px 0 0">الحالة: <b id="lvSt"></b></p></div><span class="live"><i></i>مباشر</span></div>'
+    + '<div class="cols"><div style="display:flex;flex-direction:column;gap:16px"><div class="cam" id="lvCam"><span class="tag">كاميرا القاعة</span><span>الكاميرا تشتغل من شاشة القاعة: زر «تشغيل كاميرا القاعة».</span></div>'
+    + '<div class="card"><h2>التحكم بالقاعة</h2><div class="row"><button class="btn red" data-cmd="pause">إيقاف مؤقت</button><button class="btn" data-cmd="resume">استئناف</button><button class="btn" data-cmd="next">اطرح السؤال القادم</button><button class="btn" data-cmd="back">رجوع دقيقة</button><button class="btn" data-cmd="hall">افتح شاشة القاعة هنا</button></div>'
+    + '<label for="msgT">تدخّل: رسالة تطلع على شاشة القاعة</label><div class="inl"><input id="msgT" placeholder="مثلاً: شباب ركزوا على هالنقطة"><button class="btn gold sm" data-cmd="msg">اعرض</button><button class="btn sm" data-cmd="end">إنهاء الجلسة</button></div></div></div>'
+    + '<div style="display:flex;flex-direction:column;gap:16px"><div class="card"><h2>' + ic('star', '#6D5BD0') + ' ما لاحظه المساعد</h2><ul id="lvNotes" style="margin:0;padding-inline-start:18px"></ul></div><div class="card"><h2>أسئلة المتدربين</h2><div id="lvAsks"></div></div></div></div>'
+    + '<div class="card"><h2>إجابات المتدربين</h2><div class="scroll" id="lvTable"></div></div>';
+  const rSt = () => { $('#lvSt').textContent = STATUS[(sess.state || {}).status] || 'بانتظار البدء'; };
+  const rTable = () => {
+    $('#lvTable').innerHTML = '<table><thead><tr><th>المتدرب</th>' + (lq || []).map((q, i) => '<th>س' + (i + 1) + '</th>').join('') + '<th>الدرجة</th></tr></thead><tbody>' + tr.map(p => { let sc = 0; const c = (lq || []).map(q => { const v = (A[q.id] || {})[p.id]; if (v === undefined) return '<td><span class="pill p-mute">—</span></td>'; if (v === q.correct) { sc++; return '<td><span class="pill p-ok">صح</span></td>'; } return '<td><span class="pill p-bad">خطأ</span></td>'; }).join(''); return '<tr><td>' + esc(p.full_name) + '</td>' + c + '<td><b>' + sc + '/' + (lq || []).length + '</b></td></tr>'; }).join('') + '</tbody></table>';
+    const notes = (lq || []).map((q, i) => { const a = A[q.id] || {}, n = Object.keys(a).length, c = Object.values(a).filter(v => v === q.correct).length; return n >= 2 && c / n < .6 ? 'بسؤال ' + (i + 1) + ' جاوب صح ' + c + ' بس من ' + n + '. يحتاج تعيد شرح النقطة.' : null; }).filter(Boolean);
+    const silent = tr.filter(p => (lq || []).some(q => A[q.id] && Object.keys(A[q.id]).length) && !(lq || []).some(q => (A[q.id] || {})[p.id] !== undefined)).map(p => p.full_name);
+    if (silent.length) notes.push('ما جاوبوا ولا سؤال: ' + silent.join('، '));
+    $('#lvNotes').innerHTML = (notes.map(x => '<li>' + esc(x) + '</li>').join('') || '<li class="muted">كلشي ماشي زين لحد هسه.</li>');
   };
-  const ctrl = sb.channel('hall-' + sess.id).on('broadcast', {event: 'ask'}, ({payload}) => { asks.unshift(payload); render(); }).subscribe();
-  const db = sb.channel('sess-db-' + sess.id)
-    .on('postgres_changes', {event: 'UPDATE', schema: 'public', table: 'sessions', filter: 'id=eq.' + sess.id}, ({new: n}) => { sess.state = n.state; sess.ended_at = n.ended_at; if (n.ended_at) go('live'); else render(); })
-    .on('postgres_changes', {event: 'INSERT', schema: 'public', table: 'session_answers', filter: 'session_id=eq.' + sess.id}, ({new: a}) => { (A[a.question_id] = A[a.question_id] || {})[a.trainee_id] = a.choice; render(); })
+  const rAsks = () => {
+    $('#lvAsks').innerHTML = asks.map((a, i) => '<div class="it"><div class="t"><b>' + esc(a.name) + ':</b> ' + esc(a.text) + '<small>' + (a.answer ? 'المساعد جاوب: ' + esc(a.answer) : a.reply ? 'إنت جاوبت: ' + esc(a.reply) : '<b style="color:#B4441A">حُوّل إلك. ما موجود بمحتوى المحاضرة.</b>') + '</small></div>' + (!a.answer && !a.reply ? '<div class="inl"><input id="rp' + i + '" placeholder="جوابك" aria-label="جوابك"><button class="btn pri sm" data-rp="' + i + '">أرسل</button></div>' : '') + '</div>').join('') || '<p class="muted">ماكو أسئلة بعد.</p>';
+    $$('[data-rp]').forEach(b => b.onclick = () => { const a = asks[+b.dataset.rp], t = $('#rp' + b.dataset.rp).value.trim(); if (!t) return; a.reply = t; ctrl.send({type: 'broadcast', event: 'reply', payload: {to: a.uid, name: a.name, q: a.text, text: t}}); log('جواب سؤال متدرب', a.name + ': ' + t); rAsks(); });
+  };
+  $$('[data-cmd]').forEach(b => b.onclick = () => { const c = b.dataset.cmd; if (c === 'hall') return startHall(lec.id, sess); const payload = {cmd: c}; if (c === 'msg') { payload.text = $('#msgT').value.trim(); if (!payload.text) return $('#msgT').focus(); $('#msgT').value = ''; } ctrl.send({type: 'broadcast', event: 'cmd', payload}); log('تحكم بالجلسة', lec.title + ' · ' + c); });
+  const ctrl = sb.channel('hall-' + sess.id)
+    .on('broadcast', {event: 'ask'}, ({payload}) => { asks.unshift(payload); rAsks(); })
+    .on('broadcast', {event: 'cam'}, ({payload}) => { const c = $('#lvCam'); if (!c) return; let im = c.querySelector('img'); if (!im) { c.innerHTML = '<span class="tag">كاميرا القاعة · مباشر</span><img alt="بث كاميرا القاعة">'; im = c.querySelector('img'); } im.src = payload.img; })
     .subscribe();
-  LV.ch.push(ctrl, db); render();
+  const db = sb.channel('sess-db-' + sess.id)
+    .on('postgres_changes', {event: 'UPDATE', schema: 'public', table: 'sessions', filter: 'id=eq.' + sess.id}, ({new: n}) => { sess.state = n.state; if (n.ended_at) go('live'); else rSt(); })
+    .on('postgres_changes', {event: 'INSERT', schema: 'public', table: 'session_answers', filter: 'session_id=eq.' + sess.id}, ({new: a}) => { (A[a.question_id] = A[a.question_id] || {})[a.trainee_id] = a.choice; rTable(); })
+    .subscribe();
+  LV.ch.push(ctrl, db); rSt(); rTable(); rAsks();
 }
 
 /* شاشة القاعة: هي اللي تدير الجلسة */
 const H = {voice: true};
 function say(t) { $('#aiLine').textContent = t; if (!H.voice) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'ar-SA'; const v = speechSynthesis.getVoices().find(x => x.lang && x.lang.startsWith('ar')); if (v) u.voice = v; speechSynthesis.speak(u); } catch (e) {} }
 $('#hVoice').onclick = () => { H.voice = !H.voice; if (!H.voice) try { speechSynthesis.cancel(); } catch (e) {} $('#hVoice').textContent = 'صوت المساعد: ' + (H.voice ? 'يشتغل' : 'مطفي'); };
-$('#hExit').onclick = () => { clearInterval(H.t); H.ch && H.ch.forEach(c => sb.removeChannel(c)); try { H.pl && H.pl.destroy(); } catch (e) {} try { speechSynthesis.cancel(); } catch (e) {} show('app'); go('live'); };
+function camStop() { clearInterval(H.camT); if (H.stream) H.stream.getTracks().forEach(t => t.stop()); H.stream = null; $('#hCam').textContent = 'تشغيل كاميرا القاعة'; }
+$('#hCam').onclick = async () => {
+  if (H.stream) return camStop();
+  try { H.stream = await navigator.mediaDevices.getUserMedia({video: {width: 640, height: 360}, audio: false}); } catch (e) { $('#aiLine').textContent = 'ما گدرت أشغّل الكاميرا: اسمح للمتصفح يستخدم الكاميرا.'; return; }
+  const v = $('#camV'), c = $('#camC'), x = c.getContext('2d'); v.srcObject = H.stream; await v.play().catch(() => {});
+  $('#hCam').textContent = 'إطفاء الكاميرا (تبث للمدرب)';
+  H.camT = setInterval(() => { try { x.drawImage(v, 0, 0, 320, 180); H.ctrl && H.ctrl.send({type: 'broadcast', event: 'cam', payload: {img: c.toDataURL('image/jpeg', .55)}}); } catch (e) {} }, 2500);
+};
+$('#hExit').onclick = () => { clearInterval(H.t); camStop(); H.ch && H.ch.forEach(c => sb.removeChannel(c)); try { H.P && H.P.destroy(); } catch (e) {} try { speechSynthesis.cancel(); } catch (e) {} show('app'); go('live'); };
 async function startHall(lectureId, existing) {
   stopLive();
   const {data: lec} = await sb.from('lectures').select('*').eq('id', lectureId).single();
   const {data: qs} = await sb.from('lecture_questions').select('*').eq('lecture_id', lectureId).order('at_seconds');
   let sess = existing;
   if (!sess) { const r = await sb.from('sessions').insert({lecture_id: lectureId, state: {status: 'ready'}}).select().single(); if (r.error) return alertMsg(err(r.error)); sess = r.data; await log('بدء جلسة تفاعلية', lec.title); }
-  Object.assign(H, {sess, lec, qs: qs || [], qi: -1, st: 'ready', A: {}, ends: 0, hold: 0, asks: []});
-  (await sb.from('session_answers').select('*').eq('session_id', sess.id)).data?.forEach(a => { (H.A[a.question_id] = H.A[a.question_id] || {})[a.trainee_id] = a.choice; });
+  Object.assign(H, {sess, lec, qs: qs || [], qi: -1, st: 'ready', A: {}, ends: 0, hold: 0, asks: [], P: null});
+  ((await sb.from('session_answers').select('*').eq('session_id', sess.id)).data || []).forEach(a => { (H.A[a.question_id] = H.A[a.question_id] || {})[a.trainee_id] = a.choice; });
   H.names = Object.fromEntries(((await sb.from('profiles').select('id,full_name')).data || []).map(p => [p.id, p.full_name]));
   show('hall'); $('#hT').textContent = lec.title; $('#hS').textContent = 'أكاديمية الأماني · جلسة تفاعلية';
   $('#hPlayer').innerHTML = '<div id="hYT"></div>';
-  hRender();
-  const ctrl = sb.channel('hall-' + sess.id).on('broadcast', {event: 'cmd'}, ({payload}) => hCmd(payload)).on('broadcast', {event: 'ask'}, ({payload}) => { H.asks.unshift(payload); hRender(); }).subscribe();
-  const db = sb.channel('hall-db-' + sess.id).on('postgres_changes', {event: 'INSERT', schema: 'public', table: 'session_answers', filter: 'session_id=eq.' + sess.id}, ({new: a}) => { (H.A[a.question_id] = H.A[a.question_id] || {})[a.trainee_id] = a.choice; hRender(); }).subscribe();
+  const ctrl = sb.channel('hall-' + sess.id).on('broadcast', {event: 'cmd'}, ({payload}) => hCmd(payload)).on('broadcast', {event: 'ask'}, ({payload}) => { H.asks.unshift(payload); hRender(); }).on('broadcast', {event: 'reply'}, ({payload}) => { const a = H.asks.find(x => x.uid === payload.to && x.text === payload.q); if (a) a.reply = payload.text; hRender(); }).subscribe();
+  const db = sb.channel('hall-db-' + sess.id).on('postgres_changes', {event: 'INSERT', schema: 'public', table: 'session_answers', filter: 'session_id=eq.' + sess.id}, ({new: a}) => { (H.A[a.question_id] = H.A[a.question_id] || {})[a.trainee_id] = a.choice; if (H.st === 'question') { const n = $('#ansN'); if (n) n.textContent = Object.keys(H.A[a.question_id]).length; } }).subscribe();
   H.ch = [ctrl, db]; H.ctrl = ctrl;
-  const id = ytId(lec.video_url);
-  if (id) { await loadYT(); H.pl = new YT.Player('hYT', {videoId: id, playerVars: {rel: 0, playsinline: 1, controls: 1}, events: {onStateChange: e => { if (e.data === 0) hEnd(); }}}); }
+  const src = await vsrc(lec);
+  if (src && src.yt) { await loadYT(); const yp = new YT.Player('hYT', {videoId: src.yt, playerVars: {rel: 0, playsinline: 1}, events: {onStateChange: e => { if (e.data === 0) hEnd(); }}}); H.P = {time: () => yp.getCurrentTime ? yp.getCurrentTime() : 0, play: () => yp.playVideo(), pause: () => yp.pauseVideo(), seek: t => yp.seekTo(t, true), destroy: () => yp.destroy()}; }
+  else if (src && src.url) { $('#hPlayer').innerHTML = '<video id="hV" playsinline controls controlslist="nodownload" style="width:100%;height:100%;background:#000"></video>'; const v = $('#hV'); v.src = src.url; v.onended = hEnd; H.P = {time: () => v.currentTime, play: () => v.play(), pause: () => v.pause(), seek: t => { v.currentTime = t; }, destroy: () => { v.pause(); v.removeAttribute('src'); }}; }
+  hRender();
 }
 function alertMsg(t) { C().insertAdjacentHTML('afterbegin', '<div class="card msg err">' + esc(t) + '</div>'); }
-const setState = s => sb.from('sessions').update({state: s}).eq('id', H.sess.id);
-function hBegin() { H.st = 'playing'; setState({status: 'playing'}); say('هلا بيكم بأكاديمية الأماني. اليوم محاضرة ' + H.lec.title + '. راح أوقف الفيديو بين فترة وفترة وأسألكم، وتجاوبون من موبايلاتكم من صفحة الجلسة المباشرة.'); try { H.pl.playVideo(); } catch (e) {} hRender(); H.t = setInterval(hTick, 500); }
+const setState = s => sb.from('sessions').update({state: s}).eq('id', H.sess.id).then(() => {});
+const P = fn => { try { H.P && H.P[fn](); } catch (e) {} };
+function hBegin() { H.st = 'playing'; setState({status: 'playing'}); say('هلا بيكم بأكاديمية الأماني. اليوم محاضرة ' + H.lec.title + '. راح أوقف الفيديو بين فترة وفترة وأسألكم، وتجاوبون من موبايلاتكم من صفحة الجلسة المباشرة. وإذا عندكم سؤال اكتبوه، وأني أجاوبكم.'); P('play'); hRender(); clearInterval(H.t); H.t = setInterval(hTick, 500); }
 function hTick() {
-  if (H.st === 'playing' && H.pl && H.pl.getCurrentTime) { const t = H.pl.getCurrentTime(); const n = H.qs.findIndex((q, i) => i > H.qi && t >= q.at_seconds); if (n > -1) hAsk(n); }
-  else if (H.st === 'question') { const a = H.A[H.qs[H.qi].id] || {}; if (Date.now() >= H.ends) hResults(); else $('#cd') && ($('#cd').textContent = fmt((H.ends - Date.now()) / 1000)); $('#ansN') && ($('#ansN').textContent = Object.keys(a).length); }
+  if (H.st === 'playing' && H.P) { const t = H.P.time(); const n = H.qs.findIndex((q, i) => i > H.qi && t >= q.at_seconds); if (n > -1) hAsk(n); }
+  else if (H.st === 'question') { if (Date.now() >= H.ends) hResults(); else { const c = $('#cd'); if (c) c.textContent = fmt((H.ends - Date.now()) / 1000); } }
   else if (H.st === 'results' && Date.now() >= H.hold) hResume();
 }
-function hAsk(i) { H.qi = i; H.st = 'question'; H.ends = Date.now() + 30000; try { H.pl.pauseVideo(); } catch (e) {} const q = H.qs[i]; setState({status: 'question', qid: q.id, qi: i, ends_at: H.ends}); say('سؤال ' + (i + 1) + ': ' + q.question + '. جاوبوا من موبايلاتكم.'); hRender(); }
+function hAsk(i) { H.qi = i; H.st = 'question'; H.ends = Date.now() + 30000; P('pause'); const q = H.qs[i]; setState({status: 'question', qid: q.id, qi: i, ends_at: H.ends}); say('سؤال ' + (i + 1) + ': ' + q.question + '. جاوبوا من موبايلاتكم.'); hRender(); }
 function hResults() {
   const q = H.qs[H.qi], a = H.A[q.id] || {}, n = Object.keys(a).length, c = Object.values(a).filter(v => v === q.correct).length, rate = n ? c / n : 0;
-  H.st = 'results'; H.hold = Date.now() + (rate >= .6 ? 10000 : 14000); setState({status: 'results', qid: q.id, qi: H.qi});
-  say(n ? (rate >= .6 ? 'أحسنتم، ' + c + ' من ' + n + ' جاوبوا صح. الجواب الصحيح: ' + q.options[q.correct] + '. ' + (q.explanation || '') : c + ' بس من ' + n + ' جاوبوا صح. خلّي أوضح: الجواب الصحيح ' + q.options[q.correct] + '. ' + (q.explanation || '')) : 'ما وصلتني إجابات. الجواب الصحيح: ' + q.options[q.correct] + '. ' + (q.explanation || ''));
-  hRender();
+  H.st = 'results'; H.hold = Date.now() + 16000; setState({status: 'results', qid: q.id, qi: H.qi});
+  const fallback = n ? (rate >= .6 ? 'أحسنتم، ' + c + ' من ' + n + ' جاوبوا صح. الجواب الصحيح: ' + q.options[q.correct] + '. ' + (q.explanation || '') : c + ' بس من ' + n + ' جاوبوا صح. خلّي أوضح: الجواب الصحيح ' + q.options[q.correct] + '. ' + (q.explanation || '')) : 'ما وصلتني إجابات. الجواب الصحيح: ' + q.options[q.correct] + '. ' + (q.explanation || '');
+  hRender(); $('#aiLine').textContent = 'المساعد يفكر...';
+  const counts = q.options.map((_, k) => Object.values(a).filter(v => v === k).length);
+  ai('comment', {question: q.question, options: q.options, correct: q.correct, counts, explanation: q.explanation || ''}, 7000).then(r => { if (H.st === 'results') { say(r.text); H.hold = Math.max(H.hold, Date.now() + 9000); } }).catch(() => { if (H.st === 'results') say(fallback); });
 }
-function hResume() { H.st = 'playing'; setState({status: 'playing'}); try { H.pl.playVideo(); } catch (e) {} hRender(); }
+function hResume() { H.st = 'playing'; setState({status: 'playing'}); P('play'); hRender(); }
 async function hEnd() {
   if (H.st === 'ended') return; H.st = 'ended'; clearInterval(H.t);
   await sb.from('sessions').update({state: {status: 'ended'}, ended_at: new Date().toISOString()}).eq('id', H.sess.id);
@@ -726,11 +857,11 @@ async function hEnd() {
   say('خلصت المحاضرة. شكراً إلكم، والنتائج انحفظت بملفاتكم.'); hRender();
 }
 function hCmd(p) {
-  if (p.cmd === 'pause') { H.prev = H.st; H.st = 'paused'; try { H.pl.pauseVideo(); } catch (e) {} setState({status: 'paused'}); try { speechSynthesis.cancel(); } catch (e) {} }
-  if (p.cmd === 'resume' && (H.st === 'paused' || H.st === 'message')) { if (H.prev === 'question') { H.st = 'question'; H.ends = Date.now() + 20000; } else hResume(); }
+  if (p.cmd === 'pause' && H.st !== 'paused') { H.prev = H.st; H.st = 'paused'; P('pause'); setState({status: 'paused'}); try { speechSynthesis.cancel(); } catch (e) {} }
+  if (p.cmd === 'resume' && (H.st === 'paused' || H.st === 'message')) { if (H.prev === 'question') { H.st = 'question'; H.ends = Date.now() + 20000; setState({status: 'question', qid: H.qs[H.qi].id, qi: H.qi}); } else hResume(); }
   if (p.cmd === 'next' && H.st === 'playing' && H.qi + 1 < H.qs.length) hAsk(H.qi + 1);
-  if (p.cmd === 'back') { try { const t = Math.max(0, H.pl.getCurrentTime() - 60); H.pl.seekTo(t, true); H.qi = H.qs.filter(q => q.at_seconds < t).length - 1; } catch (e) {} }
-  if (p.cmd === 'msg') { H.prev = H.st === 'message' ? H.prev : H.st; H.st = 'message'; H.msg = p.text || ''; try { H.pl.pauseVideo(); speechSynthesis.cancel(); } catch (e) {} setState({status: 'message'}); }
+  if (p.cmd === 'back' && H.P) { const t = Math.max(0, H.P.time() - 60); H.P.seek(t); H.qi = H.qs.filter(q => q.at_seconds < t).length - 1; }
+  if (p.cmd === 'msg') { if (H.st !== 'message') H.prev = H.st; H.st = 'message'; H.msg = p.text || ''; P('pause'); try { speechSynthesis.cancel(); } catch (e) {} setState({status: 'message'}); }
   if (p.cmd === 'end') return hEnd();
   hRender();
 }
@@ -738,9 +869,9 @@ function hRender() {
   const q = H.qs[H.qi], ov = $('#hOv');
   $('#hState').innerHTML = (['playing', 'question', 'results', 'paused', 'message'].includes(H.st) ? '<span class="live"><i></i>مباشر</span>' : '') + '<span style="color:#AFC0E3">أسئلة الفيديو: ' + H.qs.length + '</span>';
   $('#aiSt').textContent = {ready: 'بالانتظار', playing: 'يدير الجلسة', question: 'طرح سؤال', results: 'يشرح', paused: 'متوقف', message: 'المدرب يتحدث', ended: 'انتهت'}[H.st] || '';
-  $('#hQs').innerHTML = '<b>أسئلة المتدربين</b>' + (H.asks.slice(0, 3).map(a => '<div style="background:#0B1F4B;border-radius:10px;padding:8px 10px;margin-top:8px"><b style="color:#F0C46A">' + esc(a.name) + ':</b> ' + esc(a.text) + '</div>').join('') || '<p style="margin:6px 0 0;color:#AFC0E3">ماكو أسئلة بعد.</p>');
+  $('#hQs').innerHTML = '<b>أسئلة المتدربين</b>' + (H.asks.slice(0, 3).map(a => '<div style="background:#0B1F4B;border-radius:10px;padding:8px 10px;margin-top:8px"><b style="color:#F0C46A">' + esc(a.name) + ':</b> ' + esc(a.text) + '<br><small style="color:#BFE6D6">' + (a.answer ? 'المساعد: ' + esc(a.answer) : a.reply ? 'المدرب: ' + esc(a.reply) : 'حُوّل للمدرب') + '</small></div>').join('') || '<p style="margin:6px 0 0;color:#AFC0E3">ماكو أسئلة بعد.</p>');
   ov.hidden = H.st === 'playing';
-  if (H.st === 'ready') { ov.innerHTML = '<div class="big"><h2 style="margin:0;font-size:clamp(26px,3.4vw,42px)">' + esc(H.lec.title) + '</h2><p style="margin:0;color:#AFC0E3">خلّي المتدربين يفتحون الموقع من موبايلاتهم ويختارون «الجلسة المباشرة».</p>' + (ytId(H.lec.video_url) ? '<button class="btn gold" id="hGo">ابدأ الجلسة</button>' : '<p class="pill p-bad">رابط الفيديو لازم يكون من يوتيوب</p>') + '</div>'; const g = $('#hGo'); if (g) g.onclick = hBegin; }
+  if (H.st === 'ready') { ov.innerHTML = '<div class="big"><h2 style="margin:0;font-size:clamp(26px,3.4vw,42px)">' + esc(H.lec.title) + '</h2><p style="margin:0;color:#AFC0E3">خلّي المتدربين يفتحون الموقع من موبايلاتهم ويختارون «الجلسة المباشرة».</p>' + (H.P ? '<button class="btn gold" id="hGo">ابدأ الجلسة</button>' : '<p class="pill p-bad">المحاضرة ما بيها فيديو</p>') + '</div>'; const g = $('#hGo'); if (g) g.onclick = hBegin; }
   if (H.st === 'question' || H.st === 'results') {
     const a = H.A[q.id] || {}, n = Object.keys(a).length || 1, res = H.st === 'results';
     ov.innerHTML = '<div class="row sp"><span class="pill" style="background:#D9A441;color:#0B1F4B;font-size:15px;padding:4px 14px">سؤال ' + (H.qi + 1) + ' من ' + H.qs.length + ' · الفيديو متوقف</span>' + (res ? '<span style="color:#7FE0B0;font-weight:700">الجواب الصحيح: ' + L4[q.correct] + '</span>' : '<span style="font-size:18px">جاوب <b id="ansN" style="font-size:26px">' + Object.keys(a).length + '</b> <b id="cd" style="color:#F0C46A;font-size:28px;margin-inline-start:12px"></b></span>') + '</div>'
@@ -748,30 +879,38 @@ function hRender() {
   }
   if (H.st === 'paused') ov.innerHTML = '<div class="big"><span class="pill p-gold" style="font-size:16px">الجلسة متوقفة مؤقتاً</span></div>';
   if (H.st === 'message') ov.innerHTML = '<div class="big"><span class="pill p-gold" style="font-size:15px">رسالة من المدرب</span><h2 style="margin:0;font-size:clamp(26px,3.4vw,40px)">' + esc(H.msg) + '</h2></div>';
-  if (H.st === 'ended') { const tot = {}; H.qs.forEach(qq => Object.entries(H.A[qq.id] || {}).forEach(([t, c]) => { tot[t] = (tot[t] || 0) + (c === qq.correct ? 1 : 0); })); const top = Object.entries(tot).sort((a, b) => b[1] - a[1]).slice(0, 3); ov.innerHTML = '<div class="big"><span class="pill p-ok" style="font-size:15px">انتهت المحاضرة</span><h2 style="margin:0;font-size:clamp(26px,3.4vw,40px)">شكراً إلكم</h2><p style="margin:0;color:#DCE5F7">' + (top.length ? 'الأعلى: ' + top.map(([t, s]) => esc(H.names[t] || '') + ' (' + s + '/' + H.qs.length + ')').join('، ') : '') + '</p></div>'; }
+  if (H.st === 'ended') { const tot = {}; H.qs.forEach(qq => Object.entries(H.A[qq.id] || {}).forEach(([t, c]) => { tot[t] = (tot[t] || 0) + (c === qq.correct ? 1 : 0); })); const top = Object.entries(tot).sort((x, y) => y[1] - x[1]).slice(0, 3); ov.innerHTML = '<div class="big"><span class="pill p-ok" style="font-size:15px">انتهت المحاضرة</span><h2 style="margin:0;font-size:clamp(26px,3.4vw,40px)">شكراً إلكم</h2><p style="margin:0;color:#DCE5F7">' + (top.length ? 'الأعلى: ' + top.map(([t, sc]) => esc(H.names[t] || '') + ' (' + sc + '/' + H.qs.length + ')').join('، ') : '') + '</p></div>'; }
 }
 
 /* المتدرب: الجلسة المباشرة */
 async function vTLive() {
   loading();
   const sess = await activeSession();
-  if (!sess) { C().innerHTML = '<div class="card" style="text-align:center"><h2>ماكو جلسة مباشرة هسه</h2><p class="muted">من يبدي المدرب الجلسة بالقاعة، تظهر هنا. خلّي هالصفحة مفتوحة.</p><button class="btn pri" id="rf">تحديث</button></div>'; $('#rf').onclick = () => go('tlive'); LV.t = setInterval(async () => { if (await activeSession()) go('tlive'); }, 5000); return; }
-  const {data: lec} = await sb.from('lectures').select('title').eq('id', sess.lecture_id).single();
+  if (!sess) { C().innerHTML = '<div class="card" style="text-align:center"><h2>ماكو جلسة مباشرة هسه</h2><p class="muted">من يبدي المدرب الجلسة بالقاعة، تظهر هنا تلقائياً. خلّي هالصفحة مفتوحة.</p><button class="btn pri" id="rf">تحديث</button></div>'; $('#rf').onclick = () => go('tlive'); LV.t = setInterval(async () => { if (await activeSession()) go('tlive'); }, 5000); return; }
+  const {data: lec} = await sb.from('lectures').select('id,title').eq('id', sess.lecture_id).single();
   const {data: qs} = await sb.from('lecture_questions').select('*').eq('lecture_id', sess.lecture_id);
-  const mine = {}; ((await sb.from('session_answers').select('*').eq('session_id', sess.id).eq('trainee_id', me.id)).data || []).forEach(a => mine[a.question_id] = a.choice);
-  const ctrl = sb.channel('hall-' + sess.id).subscribe();
+  const mine = {}, chat = [];
+  ((await sb.from('session_answers').select('*').eq('session_id', sess.id).eq('trainee_id', me.id)).data || []).forEach(a => mine[a.question_id] = a.choice);
+  C().innerHTML = '<div class="banner"><div><h3>' + esc(lec && lec.title) + '</h3><p class="muted" style="margin:6px 0 0">تابع شاشة القاعة. الأسئلة توصلك هنا.</p></div><span class="live"><i></i>مباشر</span></div><div id="tlQ"></div>'
+    + '<div class="card"><label for="askT">عندك سؤال؟ المساعد الذكي يجاوبك من محتوى المحاضرة، وإذا ما يعرف يحوّله للمدرب</label><div class="inl"><input id="askT"><button class="btn pri sm" id="askB">أرسل</button></div><div id="chat" style="margin-top:10px;display:flex;flex-direction:column;gap:6px"></div></div>';
+  const rChat = () => { $('#chat').innerHTML = chat.map(c => '<div style="background:#E6ECF8;border-radius:12px;padding:8px 10px">' + esc(c.q) + '</div><div class="aibox" style="padding:8px 12px">' + esc(c.a) + '</div>').join(''); };
   const render = () => {
-    const s = sess.state || {}, q = (qs || []).find(x => x.id === s.qid);
-    let h = '<div class="banner"><div><h3>' + esc(lec && lec.title) + '</h3><p class="muted" style="margin:6px 0 0">تابع شاشة القاعة. الأسئلة توصلك هنا.</p></div><span class="live"><i></i>مباشر</span></div>';
-    if (s.status === 'question' && q) { const my = mine[q.id]; h += '<div class="card"><span class="pill p-gold">سؤال ' + ((s.qi || 0) + 1) + '</span><p style="font-weight:800;font-size:19px;margin:10px 0">' + esc(q.question) + '</p><div class="ans">' + q.options.map((o, k) => '<button data-a="' + k + '" aria-pressed="' + (my === k) + '" ' + (my !== undefined ? 'disabled' : '') + '><span class="lt">' + L4[k] + '</span>' + esc(o) + '</button>').join('') + '</div>' + (my !== undefined ? '<p class="muted">انحفظ جوابك. شوف النتيجة على شاشة القاعة.</p>' : '') + '</div>'; }
-    else if (s.status === 'results' && q) { const my = mine[q.id]; h += '<div class="card" style="text-align:center"><h2>' + (my === q.correct ? 'جوابك صحيح ✓' : my === undefined ? 'ما جاوبت على هالسؤال' : 'جوابك غلط') + '</h2><p>الجواب الصحيح: <b>' + L4[q.correct] + ') ' + esc(q.options[q.correct]) + '</b></p>' + (q.explanation ? '<p class="muted">' + esc(q.explanation) + '</p>' : '') + '</div>'; }
-    else h += '<div class="card muted" style="text-align:center">' + ({playing: 'الفيديو يشتغل. ركّز وية الشاشة.', paused: 'الجلسة متوقفة مؤقتاً.', message: 'المدرب يتحدث الآن.', ended: 'انتهت الجلسة. نتيجتك انحفظت بمسارك.'}[s.status] || 'الجلسة راح تبدي بعد شوية.') + '</div>';
-    h += '<div class="card"><label for="askT">عندك سؤال؟ يوصل لشاشة القاعة والمدرب</label><div class="inl"><input id="askT"><button class="btn pri sm" id="askB">أرسل</button></div><p class="msg" id="askM" role="status"></p></div>';
-    C().innerHTML = h;
-    $$('[data-a]').forEach(b => b.onclick = async () => { const k = +b.dataset.a; const r = await sb.from('session_answers').insert({session_id: sess.id, question_id: q.id, choice: k}); if (r.error && !String(r.error.message).includes('duplicate')) return alertMsg(err(r.error)); mine[q.id] = k; render(); });
-    $('#askB').onclick = () => { const t = $('#askT').value.trim(); if (!t) return; ctrl.send({type: 'broadcast', event: 'ask', payload: {name: me.full_name, text: t}}); $('#askT').value = ''; msg($('#askM'), 'انرسل سؤالك', true); };
+    const s = sess.state || {}, q = (qs || []).find(x => x.id === s.qid); let h;
+    if (s.status === 'question' && q) { const my = mine[q.id]; h = '<div class="card"><span class="pill p-gold">سؤال ' + ((s.qi || 0) + 1) + '</span><p style="font-weight:800;font-size:19px;margin:10px 0">' + esc(q.question) + '</p><div class="ans">' + q.options.map((o, k) => '<button data-a="' + k + '" aria-pressed="' + (my === k) + '" ' + (my !== undefined ? 'disabled' : '') + '><span class="lt">' + L4[k] + '</span>' + esc(o) + '</button>').join('') + '</div>' + (my !== undefined ? '<p class="muted">انحفظ جوابك. شوف النتيجة على شاشة القاعة.</p>' : '') + '</div>'; }
+    else if (s.status === 'results' && q) { const my = mine[q.id]; h = '<div class="card" style="text-align:center"><h2>' + (my === q.correct ? 'جوابك صحيح ✓' : my === undefined ? 'ما جاوبت على هالسؤال' : 'جوابك غلط') + '</h2><p>الجواب الصحيح: <b>' + L4[q.correct] + ') ' + esc(q.options[q.correct]) + '</b></p>' + (q.explanation ? '<p class="muted">' + esc(q.explanation) + '</p>' : '') + '</div>'; }
+    else h = '<div class="card muted" style="text-align:center">' + ({playing: 'الفيديو يشتغل. ركّز وية الشاشة.', paused: 'الجلسة متوقفة مؤقتاً.', message: 'المدرب يتحدث الآن.', ended: 'انتهت الجلسة. نتيجتك انحفظت بمسارك.'}[s.status] || 'الجلسة راح تبدي بعد شوية.') + '</div>';
+    $('#tlQ').innerHTML = h;
+    $$('[data-a]').forEach(b => b.onclick = async () => { const k = +b.dataset.a; $$('[data-a]').forEach(x => x.disabled = true); const r = await sb.from('session_answers').insert({session_id: sess.id, question_id: q.id, choice: k}); if (r.error && !/duplicate/i.test(r.error.message)) { alertMsg(err(r.error)); $$('[data-a]').forEach(x => x.disabled = false); return; } mine[q.id] = k; render(); });
   };
-  const db = sb.channel('t-sess-' + sess.id).on('postgres_changes', {event: 'UPDATE', schema: 'public', table: 'sessions', filter: 'id=eq.' + sess.id}, ({new: n}) => { const typing = document.activeElement && document.activeElement.id === 'askT' ? $('#askT').value : null; sess.state = n.state; render(); if (typing !== null) { $('#askT').value = typing; $('#askT').focus(); } }).subscribe();
+  $('#askB').onclick = async () => {
+    const t = $('#askT').value.trim(); if (!t) return; $('#askT').value = ''; const c = {q: t, a: 'المساعد يفكر...'}; chat.unshift(c); rChat();
+    let answer = null; try { answer = (await ai('ask', {lecture_id: lec.id, question: t}, 15000)).answer; } catch (e) {}
+    c.a = answer ? 'المساعد: ' + answer : 'هالسؤال انحوّل للمدرب، وجوابه يوصلك هنا.'; rChat();
+    ctrl.send({type: 'broadcast', event: 'ask', payload: {uid: me.id, name: me.full_name, text: t, answer}});
+  };
+  $('#askT').onkeydown = e => { if (e.key === 'Enter') $('#askB').click(); };
+  const ctrl = sb.channel('hall-' + sess.id).on('broadcast', {event: 'reply'}, ({payload}) => { if (payload.to !== me.id) return; const c = chat.find(x => x.q === payload.q); if (c) c.a = 'المدرب: ' + payload.text; else chat.unshift({q: payload.q, a: 'المدرب: ' + payload.text}); rChat(); }).subscribe();
+  const db = sb.channel('t-sess-' + sess.id).on('postgres_changes', {event: 'UPDATE', schema: 'public', table: 'sessions', filter: 'id=eq.' + sess.id}, ({new: n}) => { sess.state = n.state; render(); }).subscribe();
   LV.ch.push(ctrl, db); render();
 }
 
