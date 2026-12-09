@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>أكاديمية الأماني</title>
+<title>أكاديمية شركة الأماني</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#EEF2F8;--card:#fff;--ink:#14213D;--mute:#5B6478;--line:#E3E8F2;--soft:#F4F7FC;--navy:#13306B;--deep:#0B1F4B;--blue:#1F5FD1;--gold:#D9A441;--ok:#1E8E5A;--okbg:#E3F4EC;--bad:#B4441A;--badbg:#FCEBE2;--goldbg:#FFF4DD;--green:#1F5C4A;--purple:#6D5BD0}
@@ -55,7 +55,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:right;fon
 </style>
 <div id="pub" hidden>
   <header class="pub-top">
-    <div class="logo"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 31 L20 7 L35 31" fill="none" stroke="#D9A441" stroke-width="4.5" stroke-linejoin="round"/><path d="M12.5 31 L20 19 L27.5 31" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/></svg><span><b>أكاديمية الأماني</b><small>معاً .. نحقق المزيد</small></span></div>
+    <div class="logo"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 31 L20 7 L35 31" fill="none" stroke="#D9A441" stroke-width="4.5" stroke-linejoin="round"/><path d="M12.5 31 L20 19 L27.5 31" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/></svg><span><b>أكاديمية شركة الأماني</b><small>معاً .. نحقق المزيد</small></span></div>
     <button class="btn gold" data-login>تسجيل الدخول</button>
   </header>
   <section class="hero">
@@ -113,15 +113,19 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:right;fon
   <div class="login-wrap">
     <div class="login-side">
       <div class="logo"><svg width="48" height="48" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 31 L20 7 L35 31" fill="none" stroke="#D9A441" stroke-width="4.5" stroke-linejoin="round"/><path d="M12.5 31 L20 19 L27.5 31" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/></svg><span><b style="font-size:24px">شركة الأماني</b><small>معاً .. نحقق المزيد</small></span></div>
-      <h1>أكاديمية الأماني</h1><p>بوابة التدريب والتأهيل للمتدربين والمدربين وإدارة الأكاديمية.</p>
+      <h1>أكاديمية شركة الأماني</h1><p>بوابة التدريب والتأهيل للمتدربين والمدربين وإدارة الأكاديمية.</p>
       <button class="btn ghost" id="toPub" style="align-self:flex-start">رجوع للصفحة الرئيسية</button>
     </div>
     <div class="login-form"><div class="card">
       <h2 id="lgTitle">تسجيل الدخول</h2>
       <form id="lgForm">
         <div id="suFields" hidden><label for="suName">الاسم الكامل</label><input id="suName" autocomplete="name"></div>
+        <div class="row" id="lgModes" style="margin-bottom:6px"><button type="button" class="btn sm pri" id="mPhone">متدرب أو إدارة</button><button type="button" class="btn sm" id="mCode">دخول المدرب برمز</button></div>
+        <div id="codeFields" hidden><label for="lgCode">رمز دخول المدرب</label><input id="lgCode" dir="ltr" autocomplete="one-time-code" placeholder="مثلاً: K7MX4Q9P" style="text-transform:uppercase;letter-spacing:3px;font-size:20px;text-align:center"></div>
+        <div id="phoneFields">
         <label for="lgPhone">رقم الموبايل</label><div class="inp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><input id="lgPhone" inputmode="tel" autocomplete="username" placeholder="07XXXXXXXXX" dir="ltr"></div>
         <label for="lgPass">كلمة السر</label><div class="inp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><input id="lgPass" type="password" autocomplete="current-password" dir="ltr"></div>
+        </div>
         <p class="msg" id="lgMsg" role="status"></p>
         <button type="button" class="btn pri" style="width:100%" id="lgBtn">تسجيل الدخول</button>
       </form>
@@ -242,6 +246,9 @@ fieldset.q input{width:20px;min-height:20px;height:20px}
 .trk{flex:1;height:8px;border-radius:8px;background:#1E3A78;position:relative}.trk>i{position:absolute;inset-block:0;right:0;background:#D9A441;border-radius:8px}
 .mk{position:absolute;top:-5px;width:18px;height:18px;margin-right:-9px;border-radius:50%;background:#1E3A78;border:3px solid #6F86B8;box-sizing:border-box}.mk.dn{background:#F0C46A;border-color:#fff}
 .point{font-size:clamp(24px,2.8vw,40px);font-weight:800;line-height:1.5;text-wrap:balance}
+.orb{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F0C46A,#D9A441 45%,#8A6418);box-shadow:0 0 0 14px rgba(217,164,65,.14),0 0 0 30px rgba(217,164,65,.07);display:flex;align-items:center;justify-content:center;flex:none}
+.talking .orb,.orb.on{animation:pulse 1.4s infinite ease-in-out}@keyframes pulse{50%{box-shadow:0 0 0 22px rgba(217,164,65,.2),0 0 0 46px rgba(217,164,65,.08)}}
+.cap{background:rgba(0,0,0,.35);border-radius:14px;padding:12px 18px;font-size:clamp(17px,1.6vw,22px);line-height:1.7;max-width:900px}
 .hctl{display:flex;flex-wrap:wrap;gap:8px}.hctl button{background:rgba(255,255,255,.08);color:#DCE5F7;border:1px solid #2A4A8C;border-radius:10px;min-height:40px;padding:0 12px;font-weight:700;cursor:pointer}
 </style>
 <div id="hall" class="hall" hidden>
@@ -346,8 +353,21 @@ $('#suToggle').onclick = () => {
   $('#suToggle').textContent = signup ? 'رجوع لتسجيل الدخول' : 'إنشاء حساب المدير';
   $('#lgMsg').textContent = signup ? 'أول حساب يتسجل يصير مدير. الحسابات اللي بعده يسويها المدير من داخل النظام.' : ''; $('#lgMsg').className = 'msg';
 };
+let codeMode = false;
+const codeCreds = c => { c = String(c).trim().toUpperCase().replace(/[^A-Z0-9]/g, ''); return {email: 'tr-' + c.toLowerCase() + '@' + EMAIL_DOMAIN, password: c + '#Am7'}; };
+$('#mPhone').onclick = () => { codeMode = false; $('#codeFields').hidden = true; $('#phoneFields').hidden = false; $('#mPhone').classList.add('pri'); $('#mCode').classList.remove('pri'); $('#suToggle').parentNode.hidden = false; };
+$('#mCode').onclick = () => { codeMode = true; signup = false; $('#suFields').hidden = true; $('#codeFields').hidden = false; $('#phoneFields').hidden = true; $('#mCode').classList.add('pri'); $('#mPhone').classList.remove('pri'); $('#suToggle').parentNode.hidden = true; $('#lgTitle').textContent = 'تسجيل الدخول'; $('#lgBtn').textContent = 'دخول'; $('#lgCode').focus(); };
+$('#lgCode').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); doLogin(); } };
 async function doLogin() {
   const phone = $('#lgPhone').value, pass = $('#lgPass').value, m = $('#lgMsg');
+  if (codeMode) {
+    const c = $('#lgCode').value.trim(); if (c.length < 6) return msg(m, 'اكتب الرمز كامل');
+    $('#lgBtn').disabled = true; msg(m, 'لحظة...', true);
+    const {error} = await sb.auth.signInWithPassword(codeCreds(c));
+    $('#lgBtn').disabled = false;
+    if (error) return msg(m, 'الرمز غلط أو منتهي. راجع إدارة الأكاديمية');
+    return boot();
+  }
   if (digits(phone).length < 10 && !phone.includes('@')) return msg(m, 'اكتب رقم الموبايل كامل');
   if (pass.length < 6) return msg(m, 'كلمة السر لازم 6 أحرف أو أكثر');
   $('#lgBtn').disabled = true; msg(m, 'لحظة...', true);
@@ -559,7 +579,7 @@ async function vLectures(openId) {
     + '</tbody></table></div><p class="msg" id="upMsg" role="status"></p></div>'
     + (sel ? '<div class="card" id="qEd"><h2>' + esc(sel.title) + '</h2>'
       + '<label for="lUrl">أو رابط يوتيوب (اختياري)</label><div class="inl"><input id="lUrl" dir="ltr" value="' + esc(sel.video_url || '') + '" placeholder="https://youtu.be/..."><button class="btn sm" id="lUrlS">حفظ الرابط</button></div>'
-      + '<label for="lSum">ملخص محتوى المحاضرة (المساعد الذكي يجاوب المتدربين ويولّد الأسئلة من هذا النص بس)</label><textarea id="lSum" style="min-height:120px">' + esc(sel.summary || '') + '</textarea><div class="row"><button class="btn sm" id="lSumS">حفظ الملخص</button><button class="btn sm grn" id="aiGen">' + ic('star', '#fff', 16) + 'ولّد أسئلة تفاعلية بالذكاء</button></div><div id="aiOut"></div>'
+      + '<label for="lSum">ملخص محتوى المحاضرة (المساعد الذكي يجاوب المتدربين ويولّد الأسئلة من هذا النص بس)</label><textarea id="lSum" style="min-height:120px">' + esc(sel.summary || '') + '</textarea><div class="row"><button class="btn sm" id="lSumS">حفظ الملخص</button><button class="btn sm grn" id="aiGen">' + ic('star', '#fff', 16) + 'ولّد أسئلة تفاعلية بالذكاء</button><button class="btn sm" id="aiRev">راجع المحاضرة بالذكاء</button></div><div id="aiOut"></div>'
       + '<h3 style="margin:18px 0 6px">الأسئلة التفاعلية</h3><p class="muted">بالجلسة التفاعلية الفيديو يوگف بهالأوقات ويطرح السؤال على موبايلات المتدربين.</p>'
       + (qs.filter(q => q.lecture_id === sel.id).map(q => '<div class="it"><div class="t"><b>' + fmt(q.at_seconds) + ' · ' + esc(q.question) + '</b><small>' + q.options.map((o, k) => (k === q.correct ? '✓ ' : '') + esc(o)).join(' · ') + '</small></div><button class="btn sm" data-dq="' + q.id + '">حذف</button></div>').join('') || '<p class="muted">ماكو أسئلة بعد.</p>')
       + '<div class="grid"><div><label for="qT">الوقت بالفيديو (دقيقة:ثانية)</label><input id="qT" dir="ltr" value="1:00"></div><div><label for="qC">الجواب الصحيح</label><select id="qC"><option value="0">الخيار 1</option><option value="1">الخيار 2</option><option value="2">الخيار 3</option><option value="3">الخيار 4</option></select></div></div>'
@@ -582,6 +602,7 @@ async function vLectures(openId) {
   $('#lUrlS').onclick = async () => { const r = await sb.from('lectures').update({video_url: $('#lUrl').value.trim() || null}).eq('id', sel.id); msg($('#qMsg'), r.error ? err(r.error) : 'انحفظ الرابط', !r.error); };
   $('#lSumS').onclick = async () => { const r = await sb.from('lectures').update({summary: $('#lSum').value.trim()}).eq('id', sel.id); msg($('#qMsg'), r.error ? err(r.error) : 'انحفظ الملخص', !r.error); if (!r.error) sel.summary = $('#lSum').value.trim(); };
   $('#aiGen').onclick = () => aiQuestions(sel, $('#aiOut'), () => vLectures(sel.id));
+  $('#aiRev').onclick = () => reviewLecture({...sel, summary: $('#lSum').value.trim() || sel.summary}, $('#aiOut'));
   $$('[data-dq]').forEach(b => b.onclick = async () => { if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'متأكد؟'; return; } await sb.from('lecture_questions').delete().eq('id', +b.dataset.dq); vLectures(sel.id); });
   $('#addQ').onclick = async () => {
     const opts = [0, 1, 2, 3].map(k => $('#qo' + k).value.trim()).filter(Boolean), q = $('#qQ').value.trim(), c = +$('#qC').value;
@@ -641,7 +662,7 @@ async function vTDay() {
     it.forEach(x => { if (isAvail(x, it, p.start_date, ps) && needsStaff(x)) pend.push({p, x}); });
     const first = it.find(x => x.status !== 'done'), cd = curDay(p.start_date, it, ps); if (first && first.day > 0 && cd - first.day >= 1) late.push({p, behind: cd - first.day, x: first}); });
   const sess = await activeSession();
-  C().innerHTML = '<div class="banner"><div><h3>هلا ' + esc(me.full_name.split(' ')[0]) + '</h3><p class="muted" style="margin:6px 0 0">' + new Date().toLocaleDateString('ar-IQ', {weekday: 'long', day: 'numeric', month: 'long'}) + (sess ? ' · <b style="color:#B83227">أكو جلسة مباشرة شغّالة</b>' : '') + '</p></div><button class="btn pri" id="goLive">' + ic('live', '#fff') + (sess ? 'تابع الجلسة' : 'ابدأ جلسة') + '</button></div>'
+  C().innerHTML = '<div class="banner"><div><h3>' + (me.role === 'admin' ? 'إدارة الأكاديمية' : 'هلا ' + esc(me.full_name.split(' ')[0])) + '</h3><p class="muted" style="margin:6px 0 0">' + new Date().toLocaleDateString('ar-IQ', {weekday: 'long', day: 'numeric', month: 'long'}) + (sess ? ' · <b style="color:#B83227">أكو جلسة مباشرة شغّالة</b>' : '') + '</p></div><button class="btn pri" id="goLive">' + ic('live', '#fff') + (sess ? 'تابع الجلسة' : 'ابدأ جلسة') + '</button></div>'
     + '<div class="kpis"><div class="kpi a"><span>متدربيني</span><b>' + tr.length + '</b></div><div class="kpi d"><span>بانتظار اعتمادك</span><b>' + pend.length + '</b></div><div class="kpi c"><span>متأخرين</span><b>' + late.length + '</b></div><div class="kpi b"><span>معتمدين</span><b>' + tr.filter(p => p.status === 'معتمد').length + '</b></div></div>'
     + '<div class="cols"><div class="card"><h2>بانتظار اعتمادك</h2>' + (pend.map(({p, x}) => '<div class="it"><div class="t"><b>' + esc(p.full_name) + '</b><small>' + esc(x.title) + ' · يوم ' + x.day + '</small></div>' + (['special', 'eval', 'lecture'].includes(x.type) ? '<div class="inl"><input id="qn' + x.id + '" placeholder="ملاحظة" aria-label="ملاحظة" style="max-width:160px"><button class="btn pri sm" data-qa="' + x.id + '" data-pid="' + p.id + '">اعتماد</button></div>' : '<button class="btn sm" data-of="' + p.id + '">فتح الملف</button>') + '</div>').join('') || '<p class="muted">ماكو شي بانتظارك. عاشت إيدك.</p>') + '</div>'
     + '<div class="card"><h2>المتأخرين</h2>' + (late.map(({p, behind, x}) => '<div class="it"><div class="t"><b>' + esc(p.full_name) + '</b><small>متأخر ' + behind + ' يوم · واگف على: ' + esc(x.title) + '</small></div><button class="btn sm" data-of="' + p.id + '">فتح الملف</button></div>').join('') || '<p class="muted">ماكو متأخرين.</p>') + '</div></div>'
@@ -671,11 +692,57 @@ async function vTAI() {
   C().innerHTML = '<div class="banner"><div><h3>المساعد الذكي</h3><p class="muted" style="margin:6px 0 0">يشتغل بالخلفية: يجاوب أسئلة المتدربين بالجلسة، ويعلّق على النتائج، ويولّد الأسئلة، ويكتب التقارير. كل شي يقترحه يمر عليك قبل ما ينحفظ.</p></div></div>'
     + '<div class="cols"><div class="card"><h2>تقرير عن متدرب</h2><div class="inl"><select id="rP" aria-label="المتدرب">' + tr.map(p => '<option value="' + p.id + '">' + esc(p.full_name) + '</option>').join('') + '</select><button class="btn grn sm" id="rGo">اكتب التقرير</button></div><div id="rOut" style="margin-top:10px"></div></div>'
     + '<div class="card"><h2>أسئلة تفاعلية لمحاضرة</h2><div class="inl"><select id="gL" aria-label="المحاضرة">' + (lecs || []).map(l => '<option value="' + l.id + '">' + esc(l.title) + '</option>').join('') + '</select><button class="btn grn sm" id="gGo">ولّد</button></div><div id="aiOut" style="margin-top:10px"></div></div></div>'
+    + '<div class="card" style="border:2px solid #DCD5F5"><h2>' + ic('star', '#6D5BD0') + ' مراجعة المناهج وتطويرها</h2><p class="muted">المساعد يقرا ملخص المحاضرة وأسئلتها، ويقيّمها، ويگلك شنو ناقص، ويكتب نسخة محسّنة. إنت تقرر تعتمدها لو لا.</p><div class="inl"><select id="rvL" aria-label="المحاضرة">' + (lecs || []).map(l => '<option value="' + l.id + '">' + esc(l.title) + ((l.summary || '').length < 40 ? ' (بدون ملخص)' : '') + '</option>').join('') + '</select><button class="btn grn sm" id="rvGo">راجع المحاضرة</button><button class="btn sm" id="rvAll">راجع كل المناهج</button></div><div id="rvOut" style="margin-top:10px"></div></div>'
+    + (me.role === 'admin' ? '<div class="card" style="border:2px solid #E8C77E"><h2>' + ic('star', '#7A4E00') + ' اقتراحات لتطوير النظام</h2><p class="muted">المساعد يحلل بيانات الأكاديمية (التأخير، والرسوب، والمحاضرات الناقصة، واستخدام الجلسات) ويقترح حلول وتحسينات. الاقتراحات اللي تعجبك دزها إلي بالمحادثة وأنفذها.</p><button class="btn gold sm" id="sgGo">حلّل واقترح</button><div id="sgOut" style="margin-top:10px"></div></div>' : '')
     + '<div class="card"><h2>اسأل المساعد</h2><p class="muted">سؤال عن التدريب أو طريقة الشرح أو صياغة ملاحظة لمتدرب.</p><textarea id="fQ" placeholder="مثلاً: شلون أشرح الرد على اعتراض السعر لمتدرب جديد؟"></textarea><button class="btn grn sm" id="fGo" style="margin-top:8px">أرسل</button><div id="fOut" style="margin-top:10px"></div></div>';
   if ($('#rGo')) $('#rGo').onclick = async () => { const p = D.people.find(x => x.id === $('#rP').value); if (!p) return; const o = $('#rOut'); o.innerHTML = '<div class="aibox">المساعد يكتب...</div>'; const it = itemsOf(p.id);
     try { const r = await ai('report', {data: {stage: STG[Math.min(curStage(it), 5) - 1], day: curDay(p.start_date, it, postsOf(p.id)), department: p.department, items: it.map(x => ({t: x.title, s: x.status, g: x.grade, n: x.note}))}}); o.innerHTML = '<div class="aibox">' + esc(r.text) + '</div>'; } catch (x) { o.innerHTML = '<p class="msg err">' + esc(aiErr(x)) + '</p>'; } };
   if ($('#gGo')) $('#gGo').onclick = () => aiQuestions((lecs || []).find(l => l.id === +$('#gL').value), $('#aiOut'), () => { $('#aiOut').innerHTML = '<p class="msg good">انضافت الأسئلة للمحاضرة.</p>'; });
+  $('#rvGo').onclick = () => reviewLecture((lecs || []).find(l => l.id === +$('#rvL').value), $('#rvOut'));
+  $('#rvAll').onclick = async () => { const o = $('#rvOut'); const withSum = (lecs || []).filter(l => (l.summary || '').length >= 40); const without = (lecs || []).filter(l => (l.summary || '').length < 40);
+    o.innerHTML = '<div class="aibox">' + (without.length ? 'محاضرات بدون ملخص (المساعد ما يگدر يراجعها): ' + without.map(l => l.title).join('، ') + '\n\n' : '') + 'المساعد يراجع ' + withSum.length + ' محاضرة...</div><div id="rvMany"></div>';
+    for (const l of withSum) { const d = document.createElement('div'); $('#rvMany').appendChild(d); await reviewLecture(l, d); } };
+  if ($('#sgGo')) $('#sgGo').onclick = systemSuggest;
   $('#fGo').onclick = async () => { const q = $('#fQ').value.trim(); if (!q) return; const o = $('#fOut'); o.innerHTML = '<div class="aibox">المساعد يكتب...</div>'; try { const r = await ai('free', {question: q}); o.innerHTML = '<div class="aibox">' + esc(r.text) + '</div>'; } catch (x) { o.innerHTML = '<p class="msg err">' + esc(aiErr(x)) + '</p>'; } };
+}
+
+/* مراجعة محاضرة بالذكاء */
+async function reviewLecture(l, box) {
+  if (!l) return;
+  if ((l.summary || '').length < 40) { box.innerHTML = '<p class="msg err">«' + esc(l.title) + '» ما بيها ملخص. اكتب ملخص من «المحاضرات والفيديو»، أو اطلب من المساعد يقترح ملخص من عنوانها.</p><button class="btn sm grn" data-draft>اقترح ملخص من العنوان</button>'; box.querySelector('[data-draft]').onclick = () => reviewLecture({...l, summary: 'محاضرة بعنوان ' + l.title + ' لموظفي مبيعات جدد بشركة تجارة عامة. (ماكو ملخص بعد، اقترح ملخص كامل)'}, box); return; }
+  box.innerHTML = '<div class="aibox">المساعد يراجع «' + esc(l.title) + '»...</div>';
+  const {data: qs} = await sb.from('lecture_questions').select('question,options,correct').eq('lecture_id', l.id);
+  try {
+    const r = await ai('review', {title: l.title, summary: l.summary, questions: qs || [], kind: l.kind});
+    box.innerHTML = '<div class="card" style="box-shadow:none;margin-top:8px"><div class="row sp"><h3 style="margin:0">' + esc(l.title) + '</h3><span class="pill ' + (r.score >= 7 ? 'p-ok' : r.score >= 5 ? 'p-gold' : 'p-bad') + '" style="font-size:15px">التقييم ' + esc(r.score) + ' / 10</span></div>'
+      + (r.strengths && r.strengths.length ? '<p style="margin:10px 0 4px"><b>نقاط القوة</b></p><ul style="margin:0;padding-inline-start:18px">' + r.strengths.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '')
+      + (r.gaps && r.gaps.length ? '<p style="margin:10px 0 4px"><b>شنو ناقص أو يحتاج تحسين</b></p><ul style="margin:0;padding-inline-start:18px">' + r.gaps.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '')
+      + (r.improved_summary ? '<p style="margin:12px 0 4px"><b>الملخص المحسّن المقترح</b> (تگدر تعدّله قبل الاعتماد)</p><textarea id="imp' + l.id + '" style="min-height:140px">' + esc(r.improved_summary) + '</textarea><div class="row" style="margin-top:6px"><button class="btn grn sm" data-apply="' + l.id + '">اعتمد الملخص المحسّن</button><span class="msg" id="apM' + l.id + '"></span></div>' : '') + '</div>';
+    const b = box.querySelector('[data-apply]');
+    if (b) b.onclick = async () => { const v = $('#imp' + l.id).value.trim(); const u = await sb.from('lectures').update({summary: v}).eq('id', l.id); msg($('#apM' + l.id), u.error ? err(u.error) : 'انعتمد. المساعد يستخدمه بالجلسات والأسئلة من هسه.', !u.error); if (!u.error) { l.summary = v; log('اعتماد ملخص من المساعد', l.title); } };
+  } catch (x) { box.innerHTML = '<p class="msg err">' + esc(aiErr(x)) + '</p>'; }
+}
+/* اقتراحات تطوير النظام */
+async function systemSuggest() {
+  const o = $('#sgOut'); o.innerHTML = '<div class="aibox">المساعد يحلل بيانات الأكاديمية...</div>';
+  await loadAll();
+  const [{data: lecs}, {data: lqs}, {data: tq}, {data: att}, {data: ses}] = await Promise.all([sb.from('lectures').select('id,title,kind,summary,video_path,video_url'), sb.from('lecture_questions').select('lecture_id'), sb.from('test_questions').select('test_id'), sb.from('test_attempts').select('passed,score'), sb.from('sessions').select('id,ended_at,started_at').limit(200)]);
+  const tr = D.people.filter(p => p.role === 'trainee');
+  const stats = {
+    trainees: tr.length, approved: tr.filter(p => p.status === 'معتمد').length, trainers: D.people.filter(p => p.role === 'trainer').length,
+    late: tr.filter(p => { const it = itemsOf(p.id), f = it.find(x => x.status !== 'done'); return f && f.day > 0 && curDay(p.start_date, it, postsOf(p.id)) - f.day >= 1; }).length,
+    pending_approvals: +($('#bellN').textContent || 0), postponements: D.posts.length,
+    lectures: (lecs || []).map(l => ({title: l.title, kind: l.kind, has_video: !!(l.video_path || l.video_url), has_summary: (l.summary || '').length >= 40, questions: (lqs || []).filter(q => q.lecture_id === l.id).length})),
+    test_questions: (tq || []).length, test_attempts: (att || []).length, test_pass_rate: att && att.length ? Math.round(100 * att.filter(a => a.passed).length / att.length) : null,
+    sessions_total: (ses || []).length, sessions_finished: (ses || []).filter(x => x.ended_at).length,
+    failed_items: D.items.filter(x => x.status === 'failed').map(x => x.title)
+  };
+  try {
+    const r = await ai('suggest', {stats});
+    o.innerHTML = (r.suggestions || []).map((x, i) => '<div class="card" style="box-shadow:none;margin-top:8px"><div class="row sp"><b>' + (i + 1) + '. ' + esc(x.title) + '</b><span class="pill ' + (x.priority === 'عالية' ? 'p-bad' : x.priority === 'متوسطة' ? 'p-gold' : 'p-blue') + '">' + esc(x.priority || '') + '</span></div><p style="margin:6px 0"><span class="muted">ليش:</span> ' + esc(x.why) + '</p><p style="margin:0"><span class="muted">شلون:</span> ' + esc(x.how) + '</p><button class="btn sm" data-cp="' + i + '" style="margin-top:8px">انسخ الاقتراح</button></div>').join('') || '<p class="muted">ماكو اقتراحات.</p>';
+    $$('[data-cp]').forEach(b => b.onclick = async () => { const x = r.suggestions[+b.dataset.cp]; try { await navigator.clipboard.writeText('اقتراح من مساعد الأكاديمية: ' + x.title + '\nليش: ' + x.why + '\nشلون: ' + x.how); b.textContent = 'انسخ ✓ الصقه بالمحادثة'; } catch (e) { b.textContent = 'ما گدرت أنسخ، انسخه يدوياً'; } });
+    log('اقتراحات تطوير من المساعد', (r.suggestions || []).length + ' اقتراح');
+  } catch (x) { o.innerHTML = '<p class="msg err">' + esc(aiErr(x)) + '</p>'; }
 }
 
 /* ================= الصلاحيات وسجل التدقيق ================= */
@@ -683,11 +750,31 @@ const auditTable = data => '<div class="scroll"><table><thead><tr><th>التار
 async function vPerms() {
   loading(); await loadAll();
   const {data} = await sb.from('audit_log').select('*, profiles(full_name)').order('created_at', {ascending: false}).limit(300);
+  const codes = me.role === 'admin' ? ((await sb.from('trainer_codes').select('*')).data || []) : [];
   const staff = D.people.filter(p => p.role !== 'trainee');
   C().innerHTML = '<div class="card"><h2>' + ic('shield', '#13306B') + ' ' + (me.role === 'admin' ? 'الصلاحيات وسجل التدقيق' : 'سجل العمليات') + '</h2>'
     + '<div class="cols"><div class="card" style="box-shadow:none"><div class="row"><span class="pill p-ok">✓</span><b>مستوى الوصول: ' + ROLE[me.role] + '</b></div><ul class="muted" style="margin:10px 0 0;padding-inline-start:18px"><li>عرض ملفات كل المتدربين ومساراتهم</li><li>اعتماد العناصر، والتأجيل، وإعادة الاختبار</li><li>إدارة الفيديوهات والاختبارات والجلسات التفاعلية</li>' + (me.role === 'admin' ? '<li>تغيير صلاحيات المستخدمين</li>' : '') + '</ul></div>'
     + '<div class="card" style="box-shadow:none"><b>الكادر</b>' + staff.map(p => '<div class="row sp" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>' + esc(p.full_name) + '</span><span class="pill p-gold">' + ROLE[p.role] + '</span></div>').join('') + '<p class="muted" style="margin:8px 0 0">حتى تضيف مدرب: ضيفه كمتدرب، وبعدين من ملفه غيّر صلاحيته.</p></div></div>'
+    + (me.role === 'admin' ? '<div class="card" style="box-shadow:none;margin-top:16px;border:2px solid #E8C77E"><h3 style="margin:0 0 6px">إضافة مدرب برمز دخول خاص</h3><p class="muted" style="margin:0 0 8px">المدرب يدخل بالرمز بس، بدون رقم موبايل وكلمة سر.</p><div class="grid"><div><label for="tnN">اسم المدرب</label><input id="tnN"></div><div><label for="tnD">القسم</label><input id="tnD" placeholder="مثلاً: المبيعات"></div></div><button class="btn gold" id="tnGo" style="margin-top:10px">أصدر رمز دخول</button><div id="tnOut" style="margin-top:10px"></div>'
+      + (codes.length ? '<h4 style="margin:16px 0 6px">رموز المدربين</h4>' + codes.map(c => '<div class="row sp" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>' + esc((D.people.find(p => p.id === c.user_id) || {}).full_name || '') + '</span><code dir="ltr" style="font-size:18px;letter-spacing:2px;font-weight:800">' + esc(c.code) + '</code></div>').join('') : '') + '</div>' : '')
     + '<h3 style="margin:18px 0 8px">سجل التدقيق الأخير</h3>' + auditTable(data) + '</div>';
+  if ($('#tnGo')) $('#tnGo').onclick = addTrainerCode;
+}
+async function addTrainerCode() {
+  const name = $('#tnN').value.trim(), out = $('#tnOut'); if (!name) return $('#tnN').focus();
+  const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; const arr = new Uint32Array(8); crypto.getRandomValues(arr); const code = [...arr].map(x => A[x % A.length]).join('');
+  out.innerHTML = '<p class="msg good">لحظة...</p>';
+  const tmp = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {auth: {persistSession: false, autoRefreshToken: false, storageKey: 'tmp-signup'}});
+  const cr = codeCreds(code);
+  const {data, error} = await tmp.auth.signUp({email: cr.email, password: cr.password, options: {data: {full_name: name, department: $('#tnD').value.trim()}}});
+  if (error) return out.innerHTML = '<p class="msg err">' + esc(err(error)) + '</p>';
+  const uid = data.user.id;
+  const r1 = await sb.from('profiles').update({role: 'trainer', status: 'مدرب'}).eq('id', uid);
+  const r2 = await sb.from('trainer_codes').insert({user_id: uid, code});
+  if (r1.error || r2.error) return out.innerHTML = '<p class="msg err">' + esc(err(r1.error || r2.error)) + '</p>';
+  await log('إصدار رمز مدرب', name);
+  out.innerHTML = '<div class="aibox" style="text-align:center;white-space:normal">رمز دخول <b>' + esc(name) + '</b><div dir="ltr" style="font-size:34px;font-weight:800;letter-spacing:6px;margin:8px 0">' + code + '</div><span class="muted">ينحفظ بالقائمة تحت. المدرب يفتح الموقع، ويضغط «دخول المدرب برمز».</span></div>';
+  setTimeout(vPerms, 6000);
 }
 
 /* ================= المتدرب ================= */
@@ -844,10 +931,10 @@ async function vLive() {
 const H = {voice: true};
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 function sayP(t) {
-  H.ai = t; $('#aiLine').textContent = t; $('#aiBox').classList.add('talking'); pushState();
+  H.ai = t; $('#aiLine').textContent = t; $('#aiBox').classList.add('talking'); const cp = $('#cap'); if (cp) cp.textContent = t; const ob = $('#hOv .orb'); if (ob) ob.classList.add('on'); pushState();
   const est = 1500 + t.length * 75;
   return new Promise(res => {
-    const done = () => { $('#aiBox').classList.remove('talking'); res(); };
+    const done = () => { $('#aiBox').classList.remove('talking'); const o = $('#hOv .orb'); if (o) o.classList.remove('on'); res(); };
     if (!H.voice || !window.speechSynthesis) return setTimeout(done, Math.min(est, 9000));
     try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'ar-SA'; const v = speechSynthesis.getVoices().find(x => x.lang && x.lang.startsWith('ar')); if (v) u.voice = v; let fin = false; const f = () => { if (!fin) { fin = true; done(); } }; u.onend = f; u.onerror = f; speechSynthesis.speak(u); setTimeout(f, est + 4000); } catch (e) { setTimeout(done, est); }
   });
@@ -987,12 +1074,12 @@ function hRender() {
   $('#aiSt').textContent = {ready: 'بالانتظار', intro: 'يتكلم الآن', playing: 'يتابع الفيديو', point: 'يتكلم الآن', question: 'طرح سؤال', results: 'يعلّق', paused: 'متوقف', message: 'المدرب يتحدث', wrap: 'يختم', ended: 'انتهت'}[H.st] || '';
   ov.hidden = H.st === 'playing';
   if (H.st === 'ready') { ov.innerHTML = '<div class="big"><h2 style="margin:0;font-size:clamp(28px,3.6vw,48px)">' + esc(H.lec.title) + '</h2><p style="margin:0;color:#AFC0E3;font-size:18px">خلّي المتدربين يمسحون الرمز من موبايلاتهم.</p><div style="font-size:20px">انضم <b style="color:#F0C46A;font-size:30px">' + pres + '</b> متدرب</div><div class="row" style="justify-content:center;max-width:640px">' + [...H.present.values()].map(n => '<span class="pill" style="background:#1E3A78;color:#fff;font-size:14px">' + esc(n) + '</span>').join('') + '</div><button class="btn gold" id="hGo" style="font-size:20px;min-height:56px;padding:0 32px">ابدأ الجلسة</button><small style="color:#AFC0E3">' + (H.mode === 'video' ? 'فيديو + ' : 'شرح من المساعد + ') + (H.qs.length ? H.qs.length + ' أسئلة' : 'المساعد راح يكتب الأسئلة') + '</small></div>'; $('#hGo').onclick = hBegin; }
-  if (H.st === 'intro' || H.st === 'wrap') ov.innerHTML = '<div class="big"><span class="pill" style="background:#D9A441;color:#0B1F4B;font-size:15px;padding:4px 14px">' + (H.st === 'intro' ? 'افتتاح الجلسة' : 'ختام الجلسة') + '</span><div class="point">' + esc(H.lec.title) + '</div></div>';
-  if (H.st === 'point') ov.innerHTML = '<div class="big"><span class="pill" style="background:#D9A441;color:#0B1F4B;font-size:15px;padding:4px 14px">النقطة ' + ((H.pi || 0) + 1) + ' من ' + H.points.length + '</span><div class="point">' + esc(H.points[H.pi || 0] || '') + '</div></div>';
+  if (H.st === 'intro' || H.st === 'wrap') ov.innerHTML = '<div class="big">' + '<div class="orb" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#0B1F4B" stroke-width="2.2" stroke-linecap="round"><path d="M4 12h2M8 8v8M12 5v14M16 8v8M20 12h0"/></svg></div>' + '<span class="pill" style="background:#D9A441;color:#0B1F4B;font-size:15px;padding:4px 14px">مساعد الأكاديمية · ' + (H.st === 'intro' ? 'افتتاح الجلسة' : 'ختام الجلسة') + '</span><div class="point" style="font-size:clamp(22px,2.4vw,34px)">' + esc(H.lec.title) + '</div><div class="cap" id="cap">' + esc(H.ai || 'المساعد يحضّر...') + '</div></div>';
+  if (H.st === 'point') ov.innerHTML = '<div class="big"><div class="row" style="gap:22px;justify-content:center;flex-wrap:nowrap">' + '<div class="orb" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#0B1F4B" stroke-width="2.2" stroke-linecap="round"><path d="M4 12h2M8 8v8M12 5v14M16 8v8M20 12h0"/></svg></div>' + '<div style="text-align:right"><span class="pill" style="background:#D9A441;color:#0B1F4B;font-size:15px;padding:4px 14px">المساعد يشرح · النقطة ' + ((H.pi || 0) + 1) + ' من ' + H.points.length + '</span><div class="point" style="margin-top:12px">' + esc(H.points[H.pi || 0] || '') + '</div></div></div></div>';
   if (H.st === 'question' || H.st === 'results') {
     const a = H.A[q.id] || {}, n = Object.keys(a).length || 1, res = H.st === 'results';
     ov.innerHTML = '<div class="row sp"><span class="pill" style="background:#D9A441;color:#0B1F4B;font-size:16px;padding:6px 16px">سؤال ' + (H.qi + 1) + ' من ' + H.qs.length + (H.mode === 'video' ? ' · الفيديو متوقف' : '') + '</span>' + (res ? '<span style="color:#7FE0B0;font-weight:800;font-size:18px">الجواب الصحيح: ' + L4[q.correct] + '</span>' : '<span style="font-size:19px">جاوب <b id="ansN" style="font-size:28px">' + Object.keys(a).length + '</b> من ' + pres + ' <b id="cd" style="color:#F0C46A;font-size:32px;margin-inline-start:14px"></b></span>') + '</div>'
-      + '<p class="qt">' + esc(q.question) + '</p><div class="opts">' + q.options.map((o, k) => { const cnt = Object.values(a).filter(v => v === k).length, pc = Math.round(100 * cnt / n); return '<div class="opt ' + (res ? (k === q.correct ? 'cor' : 'dim') : '') + '"><div class="l"><span class="lt">' + L4[k] + '</span><span style="flex:1">' + esc(o) + '</span>' + (res ? '<b>' + pc + '%</b>' : '') + '</div>' + (res ? '<div class="obar"><i style="width:' + pc + '%"></i></div>' : '') + '</div>'; }).join('') + '</div>';
+      + '<p class="qt">' + esc(q.question) + '</p><div class="opts">' + q.options.map((o, k) => { const cnt = Object.values(a).filter(v => v === k).length, pc = Math.round(100 * cnt / n); return '<div class="opt ' + (res ? (k === q.correct ? 'cor' : 'dim') : '') + '"><div class="l"><span class="lt">' + L4[k] + '</span><span style="flex:1">' + esc(o) + '</span>' + (res ? '<b>' + pc + '%</b>' : '') + '</div>' + (res ? '<div class="obar"><i style="width:' + pc + '%"></i></div>' : '') + '</div>'; }).join('') + '</div>' + (res ? '<div class="row" style="gap:14px;flex-wrap:nowrap;align-items:center"><div class="orb" style="width:64px;height:64px;box-shadow:none" aria-hidden="true"></div><div class="cap" id="cap" style="flex:1">' + esc(H.ai || '') + '</div></div>' : '');
   }
   if (H.st === 'paused') ov.innerHTML = '<div class="big"><span class="pill p-gold" style="font-size:18px;padding:6px 18px">الجلسة متوقفة مؤقتاً</span></div>';
   if (H.st === 'message') ov.innerHTML = '<div class="big"><span class="pill p-gold" style="font-size:16px">رسالة من المدرب</span><div class="point">' + esc(H.msg) + '</div></div>';
