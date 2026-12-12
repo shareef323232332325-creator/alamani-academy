@@ -594,7 +594,7 @@ function renderShell() {
   const role = me.role;
   $('#meName').textContent = me.full_name; $('#meAv').textContent = initials(me.full_name);
   $('#searchBox').style.display = me.role === 'trainee' ? 'none' : '';
-  $('#menu').innerHTML = MENUS[role].map(m => '<button class="mi" data-p="' + m[0] + '">' + ic(m[2]) + m[1] + '</button>').join('');
+  $('#menu').innerHTML = MENUS[role].map(m => '<button class="mi" data-p="' + m[0] + '">' + ic(m[2]) + m[1] + '</button>').join('') + '<button class="mi" id="out" style="margin-top:auto">' + ic('out') + 'تسجيل الخروج</button>';
   $('#app').classList.remove('trainer');
   $('#tnav').innerHTML = '';
   $$('#menu [data-p], #tnav [data-p]').forEach(b => b.onclick = () => go(b.dataset.p));
