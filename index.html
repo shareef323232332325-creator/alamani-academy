@@ -57,13 +57,13 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:right;fon
 <div id="pub" hidden>
   <header class="pub-top">
     <div class="logo"><img src="logo-icon.png" width="40" height="40" alt="شعار شركة الأماني" style="border-radius:10px;flex:none"><span><b>أكاديمية شركة الأماني</b><small>معاً .. نحقق المزيد</small></span></div>
-    <div class="row"><button class="btn ghost" data-tlogin>دخول المدربين</button><button class="btn gold" data-login>تسجيل الدخول</button></div>
+    <div class="row"><button class="btn gold" data-trlogin>دخول المتدربين</button><button class="btn ghost" data-tlogin>دخول المدربين</button><button class="btn ghost" data-login>دخول الإدارة</button></div>
   </header>
   <section class="hero">
     <div class="txt">
       <h1>معاً نبني فريقاً أكثر تميزاً</h1>
       <p>أكاديمية الأماني هي بوابة التدريب والتأهيل لموظفي شركة الأماني للتجارة العامة. مسار واضح من أول يوم: محاضرات تفاعلية، وتدريب تخصصي وديني عملي، واختبارات، ومتابعة يومية من المدرب لحد الاعتماد.</p>
-      <div class="row"><button class="btn gold" data-login>دخول المتدربين</button><button class="btn ghost" data-tlogin>دخول المدربين</button><a class="btn ghost" href="#about">شلون يمشي المسار؟</a></div>
+      <div class="row"><button class="btn gold" data-trlogin>دخول المتدربين</button><button class="btn ghost" data-tlogin>دخول المدربين</button><a class="btn ghost" href="#about">شلون يمشي المسار؟</a></div>
     </div>
     <svg class="pic" viewBox="0 0 520 340" role="img" aria-label="رسم لمبنى الشركة">
       <defs><linearGradient id="gl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6F96E0"/><stop offset="1" stop-color="#1F3F86"/></linearGradient><linearGradient id="gd" x1="0" x2="1"><stop offset="0" stop-color="#E9B95A"/><stop offset="1" stop-color="#C48A24"/></linearGradient></defs>
@@ -113,8 +113,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:right;fon
 <div id="login" hidden>
   <div class="login-wrap">
     <div class="login-side">
-      <div class="logo"><img src="logo-icon.png" width="48" height="48" alt="شعار شركة الأماني" style="border-radius:12px;flex:none"><span><b style="font-size:24px">شركة الأماني</b><small>معاً .. نحقق المزيد</small></span></div>
-      <img src="logo-full.png" alt="" style="width:190px;max-width:60%;margin:6px 0 4px">
+      <img src="logo-full.png" alt="شعار شركة الأماني" style="width:210px;max-width:62%;margin:0 0 6px">
       <h1>أكاديمية شركة الأماني</h1><p>بوابة التدريب والتأهيل للمتدربين والمدربين وإدارة الأكاديمية.</p>
       <button class="btn ghost" id="toPub" style="align-self:flex-start">رجوع للصفحة الرئيسية</button>
     </div>
@@ -140,14 +139,13 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:right;fon
 <div id="tlogin" hidden>
   <div class="login-wrap">
     <div class="login-side" style="background:linear-gradient(160deg,#0B1F4B,#13306B 60%,#7A4E00)">
-      <div class="logo"><img src="logo-icon.png" width="48" height="48" alt="شعار شركة الأماني" style="border-radius:12px;flex:none"><span><b style="font-size:24px">شركة الأماني</b><small>معاً .. نحقق المزيد</small></span></div>
-      <img src="logo-full.png" alt="" style="width:190px;max-width:60%;margin:6px 0 4px">
-      <h1>بوابة المدربين</h1><p>هاي الواجهة خاصة بمدربي أكاديمية شركة الأماني. اكتب اسمك والرمز اللي استلمته من إدارة الأكاديمية.</p>
+      <img src="logo-full.png" alt="شعار شركة الأماني" style="width:210px;max-width:62%;margin:0 0 6px">
+      <h1 id="tlH">بوابة المدربين</h1><p id="tlP">هاي الواجهة خاصة بمدربي أكاديمية شركة الأماني. اكتب اسمك والرمز اللي استلمته من إدارة الأكاديمية.</p>
       <button class="btn ghost" id="tlBack" style="align-self:flex-start">رجوع للصفحة الرئيسية</button>
     </div>
     <div class="login-form"><div class="card" style="border-top:5px solid #D9A441">
-      <div style="text-align:center;margin-bottom:8px"><span class="pill p-gold" style="font-size:15px">دخول المدرب</span></div>
-      <h2 style="text-align:center">أهلاً بيك أستاذ</h2>
+      <div style="text-align:center;margin-bottom:8px"><span class="pill p-gold" style="font-size:15px" id="tlPill">دخول المدرب</span></div>
+      <h2 style="text-align:center" id="tlHi">أهلاً بيك أستاذ</h2>
       <form id="tlForm">
         <label for="tlName">اسمك</label><input id="tlName" autocomplete="name" placeholder="مثلاً: كرار ميثم">
         <label for="tlCode">رمز الدخول</label><input id="tlCode" dir="ltr" autocomplete="one-time-code" placeholder="K7MX4Q9P" style="text-transform:uppercase;letter-spacing:4px;font-size:22px;text-align:center">
@@ -155,9 +153,69 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:right;fon
         <p class="msg" id="tlMsg" role="status"></p>
         <button type="submit" class="btn gold" style="width:100%" id="tlBtn">دخول</button>
       </form>
-      <p class="muted" style="margin:14px 0 0;text-align:center">ما عندك رمز؟ اطلبه من إدارة الأكاديمية.</p>
+      <p class="muted" style="margin:14px 0 0;text-align:center" id="tlFoot">ما عندك رمز؟ اطلبه من إدارة الأكاديمية.</p>
     </div></div>
   </div>
+</div>
+
+<!-- ================= بوابة المتدرب ================= -->
+<style>
+#tp{min-height:100vh;background:#EEF2FB}
+.tph{background:linear-gradient(120deg,#0B1F4B,#232E9C 70%,#3340B8);color:#fff;padding:14px clamp(14px,4vw,40px) 62px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tph .ttl{flex:1;min-width:0}.tph .ttl b{display:block;font-size:18px}.tph .ttl small{color:#C9D4EA}
+.tph .who{display:flex;align-items:center;gap:10px}.tph .who .av{background:#F2B84B;color:#0B1F4B}.tph .who b{display:block}.tph .who small{color:#C9D4EA;font-size:12.5px}
+.tph .out{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:10px;min-height:40px;padding:0 14px;font-weight:700;cursor:pointer}
+.tpn{max-width:1100px;margin:-46px auto 0;padding:0 clamp(10px,3vw,24px);display:flex;gap:8px;overflow-x:auto;position:relative;z-index:2}
+.tpn button{flex:1 0 auto;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:14px 14px 0 0;min-height:46px;padding:0 16px;font-weight:800;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.tpn button[aria-current=page]{background:#EEF2FB;color:#0B1F4B}
+#tpC{max-width:1100px;margin:0 auto;padding:18px clamp(10px,3vw,24px) 90px;display:flex;flex-direction:column;gap:16px}
+.tphero{background:linear-gradient(135deg,#0B1F4B,#2B33A8);color:#fff;border-radius:22px;padding:20px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;box-shadow:0 10px 28px rgba(11,31,75,.18)}
+.tphero .tx{flex:1 1 260px}.tphero .k{color:#F2B84B;font-weight:800;font-size:13px}.tphero h2{color:#fff;margin:4px 0;font-size:clamp(21px,3vw,28px)}.tphero p{margin:0;color:#C9D4EA}
+.ringA{transition:stroke-dasharray 1.2s ease}
+.mapw{overflow-x:auto;margin-top:6px}.jmap{width:100%;min-width:640px;height:auto;display:block}.stn{cursor:pointer}.stn:hover circle{stroke:#F2B84B}
+.segA{stroke-dasharray:400;stroke-dashoffset:400;animation:draw 1.2s ease forwards}@keyframes draw{to{stroke-dashoffset:0}}
+.pin{animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}
+.stepw{padding:0;overflow:hidden}
+.stepc{display:flex;align-items:center;gap:16px;padding:22px 16px;background:linear-gradient(180deg,#fff,#F7F9FE)}
+.stepc .nav{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:30px;line-height:1;color:#0B1F4B;cursor:pointer}.stepc .nav:disabled{opacity:.3;cursor:default}.stepc .nav:not(:disabled):hover{border-color:#F2B84B;background:#FFF6E3}
+.sart{flex:none;animation:pop .45s ease}@keyframes pop{from{transform:scale(.7);opacity:0}}
+.sbody{flex:1;min-width:0}.sbody h2{margin:4px 0 6px;font-size:clamp(20px,2.6vw,26px);color:#0B1F4B}.snum{font-weight:800;color:#2B33A8;font-size:14px}.sday{margin:6px 0 0;color:#7A86A3;font-size:13.5px;font-weight:700}
+.btn.big{font-size:18px;padding:14px 28px;min-height:54px;border-radius:14px;margin-top:4px}.ghost2{margin-top:10px;background:#EEF2FB;border:0}
+.wait{display:inline-flex;align-items:center;gap:8px;background:#FFF4DD;color:#7A4E00;border-radius:12px;padding:10px 14px;font-weight:700;margin:4px 0 0}.wait i{width:10px;height:10px;border-radius:50%;background:#F2B84B;animation:blink 1.2s infinite}@keyframes blink{50%{opacity:.25}}
+#strip{border-top:1px solid var(--line);padding:12px 14px 14px;background:#fff}
+.stabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}.stabs button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;min-height:36px;padding:0 14px;font-weight:700;font-size:13.5px;color:#5B6785;cursor:pointer}.stabs button[aria-pressed=true]{background:#0B1F4B;color:#fff;border-color:#0B1F4B}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 6px;align-items:center;scroll-snap-type:x proximity}
+.cday{flex:none;font-size:12px;font-weight:800;color:#7A86A3;background:#EEF2FB;border-radius:8px;padding:4px 8px}
+.chip{flex:none;display:flex;align-items:center;gap:8px;max-width:230px;border:2px solid var(--line);background:#fff;border-radius:14px;padding:6px 12px 6px 8px;font-size:13px;font-weight:700;color:#3A4560;cursor:pointer;scroll-snap-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip span{flex:none;width:26px;height:26px;border-radius:50%;background:#E3E8F2;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.chip.d span{background:#1E8E5A;color:#fff}.chip.c{border-color:#F2B84B}.chip.c span{background:#F2B84B;color:#0B1F4B}.chip.o span{background:#2B5BE0;color:#fff}.chip.l{opacity:.6}.chip.sel{box-shadow:0 0 0 3px #2B33A8;border-color:#2B33A8}
+.todo{display:flex;flex-direction:column;gap:6px}.todo div{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:#F4F6FB;font-weight:700}.todo span{width:28px;height:28px;border-radius:50%;background:#E3E8F2;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}.todo .d{color:#7A86A3;text-decoration:line-through}.todo .d span{background:#1E8E5A;color:#fff}.todo .c{background:#FFF4DD}.todo .c span{background:#F2B84B}
+.cft{position:fixed;inset:0;pointer-events:none;z-index:99;overflow:hidden}.cft i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall linear forwards}@keyframes fall{to{top:105%;transform:rotate(720deg) translateX(60px)}}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#0B1F4B;color:#fff;padding:14px 22px;border-radius:16px;z-index:100;font-size:16px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:pop .3s ease;max-width:90vw}.toast b{color:#F2B84B}
+.simg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.simc{background:#fff;border:2px solid var(--line);border-radius:20px;padding:18px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-family:inherit;transition:transform .15s}.simc:hover{transform:translateY(-3px);border-color:#F2B84B}.simc b{font-size:17px;color:#0B1F4B}.simc small{color:#7A86A3}
+.stars i{font-style:normal;font-size:22px;color:#D5DBE8}.stars i.on{color:#F2B84B}.stars.big i{font-size:46px}
+.simtop{display:flex;align-items:center;gap:16px;margin:14px 0}.simtop #simFace{transition:transform .3s}.simtop .happy{animation:jump .5s}.simtop .sad{animation:shake .45s}@keyframes jump{40%{transform:translateY(-10px) scale(1.05)}}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.mood{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:14px}.mbar{flex:1;height:14px;border-radius:10px;background:#E3E8F2;overflow:hidden}.mbar i{display:block;height:100%;border-radius:10px;transition:width .6s ease}
+.chat{display:flex;flex-direction:column;gap:8px}.bub{max-width:82%;padding:10px 14px;border-radius:16px;line-height:1.7;animation:pop .3s ease}.bub.c{align-self:flex-start;background:#EEF2FB;border-top-right-radius:4px}.bub.me{align-self:flex-end;background:#2B33A8;color:#fff;border-top-left-radius:4px}.bub.fb{align-self:center;font-size:14px;max-width:92%}.bub.good{background:#E3F4EA;color:#1B6B45}.bub.bad{background:#FFF1D6;color:#7A4E00}
+.typing{display:flex;gap:4px}.typing i{width:8px;height:8px;border-radius:50%;background:#7A86A3;animation:blink 1s infinite}.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+.sopt{display:block;width:100%;text-align:right;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;font-family:inherit;font-size:15.5px;font-weight:700;color:#14213D;cursor:pointer}.sopt:hover{border-color:#2B33A8;background:#F4F6FF}
+.simend{text-align:center;margin-top:14px}
+.medals{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:14px;text-align:center}.medal b{display:block;font-size:13.5px;color:#7A86A3;margin-top:4px}.medal.on b{color:#0B1F4B}.medal.on svg{animation:pop .5s ease}
+.form{font-size:14px}.fhead{display:flex;align-items:center;gap:12px;justify-content:center;text-align:center}.fhead h3{margin:0;color:#0B1F4B}.fmeta{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 18px;border:1px solid #C9D2E8;border-radius:10px;padding:10px 14px;margin:12px 0}
+.ftab{width:100%;border-collapse:collapse}.ftab th,.ftab td{border:1px solid #C9D2E8;padding:8px 10px;vertical-align:middle;text-align:right}.ftab thead th{background:#24447F;color:#fff}.fst{background:#F4F6FB;color:#0B1F4B;font-weight:800;min-width:130px}.fday{white-space:nowrap;font-weight:700;min-width:90px}.fsig{min-width:110px;color:#5B6785;font-size:13px}.ftab td div{padding:2px 0}
+.fok{color:#1E8E5A}.fbad{color:#E0484C}.fno{color:#A8B2C8}.fg{color:#7A86A3;font-size:12.5px}.ffoot{border:1px solid #C9D2E8;border-radius:10px;padding:10px 14px;margin-top:12px;display:grid;gap:6px}
+@media (max-width:700px){.tpn{position:fixed;bottom:0;left:0;right:0;margin:0;padding:6px;background:#fff;box-shadow:0 -4px 18px rgba(0,0,0,.1);gap:4px;z-index:20}.tpn button{flex:1 1 0;color:#5B6785;background:transparent;border-radius:12px;font-size:12px;flex-direction:column;gap:2px;min-height:54px;padding:0 4px}.tpn button[aria-current=page]{background:#EEF2FB;color:#2B33A8}.tph{padding-bottom:16px}.tph .who div{display:none}#tpC{padding-top:14px}
+.stepc{flex-wrap:wrap;justify-content:center;text-align:center;padding:16px 12px}.stepc .sbody{flex:1 1 100%;order:2}.stepc .sart{order:1}.stepc .nav{order:3;width:44px;height:44px}.stepc .sbody .row{justify-content:center}.sart svg{width:104px;height:104px}}
+@media print{#tp .tph,#tp .tpn,.no-print{display:none!important}}
+</style>
+<div id="tp" hidden>
+  <header class="tph"><img src="logo-icon.png" width="44" height="44" alt="شعار شركة الأماني" style="border-radius:12px"><div class="ttl"><b>أكاديمية شركة الأماني</b><small>بوابة المتدرب</small></div>
+    <div class="who"><span class="av" id="tpAv"></span><div><b id="tpName"></b><small id="tpDep"></small></div></div><button class="out" id="tpOut">خروج</button></header>
+  <nav class="tpn" id="tpN" aria-label="أقسام بوابة المتدرب">
+    <button data-p="track">رحلتي</button><button data-p="form">استمارتي</button><button data-p="sim">تدرّب</button><button data-p="badges">إنجازاتي</button><button data-p="tlive">الجلسة</button>
+  </nav>
+  <main id="tpC"></main>
 </div>
 
 <!-- ================= التطبيق ================= -->
@@ -383,12 +441,22 @@ function donut(parts, center) {
 }
 
 /* ---------- التنقل العام ---------- */
-function show(which) { ['pub', 'login', 'tlogin', 'app', 'hall'].forEach(x => $('#' + x).hidden = x !== which); }
+function show(which) { ['pub', 'login', 'tlogin', 'tp', 'app', 'hall'].forEach(x => $('#' + x).hidden = x !== which); }
 $$('[data-login]').forEach(b => b.onclick = () => { show('login'); $('#lgPhone').focus(); });
 $('#toPub').onclick = () => show('pub');
-$$('[data-tlogin]').forEach(b => b.onclick = () => { location.hash = 'trainer'; show('tlogin'); $('#tlName').focus(); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-copy]'); if (!b) return; const t = b.dataset.copy; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { b.textContent = 'انتسخ ✓'; }, () => { b.textContent = 'ما انتسخ، اكتبه يدوي'; }); });
+function portalMode(m) {
+  const tn = m === 'trainee';
+  $('#tlH').textContent = tn ? 'بوابة المتدربين' : 'بوابة المدربين';
+  $('#tlP').textContent = tn ? 'أهلاً بيك بأكاديمية شركة الأماني. اكتب اسمك والرمز اللي استلمته من إدارة الأكاديمية أو مدربك، وابدي رحلتك.' : 'هاي الواجهة خاصة بمدربي أكاديمية شركة الأماني. اكتب اسمك والرمز اللي استلمته من إدارة الأكاديمية.';
+  $('#tlPill').textContent = tn ? 'دخول المتدرب' : 'دخول المدرب'; $('#tlHi').textContent = tn ? 'هلا بيك، يلا نبدي' : 'أهلاً بيك أستاذ';
+  $('#tlFoot').textContent = tn ? 'ما عندك رمز؟ اطلبه من مدربك أو إدارة الأكاديمية.' : 'ما عندك رمز؟ اطلبه من إدارة الأكاديمية.';
+  $('#tlName').placeholder = tn ? 'مثلاً: علي حسين' : 'مثلاً: كرار ميثم';
+}
+$$('[data-tlogin]').forEach(b => b.onclick = () => { location.hash = 'trainer'; portalMode('trainer'); show('tlogin'); $('#tlName').focus(); });
+$$('[data-trlogin]').forEach(b => b.onclick = () => { location.hash = 'trainee'; portalMode('trainee'); show('tlogin'); $('#tlName').focus(); });
 $('#tlBack').onclick = () => { history.replaceState(null, '', location.pathname); boot(); };
-window.addEventListener('hashchange', () => { if (location.hash === '#trainer') boot(); });
+window.addEventListener('hashchange', () => { if (['#trainer', '#trainee'].includes(location.hash)) boot(); });
 $('#tlGoApp').onclick = () => { history.replaceState(null, '', location.pathname); boot(); };
 const normName = s => String(s || '').replace(/[ً-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, '').trim();
 $('#tlForm').onsubmit = async e => {
@@ -451,11 +519,11 @@ const MENUS = {
 };
 async function boot() {
   const {data: {session}} = await sb.auth.getSession();
-  if (location.hash === '#trainer') { show('tlogin'); $('#tlNow').hidden = !session; if (!session) $('#tlName').focus(); return; }
+  if (['#trainer', '#trainee'].includes(location.hash)) { portalMode(location.hash.slice(1)); show('tlogin'); $('#tlNow').hidden = !session; if (!session) $('#tlName').focus(); return; }
   if (!session) { me = null; show(location.hash === '#trainer' ? 'tlogin' : ['#login', '#join'].includes(location.hash) ? 'login' : 'pub'); return; }
   const {data, error} = await sb.from('profiles').select('*').eq('id', session.user.id).single();
   if (error || !data) { show('login'); msg($('#lgMsg'), 'ما لگينا ملفك. ' + (error ? err(error) : '')); return; }
-  me = data; show('app'); renderShell();
+  me = data; if (me.role === 'trainee') { show('tp'); renderTP(); return; } show('app'); renderShell();
 }
 function renderShell() {
   const role = me.role === 'admin' && viewAs === 'trainer' ? 'trainer' : me.role;
@@ -472,12 +540,12 @@ function renderShell() {
   go(location.hash === '#join' && role === 'trainee' ? 'tlive' : MENUS[role][0][0]);
   if (location.hash === '#join') history.replaceState(null, '', location.pathname);
 }
-const C = () => $('#C');
+const C = () => (me && me.role === 'trainee' ? $('#tpC') : $('#C'));
 const loading = () => { C().innerHTML = '<div class="card muted">جاري التحميل...</div>'; };
 function go(p, arg) {
   clearInterval(timer); stopLive(); page = p;
-  $$('#menu [data-p], #tnav [data-p]').forEach(b => b.setAttribute('aria-current', b.dataset.p === p ? 'page' : 'false'));
-  ({tday: vTDay, tmine: vTMine, tai: vTAI, dash: vDash, people: vPeople, person: vPerson, live: vLive, lectures: vLectures, tests: vTests, perms: vPerms, track: vTrack, tlive: vTLive, results: vResults, profile: vProfile})[p](arg);
+  $$('#menu [data-p], #tnav [data-p], #tpN [data-p]').forEach(b => b.setAttribute('aria-current', b.dataset.p === p ? 'page' : 'false')); window.scrollTo(0, 0);
+  ({tday: vTDay, tmine: vTMine, tai: vTAI, dash: vDash, people: vPeople, person: vPerson, live: vLive, lectures: vLectures, tests: vTests, perms: vPerms, track: vTrack, form: vForm, sim: vSim, badges: vBadges, tlive: vTLive, results: vResults, profile: vProfile})[p](arg);
 }
 
 /* ---------- تحميل بيانات الكادر ---------- */
@@ -529,10 +597,10 @@ async function vPeople() {
   const tr = D.people.filter(p => p.role === 'trainee');
   C().innerHTML = '<div class="card"><div class="row sp"><h2 style="margin:0">المتدربون (' + tr.length + ')</h2><button class="btn gold" id="addT">+ متدرب جديد</button></div>'
     + '<div id="addBox" hidden style="margin-top:12px;border-top:1px solid var(--line);padding-top:6px"><div class="grid">'
-    + '<div><label for="aName">الاسم الكامل</label><input id="aName"></div><div><label for="aPhone">رقم الموبايل</label><input id="aPhone" inputmode="tel" dir="ltr" placeholder="07XXXXXXXXX"></div>'
-    + '<div><label for="aPass">كلمة سر مؤقتة (6 أحرف أو أكثر)</label><input id="aPass" dir="ltr"></div><div><label for="aDep">القسم المرشح له</label><input id="aDep" placeholder="مثلاً: المبيعات"></div>'
+    + '<div><label for="aName">الاسم الكامل</label><input id="aName"></div><div><label for="aPhone">رقم الموبايل (اختياري)</label><input id="aPhone" inputmode="tel" dir="ltr" placeholder="07XXXXXXXXX"></div>'
+    + '<div><label for="aDep">القسم المرشح له</label><input id="aDep" placeholder="مثلاً: المبيعات"></div>'
     + '<div><label for="aStart">تاريخ بدء التدريب</label><input id="aStart" type="date" value="' + todayStr() + '"></div></div>'
-    + '<p class="msg" id="aMsg" role="status"></p><button type="button" class="btn pri" id="addBtn">إضافة وفتح المسار</button></div>'
+    + '<p class="msg" id="aMsg" role="status"></p><button type="button" class="btn pri" id="addBtn">إضافة وإصدار رمز دخول</button><span class="muted" style="margin-inline-start:8px">النظام يطلع رمز خاص للمتدرب، يدخل بيه مع اسمه.</span></div>'
     + '<div class="scroll" style="margin-top:14px"><table><thead><tr><th>المتدرب</th><th>القسم</th><th>المرحلة</th><th>اليوم</th><th>الحالة</th><th></th></tr></thead><tbody>'
     + (tr.map(p => { const it = itemsOf(p.id), ps = postsOf(p.id); return '<tr><td><div class="row" style="flex-wrap:nowrap"><span class="av sm">' + esc(initials(p.full_name)) + '</span><b>' + esc(p.full_name) + '</b></div></td><td>' + esc(p.department || '—') + '</td><td>' + (it.length ? STG[Math.min(curStage(it), 6) - 1] : '—') + '</td><td>' + (it.length ? curDay(p.start_date, it, ps) + ' من ' + lastDay(it) : '—') + '</td><td><span class="pill ' + (p.status === 'معتمد' ? 'p-ok' : 'p-blue') + '">' + esc(p.status) + '</span></td><td><button class="btn sm" data-open="' + p.id + '">فتح الملف</button></td></tr>'; }).join('') || '<tr><td colspan="6" class="muted">ماكو متدربين. اضغط «متدرب جديد».</td></tr>')
     + '</tbody></table></div></div>';
@@ -541,17 +609,21 @@ async function vPeople() {
   $$('[data-open]').forEach(b => b.onclick = () => go('person', b.dataset.open));
 }
 async function addTrainee() {
-  const m = $('#aMsg'), name = $('#aName').value.trim(), phone = digits($('#aPhone').value), pass = $('#aPass').value, start = $('#aStart').value;
-  if (!name || phone.length < 10) return msg(m, 'اكتب الاسم والرقم كامل');
-  if (pass.length < 6) return msg(m, 'كلمة السر لازم 6 أحرف أو أكثر');
-  msg(m, 'لحظة...', true);
+  const m = $('#aMsg'), name = $('#aName').value.trim(), phone = digits($('#aPhone').value), start = $('#aStart').value;
+  if (name.split(/\s+/).length < 2) return msg(m, 'اكتب الاسم الكامل (اسمين على الأقل)');
+  if (phone && phone.length < 10) return msg(m, 'رقم الموبايل ناقص، أو خليه فارغ');
+  $('#addBtn').disabled = true; msg(m, 'لحظة...', true);
+  const code = newCode(), cr = codeCreds(code);
   const tmp = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {auth: {persistSession: false, autoRefreshToken: false, storageKey: 'tmp-signup'}});
-  const {data, error} = await tmp.auth.signUp({email: toEmail(phone), password: pass, options: {data: {full_name: name, phone, department: $('#aDep').value.trim()}}});
-  if (error) return msg(m, error.message.includes('registered') ? 'هذا الرقم مسجل من گبل' : err(error));
-  const r = await sb.rpc('assign_track', {p_trainee: data.user.id, p_start: start});
-  if (r.error) return msg(m, 'انضاف الحساب بس المسار ما انفتح: ' + err(r.error));
+  const {data, error} = await tmp.auth.signUp({email: cr.email, password: cr.password, options: {data: {full_name: name, phone, department: $('#aDep').value.trim()}}});
+  $('#addBtn').disabled = false;
+  if (error) return msg(m, /phone|duplicate|unique/i.test(error.message) ? 'رقم الموبايل هذا مسجل لمتدرب ثاني' : err(error));
+  const uid = data.user.id;
+  const rc = await sb.from('trainer_codes').insert({user_id: uid, code});
+  const r = await sb.rpc('assign_track', {p_trainee: uid, p_start: start});
   await log('إضافة متدرب', name);
-  go('person', data.user.id);
+  $('#addBox').innerHTML = codeBox(name, code, '#trainee', rc.error ? '<br><b style="color:#B3261E">انتبه: الرمز ما انحفظ بالقائمة، اكتبه عندك.</b>' : '') + (r.error ? '<p class="msg err">انضاف بس المسار ما انفتح: ' + esc(err(r.error)) + '</p>' : '') + '<div class="row" style="justify-content:center;margin-top:10px"><button class="btn pri" id="openNew">فتح ملف المتدرب</button><button class="btn" id="addMore">إضافة متدرب ثاني</button></div>';
+  $('#openNew').onclick = async () => { await loadAll(); go('person', uid); }; $('#addMore').onclick = () => go('people');
 }
 
 /* ---------- ملف المتدرب (مثل «تفاصيل موظف») ---------- */
@@ -563,7 +635,7 @@ async function vPerson(id) {
   C().innerHTML = '<div class="card"><div class="row sp no-print" style="font-size:14px"><span class="muted"><button class="btn sm" id="back">رجوع</button> الرئيسية › المتدربون › تفاصيل متدرب</span>'
     + '<div class="row"><button class="btn sm ghost" id="edit">تعديل</button><button class="btn sm ghost" id="pdf">تصدير PDF</button><button class="btn sm ghost" id="prt">طباعة</button></div></div>'
     + '<div class="row" style="gap:20px;margin-top:10px"><span class="av big">' + esc(initials(p.full_name)) + '</span><div><h2 style="margin:0;font-size:24px">' + esc(p.full_name) + '</h2><p class="muted" style="margin:2px 0 8px">' + ROLE[p.role] + (p.department ? ' · ' + esc(p.department) : '') + '</p><span class="pill ' + (p.status === 'معتمد' ? 'p-ok' : 'p-blue') + '">● ' + esc(p.status) + '</span></div></div>'
-    + '<div class="tabs" role="tablist">' + [['info', 'المعلومات العامة'], ['track', 'المسار التدريبي'], ['tests', 'الاختبارات'], ['log', 'سجل التعديلات']].map(t => '<button role="tab" data-tab="' + t[0] + '" aria-selected="' + (D.tab === t[0]) + '">' + t[1] + '</button>').join('') + '</div><div id="tabC"></div></div>';
+    + '<div class="tabs" role="tablist">' + [['info', 'المعلومات العامة'], ['track', 'المسار التدريبي'], ['form', 'استمارة المسار'], ['tests', 'الاختبارات'], ['log', 'سجل التعديلات']].map(t => '<button role="tab" data-tab="' + t[0] + '" aria-selected="' + (D.tab === t[0]) + '">' + t[1] + '</button>').join('') + '</div><div id="tabC"></div></div>';
   $('#back').onclick = () => go(me.role === 'trainer' || viewAs === 'trainer' ? 'tmine' : 'people'); $('#prt').onclick = () => window.print(); $('#pdf').onclick = () => window.print();
   $('#edit').onclick = () => { D.tab = 'info'; vPerson(); setTimeout(() => editInfo(p), 0); };
   $$('[data-tab]').forEach(b => b.onclick = () => { D.tab = b.dataset.tab; vPerson(); });
@@ -578,6 +650,8 @@ async function vPerson(id) {
     if ($('#role')) { $('#role').value = p.role; $('#saveRole').onclick = async () => { const r = await sb.from('profiles').update({role: $('#role').value}).eq('id', p.id); if (r.error) return msg($('#fMsg'), err(r.error)); await log('تغيير صلاحية', p.full_name + ' ← ' + ROLE[$('#role').value]); await loadAll(); vPerson(); }; }
   }
   if (D.tab === 'track') renderTrack(T, p, items, posts);
+  if (D.tab === 'form') T.innerHTML = items.length ? formView(p, items) : '<p class="muted">ماكو مسار.</p>';
+  if (D.tab === 'info' && p.role === 'trainee') sb.from('trainer_codes').select('code').eq('user_id', p.id).maybeSingle().then(({data}) => { const g = $('#infoGrid'); if (g && data) g.insertAdjacentHTML('beforeend', '<div><span>رمز الدخول:</span><b dir="ltr" style="letter-spacing:2px">' + esc(data.code) + '</b></div><div><span>رابط الدخول:</span><b dir="ltr" style="font-size:12.5px">' + esc(SITE.replace(/#.*$/, '') + '#trainee') + '</b></div>'); });
   if (D.tab === 'tests') {
     const {data} = await sb.from('test_attempts').select('*, tests(title)').eq('trainee_id', p.id).order('created_at', {ascending: false});
     T.innerHTML = '<div class="scroll"><table><thead><tr><th>الاختبار</th><th>الدرجة</th><th>النتيجة</th><th>التاريخ</th></tr></thead><tbody>' + ((data || []).map(a => '<tr><td>' + esc(a.tests && a.tests.title) + '</td><td><b>' + a.score + '</b></td><td><span class="pill ' + (a.passed ? 'p-ok' : 'p-bad') + '">' + (a.passed ? 'ناجح' : 'راسب') + '</span></td><td>' + new Date(a.created_at).toLocaleString('ar-IQ', {dateStyle: 'short', timeStyle: 'short'}) + '</td></tr>').join('') || '<tr><td colspan="4" class="muted">ما اختبر بعد.</td></tr>') + '</tbody></table></div>'
@@ -826,6 +900,8 @@ async function vPerms() {
     + '<h3 style="margin:18px 0 8px">سجل التدقيق الأخير</h3>' + auditTable(data) + '</div>';
   if ($('#tnGo')) $('#tnGo').onclick = addTrainerCode;
 }
+const newCode = () => { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; const arr = new Uint32Array(8); crypto.getRandomValues(arr); return [...arr].map(x => A[x % A.length]).join(''); };
+const codeBox = (name, code, link, note) => '<div class="aibox" style="text-align:center;white-space:normal">رمز دخول <b>' + esc(name) + '</b><div dir="ltr" style="font-size:34px;font-weight:800;letter-spacing:6px;margin:8px 0">' + esc(code) + '</div><span class="muted">دز له هالرابط: <b dir="ltr">' + esc(SITE.replace(/#.*$/, '') + link) + '</b> ويكتب اسمه والرمز.' + (note || '') + '</span><div style="margin-top:10px"><button class="btn sm gold" data-copy="' + esc('أكاديمية شركة الأماني\nالاسم: ' + name + '\nرمز الدخول: ' + code + '\nالرابط: ' + SITE.replace(/#.*$/, '') + link) + '">نسخ الرمز والرابط</button></div></div>';
 async function addTrainerCode() {
   const name = $('#tnN').value.trim(), out = $('#tnOut'); if (!name) return $('#tnN').focus();
   const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; const arr = new Uint32Array(8); crypto.getRandomValues(arr); const code = [...arr].map(x => A[x % A.length]).join('');
@@ -839,7 +915,7 @@ async function addTrainerCode() {
   const r2 = await sb.from('trainer_codes').insert({user_id: uid, code});
   if (r1.error || r2.error) return out.innerHTML = '<p class="msg err">' + esc(err(r1.error || r2.error)) + '</p>';
   await log('إصدار رمز مدرب', name);
-  out.innerHTML = '<div class="aibox" style="text-align:center;white-space:normal">رمز دخول <b>' + esc(name) + '</b><div dir="ltr" style="font-size:34px;font-weight:800;letter-spacing:6px;margin:8px 0">' + code + '</div><span class="muted">ينحفظ بالقائمة تحت. دز للمدرب هالرابط: <b dir="ltr">' + esc(SITE.replace(/#.*$/, '') + '#trainer') + '</b> ويكتب اسمه والرمز.</span></div>';
+  out.innerHTML = codeBox(name, code, '#trainer');
   setTimeout(vPerms, 6000);
 }
 
@@ -848,14 +924,31 @@ async function myData() {
   const [a, b, c] = await Promise.all([sb.from('trainee_items').select('*').eq('trainee_id', me.id).order('day').order('sort'), sb.from('postponements').select('*').eq('trainee_id', me.id), sb.from('lectures').select('id,title,kind,video_url,video_path')]);
   return {items: a.data || [], posts: b.data || [], lectures: c.data || []};
 }
+/* ================= بوابة المتدرب ================= */
 const SDESC = ['قبل بدء التدريب: الاستلام من الموارد البشرية، المقابلة، اختبار الذكاء، واختيار قسمك واختباره.',
-  'خمسة أيام. كل يوم: محاضرة تدريبية ← ورشة تخصصية حضورية ← فيديو ورشة التدريب الديني العملي. وباليوم الخامس: محاضرة التسويق واختبارها ومحاضرة القوانين.',
+  'خمسة أيام. كل يوم: محاضرة تدريبية، ثم ورشة تخصصية حضورية، ثم فيديو ورشة التدريب الديني العملي. وباليوم الخامس محاضرة التسويق واختبارها ومحاضرة القوانين.',
   'الاختبار التخصصي، وبعده قرار انتقالك للتدريب العملي.',
   'خمسة أيام تطبيق عملي داخل قسمك بمتابعة مشرف الأداء.',
   'محاضرة التدريب الديني العملي، تقييم أدائك، قرار الاعتماد، والمحاضرة التوجيهية قبل النزول للعمل.',
   'بعد اعتمادك: محاضرات التدريب الديني الحضورية.'];
+const STN = ['الاستقطاب', 'التأسيسي', 'التقييم', 'العملي', 'النهائي', 'الاعتماد'];
+const DAYN = ['', 'الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس'];
 const isHall = it => it.type === 'lecture' && it.mode === 'جلسة قاعة';
 const isVid = it => it.type === 'religious' || (it.type === 'lecture' && !isHall(it));
+const artKey = it => it.type === 'religious' ? 'rel' : isHall(it) ? 'hall' : it.type === 'lecture' ? 'vid' : it.type === 'special' ? (it.stage === 4 ? 'job' : 'ws') : it.type === 'test' ? 'test' : it.type === 'dept' ? 'dept' : it.type === 'step' ? (it.stage === 6 ? 'rel' : 'doc') : it.type === 'eval' ? 'eval' : 'seal';
+const ART = {
+  vid: ['#2B5BE0', '#6C8EF5', '<rect x="22" y="30" width="76" height="52" rx="8" fill="#fff"/><path d="M52 44v24l20-12z" fill="#2B5BE0"/><rect x="48" y="86" width="24" height="6" rx="3" fill="#fff" opacity=".7"/>'],
+  hall: ['#6D3FD0', '#A07CF0', '<rect x="20" y="24" width="80" height="44" rx="6" fill="#fff"/><path d="M54 36v20l16-10z" fill="#6D3FD0"/><circle cx="34" cy="86" r="8" fill="#fff"/><circle cx="60" cy="84" r="9" fill="#fff"/><circle cx="86" cy="86" r="8" fill="#fff"/>'],
+  ws: ['#C77A12', '#F0B048', '<circle cx="44" cy="46" r="12" fill="#fff"/><circle cx="78" cy="46" r="12" fill="#fff"/><path d="M24 92c2-14 10-22 20-22s18 8 20 22zM58 92c2-14 10-22 20-22s18 8 20 22z" fill="#fff"/><path d="M56 34l4-8 4 8" stroke="#fff" stroke-width="4" fill="none"/>'],
+  rel: ['#11805A', '#3FC08A', '<path d="M30 92V62c0-16 14-28 30-34 16 6 30 18 30 34v30z" fill="#fff"/><rect x="54" y="72" width="12" height="20" rx="6" fill="#11805A"/><path d="M60 14a7 7 0 1 0 5 12 9 9 0 1 1-5-12z" fill="#fff"/>'],
+  test: ['#B4366B', '#EC6FA0', '<rect x="32" y="20" width="56" height="74" rx="8" fill="#fff"/><rect x="48" y="14" width="24" height="12" rx="4" fill="#fff" stroke="#B4366B" stroke-width="3"/><path d="M44 46l6 6 12-12M44 70l6 6 12-12" stroke="#B4366B" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M68 50h10M68 74h10" stroke="#B4366B" stroke-width="4" stroke-linecap="round"/>'],
+  dept: ['#0E6E8C', '#3EB4D6', '<rect x="30" y="40" width="60" height="52" rx="4" fill="#fff"/><path d="M24 44l36-24 36 24z" fill="#fff"/><g fill="#0E6E8C"><rect x="40" y="52" width="10" height="10"/><rect x="70" y="52" width="10" height="10"/><rect x="55" y="70" width="10" height="22"/></g>'],
+  doc: ['#45516E', '#7D8AA8', '<path d="M34 18h36l18 18v58H34z" fill="#fff"/><path d="M70 18v18h18" fill="#D7DCE8"/><path d="M44 52h32M44 64h32M44 76h20" stroke="#45516E" stroke-width="4" stroke-linecap="round"/>'],
+  job: ['#1F7A3D', '#56C47A', '<rect x="24" y="40" width="72" height="50" rx="8" fill="#fff"/><path d="M46 40v-8a6 6 0 0 1 6-6h16a6 6 0 0 1 6 6v8" stroke="#fff" stroke-width="6" fill="none"/><rect x="24" y="56" width="72" height="6" fill="#1F7A3D" opacity=".35"/><rect x="54" y="52" width="12" height="14" rx="3" fill="#1F7A3D"/>'],
+  eval: ['#8A4B12', '#D98B3A', '<rect x="24" y="82" width="72" height="6" rx="3" fill="#fff"/><rect x="32" y="56" width="12" height="26" rx="3" fill="#fff"/><rect x="54" y="40" width="12" height="42" rx="3" fill="#fff"/><rect x="76" y="24" width="12" height="58" rx="3" fill="#fff"/>'],
+  seal: ['#9C7A1E', '#E6C255', '<circle cx="60" cy="50" r="28" fill="#fff"/><circle cx="60" cy="50" r="19" fill="none" stroke="#9C7A1E" stroke-width="4"/><path d="M50 50l7 7 13-14" stroke="#9C7A1E" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M44 74l-8 22 14-6 6 12 6-20M76 74l8 22-14-6-6 12-6-20" fill="#fff"/>']
+};
+const art = (k, s = 120) => { const a = ART[k]; return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="ag' + k + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + a[1] + '"/><stop offset="1" stop-color="' + a[0] + '"/></linearGradient></defs><rect width="120" height="120" rx="30" fill="url(#ag' + k + ')"/><circle cx="96" cy="18" r="22" fill="#fff" opacity=".12"/><circle cx="14" cy="104" r="18" fill="#fff" opacity=".1"/>' + a[2] + '</svg>'; };
 function stepTag(it) {
   if (it.type === 'religious') return '<span class="tag r">ديني عملي · فيديو</span>';
   if (isHall(it)) return '<span class="tag x">جلسة قاعة</span>';
@@ -867,7 +960,7 @@ function stepTag(it) {
 }
 function stepHow(it) {
   if (it.type === 'religious') return 'شاهد فيديو الورشة للآخر حتى تنفتح الخطوة اللي بعدها.';
-  if (isHall(it)) return 'جلسة بالقاعة يديرها المساعد الذكي. افتح «الجلسة المباشرة» من موبايلك وجاوب الأسئلة.';
+  if (isHall(it)) return 'جلسة بالقاعة يديرها المساعد الذكي. افتح «الجلسة» من موبايلك وجاوب الأسئلة.';
   if (it.type === 'lecture') return 'شاهد الفيديو للآخر (90% على الأقل) وجاوب الأسئلة اللي تطلع أثناء المشاهدة.';
   if (it.type === 'special') return it.stage === 4 ? 'تطبيق داخل القسم. مشرف الأداء يأشره نهاية اليوم.' : 'ورشة حضورية مع المدرب التخصصي. المدرب يأشرها بعد ما تخلص.';
   if (it.type === 'test') return it.test_id ? 'اختبار على الموقع. لازم تنجح حتى تكمل، وإذا ما نجحت المدرب يحدد الإعادة.' : 'الدرجة تسجلها إدارة الأكاديمية.';
@@ -878,47 +971,214 @@ function stepHow(it) {
   if (it.type === 'final') return 'إدارة الأكاديمية تقرر اعتمادك.';
   return '';
 }
+const dayLabel = it => it.day <= 0 ? 'قبل بدء التدريب' : it.stage === 4 ? 'التدريب العملي · اليوم ' + DAYN[it.day - 6] : it.stage === 2 ? 'التأسيسي · اليوم ' + DAYN[it.day] : it.stage === 3 || it.stage === 5 ? 'اليوم ' + DAYN[6] + ' من ' + (it.stage === 3 ? 'التأسيسي' : 'العملي') : 'بعد الاعتماد';
+const TP = {sel: null, items: [], posts: []};
+function ring(pc, s = 110) { const r = 44, c = 2 * Math.PI * r; return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 110 110" role="img" aria-label="نسبة الإنجاز ' + pc + '%"><circle cx="55" cy="55" r="' + r + '" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="11"/><circle cx="55" cy="55" r="' + r + '" fill="none" stroke="#F2B84B" stroke-width="11" stroke-linecap="round" stroke-dasharray="' + (c * pc / 100) + ' ' + c + '" transform="rotate(-90 55 55)" class="ringA"/><text x="55" y="62" text-anchor="middle" font-size="24" font-weight="800" fill="#fff" font-family="Cairo">' + pc + '%</text></svg>'; }
+function jmap(items, cs) {
+  const X = [930, 760, 590, 410, 240, 70], Y = [130, 70, 140, 70, 135, 75];
+  const seg = i => 'M' + X[i] + ' ' + Y[i] + ' C' + (X[i] - 85) + ' ' + Y[i] + ',' + (X[i + 1] + 85) + ' ' + Y[i + 1] + ',' + X[i + 1] + ' ' + Y[i + 1];
+  let s = '<svg viewBox="0 0 1000 210" class="jmap" role="img" aria-label="خريطة رحلتك"><defs><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity=".25"/></filter></defs>';
+  s += '<path d="M0 190 Q250 150 500 185 T1000 175 V210 H0z" fill="#E3E9F8"/><g fill="#D2DBF2"><circle cx="160" cy="30" r="14"/><circle cx="178" cy="26" r="18"/><circle cx="196" cy="32" r="12"/><circle cx="660" cy="28" r="12"/><circle cx="676" cy="22" r="16"/><circle cx="693" cy="29" r="11"/></g>';
+  for (let i = 0; i < 5; i++) { const done = i + 1 < cs; s += '<path d="' + seg(i) + '" fill="none" stroke="#C9D2E8" stroke-width="14" stroke-linecap="round"/>' + (done ? '<path d="' + seg(i) + '" fill="none" stroke="#F2B84B" stroke-width="8" stroke-linecap="round" class="segA"/>' : '<path d="' + seg(i) + '" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>'); }
+  for (let i = 0; i < 6; i++) {
+    const st = i + 1, done = st < cs, cur = st === cs, its = items.filter(x => x.stage === st), dn = its.filter(x => x.status === 'done').length;
+    s += '<g transform="translate(' + X[i] + ' ' + Y[i] + ')" filter="url(#sh)" class="stn' + (cur ? ' curst' : '') + '" data-stn="' + st + '" role="button" aria-label="' + STGF[i] + '"><circle r="' + (cur ? 30 : 24) + '" fill="' + (done ? '#1E8E5A' : cur ? '#F2B84B' : '#fff') + '" stroke="' + (done ? '#1E8E5A' : cur ? '#fff' : '#C9D2E8') + '" stroke-width="4"/>'
+      + '<text y="' + (cur ? 9 : 8) + '" text-anchor="middle" font-size="' + (cur ? 24 : 20) + '" font-weight="800" fill="' + (done ? '#fff' : cur ? '#0B1F4B' : '#7A86A3') + '" font-family="Cairo">' + (done ? '✓' : st) + '</text></g>'
+      + '<text x="' + X[i] + '" y="' + (Y[i] + (Y[i] > 100 ? 52 : 50)) + '" text-anchor="middle" font-size="17" font-weight="800" fill="' + (cur ? '#0B1F4B' : '#5B6785') + '" font-family="Cairo">' + STN[i] + '</text>'
+      + (its.length ? '<text x="' + X[i] + '" y="' + (Y[i] + (Y[i] > 100 ? 70 : 68)) + '" text-anchor="middle" font-size="13" fill="#8A95B0" font-family="Cairo">' + dn + '/' + its.length + '</text>' : '');
+    if (cur) s += '<g transform="translate(' + X[i] + ' ' + (Y[i] - 44) + ')"><g class="pin"><path d="M0 18 C-14 4 -16 -4 -16 -10 a16 16 0 0 1 32 0 c0 6 -2 14 -16 28z" fill="#E0484C"/><circle cy="-10" r="8" fill="#fff"/><text y="-36" text-anchor="middle" font-size="14" font-weight="800" fill="#E0484C" font-family="Cairo">إنت هنا</text></g></g>';
+  }
+  return s + '</svg>';
+}
+function confetti(text) {
+  const box = document.createElement('div'); box.className = 'cft'; box.setAttribute('aria-hidden', 'true');
+  const cols = ['#F2B84B', '#2B5BE0', '#1E8E5A', '#E0484C', '#6D3FD0', '#3EB4D6'];
+  for (let i = 0; i < 70; i++) { const s = document.createElement('i'); s.style.left = Math.random() * 100 + '%'; s.style.background = cols[i % cols.length]; s.style.animationDelay = Math.random() * .6 + 's'; s.style.animationDuration = 1.8 + Math.random() * 1.4 + 's'; s.style.transform = 'rotate(' + Math.random() * 360 + 'deg)'; box.appendChild(s); }
+  document.body.appendChild(box); setTimeout(() => box.remove(), 3600);
+  if (text) { const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.innerHTML = '<b>أحسنت!</b> ' + esc(text); document.body.appendChild(t); setTimeout(() => t.remove(), 3800); }
+}
+let CELEB = null;
 async function vTrack() {
-  loading(); const {items, posts, lectures} = await myData(); D.lectures = lectures;
-  if (!items.length) { C().innerHTML = '<div class="card"><h2>هلا ' + esc(me.full_name) + '</h2><p class="muted">مسارك بعده ما انفتح. إدارة الأكاديمية راح تفتحه إلك.</p></div>'; return; }
+  loading(); const {items, posts, lectures} = await myData(); D.lectures = lectures; TP.items = items; TP.posts = posts;
+  if (!items.length) { C().innerHTML = '<div class="tphero"><div><h2>هلا ' + esc(me.full_name) + '</h2><p>مسارك بعده ما انفتح. إدارة الأكاديمية راح تفتحه إلك قريباً.</p></div>' + art('doc', 96) + '</div>'; return; }
   const cs = curStage(items), done = items.filter(x => x.status === 'done').length, pc = Math.round(100 * done / items.length);
-  const cur = items.find(x => x.status !== 'done');
-  const dayTxt = it => it.day > 0 ? 'اليوم ' + it.day + ' · ' + showDate(itemDate(me.start_date, it.day, posts)) : 'قبل بدء التدريب';
-  const action = (it, big) => {
-    const av = isAvail(it, items, me.start_date, posts), sz = big ? '' : ' sm';
-    if (it.status === 'done') return '<span class="pill p-ok">مكتمل</span>' + (it.grade ? ' <small class="muted">' + esc(it.grade) + '</small>' : '');
-    if (it.status === 'failed') return '<span class="pill p-bad">' + esc(it.grade) + ' · راجع المدرب</span>';
-    if (!av) { const d = itemDate(me.start_date, it.day, posts); return '<span class="pill p-mute">' + (d && ymd(d) > todayStr() ? 'ينفتح ' + showDate(d) : 'مقفول') + '</span>'; }
-    if (isVid(it)) return '<button class="btn ' + (it.type === 'religious' ? 'grn' : big ? 'gold' : 'pri') + sz + '" data-watch="' + it.id + '">▶ شاهد الفيديو</button>';
-    if (isHall(it)) return '<button class="btn gold' + sz + '" data-golive>افتح الجلسة المباشرة</button>';
-    if (it.type === 'test' && it.test_id) return '<button class="btn gold' + sz + '" data-test="' + it.id + '">ابدأ الاختبار</button>';
-    return '<span class="pill p-gold">' + (['step', 'dept', 'final'].includes(it.type) && it.stage !== 6 ? 'بانتظار الإدارة' : 'بانتظار المدرب') + '</span>';
-  };
-  let h = '';
-  if (cur) {
-    const n = items.indexOf(cur) + 1, nx = items[n];
-    h += '<div class="nowc"><div class="tx"><div class="k">خطوتك الحالية · ' + n + ' من ' + items.length + ' · ' + STGF[cur.stage - 1] + '</div><h2>' + esc(cur.title) + '</h2><p>' + stepHow(cur) + '</p>'
-      + (nx ? '<p style="margin-top:8px;font-size:13px">بعدها: ' + esc(nx.title) + '</p>' : '') + '</div><div>' + action(cur, true) + '</div></div>';
-  } else h += '<div class="nowc"><div class="tx"><div class="k">مبروك</div><h2>كملت المسار كامل</h2><p>تم اعتمادك. بالتوفيق بعملك.</p></div></div>';
-  h += '<div class="card"><div class="row sp"><h2 style="margin:0">هلا ' + esc(me.full_name) + '</h2><b>' + pc + '%</b></div><div class="prog" style="margin:10px 0"><i style="width:' + pc + '%"></i></div>'
-    + '<div class="steps">' + STG.map((n, i) => '<div class="' + (i + 1 < cs ? 'd' : i + 1 === cs ? 'c' : '') + '"><i></i>' + n + '</div>').join('') + '</div></div><div class="card">';
-  h += '<h2>مسارك خطوة بخطوة</h2><p class="muted">كل خطوة تنفتح بيومها، وبعد ما تخلص اللي گبلها.</p>';
-  let ls = 0, ld = -1;
-  items.forEach((it, k) => {
-    if (it.stage !== ls) {
-      if (ls) h += '</div>';
-      ls = it.stage; ld = -1; const st = it.stage < cs ? 'd' : it.stage === cs ? 'c' : '';
-      h += '<div class="jst ' + st + '"><span class="sn">' + (st === 'd' ? '✓' : it.stage) + '</span><div><h3>' + STGF[it.stage - 1] + '</h3><p>' + SDESC[it.stage - 1] + '</p></div></div><div class="jl">';
-    }
-    if (it.day !== ld) { ld = it.day; h += '<div class="jday">' + dayTxt(it) + '</div>'; }
-    const av = isAvail(it, items, me.start_date, posts), c = it.status === 'done' ? 'd' : it === cur ? 'c' : av ? '' : 'l';
-    h += '<div class="js ' + c + '"><span class="dot">' + (it.status === 'done' ? '✓' : k + 1) + '</span><div class="t"><b>' + esc(it.title) + stepTag(it) + '</b><small>' + stepHow(it) + '</small></div>' + action(it) + '</div>';
-  });
-  C().innerHTML = h + '</div></div>';
+  const cur = items.find(x => x.status !== 'done'), cd = curDay(me.start_date, items, posts);
+  if (TP.sel == null || !items[TP.sel] || CELEB) TP.sel = cur ? items.indexOf(cur) : items.length - 1;
+  const today = cur ? items.filter(x => x.day === cur.day) : [];
+  C().innerHTML = '<div class="tphero"><div class="tx"><span class="k">' + (cur ? STGF[cur.stage - 1] : 'مبروك') + '</span><h2>هلا ' + esc(String(me.full_name).split(' ')[0]) + '، ' + (cur ? 'كمّل رحلتك' : 'كملت المسار!') + '</h2><p>' + (cur ? 'خلصت ' + done + ' خطوة من ' + items.length + (cd > 0 ? ' · اليوم ' + cd + ' من التدريب' : '') : 'تم اعتمادك. بالتوفيق بعملك.') + '</p></div>' + ring(pc) + '</div>'
+    + '<div class="card mapc"><div class="row sp"><h2 style="margin:0">خريطة رحلتك</h2><small class="muted">اضغط على أي محطة حتى تشوف خطواتها</small></div><div class="mapw">' + jmap(items, cs) + '</div></div>'
+    + '<div class="card stepw"><div id="stepBox"></div><div id="strip"></div></div>'
+    + (today.length > 1 ? '<div class="card"><h2>خطة ' + (cur.day > 0 ? 'اليوم' : 'هالمرحلة') + '</h2><div class="todo">' + today.map(t => '<div class="' + (t.status === 'done' ? 'd' : t === cur ? 'c' : '') + '"><span>' + (t.status === 'done' ? '✓' : items.indexOf(t) + 1) + '</span>' + esc(t.title) + '</div>').join('') + '</div></div>' : '');
+  renderStep();
+  const cst = $('.curst'), mw = $('.mapw'); if (cst && mw && mw.scrollWidth > mw.clientWidth) { const r = cst.getBoundingClientRect(), w = mw.getBoundingClientRect(); mw.scrollLeft += (r.left + r.width / 2) - (w.left + w.width / 2); }
+  $$('[data-stn]').forEach(g => g.onclick = () => { const f = items.findIndex(x => x.stage === +g.dataset.stn && x.status !== 'done'); const a = items.findIndex(x => x.stage === +g.dataset.stn); TP.sel = f >= 0 ? f : a; if (TP.sel >= 0) renderStep(true); });
+  if (CELEB) { confetti(CELEB); CELEB = null; }
+}
+function renderStep(scroll) {
+  const items = TP.items, posts = TP.posts, i = TP.sel, it = items[i], cur = items.find(x => x.status !== 'done'), ci = cur ? items.indexOf(cur) : -1;
+  const av = isAvail(it, items, me.start_date, posts), d = itemDate(me.start_date, it.day, posts);
+  let act, st;
+  if (it.status === 'done') { st = '<span class="pill p-ok">✓ مكتملة</span>'; act = it.grade ? '<p class="muted" style="margin:0">النتيجة: <b>' + esc(it.grade) + '</b></p>' : ''; }
+  else if (it.status === 'failed') { st = '<span class="pill p-bad">ما نجحت</span>'; act = '<p class="muted" style="margin:0">' + esc(it.grade) + ' · المدرب يحدد إعادة الاختبار.</p>'; }
+  else if (!av) { st = '<span class="pill p-mute">🔒 مقفولة</span>'; act = '<p class="muted" style="margin:0">' + (d && ymd(d) > todayStr() ? 'تنفتح ' + showDate(d) + '، بعد ما تخلص الخطوات اللي گبلها.' : 'تنفتح بعد ما تخلص الخطوات اللي گبلها.') + '</p>'; }
+  else {
+    st = '<span class="pill p-gold">خطوتك الحالية</span>';
+    if (isVid(it)) act = '<button class="btn big ' + (it.type === 'religious' ? 'grn' : 'gold') + '" data-watch="' + it.id + '">▶ شاهد الفيديو</button>';
+    else if (isHall(it)) act = '<button class="btn big gold" data-golive>افتح الجلسة المباشرة</button>';
+    else if (it.type === 'test' && it.test_id) act = '<button class="btn big gold" data-test="' + it.id + '">ابدأ الاختبار</button>';
+    else act = '<p class="wait"><i></i>' + (['step', 'dept', 'final'].includes(it.type) && it.stage !== 6 ? 'بانتظار إدارة الأكاديمية' : 'بانتظار المدرب يأشرها') + '</p>';
+  }
+  $('#stepBox').innerHTML = '<div class="stepc"><button class="nav" id="sPrev" aria-label="الخطوة السابقة"' + (i ? '' : ' disabled') + '>›</button>'
+    + '<div class="sart">' + art(artKey(it), 132) + '</div><div class="sbody"><div class="row" style="gap:8px"><span class="snum">الخطوة ' + (i + 1) + ' من ' + items.length + '</span>' + st + '</div>'
+    + '<p class="sday">' + STGF[it.stage - 1] + ' · ' + dayLabel(it) + '</p><h2>' + esc(it.title) + ' ' + stepTag(it) + '</h2><p class="muted">' + stepHow(it) + '</p>' + act
+    + (ci >= 0 && ci !== i ? '<button class="btn sm ghost2" id="sCur">رجوع لخطوتي الحالية (' + (ci + 1) + ')</button>' : '') + '</div>'
+    + '<button class="nav" id="sNext" aria-label="الخطوة التالية"' + (i < items.length - 1 ? '' : ' disabled') + '>‹</button></div>';
+  const stg = it.stage, idx = items.map((x, k) => k).filter(k => items[k].stage === stg);
+  let lastD = null;
+  $('#strip').innerHTML = '<div class="stabs">' + STN.map((n, k) => '<button data-sg="' + (k + 1) + '" aria-pressed="' + (k + 1 === stg) + '">' + (k + 1) + '. ' + n + '</button>').join('') + '</div><div class="chips">'
+    + idx.map(k => { const x = items[k], c = x.status === 'done' ? 'd' : x === cur ? 'c' : isAvail(x, items, me.start_date, posts) ? 'o' : 'l'; let h = ''; if (x.day !== lastD) { lastD = x.day; h = '<span class="cday">' + (x.day > 0 ? (x.stage === 4 ? 'عملي ' + (x.day - 6) : 'يوم ' + Math.min(x.day, 6)) : 'قبل البدء') + '</span>'; } return h + '<button class="chip ' + c + (k === i ? ' sel' : '') + '" data-k="' + k + '" title="' + esc(x.title) + '"><span>' + (x.status === 'done' ? '✓' : k + 1) + '</span>' + esc(x.title.replace(/^(محاضرة تدريبية: |التدريب التخصصي: |التدريب العملي داخل القسم: )/, '')) + '</button>'; }).join('') + '</div>';
+  $('#sPrev').onclick = () => { TP.sel--; renderStep(); }; $('#sNext').onclick = () => { TP.sel++; renderStep(); };
+  if ($('#sCur')) $('#sCur').onclick = () => { TP.sel = ci; renderStep(); };
+  $$('[data-k]').forEach(b => b.onclick = () => { TP.sel = +b.dataset.k; renderStep(); });
+  $$('[data-sg]').forEach(b => b.onclick = () => { const s = +b.dataset.sg, f = items.findIndex(x => x.stage === s && x.status !== 'done'), a = items.findIndex(x => x.stage === s); if (a >= 0) { TP.sel = f >= 0 ? f : a; renderStep(); } });
   $$('[data-watch]').forEach(b => b.onclick = () => vWatch(items.find(x => x.id == b.dataset.watch)));
   $$('[data-test]').forEach(b => b.onclick = () => vTest(items.find(x => x.id == b.dataset.test)));
   $$('[data-golive]').forEach(b => b.onclick = () => go('tlive'));
+  const sel = $('.chip.sel'), cw = $('.chips'); if (sel && cw) { const r = sel.getBoundingClientRect(), w = cw.getBoundingClientRect(); cw.scrollLeft += (r.left + r.width / 2) - (w.left + w.width / 2); }
+  if (scroll) $('#stepBox').scrollIntoView({behavior: 'smooth', block: 'start'});
 }
+
+/* ---------- الاستمارة (نفس ورقة المسار التدريبي والتأهيلي) ---------- */
+function formView(p, items) {
+  const mark = x => x.status === 'done' ? '<b class="fok">✓</b>' : x.status === 'failed' ? '<b class="fbad">✗</b>' : '<b class="fno">○</b>';
+  const sig = list => list.filter(x => x.done_at).map(x => new Date(x.done_at).toLocaleDateString('ar-IQ')).filter((v, k, a) => a.indexOf(v) === k).join('، ') || '..................';
+  const g = (s) => items.filter(x => x.stage === s);
+  const rows = [];
+  [1, 2, 3, 4, 5, 6].forEach(s => {
+    const its = g(s); if (!its.length) return;
+    const days = [...new Set(its.map(x => x.day))];
+    days.forEach((d, k) => { const di = its.filter(x => x.day === d); rows.push('<tr>' + (k === 0 ? '<th rowspan="' + days.length + '" class="fst">' + STGF[s - 1].replace(': ', '<br>(') + ')</th>' : '') + '<td class="fday">' + (d <= 0 ? '—' : s === 4 ? 'اليوم ' + DAYN[d - 6] : s === 6 ? 'بعد الاعتماد' : 'اليوم ' + DAYN[Math.min(d, 6)]) + '</td><td>' + di.map(x => '<div>' + mark(x) + ' ' + esc(x.title) + (x.grade ? ' <span class="fg">(' + esc(x.grade) + ')</span>' : '') + '</div>').join('') + '</td><td class="fsig">' + sig(di) + '</td></tr>'); });
+  });
+  const fin = items.find(x => x.type === 'final'), ev = items.find(x => x.type === 'eval');
+  return '<div class="form"><div class="fhead"><img src="logo-icon.png" width="44" height="44" alt=""><div><h3>المسار التدريبي والتأهيلي للمتدرب</h3><small>( جميع الأقسام )</small></div></div>'
+    + '<div class="fmeta"><div>اسم المتدرب: <b>' + esc(p.full_name) + '</b></div><div>القسم المرشح له: <b>' + esc(p.department || '..........') + '</b></div><div>رقم الموبايل: <b dir="ltr">' + esc(p.phone || '..........') + '</b></div><div>تاريخ بدء التدريب: <b>' + esc(p.start_date || '..........') + '</b></div></div>'
+    + '<div class="scroll"><table class="ftab"><thead><tr><th>المرحلة</th><th>اليوم</th><th>البرنامج التدريبي / الإجراء</th><th>توقيع المسؤول</th></tr></thead><tbody>' + rows.join('') + '</tbody></table></div>'
+    + '<div class="ffoot"><b>النتيجة النهائية والتوصيات</b><div>تقييم الأداء العملي: <b>' + esc((ev && ev.note) || (ev && ev.grade) || '..........') + '</b></div><div>قرار الاعتماد: ' + (fin && fin.status === 'done' ? '<b class="fok">✓ معتمد</b>' : '( ) معتمد ( ) يحتاج تدريب إضافي') + '</div></div>'
+    + '<p class="muted" style="font-size:12.5px;margin:8px 0 0">✓ مكتمل · ✗ ما نجح · ○ بعده. التوقيع يبين تاريخ اعتماد المسؤول.</p></div>';
+}
+async function vForm() {
+  loading(); const {items} = await myData();
+  C().innerHTML = '<div class="card"><div class="row sp no-print"><h2 style="margin:0">استمارة مساري</h2><button class="btn sm" id="fPrint">طباعة</button></div>' + (items.length ? formView(me, items) : '<p class="muted">مسارك بعده ما انفتح.</p>') + '</div>';
+  $('#fPrint').onclick = () => window.print();
+}
+
+/* ---------- المحاكاة: مواقف مع زبائن ---------- */
+const SIMS = [
+  {id: 'price', t: 'الزبون يگول: السعر غالي', d: 'زبون يريد ثلاجة ويقارن سعرنا بمحل ثاني.', who: 'أبو علي', c: '#2B5BE0', steps: [
+    {q: 'هاي الثلاجة حلوة بس سعرها غالي، بالمحل الثاني أرخص.', o: [
+      ['إي هسه أنزلك من السعر.', -15, 'تنزيل السعر فوراً يضيّع قيمة المنتج ويخلي الزبون يشك بالسعر الأصلي.'],
+      ['حقك تقارن. ممكن أعرف شنو الموديل اللي شفته هناك؟', 25, 'ممتاز: سمعت وسألت حتى تفهم المقارنة گبل ما ترد.'],
+      ['أسعارنا ثابتة، إذا ما تريد براحتك.', -25, 'هالجواب يسكّر الباب ويخسرك الزبون.']]},
+    {q: 'نفس الحجم تقريباً، بس ما أدري شنو الماركة.', o: [
+      ['خلّي أوضحلك الفرق: ويّانا ضمان وخدمة بعد البيع، وهاي قيمة مو موجودة بكل مكان.', 25, 'صح: وضّحت القيمة، مو بس السعر. «جودة . ضمان . سعر مميز».'],
+      ['أكيد ماركتهم مو أصلية.', -20, 'لا تطعن بالمنافسين. ركّز على شنو نقدّم إحنا.'],
+      ['الأسعار كلها متقاربة، اختار اللي يعجبك.', -5, 'ضيّعت فرصة توضّح شنو يميزنا.']]},
+    {q: 'إي والله الضمان مهم... بس خلّي أفكر.', o: [
+      ['أكيد. تحب أسجل رقمك وأخابرك إذا صار عرض أو توفرت القطعة؟', 20, 'ممتاز: احترمت قراره وخليت الباب مفتوح.'],
+      ['لا تفكر هواية، العرض يخلص اليوم!', -10, 'الضغط يخوّف الزبون ويبعده.'],
+      ['ماشي، مع السلامة.', -10, 'خلّصت الحچي بدون ما تبني علاقة.']]}]},
+  {id: 'angry', t: 'زبون زعلان: المنتج عطل', d: 'زبون اشترى مبردة وعطلت بعد أسبوع.', who: 'أم حسين', c: '#E0484C', steps: [
+    {q: 'اشتريت منكم مبردة گبل أسبوع وعطلت! هاي شنو البضاعة؟', o: [
+      ['آسف جداً على الإزعاج، خلّيني أفهم شنو صار بالضبط.', 25, 'صح: الاعتذار والاستماع يهدّي الزبون.'],
+      ['مو مشكلتنا، روح لمركز الصيانة.', -30, 'الزبون اشترى منك، فهو مسؤوليتك تساعده.'],
+      ['أكيد إنتو ما استخدمتوها صح.', -25, 'لا تلوم الزبون أبداً.']]},
+    {q: 'تشتغل دقيقتين وتطفي.', o: [
+      ['هاي يشملها الضمان. أسجل طلبك هسه حتى يتواصل وياكم قسم الصيانة.', 25, 'ممتاز: حل واضح وخطوة عملية.'],
+      ['جيبوها للمحل وإحنا نشوف.', -5, 'مقبول، بس حمّلت الزبون التعب بدون ما تعرض حل أسهل.'],
+      ['يمكن الكهرباء عندكم ضعيفة.', -15, 'تبرير بدون فحص يزعّل الزبون أكثر.']]},
+    {q: 'زين، بس إذا ما تصلحت شنو؟', o: [
+      ['نتبع سياسة الضمان بالشركة، وأني أتابع طلبك بنفسي وأخابرك.', 20, 'صح: وعد واقعي ومتابعة شخصية.'],
+      ['إن شاء الله تتصلح.', -5, 'جواب ما يطمّن.'],
+      ['هاي مو شغلتي.', -25, 'الزبون يحتاج أحد يتحمل المسؤولية.']]}]},
+  {id: 'new', t: 'زبون متردد: أول زيارة', d: 'زبون يريد غسالة بس بعده ما قرر.', who: 'أبو مصطفى', c: '#1E8E5A', steps: [
+    {q: 'أريد أشوف غسالات، بس بعدني ما قررت.', o: [
+      ['أهلاً بيك! كم شخص بالبيت؟ حتى أنصحك بالحجم المناسب.', 25, 'ممتاز: سؤال يفهم احتياجه.'],
+      ['هاي أغلى غسالة عدنا، أحسن شي.', -10, 'بديت بالسعر بدون ما تعرف شنو يحتاج.'],
+      ['اتفرج، إذا احتجت شي صيحني.', -5, 'تركته وحده وضيّعت فرصة تساعده.']]},
+    {q: 'خمسة أشخاص، وأريد شي يوفر بالكهرباء.', o: [
+      ['لعائلة خمسة أشخاص يناسبك حجم كبير، وخلّي أراويك الموديلات الموفرة وأشرحلك الفرق.', 25, 'صح: ربطت المنتج باحتياجه.'],
+      ['كل الغسالات نفس الشي.', -15, 'هالجواب يفقدك ثقة الزبون.'],
+      ['شوف هذا، عليه خصم.', -5, 'الخصم مو هو اللي طلبه.']]},
+    {q: 'زين، بس الدفع كاش صعب علي.', o: [
+      ['خلّي أعرضلك طرق الدفع المتوفرة عدنا حتى تختار المريحة إلك.', 20, 'ممتاز: حل بدون ما تخترع وعود.'],
+      ['آسف، بس كاش.', -10, 'سكّرت الحچي بدون ما تشوف الخيارات.'],
+      ['ارجع من تجمع المبلغ.', -20, 'خسرت الزبون.']]}]}
+];
+const simBest = () => { try { return JSON.parse(localStorage.getItem('simBest') || '{}'); } catch (e) { return {}; } };
+function face(m, col) {
+  const y = 78 + (m - 50) / 3.2, brow = m < 35 ? 6 : 0;
+  return '<svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="' + col + '" opacity=".15"/><circle cx="60" cy="62" r="40" fill="#F4C9A0"/><path d="M22 52c4-26 72-26 76 0-10-10-24-14-38-14S32 42 22 52z" fill="#3A2A20"/>'
+    + '<circle cx="46" cy="60" r="4.5" fill="#2A1E16"/><circle cx="74" cy="60" r="4.5" fill="#2A1E16"/><path d="M38 ' + (50 + brow) + ' l14 ' + (-brow) + 'M82 ' + (50 + brow) + ' l-14 ' + (-brow) + '" stroke="#2A1E16" stroke-width="3" stroke-linecap="round"/>'
+    + '<path d="M44 80 Q60 ' + y + ' 76 80" stroke="#8A3B2A" stroke-width="4" fill="none" stroke-linecap="round" class="mouth"/>' + (m >= 75 ? '<circle cx="38" cy="72" r="5" fill="#F29A9A" opacity=".6"/><circle cx="82" cy="72" r="5" fill="#F29A9A" opacity=".6"/>' : '') + '</svg>';
+}
+function vSim() {
+  const best = simBest();
+  C().innerHTML = '<div class="tphero"><div class="tx"><span class="k">تدرّب بدون ضغط</span><h2>محاكي المواقف</h2><p>زبون افتراضي يحچي وياك. اختار الرد الصح وشوف مزاجه شلون يتغير. تكدر تعيد كل موقف قد ما تريد.</p></div>' + art('ws', 96) + '</div>'
+    + '<div class="simg">' + SIMS.map(s => '<button class="simc" data-sim="' + s.id + '"><span class="fc">' + face(60, s.c) + '</span><b>' + esc(s.t) + '</b><small>' + esc(s.d) + '</small><span class="stars">' + [1, 2, 3].map(k => '<i class="' + (k <= (best[s.id] || 0) ? 'on' : '') + '">★</i>').join('') + '</span></button>').join('') + '</div>';
+  $$('[data-sim]').forEach(b => b.onclick = () => playSim(SIMS.find(s => s.id === b.dataset.sim)));
+}
+function playSim(S) {
+  let m = 40, k = 0; const log = [];
+  const draw = (fb) => {
+    const st = S.steps[k];
+    C().innerHTML = '<div class="card simp"><div class="row sp"><button class="btn sm" id="simBack">رجوع للمواقف</button><span class="pill p-blue">الموقف ' + Math.min(k + 1, S.steps.length) + ' من ' + S.steps.length + '</span></div>'
+      + '<div class="simtop"><div id="simFace" class="' + (fb ? (fb[1] > 0 ? 'happy' : 'sad') : '') + '">' + face(m, S.c) + '</div><div style="flex:1"><b style="font-size:18px">' + esc(S.who) + '</b><div class="mood"><span>مزاج الزبون</span><div class="mbar"><i style="width:' + m + '%;background:' + (m >= 70 ? '#1E8E5A' : m >= 40 ? '#F2B84B' : '#E0484C') + '"></i></div><b>' + m + '%</b></div></div></div>'
+      + '<div class="chat">' + log.join('') + (st ? '<div class="bub c typing" id="typ"><i></i><i></i><i></i></div>' : '') + '</div><div id="simOpts"></div></div>';
+    $('#simBack').onclick = vSim;
+    if (!st) return endSim();
+    setTimeout(() => {
+      const t = $('#typ'); if (!t) return; t.outerHTML = '<div class="bub c">' + esc(st.q) + '</div>';
+      $('#simOpts').innerHTML = '<p class="muted" style="margin:10px 0 6px">شنو ترد؟</p>' + st.o.map((o, n) => '<button class="sopt" data-o="' + n + '">' + esc(o[0]) + '</button>').join('');
+      $$('[data-o]').forEach(b => b.onclick = () => { const o = st.o[+b.dataset.o]; m = Math.max(0, Math.min(100, m + o[1])); log.push('<div class="bub c">' + esc(st.q) + '</div><div class="bub me">' + esc(o[0]) + '</div><div class="bub fb ' + (o[1] > 0 ? 'good' : 'bad') + '">' + (o[1] > 0 ? '👍 ' : '💡 ') + esc(o[2]) + '</div>'); k++; draw(o); });
+    }, fb ? 900 : 600);
+  };
+  const endSim = () => {
+    const stars = m >= 85 ? 3 : m >= 65 ? 2 : 1, best = simBest(); best[S.id] = Math.max(best[S.id] || 0, stars); try { localStorage.setItem('simBest', JSON.stringify(best)); } catch (e) {}
+    $('#simOpts').innerHTML = '<div class="simend"><div class="stars big">' + [1, 2, 3].map(q => '<i class="' + (q <= stars ? 'on' : '') + '">★</i>').join('') + '</div><h2>' + (stars === 3 ? 'ممتاز! الزبون طلع مرتاح' : stars === 2 ? 'زين، بس تكدر أحسن' : 'جرّب مرة ثانية') + '</h2><p class="muted">مزاج الزبون النهائي ' + m + '%</p><div class="row" style="justify-content:center"><button class="btn gold" id="again">أعد الموقف</button><button class="btn" id="other">موقف ثاني</button></div></div>';
+    if (stars === 3) confetti('خلصت موقف «' + S.t + '» بثلاث نجوم');
+    $('#again').onclick = () => playSim(S); $('#other').onclick = vSim;
+  };
+  draw();
+}
+
+/* ---------- إنجازاتي ---------- */
+function medal(on, col, label, icon) {
+  return '<div class="medal ' + (on ? 'on' : '') + '"><svg width="92" height="104" viewBox="0 0 92 104" aria-hidden="true"><path d="M30 64 20 102l26-12 26 12-10-38z" fill="' + (on ? col : '#D5DBE8') + '" opacity=".75"/><path d="M46 4l36 20v40L46 84 10 64V24z" fill="' + (on ? col : '#E3E8F2') + '"/><path d="M46 14l27 15v30L46 74 19 59V29z" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/><text x="46" y="54" text-anchor="middle" font-size="24" font-weight="800" fill="#fff" font-family="Cairo">' + (on ? icon : '🔒') + '</text></svg><b>' + label + '</b></div>';
+}
+async function vBadges() {
+  loading();
+  const [{data: att}, {items}] = await Promise.all([sb.from('test_attempts').select('*, tests(title)').eq('trainee_id', me.id).order('created_at', {ascending: false}), myData()]);
+  const stDone = s => { const x = items.filter(i => i.stage === s); return x.length && x.every(i => i.status === 'done'); };
+  const vids = items.filter(i => isVid(i) && i.status === 'done').length, rel = items.filter(i => i.type === 'religious' && i.status === 'done').length;
+  const best = simBest(), sim3 = Object.values(best).filter(v => v === 3).length;
+  const B = [[stDone(1), '#0E6E8C', 'الاستقطاب', '1'], [stDone(2), '#2B5BE0', 'التأسيسي', '2'], [stDone(3), '#B4366B', 'التقييم والانتقال', '3'], [stDone(4), '#1F7A3D', 'التدريب العملي', '4'], [stDone(5), '#9C7A1E', 'معتمد', '★'],
+    [vids >= 1, '#6D3FD0', 'أول فيديو', '▶'], [rel >= 5, '#11805A', 'الورش الدينية الخمس', '۵'], [(att || []).some(a => a.passed), '#C77A12', 'أول اختبار ناجح', '✓'], [sim3 >= 1, '#E0484C', 'نجم المحاكي', '★'], [sim3 >= SIMS.length, '#0B1F4B', 'كل المواقف ٣ نجوم', '٣']];
+  const graded = items.filter(i => i.grade);
+  C().innerHTML = '<div class="tphero"><div class="tx"><span class="k">إنجازاتي</span><h2>' + B.filter(b => b[0]).length + ' من ' + B.length + ' شارات</h2><p>كل مرحلة تخلصها وكل موقف تتقنه يفتحلك شارة جديدة.</p></div>' + art('seal', 96) + '</div>'
+    + '<div class="card"><div class="medals">' + B.map(b => medal(...b)).join('') + '</div></div>'
+    + '<div class="card"><h2>نتائجي</h2><div class="scroll"><table><thead><tr><th>العنصر</th><th>النتيجة</th></tr></thead><tbody>' + (graded.map(i => '<tr><td>' + esc(i.title) + '</td><td><b>' + esc(i.grade) + '</b></td></tr>').join('') || '<tr><td colspan="2" class="muted">ماكو نتائج بعد.</td></tr>') + '</tbody></table></div>'
+    + '<h3 style="margin-top:16px">محاولات الاختبارات</h3><div class="scroll"><table><thead><tr><th>الاختبار</th><th>الدرجة</th><th>النتيجة</th><th>التاريخ</th></tr></thead><tbody>' + ((att || []).map(a => '<tr><td>' + esc(a.tests && a.tests.title) + '</td><td>' + a.score + '</td><td><span class="pill ' + (a.passed ? 'p-ok' : 'p-bad') + '">' + (a.passed ? 'ناجح' : 'راسب') + '</span></td><td>' + new Date(a.created_at).toLocaleDateString('ar-IQ') + '</td></tr>').join('') || '<tr><td colspan="4" class="muted">—</td></tr>') + '</tbody></table></div></div>';
+}
+function renderTP() {
+  TP.sel = null; CELEB = null;
+  const NI = {track: 'track', form: 'test', sim: 'people', badges: 'star', tlive: 'live'}; $$('#tpN [data-p]').forEach(b => { if (!b.querySelector('svg')) b.insertAdjacentHTML('afterbegin', ic(NI[b.dataset.p], 'currentColor', 20)); });
+  $('#tpName').textContent = me.full_name; $('#tpAv').textContent = initials(me.full_name); $('#tpDep').textContent = me.department ? 'قسم ' + me.department : 'متدرب';
+  $$('#tpN [data-p]').forEach(b => b.onclick = () => go(b.dataset.p));
+  $('#tpOut').onclick = async () => { await sb.auth.signOut(); me = null; show('pub'); };
+  go(location.hash === '#join' ? 'tlive' : 'track');
+  if (location.hash === '#join') history.replaceState(null, '', location.pathname);
+}
+
 let ytReady = null;
 function loadYT() { if (ytReady) return ytReady; ytReady = new Promise(res => { window.onYouTubeIframeAPIReady = res; const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s); }); return ytReady; }
 async function vWatch(it) {
@@ -933,7 +1193,7 @@ async function vWatch(it) {
   const upd = () => { const p = dur ? Math.min(100, Math.round(100 * max / dur)) : 0; $('#pct').textContent = p + '%'; $('#bar').style.width = p + '%'; $('#done').disabled = p < 90; return p; };
   if (url && id) { await loadYT(); const pl = new YT.Player('yt', {videoId: id, playerVars: {rel: 0, playsinline: 1}}); timer = setInterval(() => { if (!pl.getCurrentTime) return; const t = pl.getCurrentTime(); dur = pl.getDuration() || dur; if (t > max + 3) pl.seekTo(max, true); else if (t > max) max = t; if (pl.getPlayerState && pl.getPlayerState() === 0) max = dur; upd(); }, 1000); }
   else if (url) { const v = $('#vd'); v.src = src.url; v.ontimeupdate = () => { dur = v.duration || 0; if (v.currentTime > max && v.currentTime - max < 2) max = v.currentTime; upd(); }; v.onseeking = () => { if (v.currentTime > max + 1) v.currentTime = max; }; v.onended = () => { max = v.duration; upd(); }; }
-  $('#done').onclick = async () => { const p = upd(); $('#done').disabled = true; const {error} = await sb.rpc('complete_video', {p_item: it.id, p_pct: p}); if (error) { msg($('#wMsg'), err(error)); $('#done').disabled = false; return; } go('track'); };
+  $('#done').onclick = async () => { const p = upd(); $('#done').disabled = true; const {error} = await sb.rpc('complete_video', {p_item: it.id, p_pct: p}); if (error) { msg($('#wMsg'), err(error)); $('#done').disabled = false; return; } CELEB = 'خلصت «' + it.title + '»'; go('track'); };
 }
 async function vTest(it) {
   clearInterval(timer); loading();
@@ -949,7 +1209,7 @@ async function vTest(it) {
     if (!auto && miss && !warned) { warned = true; return msg($('#tMsg'), 'باقي ' + miss + ' أسئلة بدون جواب. جاوبها، أو اضغط تسليم مرة ثانية.'); }
     clearInterval(timer); $('#sub').disabled = true;
     const r = await sb.rpc('submit_test', {p_item: it.id, p_answers: ans}); if (r.error) return msg($('#tMsg'), err(r.error));
-    const x = r.data;
+    const x = r.data; if (x.passed) { CELEB = 'نجحت باختبار «' + data.title + '»'; confetti(); }
     C().innerHTML = '<div class="card" style="text-align:center"><h2>' + (x.passed ? 'مبروك، نجحت' : 'ما نجحت هالمرة') + '</h2><p style="font-size:38px;font-weight:800;margin:6px 0">' + x.score + ' / ' + x.max + '</p><p class="muted">جاوبت صح ' + x.right + ' من ' + x.total + '. ' + (x.passed ? '' : 'المدرب يقرر إذا تعيد الاختبار.') + '</p><button class="btn pri" id="back">رجوع لمساري</button></div>';
     $('#back').onclick = () => go('track');
   };
