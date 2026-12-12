@@ -221,7 +221,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:right;fon
 </style>
 <div id="tp" hidden>
   <header class="tph"><img src="logo-icon.png" width="44" height="44" alt="شعار شركة الأماني" style="border-radius:12px"><div class="ttl"><b>أكاديمية شركة الأماني</b><small>بوابة المتدرب</small></div>
-    <div class="who"><span class="av" id="tpAv"></span><div><b id="tpName"></b><small id="tpDep"></small></div></div><button class="out inst" hidden>⬇ ثبّت التطبيق</button><button class="out" id="tpOut">خروج</button></header>
+    <div class="who"><span class="av" id="tpAv"></span><div><b id="tpName"></b><small id="tpDep"></small></div></div><button class="out pushb" hidden>🔔 فعّل الإشعارات</button><button class="out inst" hidden>⬇ ثبّت التطبيق</button><button class="out" id="tpOut">خروج</button></header>
   <nav class="tpn" id="tpN" aria-label="أقسام بوابة المتدرب">
     <button data-p="track">رحلتي</button><button data-p="form">استمارتي</button><button data-p="sim">تدرّب</button><button data-p="badges">إنجازاتي</button><button data-p="tlive">الجلسة</button>
   </nav>
@@ -315,7 +315,7 @@ fieldset.q input{width:20px;min-height:20px;height:20px}
       <header class="topbar">
         <div class="tlabel">لوحة المدرب<small>أكاديمية الأماني</small></div>
         <div class="search" id="searchBox"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#AFC0E3" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" placeholder="ابحث عن متدرب ..." aria-label="بحث"><div class="sres" id="sres" hidden></div></div>
-        <div class="user"><button class="bell" id="bell" aria-label="الإشعارات"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg><span id="bellN" hidden></span></button>
+        <div class="user"><button class="btn sm gold pushb" hidden>🔔 فعّل الإشعارات</button><button class="bell" id="bell" aria-label="الإشعارات"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg><span id="bellN" hidden></span></button>
           <div class="nm" style="text-align:left"><small style="color:#AFC0E3">أهلاً وسهلاً</small><br><b id="meName"></b></div><span class="av" id="meAv"></span></div>
         <nav id="tnav" aria-label="قوائم المدرب"></nav>
       </header>
@@ -434,6 +434,38 @@ async function vsrc(l) {
   if (l && l.video_url) return {url: l.video_url};
   return null;
 }
+/* ---------- الإشعارات ---------- */
+function note(t) { const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 4200); }
+const pushOK = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent), isApp = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+async function pushUI() {
+  let show = false;
+  if (pushOK() && Notification.permission !== 'denied') {
+    if (Notification.permission === 'granted') { try { await savePush(true); } catch (e) {} } else show = true;
+  } else if (isIOS && !isApp) show = true;
+  $$('.pushb').forEach(b => { b.hidden = !show; b.onclick = () => enablePush(); });
+}
+const keyBytes = k => { k = k.replace(/-/g, '+').replace(/_/g, '/'); while (k.length % 4) k += '='; return Uint8Array.from(atob(k), c => c.charCodeAt(0)); };
+async function savePush(silent) {
+  const reg = await navigator.serviceWorker.ready;
+  let sub = await reg.pushManager.getSubscription();
+  if (!sub) { if (silent) return; const {key} = await ai('vapid', {}, 20000); sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: keyBytes(key)}); }
+  const j = sub.toJSON(); await sb.from('push_subs').upsert({endpoint: j.endpoint, user_id: me.id, p256dh: j.keys.p256dh, auth: j.keys.auth});
+}
+async function enablePush() {
+  if (!pushOK()) { if (isIOS && !isApp) { note('على الآيفون: ثبّت التطبيق على الشاشة الرئيسية أول، وافتحه من الأيقونة، وبعدين فعّل الإشعارات.'); document.querySelector('.inst') && document.querySelector('.inst').click(); } return; }
+  try {
+    const perm = await Notification.requestPermission();
+    if (perm !== 'granted') return note('ما انسمح بالإشعارات. تكدر تفعلها من إعدادات الموبايل.');
+    await savePush(false); $$('.pushb').forEach(b => b.hidden = true);
+    note('تم تفعيل الإشعارات على هذا الجهاز');
+    ai('notify', {to: 'me', title: 'تم تفعيل الإشعارات', body: 'راح توصلك تنبيهات أكاديمية الأماني على هذا الجهاز.'}, 20000).catch(() => {});
+  } catch (x) { note('ما تفعّلت الإشعارات: ' + err(x)); }
+}
+const notify = (to, title, body, url) => { ai('notify', {to, title, body, url}, 20000).catch(() => {}); };
+const staffType = it => it && !isVidX(it) && !(it.type === 'test' && it.test_id) && !(it.type === 'lecture' && it.mode === 'جلسة قاعة');
+const isVidX = it => it.type === 'religious' || (it.type === 'lecture' && it.mode !== 'جلسة قاعة');
+
 async function ai(action, payload, ms = 55000) {
   const call = sb.functions.invoke('ai', {body: {action, ...(payload || {})}}).then(async ({data, error}) => {
     if (error) { let m = error.message; try { const j = await error.context.json(); m = j.error || m; } catch (e) {} throw {message: m}; }
@@ -526,6 +558,7 @@ async function boot() {
   me = data; if (me.role === 'trainee') { show('tp'); renderTP(); return; } show('app'); renderShell();
 }
 function renderShell() {
+  pushUI();
   const role = me.role === 'admin' && viewAs === 'trainer' ? 'trainer' : me.role;
   $('#meName').textContent = me.full_name; $('#meAv').textContent = initials(me.full_name);
   $('#searchBox').style.display = me.role === 'trainee' ? 'none' : '';
@@ -703,7 +736,11 @@ async function act(a, id, items, p) {
   if (a === 'pass') { r = await done({grade: it.type === 'final' ? 'معتمد' : 'ينتقل للعملي'}); if (!r.error) { if (it.type === 'final') await sb.from('profiles').update({status: 'معتمد'}).eq('id', p.id); await log(it.title, p.full_name + ' · ' + (it.type === 'final' ? 'معتمد' : 'ينتقل للعملي')); } }
   if (a === 'extra') r = await sb.rpc('add_extra_days', {p_item: id, p_days: +$('#x' + id).value || 1});
   if (r && r.error) return msg(m, err(r.error));
-  await loadAll(); vPerson();
+  await loadAll();
+  if (a === 'retake') notify([p.id], 'تكدر تعيد الاختبار', it.title + ': المدرب سمحلك تعيده. افتح رحلتك وابدي.');
+  else if (a === 'pass' && it.type === 'final') notify([p.id], 'مبروك! تم اعتمادك', 'تم اعتمادك بأكاديمية شركة الأماني. بالتوفيق بعملك.');
+  else if (['ok', 'grade', 'dept', 'pass', 'extra'].includes(a)) { const its = itemsOf(p.id), nx = its.find(x => x.status !== 'done'); if (nx && isAvail(nx, its, p.start_date, postsOf(p.id)) && !staffType(nx)) notify([p.id], 'خطوتك الجاية انفتحت', nx.title); }
+  vPerson();
 }
 
 /* ================= المحاضرات والفيديو ================= */
@@ -1016,7 +1053,7 @@ async function vTrack() {
   renderStep();
   const cst = $('.curst'), mw = $('.mapw'); if (cst && mw && mw.scrollWidth > mw.clientWidth) { const r = cst.getBoundingClientRect(), w = mw.getBoundingClientRect(); mw.scrollLeft += (r.left + r.width / 2) - (w.left + w.width / 2); }
   $$('[data-stn]').forEach(g => g.onclick = () => { const f = items.findIndex(x => x.stage === +g.dataset.stn && x.status !== 'done'); const a = items.findIndex(x => x.stage === +g.dataset.stn); TP.sel = f >= 0 ? f : a; if (TP.sel >= 0) renderStep(true); });
-  if (CELEB) { confetti(CELEB); CELEB = null; }
+  if (CELEB) { confetti(CELEB); CELEB = null; if (cur && staffType(cur) && isAvail(cur, items, me.start_date, posts)) notify('staff', me.full_name + ' ينتظرك', cur.title); }
 }
 function renderStep(scroll) {
   const items = TP.items, posts = TP.posts, i = TP.sel, it = items[i], cur = items.find(x => x.status !== 'done'), ci = cur ? items.indexOf(cur) : -1;
@@ -1262,7 +1299,7 @@ async function vBadges() {
     + '<h3 style="margin-top:16px">محاولات الاختبارات</h3><div class="scroll"><table><thead><tr><th>الاختبار</th><th>الدرجة</th><th>النتيجة</th><th>التاريخ</th></tr></thead><tbody>' + ((att || []).map(a => '<tr><td>' + esc(a.tests && a.tests.title) + '</td><td>' + a.score + '</td><td><span class="pill ' + (a.passed ? 'p-ok' : 'p-bad') + '">' + (a.passed ? 'ناجح' : 'راسب') + '</span></td><td>' + new Date(a.created_at).toLocaleDateString('ar-IQ') + '</td></tr>').join('') || '<tr><td colspan="4" class="muted">—</td></tr>') + '</tbody></table></div></div>';
 }
 function renderTP() {
-  TP.sel = null; CELEB = null;
+  TP.sel = null; CELEB = null; pushUI();
   const NI = {track: 'track', form: 'test', sim: 'people', badges: 'star', tlive: 'live'}; $$('#tpN [data-p]').forEach(b => { if (!b.querySelector('svg')) b.insertAdjacentHTML('afterbegin', ic(NI[b.dataset.p], 'currentColor', 20)); });
   $('#tpName').textContent = me.full_name; $('#tpAv').textContent = initials(me.full_name); $('#tpDep').textContent = me.department ? 'قسم ' + me.department : 'متدرب';
   $$('#tpN [data-p]').forEach(b => b.onclick = () => go(b.dataset.p));
@@ -1301,7 +1338,7 @@ async function vTest(it) {
     if (!auto && miss && !warned) { warned = true; return msg($('#tMsg'), 'باقي ' + miss + ' أسئلة بدون جواب. جاوبها، أو اضغط تسليم مرة ثانية.'); }
     clearInterval(timer); $('#sub').disabled = true;
     const r = await sb.rpc('submit_test', {p_item: it.id, p_answers: ans}); if (r.error) return msg($('#tMsg'), err(r.error));
-    const x = r.data; if (x.passed) { CELEB = 'نجحت باختبار «' + data.title + '»'; confetti(); }
+    const x = r.data; if (x.passed) { CELEB = 'نجحت باختبار «' + data.title + '»'; confetti(); } else notify('staff', me.full_name + ' ما نجح بالاختبار', data.title + ': ' + x.score + ' / ' + x.max + '. يحتاج قرار إعادة.');
     C().innerHTML = '<div class="card" style="text-align:center"><h2>' + (x.passed ? 'مبروك، نجحت' : 'ما نجحت هالمرة') + '</h2><p style="font-size:38px;font-weight:800;margin:6px 0">' + x.score + ' / ' + x.max + '</p><p class="muted">جاوبت صح ' + x.right + ' من ' + x.total + '. ' + (x.passed ? '' : 'المدرب يقرر إذا تعيد الاختبار.') + '</p><button class="btn pri" id="back">رجوع لمساري</button></div>';
     $('#back').onclick = () => go('track');
   };
@@ -1342,7 +1379,7 @@ async function vLive() {
       + '<div class="row"><button class="btn gold" id="startH">' + ic('live', '#0B1F4B') + 'ابدأ، وهالجهاز يصير شاشة القاعة</button><button class="btn" id="startR">ابدأ، وشاشة القاعة بجهاز ثاني</button></div><p class="msg" id="stM" role="status"></p>'
       + '<p class="muted" style="margin:10px 0 0">«جهاز ثاني»: افتح الموقع على حاسبة البروجكتر بنفس حسابك، وروح لـ «الجلسة المباشرة»، واضغط «افتح شاشة القاعة».</p></div>';
     $('#startH').onclick = () => startHall(+$('#lecSel').value);
-    $('#startR').onclick = async () => { const r = await sb.from('sessions').insert({lecture_id: +$('#lecSel').value, state: {status: 'ready'}}).select().single(); if (r.error) return msg($('#stM'), err(r.error)); log('بدء جلسة تفاعلية', (lecs.find(l => l.id === +$('#lecSel').value) || {}).title); go('live'); };
+    $('#startR').onclick = async () => { const r = await sb.from('sessions').insert({lecture_id: +$('#lecSel').value, state: {status: 'ready'}}).select().single(); if (r.error) return msg($('#stM'), err(r.error)); log('بدء جلسة تفاعلية', (lecs.find(l => l.id === +$('#lecSel').value) || {}).title); notify('trainees', 'الجلسة التفاعلية بدت', ((lecs.find(l => l.id === +$('#lecSel').value) || {}).title || '') + '. افتح التطبيق وادخل الجلسة.', './#join'); go('live'); };
     return;
   }
   const lec = (lecs || []).find(l => l.id === sess.lecture_id) || {};
@@ -1426,7 +1463,7 @@ async function startHall(lectureId, existing) {
   const {data: lec} = await sb.from('lectures').select('*').eq('id', lectureId).single();
   const {data: qs} = await sb.from('lecture_questions').select('*').eq('lecture_id', lectureId).order('at_seconds');
   let sess = existing;
-  if (!sess) { const r = await sb.from('sessions').insert({lecture_id: lectureId, state: {status: 'ready'}}).select().single(); if (r.error) return alertMsg(err(r.error)); sess = r.data; log('بدء جلسة تفاعلية', lec.title); }
+  if (!sess) { const r = await sb.from('sessions').insert({lecture_id: lectureId, state: {status: 'ready'}}).select().single(); if (r.error) return alertMsg(err(r.error)); sess = r.data; notify('trainees', 'الجلسة التفاعلية بدت', (lec && lec.title || '') + '. افتح التطبيق وادخل الجلسة.', './#join'); log('بدء جلسة تفاعلية', lec.title); }
   Object.assign(H, {sess, lec, qs: qs || [], qi: -1, st: 'ready', A: {}, ends: 0, asks: [], P: null, present: new Map(), run: true, points: [], ai: '', mode: 'talk'});
   ((await sb.from('session_answers').select('*').eq('session_id', sess.id)).data || []).forEach(a => { (H.A[a.question_id] = H.A[a.question_id] || {})[a.trainee_id] = a.choice; });
   H.names = Object.fromEntries(((await sb.from('profiles').select('id,full_name,role')).data || []).filter(p => p.role === 'trainee').map(p => [p.id, p.full_name]));
