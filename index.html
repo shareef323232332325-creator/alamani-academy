@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>أكاديمية شركة الأماني</title>
+<link rel="icon" href="favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#EEF2F8;--card:#fff;--ink:#14213D;--mute:#5B6478;--line:#E3E8F2;--soft:#F4F7FC;--navy:#13306B;--deep:#0B1F4B;--blue:#1F5FD1;--gold:#D9A441;--ok:#1E8E5A;--okbg:#E3F4EC;--bad:#B4441A;--badbg:#FCEBE2;--goldbg:#FFF4DD;--green:#1F5C4A;--purple:#6D5BD0}
@@ -55,7 +56,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:right;fon
 </style>
 <div id="pub" hidden>
   <header class="pub-top">
-    <div class="logo"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 31 L20 7 L35 31" fill="none" stroke="#D9A441" stroke-width="4.5" stroke-linejoin="round"/><path d="M12.5 31 L20 19 L27.5 31" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/></svg><span><b>أكاديمية شركة الأماني</b><small>معاً .. نحقق المزيد</small></span></div>
+    <div class="logo"><img src="logo-icon.png" width="40" height="40" alt="شعار شركة الأماني" style="border-radius:10px;flex:none"><span><b>أكاديمية شركة الأماني</b><small>معاً .. نحقق المزيد</small></span></div>
     <div class="row"><button class="btn ghost" data-tlogin>دخول المدربين</button><button class="btn gold" data-login>تسجيل الدخول</button></div>
   </header>
   <section class="hero">
@@ -81,11 +82,11 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:right;fon
   <section class="band" id="about">
     <h2>المسار التدريبي</h2><p class="muted">خمس مراحل حسب استمارة المسار التدريبي والتأهيلي المعتمدة بالشركة.</p>
     <div class="stages">
-      <div class="stage"><span class="n">1</span><b>الاستقطاب</b><p class="muted">التسجيل، والمقابلة، واختبار الذكاء واختبار القسم.</p></div>
-      <div class="stage"><span class="n">2</span><b>التدريب التأسيسي</b><p class="muted">خمسة أيام: محاضرة، وتدريب تخصصي، ودرس ديني عملي كل يوم.</p></div>
+      <div class="stage"><span class="n">1</span><b>الاستقطاب</b><p class="muted">الاستلام من الموارد، والمقابلة، واختبار الذكاء، واختيار القسم واختباره.</p></div>
+      <div class="stage"><span class="n">2</span><b>التدريب التأسيسي</b><p class="muted">خمسة أيام: كل يوم محاضرة وورشة تخصصية وبعدها فيديو ورشة تدريب ديني عملي، ثم محاضرة التسويق واختبارها ومحاضرة القوانين.</p></div>
       <div class="stage"><span class="n">3</span><b>التقييم والانتقال</b><p class="muted">الاختبار التخصصي، وقرار الانتقال للتدريب العملي.</p></div>
       <div class="stage"><span class="n">4</span><b>التدريب العملي</b><p class="muted">خمسة أيام داخل القسم بمتابعة مشرف الأداء.</p></div>
-      <div class="stage"><span class="n">5</span><b>التقييم النهائي</b><p class="muted">تقييم الأداء العملي وقرار الاعتماد.</p></div>
+      <div class="stage"><span class="n">5</span><b>التقييم النهائي</b><p class="muted">محاضرة التدريب الديني العملي، وتقييم الأداء، والاعتماد، والمحاضرة التوجيهية قبل النزول للعمل.</p></div>
     </div>
   </section>
   <section class="band" style="padding-top:0">
@@ -112,7 +113,8 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:right;fon
 <div id="login" hidden>
   <div class="login-wrap">
     <div class="login-side">
-      <div class="logo"><svg width="48" height="48" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 31 L20 7 L35 31" fill="none" stroke="#D9A441" stroke-width="4.5" stroke-linejoin="round"/><path d="M12.5 31 L20 19 L27.5 31" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/></svg><span><b style="font-size:24px">شركة الأماني</b><small>معاً .. نحقق المزيد</small></span></div>
+      <div class="logo"><img src="logo-icon.png" width="48" height="48" alt="شعار شركة الأماني" style="border-radius:12px;flex:none"><span><b style="font-size:24px">شركة الأماني</b><small>معاً .. نحقق المزيد</small></span></div>
+      <img src="logo-full.png" alt="" style="width:190px;max-width:60%;margin:6px 0 4px">
       <h1>أكاديمية شركة الأماني</h1><p>بوابة التدريب والتأهيل للمتدربين والمدربين وإدارة الأكاديمية.</p>
       <button class="btn ghost" id="toPub" style="align-self:flex-start">رجوع للصفحة الرئيسية</button>
     </div>
@@ -138,7 +140,8 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:right;fon
 <div id="tlogin" hidden>
   <div class="login-wrap">
     <div class="login-side" style="background:linear-gradient(160deg,#0B1F4B,#13306B 60%,#7A4E00)">
-      <div class="logo"><svg width="48" height="48" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 31 L20 7 L35 31" fill="none" stroke="#D9A441" stroke-width="4.5" stroke-linejoin="round"/><path d="M12.5 31 L20 19 L27.5 31" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/></svg><span><b style="font-size:24px">شركة الأماني</b><small>معاً .. نحقق المزيد</small></span></div>
+      <div class="logo"><img src="logo-icon.png" width="48" height="48" alt="شعار شركة الأماني" style="border-radius:12px;flex:none"><span><b style="font-size:24px">شركة الأماني</b><small>معاً .. نحقق المزيد</small></span></div>
+      <img src="logo-full.png" alt="" style="width:190px;max-width:60%;margin:6px 0 4px">
       <h1>بوابة المدربين</h1><p>هاي الواجهة خاصة بمدربي أكاديمية شركة الأماني. اكتب اسمك والرمز اللي استلمته من إدارة الأكاديمية.</p>
       <button class="btn ghost" id="tlBack" style="align-self:flex-start">رجوع للصفحة الرئيسية</button>
     </div>
@@ -195,9 +198,23 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:right;fon
 .it{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:6px;background:var(--card)}
 .it .t{flex:1 1 220px}.it .t small{display:block;color:var(--mute);font-size:13px}.it.now{border:2px solid var(--gold)}.it.lock{opacity:.6}
 .stg{margin:16px 0 6px;color:var(--navy);font-weight:800}
+.nowc{background:linear-gradient(135deg,#0B1F4B,#13306B);color:#fff;border-radius:20px;padding:20px 22px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.nowc .k{font-size:13px;color:#E8C77E;font-weight:700}.nowc h2{color:#fff;margin:4px 0 6px;font-size:24px}.nowc p{margin:0;color:#C9D4EA}.nowc .tx{flex:1 1 280px}
+.nowc .btn{font-size:17px;padding:12px 22px}
+.jst{margin:22px 0 10px;display:flex;gap:12px;align-items:flex-start}.jst .sn{flex:none;width:38px;height:38px;border-radius:12px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.jst.d .sn{background:var(--green)}.jst.c .sn{background:var(--gold);color:var(--deep)}.jst h3{margin:0;font-size:19px;color:var(--navy)}.jst p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.jl{position:relative;margin-inline-start:18px;border-inline-start:3px solid var(--line);padding-inline-start:22px}
+.jday{font-size:13px;font-weight:800;color:var(--mute);margin:12px 0 6px}
+.js{position:relative;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.js .dot{position:absolute;inset-inline-start:-36px;top:14px;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--mute)}
+.js.d .dot{background:var(--green);border-color:var(--green);color:#fff}.js.c{border:2px solid var(--gold);box-shadow:0 6px 18px rgba(217,164,65,.18)}.js.c .dot{background:var(--gold);border-color:var(--gold);color:var(--deep)}
+.js.l{opacity:.62}.js .t{flex:1 1 240px}.js .t b{display:block}.js .t small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.tag{display:inline-block;font-size:11px;font-weight:800;border-radius:8px;padding:2px 8px;margin-inline-start:6px;vertical-align:middle}
+.tag.v{background:#E7EEFC;color:#1F4FB0}.tag.w{background:#FFF1D6;color:#7A4E00}.tag.r{background:#E3F4EA;color:#1B6B45}.tag.x{background:#F0EBFF;color:#5140A8}.tag.a{background:#EEF1F6;color:#4A5670}
+@media (max-width:600px){.jl{margin-inline-start:10px;padding-inline-start:18px}.js .dot{inset-inline-start:-31px}.nowc h2{font-size:20px}}
 .dayh{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;font-size:14px;margin:10px 0 4px;font-weight:700}
 .inl{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.inl input,.inl select{width:auto;flex:1 1 120px;min-height:36px;padding:4px 10px}
-.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}.steps div{font-size:12px;text-align:center;color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:10px}.steps div{font-size:12px;text-align:center;color:var(--mute)}
 .steps i{display:block;height:8px;border-radius:8px;background:var(--line);margin-bottom:5px}.steps .d i{background:var(--gold)}.steps .c i{background:var(--navy)}.steps .c{color:var(--ink);font-weight:800}
 .player{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}.player iframe,.player video,.player>div{position:absolute;inset:0;width:100%;height:100%;border:0}
 .bar{height:10px;border-radius:10px;background:var(--line);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;width:0;background:var(--green)}
@@ -223,7 +240,7 @@ fieldset.q input{width:20px;min-height:20px;height:20px}
 <div id="app" hidden>
   <div class="shell">
     <aside class="side" aria-label="القائمة">
-      <div class="logo"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 31 L20 7 L35 31" fill="none" stroke="#D9A441" stroke-width="4.5" stroke-linejoin="round"/><path d="M12.5 31 L20 19 L27.5 31" fill="none" stroke="#13306B" stroke-width="3.5" stroke-linejoin="round"/></svg><span><b>شركة الأماني</b><small>أكاديمية الأماني</small></span></div>
+      <div class="logo"><img src="logo-icon.png" width="40" height="40" alt="شعار شركة الأماني" style="border-radius:10px;flex:none"><span><b>شركة الأماني</b><small>أكاديمية الأماني</small></span></div>
       <nav id="menu" style="display:contents"></nav>
     </aside>
     <div class="mainc">
@@ -276,7 +293,7 @@ fieldset.q input{width:20px;min-height:20px;height:20px}
 </style>
 <div id="hall" class="hall" hidden>
   <div class="hh">
-    <div class="lg"><svg width="42" height="42" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 31 L20 7 L35 31" fill="none" stroke="#D9A441" stroke-width="4.5" stroke-linejoin="round"/><path d="M12.5 31 L20 19 L27.5 31" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/></svg><span><b>أكاديمية الأماني</b><small id="hS"></small></span></div>
+    <div class="lg"><img src="logo-icon.png" width="42" height="42" alt="شعار شركة الأماني" style="border-radius:10px;flex:none"><span><b>أكاديمية الأماني</b><small id="hS"></small></span></div>
     <div class="ttl" id="hT"></div>
     <div class="row" id="hState"></div>
   </div>
@@ -305,8 +322,8 @@ const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const digits = p => String(p || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g, '');
 const toEmail = p => String(p).includes('@') ? String(p).trim() : digits(p) + '@' + EMAIL_DOMAIN;
-const STG = ['الاستقطاب', 'التأسيسي', 'التقييم والانتقال', 'العملي', 'التقييم النهائي'];
-const STGF = ['المرحلة الأولى: الاستقطاب', 'المرحلة الثانية: التدريب التأسيسي', 'المرحلة الثالثة: التقييم والانتقال', 'المرحلة الرابعة: التدريب العملي', 'المرحلة الخامسة: التقييم النهائي'];
+const STG = ['الاستقطاب', 'التأسيسي', 'التقييم والانتقال', 'العملي', 'التقييم النهائي', 'بعد الاعتماد'];
+const STGF = ['المرحلة الأولى: الاستقطاب', 'المرحلة الثانية: التدريب التأسيسي', 'المرحلة الثالثة: التقييم والانتقال', 'المرحلة الرابعة: التدريب العملي', 'المرحلة الخامسة: التقييم النهائي', 'بعد الاعتماد: التدريب الديني الحضوري'];
 const ROLE = {admin: 'مدير الأكاديمية', trainer: 'مدرب', trainee: 'متدرب'};
 const KIND = {hall: 'جلسة قاعة تفاعلية', individual: 'فيديو فردي', religious: 'تدريب ديني'};
 const L4 = ['أ', 'ب', 'ج', 'د', 'هـ', 'و'];
@@ -337,7 +354,7 @@ function itemDate(start, day, posts) { if (!start) return null; const [y, m, d] 
 const showDate = d => d ? d.toLocaleDateString('ar-IQ', {weekday: 'long', day: 'numeric', month: 'numeric'}) : '';
 function isAvail(it, items, start, posts) { if (it.status === 'done') return false; const d = itemDate(start, it.day, posts); if (!d || ymd(d) > todayStr()) return false; return items.every(j => j === it || j.status === 'done' || j.day > it.day || (j.day === it.day && j.sort >= it.sort)); }
 function curDay(start, items, posts) { let n = 0; for (const it of items) { const d = itemDate(start, it.day, posts); if (d && ymd(d) <= todayStr()) n = Math.max(n, it.day); } return n; }
-const curStage = items => { const f = items.find(x => x.status !== 'done'); return f ? f.stage : 6; };
+const curStage = items => { const f = items.find(x => x.status !== 'done'); return f ? f.stage : 7; };
 const lastDay = items => Math.max(0, ...items.map(x => x.day));
 function msg(el, text, ok) { if (!el) return; el.textContent = text; el.className = 'msg ' + (ok ? 'good' : 'err'); }
 const err = e => (e && (e.message || e.error_description)) || 'صار خطأ، حاول مرة ثانية';
@@ -517,7 +534,7 @@ async function vPeople() {
     + '<div><label for="aStart">تاريخ بدء التدريب</label><input id="aStart" type="date" value="' + todayStr() + '"></div></div>'
     + '<p class="msg" id="aMsg" role="status"></p><button type="button" class="btn pri" id="addBtn">إضافة وفتح المسار</button></div>'
     + '<div class="scroll" style="margin-top:14px"><table><thead><tr><th>المتدرب</th><th>القسم</th><th>المرحلة</th><th>اليوم</th><th>الحالة</th><th></th></tr></thead><tbody>'
-    + (tr.map(p => { const it = itemsOf(p.id), ps = postsOf(p.id); return '<tr><td><div class="row" style="flex-wrap:nowrap"><span class="av sm">' + esc(initials(p.full_name)) + '</span><b>' + esc(p.full_name) + '</b></div></td><td>' + esc(p.department || '—') + '</td><td>' + (it.length ? STG[Math.min(curStage(it), 5) - 1] : '—') + '</td><td>' + (it.length ? curDay(p.start_date, it, ps) + ' من ' + lastDay(it) : '—') + '</td><td><span class="pill ' + (p.status === 'معتمد' ? 'p-ok' : 'p-blue') + '">' + esc(p.status) + '</span></td><td><button class="btn sm" data-open="' + p.id + '">فتح الملف</button></td></tr>'; }).join('') || '<tr><td colspan="6" class="muted">ماكو متدربين. اضغط «متدرب جديد».</td></tr>')
+    + (tr.map(p => { const it = itemsOf(p.id), ps = postsOf(p.id); return '<tr><td><div class="row" style="flex-wrap:nowrap"><span class="av sm">' + esc(initials(p.full_name)) + '</span><b>' + esc(p.full_name) + '</b></div></td><td>' + esc(p.department || '—') + '</td><td>' + (it.length ? STG[Math.min(curStage(it), 6) - 1] : '—') + '</td><td>' + (it.length ? curDay(p.start_date, it, ps) + ' من ' + lastDay(it) : '—') + '</td><td><span class="pill ' + (p.status === 'معتمد' ? 'p-ok' : 'p-blue') + '">' + esc(p.status) + '</span></td><td><button class="btn sm" data-open="' + p.id + '">فتح الملف</button></td></tr>'; }).join('') || '<tr><td colspan="6" class="muted">ماكو متدربين. اضغط «متدرب جديد».</td></tr>')
     + '</tbody></table></div></div>';
   $('#addT').onclick = () => { $('#addBox').hidden = !$('#addBox').hidden; };
   $('#addBtn').onclick = addTrainee;
@@ -554,7 +571,7 @@ async function vPerson(id) {
   if (D.tab === 'info') {
     const it = items, cd = curDay(p.start_date, it, posts);
     T.innerHTML = '<h3 style="color:var(--navy);margin:0 0 6px">المعلومات العامة</h3><div class="info" id="infoGrid">'
-      + [['الاسم الكامل', p.full_name], ['رقم الموبايل', p.phone], ['القسم المرشح له', p.department || '—'], ['الصلاحية', ROLE[p.role]], ['تاريخ بدء التدريب', p.start_date || '—'], ['المرحلة الحالية', it.length ? STG[Math.min(curStage(it), 5) - 1] : '—'], ['اليوم الحالي', it.length ? cd + ' من ' + lastDay(it) : '—'], ['العناصر المكتملة', it.filter(x => x.status === 'done').length + ' من ' + it.length], ['الحالة', p.status]]
+      + [['الاسم الكامل', p.full_name], ['رقم الموبايل', p.phone], ['القسم المرشح له', p.department || '—'], ['الصلاحية', ROLE[p.role]], ['تاريخ بدء التدريب', p.start_date || '—'], ['المرحلة الحالية', it.length ? STG[Math.min(curStage(it), 6) - 1] : '—'], ['اليوم الحالي', it.length ? cd + ' من ' + lastDay(it) : '—'], ['العناصر المكتملة', it.filter(x => x.status === 'done').length + ' من ' + it.length], ['الحالة', p.status]]
         .map(r => '<div><span>' + r[0] + ':</span><b>' + esc(r[1]) + '</b></div>').join('') + '</div>'
       + (me.role === 'admin' ? '<div class="inl no-print" style="margin-top:14px"><label for="role" style="margin:0">الصلاحية:</label><select id="role" style="max-width:200px"><option value="trainee">متدرب</option><option value="trainer">مدرب</option><option value="admin">مدير</option></select><button class="btn sm" id="saveRole">حفظ</button></div>' : '')
       + '<p class="msg" id="fMsg" role="status"></p>';
@@ -596,6 +613,7 @@ function ctl(it, items, p, posts) {
   if (it.status === 'failed') return '<div class="inl"><span class="pill p-bad">راسب ' + esc(it.grade) + '</span><input type="number" min="1" max="5" value="1" id="rt' + i + '" aria-label="عدد مرات الإعادة" style="max-width:70px"><button class="btn sm" data-act="retake" data-id="' + i + '">اسمح بإعادة</button></div>';
   if (!av) return '<span class="pill p-mute">مقفول</span>';
   if (it.type === 'test' && it.test_id) return '<span class="pill p-gold">بانتظار المتدرب يختبر</span>';
+  if (it.type === 'dept') return '<div class="inl"><input id="dp' + i + '" value="' + esc(p.department || '') + '" placeholder="اسم القسم" aria-label="القسم"><button class="btn pri sm" data-act="dept" data-id="' + i + '">تثبيت القسم</button></div>';
   if (it.type === 'test') return '<div class="inl"><input type="number" min="0" max="10" id="g' + i + '" placeholder="الدرجة من 10" aria-label="الدرجة"><button class="btn pri sm" data-act="grade" data-id="' + i + '">تسجيل</button></div>';
   if (it.type === 'decision' || it.type === 'final') return '<div class="inl"><button class="btn pri sm" data-act="pass" data-id="' + i + '">' + (it.type === 'final' ? 'معتمد' : 'ينتقل للعملي') + '</button><input type="number" min="1" max="10" value="1" id="x' + i + '" aria-label="أيام التدريب الإضافي" style="max-width:70px"><button class="btn sm" data-act="extra" data-id="' + i + '">تدريب إضافي (أيام)</button></div>';
   const wait = (it.type === 'religious' || (it.type === 'lecture' && it.mode !== 'جلسة قاعة')) ? '<small class="muted">المتدرب يكمله بالمشاهدة، أو</small> ' : it.mode === 'جلسة قاعة' ? '<small class="muted">يكتمل من الجلسة التفاعلية، أو</small> ' : '';
@@ -606,6 +624,7 @@ async function act(a, id, items, p) {
   const done = extra => sb.from('trainee_items').update({status: 'done', done_by: me.id, done_at: new Date().toISOString(), ...extra}).eq('id', id);
   if (a === 'ok') { r = await done({note: $('#n' + id).value.trim()}); if (!r.error) await log('اعتماد', p.full_name + ' · ' + it.title); }
   if (a === 'grade') { const v = $('#g' + id).value; if (v === '' || v < 0 || v > 10) return $('#g' + id).focus(); r = await done({grade: v + ' / 10'}); if (!r.error) await log('تسجيل درجة', p.full_name + ' · ' + it.title + ' · ' + v); }
+  if (a === 'dept') { const v = $('#dp' + id).value.trim(); if (!v) return $('#dp' + id).focus(); const r0 = await sb.from('profiles').update({department: v}).eq('id', p.id); if (r0.error) return msg(m, err(r0.error)); r = await done({grade: v}); if (!r.error) await log('اختيار القسم', p.full_name + ' · ' + v); }
   if (a === 'retake') r = await sb.rpc('allow_retake', {p_item: id, p_times: +$('#rt' + id).value || 1});
   if (a === 'pass') { r = await done({grade: it.type === 'final' ? 'معتمد' : 'ينتقل للعملي'}); if (!r.error) { if (it.type === 'final') await sb.from('profiles').update({status: 'معتمد'}).eq('id', p.id); await log(it.title, p.full_name + ' · ' + (it.type === 'final' ? 'معتمد' : 'ينتقل للعملي')); } }
   if (a === 'extra') r = await sb.rpc('add_extra_days', {p_item: id, p_days: +$('#x' + id).value || 1});
@@ -720,14 +739,14 @@ async function vTDay() {
     const r = await sb.from('trainee_items').update({status: 'done', note: $('#qn' + id).value.trim(), done_by: me.id, done_at: new Date().toISOString()}).eq('id', id);
     if (r.error) { b.disabled = false; return alertMsg(err(r.error)); } await log('اعتماد', p.full_name + ' · ' + x.title); vTDay(); });
   $('#brief').onclick = async () => { const o = $('#briefOut'); o.innerHTML = '<div class="aibox">المساعد يكتب...</div>';
-    const data = tr.map((p, i) => { const it = itemsOf(p.id); return {n: 'متدرب ' + (i + 1), stage: STG[Math.min(curStage(it), 5) - 1], day: curDay(p.start_date, it, postsOf(p.id)), done: it.filter(x => x.status === 'done').length, total: it.length, failed: it.filter(x => x.status === 'failed').map(x => x.title), grades: it.filter(x => x.grade).map(x => x.title + ': ' + x.grade)}; });
+    const data = tr.map((p, i) => { const it = itemsOf(p.id); return {n: 'متدرب ' + (i + 1), stage: STG[Math.min(curStage(it), 6) - 1], day: curDay(p.start_date, it, postsOf(p.id)), done: it.filter(x => x.status === 'done').length, total: it.length, failed: it.filter(x => x.status === 'failed').map(x => x.title), grades: it.filter(x => x.grade).map(x => x.title + ': ' + x.grade)}; });
     try { const r = await ai('brief', {data, pending: pend.length, late: late.length}); o.innerHTML = '<div class="aibox">' + esc(r.text) + '</div><p class="muted">الأسماء ما تنرسل للمساعد. «متدرب 1» هو أول واحد بقائمة متدربيني.</p>'; } catch (x) { o.innerHTML = '<p class="msg err">' + esc(aiErr(x)) + '</p>'; } };
 }
 async function vTMine() {
   loading(); await loadAll();
   const tr = myTrainees();
   C().innerHTML = '<div class="row sp"><h2 style="margin:0">متدربيني (' + tr.length + ')</h2><button class="btn gold" id="addT2">+ متدرب جديد</button></div><div class="tcards">' + (tr.map(p => { const it = itemsOf(p.id), ps = postsOf(p.id), d = it.filter(x => x.status === 'done').length, pc = it.length ? Math.round(100 * d / it.length) : 0, w = it.filter(x => isAvail(x, it, p.start_date, ps) && needsStaff(x)).length;
-    return '<div class="card"><div class="row" style="flex-wrap:nowrap"><span class="av sm">' + esc(initials(p.full_name)) + '</span><div style="flex:1"><b>' + esc(p.full_name) + '</b><br><small class="muted">' + esc(p.department || 'بدون قسم') + ' · ' + (it.length ? STG[Math.min(curStage(it), 5) - 1] : '—') + '</small></div><span class="pill ' + (p.status === 'معتمد' ? 'p-ok' : 'p-blue') + '">' + esc(p.status) + '</span></div>'
+    return '<div class="card"><div class="row" style="flex-wrap:nowrap"><span class="av sm">' + esc(initials(p.full_name)) + '</span><div style="flex:1"><b>' + esc(p.full_name) + '</b><br><small class="muted">' + esc(p.department || 'بدون قسم') + ' · ' + (it.length ? STG[Math.min(curStage(it), 6) - 1] : '—') + '</small></div><span class="pill ' + (p.status === 'معتمد' ? 'p-ok' : 'p-blue') + '">' + esc(p.status) + '</span></div>'
       + '<div class="row sp" style="margin:12px 0 4px;font-size:14px"><span>اليوم ' + (it.length ? curDay(p.start_date, it, ps) + ' من ' + lastDay(it) : '—') + '</span><b>' + pc + '%</b></div><div class="prog"><i style="width:' + pc + '%"></i></div>'
       + '<div class="row sp" style="margin-top:12px">' + (w ? '<span class="pill p-gold">' + w + ' بانتظارك</span>' : '<span></span>') + '<button class="btn sm pri" data-of="' + p.id + '">فتح الملف</button></div></div>'; }).join('') || '<div class="card muted">ماكو متدربين بعد.</div>') + '</div>';
   $$('[data-of]').forEach(b => b.onclick = () => go('person', b.dataset.of));
@@ -743,7 +762,7 @@ async function vTAI() {
     + (me.role === 'admin' ? '<div class="card" style="border:2px solid #E8C77E"><h2>' + ic('star', '#7A4E00') + ' اقتراحات لتطوير النظام</h2><p class="muted">المساعد يحلل بيانات الأكاديمية (التأخير، والرسوب، والمحاضرات الناقصة، واستخدام الجلسات) ويقترح حلول وتحسينات. الاقتراحات اللي تعجبك دزها إلي بالمحادثة وأنفذها.</p><button class="btn gold sm" id="sgGo">حلّل واقترح</button><div id="sgOut" style="margin-top:10px"></div></div>' : '')
     + '<div class="card"><h2>اسأل المساعد</h2><p class="muted">سؤال عن التدريب أو طريقة الشرح أو صياغة ملاحظة لمتدرب.</p><textarea id="fQ" placeholder="مثلاً: شلون أشرح الرد على اعتراض السعر لمتدرب جديد؟"></textarea><button class="btn grn sm" id="fGo" style="margin-top:8px">أرسل</button><div id="fOut" style="margin-top:10px"></div></div>';
   if ($('#rGo')) $('#rGo').onclick = async () => { const p = D.people.find(x => x.id === $('#rP').value); if (!p) return; const o = $('#rOut'); o.innerHTML = '<div class="aibox">المساعد يكتب...</div>'; const it = itemsOf(p.id);
-    try { const r = await ai('report', {data: {stage: STG[Math.min(curStage(it), 5) - 1], day: curDay(p.start_date, it, postsOf(p.id)), department: p.department, items: it.map(x => ({t: x.title, s: x.status, g: x.grade, n: x.note}))}}); o.innerHTML = '<div class="aibox">' + esc(r.text) + '</div>'; } catch (x) { o.innerHTML = '<p class="msg err">' + esc(aiErr(x)) + '</p>'; } };
+    try { const r = await ai('report', {data: {stage: STG[Math.min(curStage(it), 6) - 1], day: curDay(p.start_date, it, postsOf(p.id)), department: p.department, items: it.map(x => ({t: x.title, s: x.status, g: x.grade, n: x.note}))}}); o.innerHTML = '<div class="aibox">' + esc(r.text) + '</div>'; } catch (x) { o.innerHTML = '<p class="msg err">' + esc(aiErr(x)) + '</p>'; } };
   if ($('#gGo')) $('#gGo').onclick = () => aiQuestions((lecs || []).find(l => l.id === +$('#gL').value), $('#aiOut'), () => { $('#aiOut').innerHTML = '<p class="msg good">انضافت الأسئلة للمحاضرة.</p>'; });
   $('#rvGo').onclick = () => reviewLecture((lecs || []).find(l => l.id === +$('#rvL').value), $('#rvOut'));
   $('#rvAll').onclick = async () => { const o = $('#rvOut'); const withSum = (lecs || []).filter(l => (l.summary || '').length >= 40); const without = (lecs || []).filter(l => (l.summary || '').length < 40);
@@ -829,27 +848,73 @@ async function myData() {
   const [a, b, c] = await Promise.all([sb.from('trainee_items').select('*').eq('trainee_id', me.id).order('day').order('sort'), sb.from('postponements').select('*').eq('trainee_id', me.id), sb.from('lectures').select('id,title,kind,video_url,video_path')]);
   return {items: a.data || [], posts: b.data || [], lectures: c.data || []};
 }
+const SDESC = ['قبل بدء التدريب: الاستلام من الموارد البشرية، المقابلة، اختبار الذكاء، واختيار قسمك واختباره.',
+  'خمسة أيام. كل يوم: محاضرة تدريبية ← ورشة تخصصية حضورية ← فيديو ورشة التدريب الديني العملي. وباليوم الخامس: محاضرة التسويق واختبارها ومحاضرة القوانين.',
+  'الاختبار التخصصي، وبعده قرار انتقالك للتدريب العملي.',
+  'خمسة أيام تطبيق عملي داخل قسمك بمتابعة مشرف الأداء.',
+  'محاضرة التدريب الديني العملي، تقييم أدائك، قرار الاعتماد، والمحاضرة التوجيهية قبل النزول للعمل.',
+  'بعد اعتمادك: محاضرات التدريب الديني الحضورية.'];
+const isHall = it => it.type === 'lecture' && it.mode === 'جلسة قاعة';
+const isVid = it => it.type === 'religious' || (it.type === 'lecture' && !isHall(it));
+function stepTag(it) {
+  if (it.type === 'religious') return '<span class="tag r">ديني عملي · فيديو</span>';
+  if (isHall(it)) return '<span class="tag x">جلسة قاعة</span>';
+  if (it.type === 'lecture') return '<span class="tag v">فيديو</span>';
+  if (it.type === 'special') return '<span class="tag w">' + (it.stage === 4 ? 'داخل القسم' : 'ورشة حضورية') + '</span>';
+  if (it.type === 'test') return '<span class="tag x">' + (it.test_id ? 'اختبار إلكتروني' : 'درجة') + '</span>';
+  if (it.type === 'step' && it.stage === 6) return '<span class="tag r">حضوري</span>';
+  return '<span class="tag a">' + (it.type === 'step' || it.type === 'dept' ? 'إجراء إداري' : 'قرار') + '</span>';
+}
+function stepHow(it) {
+  if (it.type === 'religious') return 'شاهد فيديو الورشة للآخر حتى تنفتح الخطوة اللي بعدها.';
+  if (isHall(it)) return 'جلسة بالقاعة يديرها المساعد الذكي. افتح «الجلسة المباشرة» من موبايلك وجاوب الأسئلة.';
+  if (it.type === 'lecture') return 'شاهد الفيديو للآخر (90% على الأقل) وجاوب الأسئلة اللي تطلع أثناء المشاهدة.';
+  if (it.type === 'special') return it.stage === 4 ? 'تطبيق داخل القسم. مشرف الأداء يأشره نهاية اليوم.' : 'ورشة حضورية مع المدرب التخصصي. المدرب يأشرها بعد ما تخلص.';
+  if (it.type === 'test') return it.test_id ? 'اختبار على الموقع. لازم تنجح حتى تكمل، وإذا ما نجحت المدرب يحدد الإعادة.' : 'الدرجة تسجلها إدارة الأكاديمية.';
+  if (it.type === 'dept') return 'إدارة الأكاديمية تحدد قسمك حسب نتائجك.';
+  if (it.type === 'step') return it.stage === 6 ? 'حضورياً بعد الاعتماد. المدرب يبلغك بالمواعيد.' : 'تسويه إدارة الأكاديمية، ما مطلوب منك شي.';
+  if (it.type === 'decision') return 'المدرب يقرر انتقالك حسب نتيجة الاختبار التخصصي.';
+  if (it.type === 'eval') return 'المشرف العملي يقيّم أداءك خلال التدريب العملي.';
+  if (it.type === 'final') return 'إدارة الأكاديمية تقرر اعتمادك.';
+  return '';
+}
 async function vTrack() {
   loading(); const {items, posts, lectures} = await myData(); D.lectures = lectures;
-  if (!items.length) { C().innerHTML = '<div class="card"><h2>هلا ' + esc(me.full_name) + '</h2><p class="muted">مسارك بعده ما انفتح. المدرب راح يفتحه إلك.</p></div>'; return; }
-  const cs = curStage(items), cd = curDay(me.start_date, items, posts), N = lastDay(items), done = items.filter(x => x.status === 'done').length;
-  let h = '<div class="kpis"><div class="kpi a"><span>اليوم</span><b>' + cd + ' / ' + N + '</b></div><div class="kpi b"><span>المكتمل</span><b>' + done + ' / ' + items.length + '</b></div><div class="kpi c"><span>المرحلة</span><b style="font-size:22px">' + (STG[cs - 1] || 'معتمد') + '</b></div></div>'
-    + '<div class="card"><h2>هلا ' + esc(me.full_name) + '</h2><div class="steps">' + STG.map((n, i) => '<div class="' + (i + 1 < cs ? 'd' : i + 1 === cs ? 'c' : '') + '"><i></i>' + n + '</div>').join('') + '</div></div><div class="card">';
+  if (!items.length) { C().innerHTML = '<div class="card"><h2>هلا ' + esc(me.full_name) + '</h2><p class="muted">مسارك بعده ما انفتح. إدارة الأكاديمية راح تفتحه إلك.</p></div>'; return; }
+  const cs = curStage(items), done = items.filter(x => x.status === 'done').length, pc = Math.round(100 * done / items.length);
+  const cur = items.find(x => x.status !== 'done');
+  const dayTxt = it => it.day > 0 ? 'اليوم ' + it.day + ' · ' + showDate(itemDate(me.start_date, it.day, posts)) : 'قبل بدء التدريب';
+  const action = (it, big) => {
+    const av = isAvail(it, items, me.start_date, posts), sz = big ? '' : ' sm';
+    if (it.status === 'done') return '<span class="pill p-ok">مكتمل</span>' + (it.grade ? ' <small class="muted">' + esc(it.grade) + '</small>' : '');
+    if (it.status === 'failed') return '<span class="pill p-bad">' + esc(it.grade) + ' · راجع المدرب</span>';
+    if (!av) { const d = itemDate(me.start_date, it.day, posts); return '<span class="pill p-mute">' + (d && ymd(d) > todayStr() ? 'ينفتح ' + showDate(d) : 'مقفول') + '</span>'; }
+    if (isVid(it)) return '<button class="btn ' + (it.type === 'religious' ? 'grn' : big ? 'gold' : 'pri') + sz + '" data-watch="' + it.id + '">▶ شاهد الفيديو</button>';
+    if (isHall(it)) return '<button class="btn gold' + sz + '" data-golive>افتح الجلسة المباشرة</button>';
+    if (it.type === 'test' && it.test_id) return '<button class="btn gold' + sz + '" data-test="' + it.id + '">ابدأ الاختبار</button>';
+    return '<span class="pill p-gold">' + (['step', 'dept', 'final'].includes(it.type) && it.stage !== 6 ? 'بانتظار الإدارة' : 'بانتظار المدرب') + '</span>';
+  };
+  let h = '';
+  if (cur) {
+    const n = items.indexOf(cur) + 1, nx = items[n];
+    h += '<div class="nowc"><div class="tx"><div class="k">خطوتك الحالية · ' + n + ' من ' + items.length + ' · ' + STGF[cur.stage - 1] + '</div><h2>' + esc(cur.title) + '</h2><p>' + stepHow(cur) + '</p>'
+      + (nx ? '<p style="margin-top:8px;font-size:13px">بعدها: ' + esc(nx.title) + '</p>' : '') + '</div><div>' + action(cur, true) + '</div></div>';
+  } else h += '<div class="nowc"><div class="tx"><div class="k">مبروك</div><h2>كملت المسار كامل</h2><p>تم اعتمادك. بالتوفيق بعملك.</p></div></div>';
+  h += '<div class="card"><div class="row sp"><h2 style="margin:0">هلا ' + esc(me.full_name) + '</h2><b>' + pc + '%</b></div><div class="prog" style="margin:10px 0"><i style="width:' + pc + '%"></i></div>'
+    + '<div class="steps">' + STG.map((n, i) => '<div class="' + (i + 1 < cs ? 'd' : i + 1 === cs ? 'c' : '') + '"><i></i>' + n + '</div>').join('') + '</div></div><div class="card">';
+  h += '<h2>مسارك خطوة بخطوة</h2><p class="muted">كل خطوة تنفتح بيومها، وبعد ما تخلص اللي گبلها.</p>';
   let ls = 0, ld = -1;
-  items.forEach(it => {
-    if (it.stage !== ls) { ls = it.stage; h += '<div class="stg">' + STGF[it.stage - 1] + '</div>'; }
-    if (it.day !== ld) { ld = it.day; if (it.day > 0) h += '<div class="dayh"><span>يوم ' + it.day + ' · ' + showDate(itemDate(me.start_date, it.day, posts)) + '</span></div>'; }
-    const av = isAvail(it, items, me.start_date, posts); let a;
-    if (it.status === 'done') a = '<span class="pill p-ok">مكتمل</span> <small class="muted">' + esc(it.grade) + '</small>';
-    else if (it.status === 'failed') a = '<span class="pill p-bad">' + esc(it.grade) + ' · راجع المدرب</span>';
-    else if (!av) a = '<span class="pill p-mute">مقفول</span>';
-    else if (it.type === 'religious' || (it.type === 'lecture' && it.mode !== 'جلسة قاعة')) a = '<button class="btn ' + (it.type === 'religious' ? 'grn' : 'pri') + ' sm" data-watch="' + it.id + '">شاهد</button>';
-    else if (it.mode === 'جلسة قاعة') a = '<button class="btn gold sm" data-golive>الجلسة المباشرة</button>';
-    else if (it.type === 'test' && it.test_id) a = '<button class="btn gold sm" data-test="' + it.id + '">ابدأ الاختبار</button>';
-    else a = '<span class="pill p-gold">بانتظار المدرب</span>';
-    h += '<div class="it ' + (av ? 'now' : it.status !== 'done' ? 'lock' : '') + '"><div class="t"><b>' + esc(it.title) + '</b><small>' + esc(it.mode) + '</small></div>' + a + '</div>';
+  items.forEach((it, k) => {
+    if (it.stage !== ls) {
+      if (ls) h += '</div>';
+      ls = it.stage; ld = -1; const st = it.stage < cs ? 'd' : it.stage === cs ? 'c' : '';
+      h += '<div class="jst ' + st + '"><span class="sn">' + (st === 'd' ? '✓' : it.stage) + '</span><div><h3>' + STGF[it.stage - 1] + '</h3><p>' + SDESC[it.stage - 1] + '</p></div></div><div class="jl">';
+    }
+    if (it.day !== ld) { ld = it.day; h += '<div class="jday">' + dayTxt(it) + '</div>'; }
+    const av = isAvail(it, items, me.start_date, posts), c = it.status === 'done' ? 'd' : it === cur ? 'c' : av ? '' : 'l';
+    h += '<div class="js ' + c + '"><span class="dot">' + (it.status === 'done' ? '✓' : k + 1) + '</span><div class="t"><b>' + esc(it.title) + stepTag(it) + '</b><small>' + stepHow(it) + '</small></div>' + action(it) + '</div>';
   });
-  C().innerHTML = h + '</div>';
+  C().innerHTML = h + '</div></div>';
   $$('[data-watch]').forEach(b => b.onclick = () => vWatch(items.find(x => x.id == b.dataset.watch)));
   $$('[data-test]').forEach(b => b.onclick = () => vTest(items.find(x => x.id == b.dataset.test)));
   $$('[data-golive]').forEach(b => b.onclick = () => go('tlive'));
