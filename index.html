@@ -57,13 +57,13 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:right;fon
 <div id="pub" hidden>
   <header class="pub-top">
     <div class="logo"><img src="logo-icon.png" width="40" height="40" alt="شعار شركة الأماني" style="border-radius:10px;flex:none"><span><b>أكاديمية شركة الأماني</b><small>معاً .. نحقق المزيد</small></span></div>
-    <div class="row"><button class="btn gold" data-trlogin>دخول المتدربين</button><button class="btn ghost" data-tlogin>دخول المدربين</button><button class="btn ghost" data-login>دخول الإدارة</button></div>
+    <button class="btn gold" data-tlogin>تسجيل الدخول</button>
   </header>
   <section class="hero">
     <div class="txt">
       <h1>معاً نبني فريقاً أكثر تميزاً</h1>
       <p>أكاديمية الأماني هي بوابة التدريب والتأهيل لموظفي شركة الأماني للتجارة العامة. مسار واضح من أول يوم: محاضرات تفاعلية، وتدريب تخصصي وديني عملي، واختبارات، ومتابعة يومية من المدرب لحد الاعتماد.</p>
-      <div class="row"><button class="btn gold" data-trlogin>دخول المتدربين</button><button class="btn ghost" data-tlogin>دخول المدربين</button><a class="btn ghost" href="#about">شلون يمشي المسار؟</a></div>
+      <div class="row"><button class="btn gold" data-tlogin>تسجيل الدخول</button><a class="btn ghost" href="#about">شلون يمشي المسار؟</a></div>
     </div>
     <svg class="pic" viewBox="0 0 520 340" role="img" aria-label="رسم لمبنى الشركة">
       <defs><linearGradient id="gl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6F96E0"/><stop offset="1" stop-color="#1F3F86"/></linearGradient><linearGradient id="gd" x1="0" x2="1"><stop offset="0" stop-color="#E9B95A"/><stop offset="1" stop-color="#C48A24"/></linearGradient></defs>
@@ -115,7 +115,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:right;fon
     <div class="login-side">
       <img src="logo-full.png" alt="شعار شركة الأماني" style="width:210px;max-width:62%;margin:0 0 6px">
       <h1>أكاديمية شركة الأماني</h1><p>بوابة التدريب والتأهيل للمتدربين والمدربين وإدارة الأكاديمية.</p>
-      <button class="btn ghost" id="toPub" style="align-self:flex-start">رجوع للصفحة الرئيسية</button>
+      <button class="btn ghost" id="toPub" style="align-self:flex-start">رجوع للدخول بالرمز</button>
     </div>
     <div class="login-form"><div class="card">
       <h2 id="lgTitle">تسجيل الدخول</h2>
@@ -140,20 +140,19 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:right;fon
   <div class="login-wrap">
     <div class="login-side" style="background:linear-gradient(160deg,#0B1F4B,#13306B 60%,#7A4E00)">
       <img src="logo-full.png" alt="شعار شركة الأماني" style="width:210px;max-width:62%;margin:0 0 6px">
-      <h1 id="tlH">بوابة المدربين</h1><p id="tlP">هاي الواجهة خاصة بمدربي أكاديمية شركة الأماني. اكتب اسمك والرمز اللي استلمته من إدارة الأكاديمية.</p>
+      <h1 id="tlH">أكاديمية شركة الأماني</h1><p id="tlP">دخول المتدربين والمدربين وإدارة الأكاديمية من نفس المكان. اكتب اسمك والرمز اللي استلمته من إدارة الأكاديمية.</p>
       <button class="btn ghost" id="tlBack" style="align-self:flex-start">رجوع للصفحة الرئيسية</button>
     </div>
     <div class="login-form"><div class="card" style="border-top:5px solid #D9A441">
-      <div style="text-align:center;margin-bottom:8px"><span class="pill p-gold" style="font-size:15px" id="tlPill">دخول المدرب</span></div>
-      <h2 style="text-align:center" id="tlHi">أهلاً بيك أستاذ</h2>
+      <div style="text-align:center;margin-bottom:8px"><span class="pill p-gold" style="font-size:15px" id="tlPill">تسجيل الدخول</span></div>
+      <h2 style="text-align:center" id="tlHi">أهلاً بيك</h2>
       <form id="tlForm">
         <label for="tlName">اسمك</label><input id="tlName" autocomplete="name" placeholder="مثلاً: كرار ميثم">
-        <label for="tlCode">رمز الدخول</label><input id="tlCode" dir="ltr" autocomplete="one-time-code" placeholder="K7MX4Q9P" style="text-transform:uppercase;letter-spacing:4px;font-size:22px;text-align:center">
-        <p class="muted" id="tlNow" hidden style="background:#FFF4DD;border-radius:10px;padding:8px 10px">إنت داخل حالياً بحساب ثاني. إذا تكتب اسمك والرمز هنا، يطلعك منه ويدخلك كمدرب. <button type="button" class="btn sm" id="tlGoApp">رجوع للنظام</button></p>
+        <label for="tlCode">رمز الدخول</label><input id="tlCode" dir="ltr" inputmode="numeric" autocomplete="one-time-code" placeholder="الرمز" style="letter-spacing:6px;font-size:24px;text-align:center;font-weight:800">
         <p class="msg" id="tlMsg" role="status"></p>
         <button type="submit" class="btn gold" style="width:100%" id="tlBtn">دخول</button>
       </form>
-      <p class="muted" style="margin:14px 0 0;text-align:center" id="tlFoot">ما عندك رمز؟ اطلبه من إدارة الأكاديمية.</p>
+      <p class="muted" style="margin:14px 0 0;text-align:center" id="tlFoot">ما عندك رمز؟ اطلبه من إدارة الأكاديمية.<br><button type="button" class="btn sm" id="toPhone" style="margin-top:8px">الإدارة: الدخول برقم الموبايل</button></p>
     </div></div>
   </div>
 </div>
@@ -204,6 +203,10 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:right;fon
 .medals{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:14px;text-align:center}.medal b{display:block;font-size:13.5px;color:#7A86A3;margin-top:4px}.medal.on b{color:#0B1F4B}.medal.on svg{animation:pop .5s ease}
 .form{font-size:14px}.fhead{display:flex;align-items:center;gap:12px;justify-content:center;text-align:center}.fhead h3{margin:0;color:#0B1F4B}.fmeta{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 18px;border:1px solid #C9D2E8;border-radius:10px;padding:10px 14px;margin:12px 0}
 .ftab{width:100%;border-collapse:collapse}.ftab th,.ftab td{border:1px solid #C9D2E8;padding:8px 10px;vertical-align:middle;text-align:right}.ftab thead th{background:#24447F;color:#fff}.fst{background:#F4F6FB;color:#0B1F4B;font-weight:800;min-width:130px}.fday{white-space:nowrap;font-weight:700;min-width:90px}.fsig{min-width:110px;color:#5B6785;font-size:13px}.ftab td div{padding:2px 0}
+.fsn{font-weight:800;margin-bottom:6px}.fnote{font-weight:600;font-size:13px;color:#3A4560}.frow{padding:3px 0;line-height:1.9}.frow span{color:#3A4560}.frow input,.frow select{display:inline-block;width:auto;min-width:160px;max-width:100%;min-height:34px;padding:2px 8px;margin:2px 0}
+.fsig .frow input{min-width:110px}.dots{color:#A8B2C8;letter-spacing:1px}.fv{color:#13306B}.fbar{display:block;background:#24447F;color:#fff;padding:6px 12px;border-radius:6px}.fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.fcols textarea{width:100%;min-height:70px}.fcols p{margin:4px 0}
+.fsigns{margin-top:10px}.fsigns th{background:#F4F6FB!important;color:#0B1F4B!important;font-size:13px;text-align:center!important}.fsigns td{text-align:center!important;height:44px}.fmeta span{color:#3A4560}.fmeta input{display:inline-block;width:auto;min-height:32px;padding:2px 8px}
+.tedit{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:#FAFBFE}.tedit textarea{min-height:56px}
 .fok{color:#1E8E5A}.fbad{color:#E0484C}.fno{color:#A8B2C8}.fg{color:#7A86A3;font-size:12.5px}.ffoot{border:1px solid #C9D2E8;border-radius:10px;padding:10px 14px;margin-top:12px;display:grid;gap:6px}
 @media (max-width:700px){.tpn{position:fixed;bottom:0;left:0;right:0;margin:0;padding:6px;background:#fff;box-shadow:0 -4px 18px rgba(0,0,0,.1);gap:4px;z-index:20}.tpn button{flex:1 1 0;color:#5B6785;background:transparent;border-radius:12px;font-size:12px;flex-direction:column;gap:2px;min-height:54px;padding:0 4px}.tpn button[aria-current=page]{background:#EEF2FB;color:#2B33A8}.tph{padding-bottom:16px}.tph .who div{display:none}#tpC{padding-top:14px}
 .stepc{flex-wrap:wrap;justify-content:center;text-align:center;padding:16px 12px}.stepc .sbody{flex:1 1 100%;order:2}.stepc .sart{order:1}.stepc .nav{order:3;width:44px;height:44px}.stepc .sbody .row{justify-content:center}.sart svg{width:104px;height:104px}}
@@ -443,27 +446,17 @@ function donut(parts, center) {
 /* ---------- التنقل العام ---------- */
 function show(which) { ['pub', 'login', 'tlogin', 'tp', 'app', 'hall'].forEach(x => $('#' + x).hidden = x !== which); }
 $$('[data-login]').forEach(b => b.onclick = () => { show('login'); $('#lgPhone').focus(); });
-$('#toPub').onclick = () => show('pub');
+$('#toPub').onclick = () => show('tlogin');
 document.addEventListener('click', e => { const b = e.target.closest('[data-copy]'); if (!b) return; const t = b.dataset.copy; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { b.textContent = 'انتسخ ✓'; }, () => { b.textContent = 'ما انتسخ، اكتبه يدوي'; }); });
-function portalMode(m) {
-  const tn = m === 'trainee';
-  $('#tlH').textContent = tn ? 'بوابة المتدربين' : 'بوابة المدربين';
-  $('#tlP').textContent = tn ? 'أهلاً بيك بأكاديمية شركة الأماني. اكتب اسمك والرمز اللي استلمته من إدارة الأكاديمية أو مدربك، وابدي رحلتك.' : 'هاي الواجهة خاصة بمدربي أكاديمية شركة الأماني. اكتب اسمك والرمز اللي استلمته من إدارة الأكاديمية.';
-  $('#tlPill').textContent = tn ? 'دخول المتدرب' : 'دخول المدرب'; $('#tlHi').textContent = tn ? 'هلا بيك، يلا نبدي' : 'أهلاً بيك أستاذ';
-  $('#tlFoot').textContent = tn ? 'ما عندك رمز؟ اطلبه من مدربك أو إدارة الأكاديمية.' : 'ما عندك رمز؟ اطلبه من إدارة الأكاديمية.';
-  $('#tlName').placeholder = tn ? 'مثلاً: علي حسين' : 'مثلاً: كرار ميثم';
-}
-$$('[data-tlogin]').forEach(b => b.onclick = () => { location.hash = 'trainer'; portalMode('trainer'); show('tlogin'); $('#tlName').focus(); });
-$$('[data-trlogin]').forEach(b => b.onclick = () => { location.hash = 'trainee'; portalMode('trainee'); show('tlogin'); $('#tlName').focus(); });
+$$('[data-tlogin]').forEach(b => b.onclick = () => { show('tlogin'); $('#tlName').focus(); });
 $('#tlBack').onclick = () => { history.replaceState(null, '', location.pathname); boot(); };
-window.addEventListener('hashchange', () => { if (['#trainer', '#trainee'].includes(location.hash)) boot(); });
-$('#tlGoApp').onclick = () => { history.replaceState(null, '', location.pathname); boot(); };
+$('#toPhone').onclick = () => { show('login'); $('#lgPhone').focus(); };
 const normName = s => String(s || '').replace(/[ً-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, '').trim();
 $('#tlForm').onsubmit = async e => {
   e.preventDefault();
   const m = $('#tlMsg'), name = $('#tlName').value.trim(), c = $('#tlCode').value.trim();
   if (name.length < 3) return msg(m, 'اكتب اسمك');
-  if (normCode(c).length < 6) return msg(m, 'اكتب الرمز كامل');
+  if (normCode(c).length < 4) return msg(m, 'اكتب الرمز كامل');
   $('#tlBtn').disabled = true; msg(m, 'لحظة...', true);
   try {
     await sb.auth.signOut();
@@ -514,14 +507,13 @@ $('#lgBtn').onclick = doLogin; $('#lgForm').onsubmit = e => { e.preventDefault()
 $('#lgPass').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); doLogin(); } };
 
 const MENUS = {
-  admin: [['dash', 'الرئيسية', 'home'], ['people', 'المتدربون', 'people'], ['live', 'الجلسة التفاعلية', 'live'], ['lectures', 'المحاضرات والفيديو', 'video'], ['tests', 'الاختبارات', 'test'], ['tai', 'المساعد الذكي', 'star'], ['perms', 'الصلاحيات والتدقيق', 'shield']],
+  admin: [['dash', 'الرئيسية', 'home'], ['people', 'المتدربون', 'people'], ['live', 'الجلسة التفاعلية', 'live'], ['lectures', 'المحاضرات والفيديو', 'video'], ['tests', 'الاختبارات', 'test'], ['tai', 'المساعد الذكي', 'star'], ['formtpl', 'ورقة المسار', 'test'], ['perms', 'الصلاحيات والتدقيق', 'shield']],
   trainer: [['tday', 'يومي', 'home'], ['tmine', 'متدربيني', 'people'], ['live', 'الجلسة المباشرة', 'live'], ['lectures', 'المحاضرات والفيديو', 'video'], ['tests', 'الاختبارات', 'test'], ['tai', 'المساعد الذكي', 'star']],
   trainee: [['track', 'مساري', 'track'], ['tlive', 'الجلسة المباشرة', 'live'], ['results', 'نتائجي', 'star'], ['profile', 'ملفي', 'user']]
 };
 async function boot() {
   const {data: {session}} = await sb.auth.getSession();
-  if (['#trainer', '#trainee'].includes(location.hash)) { portalMode(location.hash.slice(1)); show('tlogin'); $('#tlNow').hidden = !session; if (!session) $('#tlName').focus(); return; }
-  if (!session) { me = null; show(location.hash === '#trainer' ? 'tlogin' : ['#login', '#join'].includes(location.hash) ? 'login' : 'pub'); return; }
+  if (!session) { me = null; show(['#trainer', '#trainee', '#login', '#join'].includes(location.hash) ? 'tlogin' : 'pub'); return; }
   const {data, error} = await sb.from('profiles').select('*').eq('id', session.user.id).single();
   if (error || !data) { show('login'); msg($('#lgMsg'), 'ما لگينا ملفك. ' + (error ? err(error) : '')); return; }
   me = data; if (me.role === 'trainee') { show('tp'); renderTP(); return; } show('app'); renderShell();
@@ -546,7 +538,7 @@ const loading = () => { C().innerHTML = '<div class="card muted">جاري الت
 function go(p, arg) {
   clearInterval(timer); stopLive(); page = p;
   $$('#menu [data-p], #tnav [data-p], #tpN [data-p]').forEach(b => b.setAttribute('aria-current', b.dataset.p === p ? 'page' : 'false')); window.scrollTo(0, 0);
-  ({tday: vTDay, tmine: vTMine, tai: vTAI, dash: vDash, people: vPeople, person: vPerson, live: vLive, lectures: vLectures, tests: vTests, perms: vPerms, track: vTrack, form: vForm, sim: vSim, badges: vBadges, tlive: vTLive, results: vResults, profile: vProfile})[p](arg);
+  ({tday: vTDay, tmine: vTMine, tai: vTAI, dash: vDash, people: vPeople, person: vPerson, live: vLive, lectures: vLectures, tests: vTests, perms: vPerms, track: vTrack, form: vForm, formtpl: vFormTpl, sim: vSim, badges: vBadges, tlive: vTLive, results: vResults, profile: vProfile})[p](arg);
 }
 
 /* ---------- تحميل بيانات الكادر ---------- */
@@ -623,7 +615,7 @@ async function addTrainee() {
   const rc = await sb.from('trainer_codes').insert({user_id: uid, code});
   const r = await sb.rpc('assign_track', {p_trainee: uid, p_start: start});
   await log('إضافة متدرب', name);
-  $('#addBox').innerHTML = codeBox(name, code, '#trainee', rc.error ? '<br><b style="color:#B3261E">انتبه: الرمز ما انحفظ بالقائمة، اكتبه عندك.</b>' : '') + (r.error ? '<p class="msg err">انضاف بس المسار ما انفتح: ' + esc(err(r.error)) + '</p>' : '') + '<div class="row" style="justify-content:center;margin-top:10px"><button class="btn pri" id="openNew">فتح ملف المتدرب</button><button class="btn" id="addMore">إضافة متدرب ثاني</button></div>';
+  $('#addBox').innerHTML = codeBox(name, code, '', rc.error ? '<br><b style="color:#B3261E">انتبه: الرمز ما انحفظ بالقائمة، اكتبه عندك.</b>' : '') + (r.error ? '<p class="msg err">انضاف بس المسار ما انفتح: ' + esc(err(r.error)) + '</p>' : '') + '<div class="row" style="justify-content:center;margin-top:10px"><button class="btn pri" id="openNew">فتح ملف المتدرب</button><button class="btn" id="addMore">إضافة متدرب ثاني</button></div>';
   $('#openNew').onclick = async () => { await loadAll(); go('person', uid); }; $('#addMore').onclick = () => go('people');
 }
 
@@ -651,8 +643,8 @@ async function vPerson(id) {
     if ($('#role')) { $('#role').value = p.role; $('#saveRole').onclick = async () => { const r = await sb.from('profiles').update({role: $('#role').value}).eq('id', p.id); if (r.error) return msg($('#fMsg'), err(r.error)); await log('تغيير صلاحية', p.full_name + ' ← ' + ROLE[$('#role').value]); await loadAll(); vPerson(); }; }
   }
   if (D.tab === 'track') renderTrack(T, p, items, posts);
-  if (D.tab === 'form') T.innerHTML = items.length ? formView(p, items) : '<p class="muted">ماكو مسار.</p>';
-  if (D.tab === 'info' && p.role === 'trainee') sb.from('trainer_codes').select('code').eq('user_id', p.id).maybeSingle().then(({data}) => { const g = $('#infoGrid'); if (g && data) g.insertAdjacentHTML('beforeend', '<div><span>رمز الدخول:</span><b dir="ltr" style="letter-spacing:2px">' + esc(data.code) + '</b></div><div><span>رابط الدخول:</span><b dir="ltr" style="font-size:12.5px">' + esc(SITE.replace(/#.*$/, '') + '#trainee') + '</b></div>'); });
+  if (D.tab === 'form') renderFormStaff(T, p);
+  if (D.tab === 'info' && p.role === 'trainee') sb.from('trainer_codes').select('code').eq('user_id', p.id).maybeSingle().then(({data}) => { const g = $('#infoGrid'); if (g && data) g.insertAdjacentHTML('beforeend', '<div><span>رمز الدخول:</span><b dir="ltr" style="letter-spacing:2px">' + esc(data.code) + '</b></div><div><span>رابط الدخول:</span><b dir="ltr" style="font-size:12.5px">' + esc(SITE.replace(/#.*$/, '')) + '</b></div>'); });
   if (D.tab === 'tests') {
     const {data} = await sb.from('test_attempts').select('*, tests(title)').eq('trainee_id', p.id).order('created_at', {ascending: false});
     T.innerHTML = '<div class="scroll"><table><thead><tr><th>الاختبار</th><th>الدرجة</th><th>النتيجة</th><th>التاريخ</th></tr></thead><tbody>' + ((data || []).map(a => '<tr><td>' + esc(a.tests && a.tests.title) + '</td><td><b>' + a.score + '</b></td><td><span class="pill ' + (a.passed ? 'p-ok' : 'p-bad') + '">' + (a.passed ? 'ناجح' : 'راسب') + '</span></td><td>' + new Date(a.created_at).toLocaleString('ar-IQ', {dateStyle: 'short', timeStyle: 'short'}) + '</td></tr>').join('') || '<tr><td colspan="4" class="muted">ما اختبر بعد.</td></tr>') + '</tbody></table></div>'
@@ -896,16 +888,16 @@ async function vPerms() {
   C().innerHTML = '<div class="card"><h2>' + ic('shield', '#13306B') + ' ' + (me.role === 'admin' ? 'الصلاحيات وسجل التدقيق' : 'سجل العمليات') + '</h2>'
     + '<div class="cols"><div class="card" style="box-shadow:none"><div class="row"><span class="pill p-ok">✓</span><b>مستوى الوصول: ' + ROLE[me.role] + '</b></div><ul class="muted" style="margin:10px 0 0;padding-inline-start:18px"><li>عرض ملفات كل المتدربين ومساراتهم</li><li>اعتماد العناصر، والتأجيل، وإعادة الاختبار</li><li>إدارة الفيديوهات والاختبارات والجلسات التفاعلية</li>' + (me.role === 'admin' ? '<li>تغيير صلاحيات المستخدمين</li>' : '') + '</ul></div>'
     + '<div class="card" style="box-shadow:none"><b>الكادر</b>' + staff.map(p => '<div class="row sp" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>' + esc(p.full_name) + '</span><span class="pill p-gold">' + ROLE[p.role] + '</span></div>').join('') + '<p class="muted" style="margin:8px 0 0">حتى تضيف مدرب: ضيفه كمتدرب، وبعدين من ملفه غيّر صلاحيته.</p></div></div>'
-    + (me.role === 'admin' ? '<div class="card" style="box-shadow:none;margin-top:16px;border:2px solid #E8C77E"><div class="row sp"><h3 style="margin:0 0 6px">إضافة مدرب برمز دخول خاص</h3><a class="btn sm" href="#trainer" target="_blank">افتح بوابة المدربين</a></div><p class="muted" style="margin:0 0 8px">المدرب يدخل من «بوابة المدربين» باسمه والرمز، بدون رقم موبايل وكلمة سر.</p><div class="grid"><div><label for="tnN">اسم المدرب</label><input id="tnN"></div><div><label for="tnD">القسم</label><input id="tnD" placeholder="مثلاً: المبيعات"></div>' + codeField('tnC') + '</div><button class="btn gold" id="tnGo" style="margin-top:10px">أصدر رمز دخول</button><div id="tnOut" style="margin-top:10px"></div>'
+    + (me.role === 'admin' ? '<div class="card" style="box-shadow:none;margin-top:16px;border:2px solid #E8C77E"><div class="row sp"><h3 style="margin:0 0 6px">إضافة مدرب برمز دخول خاص</h3></div><p class="muted" style="margin:0 0 8px">المدرب يدخل من «بوابة المدربين» باسمه والرمز، بدون رقم موبايل وكلمة سر.</p><div class="grid"><div><label for="tnN">اسم المدرب</label><input id="tnN"></div><div><label for="tnD">القسم</label><input id="tnD" placeholder="مثلاً: المبيعات"></div>' + codeField('tnC') + '</div><button class="btn gold" id="tnGo" style="margin-top:10px">أصدر رمز دخول</button><div id="tnOut" style="margin-top:10px"></div>'
       + (codes.length ? '<h4 style="margin:16px 0 6px">رموز المدربين</h4>' + codes.map(c => '<div class="row sp" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>' + esc((D.people.find(p => p.id === c.user_id) || {}).full_name || '') + '</span><code dir="ltr" style="font-size:18px;letter-spacing:2px;font-weight:800">' + esc(c.code) + '</code></div>').join('') : '') + '</div>' : '')
     + '<h3 style="margin:18px 0 8px">سجل التدقيق الأخير</h3>' + auditTable(data) + '</div>';
   if ($('#tnGo')) $('#tnGo').onclick = addTrainerCode;
 }
-const codeField = id => '<div><label for="' + id + '">رمز الدخول (إنت تكتبه)</label><div class="inl"><input id="' + id + '" dir="ltr" maxlength="16" placeholder="مثلاً: ALI2026" style="text-transform:uppercase;letter-spacing:2px;font-weight:800"><button type="button" class="btn sm" data-gen="' + id + '">اقترح رمز</button></div><small class="muted">حروف إنگليزية وأرقام، 6 على الأقل.</small></div>';
-function readCode(id, m) { const raw = $('#' + id).value, c = normCode(raw); if (/[^A-Za-z0-9٠-٩\s-]/.test(raw)) { msg(m, 'الرمز لازم يكون حروف إنگليزية وأرقام بس'); return null; } if (c.length < 6) { msg(m, 'الرمز لازم 6 حروف أو أرقام على الأقل'); $('#' + id).focus(); return null; } return c; }
+const codeField = id => '<div><label for="' + id + '">رمز الدخول (أرقام، إنت تكتبه)</label><div class="inl"><input id="' + id + '" dir="ltr" inputmode="numeric" maxlength="10" placeholder="مثلاً: 4827" style="letter-spacing:4px;font-weight:800;font-size:18px"><button type="button" class="btn sm" data-gen="' + id + '">اقترح رمز</button></div><small class="muted">أرقام بس، من 4 إلى 10 أرقام.</small></div>';
+function readCode(id, m) { const raw = $('#' + id).value.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\s/g, ''); if (!/^\d*$/.test(raw)) { msg(m, 'الرمز لازم يكون أرقام بس'); $('#' + id).focus(); return null; } if (raw.length < 4 || raw.length > 10) { msg(m, 'الرمز لازم يكون من 4 إلى 10 أرقام'); $('#' + id).focus(); return null; } return raw; }
 const usedMsg = e => /registered|already|duplicate|unique/i.test((e && e.message) || '') ? 'هذا الرمز مستخدم، اكتب رمز ثاني' : err(e);
 document.addEventListener('click', e => { const b = e.target.closest('[data-gen]'); if (b) $('#' + b.dataset.gen).value = newCode(); });
-const newCode = () => { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; const arr = new Uint32Array(8); crypto.getRandomValues(arr); return [...arr].map(x => A[x % A.length]).join(''); };
+const newCode = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); return String(100000 + a[0] % 900000); };
 const codeBox = (name, code, link, note) => '<div class="aibox" style="text-align:center;white-space:normal">رمز دخول <b>' + esc(name) + '</b><div dir="ltr" style="font-size:34px;font-weight:800;letter-spacing:6px;margin:8px 0">' + esc(code) + '</div><span class="muted">دز له هالرابط: <b dir="ltr">' + esc(SITE.replace(/#.*$/, '') + link) + '</b> ويكتب اسمه والرمز.' + (note || '') + '</span><div style="margin-top:10px"><button class="btn sm gold" data-copy="' + esc('أكاديمية شركة الأماني\nالاسم: ' + name + '\nرمز الدخول: ' + code + '\nالرابط: ' + SITE.replace(/#.*$/, '') + link) + '">نسخ الرمز والرابط</button></div></div>';
 async function addTrainerCode() {
   const name = $('#tnN').value.trim(), out = $('#tnOut'); if (!name) return $('#tnN').focus();
@@ -920,7 +912,7 @@ async function addTrainerCode() {
   const r2 = await sb.from('trainer_codes').insert({user_id: uid, code});
   if (r1.error || r2.error) return out.innerHTML = '<p class="msg err">' + esc(err(r1.error || r2.error)) + '</p>';
   await log('إصدار رمز مدرب', name);
-  out.innerHTML = codeBox(name, code, '#trainer');
+  out.innerHTML = codeBox(name, code, '');
   setTimeout(vPerms, 6000);
 }
 
@@ -1053,28 +1045,116 @@ function renderStep(scroll) {
   if (scroll) $('#stepBox').scrollIntoView({behavior: 'smooth', block: 'start'});
 }
 
-/* ---------- الاستمارة (نفس ورقة المسار التدريبي والتأهيلي) ---------- */
-function formView(p, items) {
-  const mark = x => x.status === 'done' ? '<b class="fok">✓</b>' : x.status === 'failed' ? '<b class="fbad">✗</b>' : '<b class="fno">○</b>';
-  const sig = list => list.filter(x => x.done_at).map(x => new Date(x.done_at).toLocaleDateString('ar-IQ')).filter((v, k, a) => a.indexOf(v) === k).join('، ') || '..................';
-  const g = (s) => items.filter(x => x.stage === s);
-  const rows = [];
-  [1, 2, 3, 4, 5, 6].forEach(s => {
-    const its = g(s); if (!its.length) return;
-    const days = [...new Set(its.map(x => x.day))];
-    days.forEach((d, k) => { const di = its.filter(x => x.day === d); rows.push('<tr>' + (k === 0 ? '<th rowspan="' + days.length + '" class="fst">' + STGF[s - 1].replace(': ', '<br>(') + ')</th>' : '') + '<td class="fday">' + (d <= 0 ? '—' : s === 4 ? 'اليوم ' + DAYN[d - 6] : s === 6 ? 'بعد الاعتماد' : 'اليوم ' + DAYN[Math.min(d, 6)]) + '</td><td>' + di.map(x => '<div>' + mark(x) + ' ' + esc(x.title) + (x.grade ? ' <span class="fg">(' + esc(x.grade) + ')</span>' : '') + '</div>').join('') + '</td><td class="fsig">' + sig(di) + '</td></tr>'); });
-  });
-  const fin = items.find(x => x.type === 'final'), ev = items.find(x => x.type === 'eval');
-  return '<div class="form"><div class="fhead"><img src="logo-icon.png" width="44" height="44" alt=""><div><h3>المسار التدريبي والتأهيلي للمتدرب</h3><small>( جميع الأقسام )</small></div></div>'
-    + '<div class="fmeta"><div>اسم المتدرب: <b>' + esc(p.full_name) + '</b></div><div>القسم المرشح له: <b>' + esc(p.department || '..........') + '</b></div><div>رقم الموبايل: <b dir="ltr">' + esc(p.phone || '..........') + '</b></div><div>تاريخ بدء التدريب: <b>' + esc(p.start_date || '..........') + '</b></div></div>'
-    + '<div class="scroll"><table class="ftab"><thead><tr><th>المرحلة</th><th>اليوم</th><th>البرنامج التدريبي / الإجراء</th><th>توقيع المسؤول</th></tr></thead><tbody>' + rows.join('') + '</tbody></table></div>'
-    + '<div class="ffoot"><b>النتيجة النهائية والتوصيات</b><div>تقييم الأداء العملي: <b>' + esc((ev && ev.note) || (ev && ev.grade) || '..........') + '</b></div><div>قرار الاعتماد: ' + (fin && fin.status === 'done' ? '<b class="fok">✓ معتمد</b>' : '( ) معتمد ( ) يحتاج تدريب إضافي') + '</div></div>'
-    + '<p class="muted" style="font-size:12.5px;margin:8px 0 0">✓ مكتمل · ✗ ما نجح · ○ بعده. التوقيع يبين تاريخ اعتماد المسؤول.</p></div>';
+/* ---------- الاستمارة: نفس ورقة «المسار التدريبي والتأهيلي للمتدرب» ---------- */
+const FORM0 = {
+  title: 'المسار التدريبي والتأهيلي للمتدرب', sub: '( جميع الاقسام )',
+  head: [{id: 'h_name', l: 'اسم المتدرب'}, {id: 'h_dep', l: 'القسم المرشح له'}, {id: 'h_phone', l: 'رقم الموبايل'}, {id: 'h_start', l: 'تاريخ بدء التدريب'}, {id: 'h_hr', l: 'تاريخ الاستلام من الموارد'}],
+  rows: [
+    {id: 'r1', st: 's1', stage: 'المرحلة الأولى( الاستقطاب )', notes: ['•تسجيل المتدرب', '•إجراء المقابلة', '•اختبار القسم'], day: '—', f: [{id: 'f_iq', l: 'درجة اختبار الذكاء'}, {id: 'f_dept', l: 'درجة اختبار القسم المرشح له'}], sig: 2},
+    {id: 'r2', st: 's2', stage: 'المرحلة الثانية\n(لتدريب التأسيسي)', notes: ['*برنامج تدريبي ثابت', '*برنامج تدريبي متغير', '*برنامج التدريب الديني العملي'], day: 'اليوم الأول\nاليوم الثاني\nاليوم الثالث\nاليوم الرابع\nاليوم الخامس', f: [{id: 'f_l1', l: 'محاضرة تدريبية'}, {id: 'f_w1', l: 'التدريب التخصصي ( ............ ) الورشة الاولى'}], sig: 2},
+    {id: 'r3', st: 's2', day: 'اليوم الأول\nاليوم الثاني\nاليوم الثالث\nاليوم الرابع\nاليوم الخامس', f: [{id: 'f_l2', l: 'محاضرة تدريبية'}, {id: 'f_w2', l: 'التدريب التخصصي ( ............ ) الورشة الثانية'}], sig: 2},
+    {id: 'r4', st: 's2', day: 'اليوم الأول\nاليوم الثاني\nاليوم الثالث\nاليوم الرابع\nاليوم الخامس', f: [{id: 'f_l3', l: 'محاضرة تدريبية'}, {id: 'f_w3', l: 'التدريب التخصصي ( ............ ) الورشة الثالثة'}], sig: 2},
+    {id: 'r5', st: 's2', day: 'اليوم الأول\nاليوم الثاني\nاليوم الثالث\nاليوم الرابع\nاليوم الخامس', f: [{id: 'f_l4', l: 'محاضرة تدريبية'}, {id: 'f_w4', l: 'التدريب التخصصي ( ............ ) الورشة الرابعه'}], sig: 2},
+    {id: 'r6', st: 's2', day: 'اليوم الأول\nاليوم الثاني\nاليوم الثالث\nاليوم الرابع\nاليوم الخامس', f: [{id: 'f_l5', l: 'محاضرة تدريبية'}, {id: 'f_w5', l: 'التدريب التخصصي ( ............ ) الورشة الخامسة'}], sig: 2},
+    {id: 'r7', st: 'sx', day: '', f: [{id: 'f_laws', l: 'قوانين وتعليمات الشركة العامة'}], sig: 0},
+    {id: 'r8', st: 's3', stage: 'المرحلة الثالثة\n(التقييم والانتقال)', day: 'اليوم السادس', f: [{id: 'f_spec', l: 'نتيجة الاختبار التخصصي'}, {id: 'f_move', l: 'قرار الانتقال إلى التدريب العملي'}], sig: 2},
+    {id: 'r9', st: 's4', stage: 'المرحلة الرابعة\n(التدريب العملي)', day: 'اليوم الأول', f: [{id: 'f_p1', l: 'التدريب العملي) القسم ( ............'}], sig: 1},
+    {id: 'r10', st: 's4', day: 'اليوم الثاني', f: [{id: 'f_p2', l: 'التدريب العملي) القسم ( ............'}], sig: 1},
+    {id: 'r11', st: 's4', day: 'اليوم الثالث', f: [{id: 'f_p3', l: 'التدريب العملي) القسم ( ............'}], sig: 1},
+    {id: 'r12', st: 's4', day: 'اليوم الرابع', f: [{id: 'f_p4', l: 'التدريب العملي) القسم ( ............'}], sig: 1},
+    {id: 'r13', st: 's4', day: 'اليوم الخامس', f: [{id: 'f_p5', l: 'التدريب العملي) القسم ( ............'}], sig: 1},
+    {id: 'r14', st: 's5', stage: 'المرحلة الخامسة\n(التقييم النهائي)', notes: ['•تطبيق عملي داخل القسم', '•متابعة مشرف الأداء', '•تقييم الأداء اليومي'], day: 'اليوم السادس', f: [{id: 'f_eval', l: 'تقييم الأداء العملي'}, {id: 'f_final', l: 'قرار الاعتماد', o: ['معتمد', 'يحتاج تدريب إضافي']}, {id: 'f_notes', l: 'ملاحظات'}], sig: 1},
+    {id: 'r15', st: 's6', stage: 'محاضرة توجيهية', day: 'اليوم الحادي عشر', f: [], sig: 1}
+  ],
+  foot: [{id: 'g_notes', l: 'ملاحظات عامة'}, {id: 'g_recs', l: 'توصيات الأكاديمية'}],
+  signs: [{id: 'z1', l: 'توقيع المدرب التأهيلي'}, {id: 'z2', l: 'توقيع المدرب التخصصي'}, {id: 'z3', l: 'توقيع المشرف العملي'}, {id: 'z4', l: 'توقيع مدرب التسويق'}, {id: 'z5', l: 'اعتماد ادارة الأكاديمية'}]
+};
+let FORMT = null;
+async function formTpl() { if (FORMT) return FORMT; const {data} = await sb.from('form_template').select('data').eq('id', 1).maybeSingle(); FORMT = (data && data.data) || JSON.parse(JSON.stringify(FORM0)); return FORMT; }
+const br = t => esc(t || '').replace(/\n/g, '<br>');
+function formHTML(T, V, edit) {
+  const val = id => V[id] || '';
+  const fld = (f, wide) => edit
+    ? (f.o ? '<select data-fv="' + f.id + '" aria-label="' + esc(f.l) + '"><option value=""></option>' + f.o.map(o => '<option' + (val(f.id) === o ? ' selected' : '') + '>' + esc(o) + '</option>').join('') + '</select>' : '<input data-fv="' + f.id + '" value="' + esc(val(f.id)) + '" aria-label="' + esc(f.l) + '"' + (wide ? ' style="width:100%"' : '') + '>')
+    : (f.o ? f.o.map(o => '( ' + (val(f.id) === o ? '✓' : '&nbsp;') + ' ) ' + esc(o)).join(' &nbsp; ') : (val(f.id) ? '<b class="fv">' + esc(val(f.id)) + '</b>' : '<span class="dots">..........................</span>'));
+  const R = T.rows, n = R.length; let body = '';
+  for (let i = 0; i < n; i++) {
+    const r = R[i]; let tr = '<tr>';
+    if (i === 0 || R[i - 1].st !== r.st) { let k = i; while (k + 1 < n && R[k + 1].st === r.st) k++; tr += '<th rowspan="' + (k - i + 1) + '" class="fst">' + (r.stage ? '<div class="fsn">' + br(r.stage) + '</div>' : '') + (r.notes || []).map(x => '<div class="fnote">' + esc(x) + '</div>').join('') + '</th>'; }
+    if (i === 0 || R[i - 1].st !== r.st || R[i - 1].day !== r.day) { let k = i; while (k + 1 < n && R[k + 1].st === r.st && R[k + 1].day === r.day) k++; tr += '<td rowspan="' + (k - i + 1) + '" class="fday">' + br(r.day) + '</td>'; }
+    tr += '<td class="fprog">' + r.f.map(f => '<div class="frow"><span>' + esc(f.l) + ' :</span> ' + fld(f) + '</div>').join('') + '</td>';
+    tr += '<td class="fsig">' + Array.from({length: r.sig || 0}, (_, k) => '<div class="frow"><span>التوقيع :</span> ' + fld({id: r.id + '_s' + k, l: 'التوقيع'}) + '</div>').join('') + '</td></tr>';
+    body += tr;
+  }
+  return '<div class="form"><div class="fhead"><img src="logo-icon.png" width="44" height="44" alt=""><div><h3>' + esc(T.title) + '</h3><small>' + esc(T.sub) + '</small></div></div>'
+    + '<div class="fmeta">' + T.head.map(h => '<div><span>' + esc(h.l) + ' :</span> ' + fld(h) + '</div>').join('') + '</div>'
+    + '<div class="scroll"><table class="ftab"><thead><tr><th>المرحلة</th><th>اليوم</th><th>البرنامج التدريبي / الإجراء</th><th>توقيع المسؤول</th></tr></thead><tbody>' + body + '</tbody></table></div>'
+    + '<div class="ffoot"><b class="fbar">النتيجة النهائية والتوصيات</b><div class="fcols">' + T.foot.map(f => '<div><span>' + esc(f.l) + ':</span>' + (edit ? '<textarea data-fv="' + f.id + '" aria-label="' + esc(f.l) + '">' + esc(val(f.id)) + '</textarea>' : '<p>' + (val(f.id) ? br(val(f.id)) : '<span class="dots">........................................<br>........................................</span>') + '</p>') + '</div>').join('') + '</div>'
+    + '<table class="ftab fsigns"><tr>' + T.signs.map(z => '<th>' + esc(z.l) + '</th>').join('') + '</tr><tr>' + T.signs.map(z => '<td>' + fld(z, true) + '</td>').join('') + '</tr></table></div></div>';
+}
+async function formData(p) {
+  const [T, {data}] = await Promise.all([formTpl(), sb.from('trainee_forms').select('data').eq('trainee_id', p.id).maybeSingle()]);
+  const V = Object.assign({h_name: p.full_name || '', h_dep: p.department || '', h_phone: p.phone || '', h_start: p.start_date || ''}, (data && data.data) || {});
+  return {T, V};
+}
+async function renderFormStaff(box, p) {
+  box.innerHTML = '<p class="muted">جاري التحميل...</p>';
+  const {T, V} = await formData(p);
+  const draw = edit => {
+    box.innerHTML = '<div class="row sp no-print" style="margin-bottom:10px"><span class="muted">' + (edit ? 'اكتب بالخانات مثل ما تكتب على الورقة، وبعدين احفظ.' : 'نفس الورقة الرسمية. الإدارة والمدرب يعبونها من هنا.') + '</span><div class="row">' + (edit ? '<button class="btn pri sm" id="fSave">حفظ الاستمارة</button><button class="btn sm" id="fCancel">إلغاء</button>' : '<button class="btn gold sm" id="fEdit">تعبئة الاستمارة</button><button class="btn sm" id="fPrint">طباعة</button>') + '</div></div><p class="msg" id="fvMsg" role="status"></p>' + formHTML(T, V, edit);
+    if (edit) {
+      $('#fCancel').onclick = () => draw(false);
+      $('#fSave').onclick = async () => { $$('[data-fv]').forEach(x => { V[x.dataset.fv] = x.value.trim(); }); const r = await sb.from('trainee_forms').upsert({trainee_id: p.id, data: V, updated_at: new Date().toISOString(), updated_by: me.id}); if (r.error) return msg($('#fvMsg'), err(r.error)); await log('تعبئة الاستمارة', p.full_name); draw(false); msg($('#fvMsg'), 'انحفظت الاستمارة', true); };
+    } else { $('#fEdit').onclick = () => draw(true); $('#fPrint').onclick = () => window.print(); }
+  };
+  draw(false);
 }
 async function vForm() {
-  loading(); const {items} = await myData();
-  C().innerHTML = '<div class="card"><div class="row sp no-print"><h2 style="margin:0">استمارة مساري</h2><button class="btn sm" id="fPrint">طباعة</button></div>' + (items.length ? formView(me, items) : '<p class="muted">مسارك بعده ما انفتح.</p>') + '</div>';
+  loading(); const {T, V} = await formData(me);
+  C().innerHTML = '<div class="card"><div class="row sp no-print"><h2 style="margin:0">استمارتي</h2><button class="btn sm" id="fPrint">طباعة</button></div><p class="muted no-print">هاي نفس ورقة المسار. المدرب والإدارة يعبونها، وإنت تشوفها هنا.</p>' + formHTML(T, V, false) + '</div>';
   $('#fPrint').onclick = () => window.print();
+}
+/* محرر الورقة (للإدارة): إضافة وتعديل حقول وصفوف */
+async function vFormTpl() {
+  loading(); FORMT = null; const T = JSON.parse(JSON.stringify(await formTpl()));
+  const uid = p => p + Date.now().toString(36) + Math.floor(Math.random() * 99);
+  const draw = () => {
+    let h = '<div class="card"><div class="row sp"><h2 style="margin:0">تعديل ورقة المسار</h2><div class="row"><button class="btn pri" id="tSave">حفظ الورقة</button><button class="btn sm" id="tReset">رجّع الورقة الأصلية</button></div></div><p class="muted">هنا تضيف على الورقة: حقل جديد بأي صف، أو صف جديد، أو تغيّر أي عنوان. التعديل يطلع بورقة كل المتدربين، واللي انكتب بيها يبقى محفوظ.</p><p class="msg" id="tMsg" role="status"></p>'
+      + '<h3>العنوان</h3><div class="grid"><div><label for="tT">عنوان الورقة</label><input id="tT" value="' + esc(T.title) + '"></div><div><label for="tS">تحت العنوان</label><input id="tS" value="' + esc(T.sub) + '"></div></div>'
+      + '<h3>معلومات المتدرب (أعلى الورقة)</h3>' + T.head.map((f, k) => '<div class="inl" style="margin-bottom:6px"><input data-h="' + k + '" value="' + esc(f.l) + '" aria-label="اسم الحقل"><button class="btn sm" data-hdel="' + k + '">حذف</button></div>').join('') + '<button class="btn sm" id="hAdd">+ حقل بأعلى الورقة</button>'
+      + '<h3 style="margin-top:18px">صفوف الجدول</h3>';
+    T.rows.forEach((r, i) => {
+      h += '<div class="tedit"><div class="row sp"><b>صف ' + (i + 1) + (r.stage ? ' · ' + esc(r.stage.split('\n')[0]) : '') + '</b><div class="row"><button class="btn sm" data-up="' + i + '"' + (i ? '' : ' disabled') + '>↑</button><button class="btn sm" data-dn="' + i + '"' + (i < T.rows.length - 1 ? '' : ' disabled') + '>↓</button><button class="btn sm" data-rcopy="' + i + '">+ صف بعده بنفس المرحلة</button><button class="btn sm red" data-rdel="' + i + '">حذف الصف</button></div></div>'
+        + '<div class="grid"><div><label>المرحلة (تظهر بأول صف من المرحلة)</label><textarea data-rs="' + i + '" rows="2">' + esc(r.stage || '') + '</textarea></div><div><label>اليوم</label><textarea data-rd="' + i + '" rows="2">' + esc(r.day || '') + '</textarea></div><div><label>عدد التواقيع</label><input type="number" min="0" max="4" data-rg="' + i + '" value="' + (r.sig || 0) + '"></div></div>'
+        + '<label>البرنامج التدريبي / الإجراء</label>' + r.f.map((f, k) => '<div class="inl" style="margin-bottom:6px"><input data-fl="' + i + '_' + k + '" value="' + esc(f.l) + '" aria-label="اسم الحقل"><input data-fo="' + i + '_' + k + '" value="' + esc((f.o || []).join('، ')) + '" placeholder="خيارات (اختياري) مفصولة بفارزة" aria-label="خيارات"><button class="btn sm" data-fdel="' + i + '_' + k + '">حذف</button></div>').join('') + '<button class="btn sm" data-fadd="' + i + '">+ حقل بهالصف</button></div>';
+    });
+    h += '<button class="btn gold" id="rAdd">+ صف جديد (مرحلة جديدة)</button>'
+      + '<h3 style="margin-top:18px">أسفل الورقة</h3>' + T.foot.map((f, k) => '<div class="inl" style="margin-bottom:6px"><input data-gl="' + k + '" value="' + esc(f.l) + '" aria-label="اسم الحقل"><button class="btn sm" data-gdel="' + k + '">حذف</button></div>').join('') + '<button class="btn sm" id="gAdd">+ حقل</button>'
+      + '<h3 style="margin-top:14px">التواقيع بآخر الورقة</h3>' + T.signs.map((f, k) => '<div class="inl" style="margin-bottom:6px"><input data-zl="' + k + '" value="' + esc(f.l) + '" aria-label="اسم التوقيع"><button class="btn sm" data-zdel="' + k + '">حذف</button></div>').join('') + '<button class="btn sm" id="zAdd">+ توقيع</button></div>'
+      + '<div class="card"><h2>معاينة الورقة</h2>' + formHTML(T, {}, false) + '</div>';
+    C().innerHTML = h;
+    const sync = () => {
+      T.title = $('#tT').value; T.sub = $('#tS').value;
+      $$('[data-h]').forEach(x => T.head[+x.dataset.h].l = x.value); $$('[data-gl]').forEach(x => T.foot[+x.dataset.gl].l = x.value); $$('[data-zl]').forEach(x => T.signs[+x.dataset.zl].l = x.value);
+      $$('[data-rs]').forEach(x => { const r = T.rows[+x.dataset.rs]; r.stage = x.value; }); $$('[data-rd]').forEach(x => T.rows[+x.dataset.rd].day = x.value); $$('[data-rg]').forEach(x => T.rows[+x.dataset.rg].sig = Math.max(0, Math.min(4, +x.value || 0)));
+      $$('[data-fl]').forEach(x => { const [i, k] = x.dataset.fl.split('_').map(Number); T.rows[i].f[k].l = x.value; });
+      $$('[data-fo]').forEach(x => { const [i, k] = x.dataset.fo.split('_').map(Number), o = x.value.split(/[،,]/).map(v => v.trim()).filter(Boolean); if (o.length) T.rows[i].f[k].o = o; else delete T.rows[i].f[k].o; });
+    };
+    const on = (sel, fn) => $$(sel).forEach(b => b.onclick = () => { sync(); fn(b); draw(); });
+    on('[data-hdel]', b => T.head.splice(+b.dataset.hdel, 1)); on('#hAdd', () => T.head.push({id: uid('h'), l: 'حقل جديد'}));
+    on('[data-gdel]', b => T.foot.splice(+b.dataset.gdel, 1)); on('#gAdd', () => T.foot.push({id: uid('g'), l: 'حقل جديد'}));
+    on('[data-zdel]', b => T.signs.splice(+b.dataset.zdel, 1)); on('#zAdd', () => T.signs.push({id: uid('z'), l: 'توقيع جديد'}));
+    on('[data-rdel]', b => T.rows.splice(+b.dataset.rdel, 1));
+    on('[data-rcopy]', b => { const i = +b.dataset.rcopy, r = T.rows[i]; T.rows.splice(i + 1, 0, {id: uid('r'), st: r.st, day: r.day, f: [{id: uid('f'), l: 'حقل جديد'}], sig: r.sig}); });
+    on('#rAdd', () => T.rows.push({id: uid('r'), st: uid('s'), stage: 'مرحلة جديدة', day: '', f: [{id: uid('f'), l: 'حقل جديد'}], sig: 1}));
+    on('[data-fadd]', b => T.rows[+b.dataset.fadd].f.push({id: uid('f'), l: 'حقل جديد'}));
+    on('[data-fdel]', b => { const [i, k] = b.dataset.fdel.split('_').map(Number); T.rows[i].f.splice(k, 1); });
+    on('[data-up]', b => { const i = +b.dataset.up; [T.rows[i - 1], T.rows[i]] = [T.rows[i], T.rows[i - 1]]; });
+    on('[data-dn]', b => { const i = +b.dataset.dn; [T.rows[i + 1], T.rows[i]] = [T.rows[i], T.rows[i + 1]]; });
+    $('#tReset').onclick = () => { const b = $('#tReset'); if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'متأكد؟ اضغط مرة ثانية'; return; } Object.assign(T, JSON.parse(JSON.stringify(FORM0))); draw(); msg($('#tMsg'), 'رجعت الورقة الأصلية. اضغط «حفظ الورقة» حتى تثبت.', true); };
+    $('#tSave').onclick = async () => { sync(); const r = await sb.from('form_template').upsert({id: 1, data: T, updated_at: new Date().toISOString()}); if (r.error) return msg($('#tMsg'), err(r.error)); FORMT = T; await log('تعديل ورقة المسار', T.title); msg($('#tMsg'), 'انحفظت الورقة', true); };
+  };
+  draw();
 }
 
 /* ---------- المحاكاة: مواقف مع زبائن ---------- */
