@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>أكاديمية شركة الأماني</title>
 <link rel="icon" href="favicon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0B1F4B">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="أكاديمية الأماني">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#EEF2F8;--card:#fff;--ink:#14213D;--mute:#5B6478;--line:#E3E8F2;--soft:#F4F7FC;--navy:#13306B;--deep:#0B1F4B;--blue:#1F5FD1;--gold:#D9A441;--ok:#1E8E5A;--okbg:#E3F4EC;--bad:#B4441A;--badbg:#FCEBE2;--goldbg:#FFF4DD;--green:#1F5C4A;--purple:#6D5BD0}
@@ -57,7 +64,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:right;fon
 <div id="pub" hidden>
   <header class="pub-top">
     <div class="logo"><img src="logo-icon.png" width="40" height="40" alt="شعار شركة الأماني" style="border-radius:10px;flex:none"><span><b>أكاديمية شركة الأماني</b><small>معاً .. نحقق المزيد</small></span></div>
-    <button class="btn gold" data-tlogin>تسجيل الدخول</button>
+    <div class="row"><button class="btn ghost inst" hidden>⬇ ثبّت التطبيق</button><button class="btn gold" data-tlogin>تسجيل الدخول</button></div>
   </header>
   <section class="hero">
     <div class="txt">
@@ -152,7 +159,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:right;fon
         <p class="msg" id="tlMsg" role="status"></p>
         <button type="submit" class="btn gold" style="width:100%" id="tlBtn">دخول</button>
       </form>
-      <p class="muted" style="margin:14px 0 0;text-align:center" id="tlFoot">ما عندك رمز؟ اطلبه من إدارة الأكاديمية.<br><button type="button" class="btn sm" id="toPhone" style="margin-top:8px">الإدارة: الدخول برقم الموبايل</button></p>
+      <p class="muted" style="margin:14px 0 0;text-align:center" id="tlFoot">ما عندك رمز؟ اطلبه من إدارة الأكاديمية.<br><button type="button" class="btn sm" id="toPhone" style="margin-top:8px">الإدارة: الدخول برقم الموبايل</button><br><button type="button" class="btn sm gold inst" hidden style="margin-top:8px">⬇ ثبّت التطبيق على موبايلك</button></p>
     </div></div>
   </div>
 </div>
@@ -214,7 +221,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:right;fon
 </style>
 <div id="tp" hidden>
   <header class="tph"><img src="logo-icon.png" width="44" height="44" alt="شعار شركة الأماني" style="border-radius:12px"><div class="ttl"><b>أكاديمية شركة الأماني</b><small>بوابة المتدرب</small></div>
-    <div class="who"><span class="av" id="tpAv"></span><div><b id="tpName"></b><small id="tpDep"></small></div></div><button class="out" id="tpOut">خروج</button></header>
+    <div class="who"><span class="av" id="tpAv"></span><div><b id="tpName"></b><small id="tpDep"></small></div></div><button class="out inst" hidden>⬇ ثبّت التطبيق</button><button class="out" id="tpOut">خروج</button></header>
   <nav class="tpn" id="tpN" aria-label="أقسام بوابة المتدرب">
     <button data-p="track">رحلتي</button><button data-p="form">استمارتي</button><button data-p="sim">تدرّب</button><button data-p="badges">إنجازاتي</button><button data-p="tlive">الجلسة</button>
   </nav>
@@ -1585,6 +1592,34 @@ async function vTLive() {
 boot().catch(x => { show('login'); msg($('#lgMsg'), 'ما گدرنا نتصل: ' + err(x)); });
 sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { me = null; show('pub'); } });
 }
+</script>
+<div id="instM" hidden role="dialog" aria-modal="true" aria-labelledby="instT" style="position:fixed;inset:0;background:rgba(5,15,40,.6);z-index:200;display:flex;align-items:flex-end;justify-content:center;padding:12px">
+  <div class="card" style="max-width:440px;width:100%;margin-bottom:10px;text-align:center"><img src="icon-192.png" width="72" height="72" alt="" style="border-radius:18px"><h2 id="instT" style="margin:8px 0">ثبّت أكاديمية الأماني</h2><div id="instB" style="text-align:right;line-height:2"></div><button class="btn pri" id="instX" style="margin-top:10px;width:100%">تمام</button></div>
+</div>
+<div id="offBar" hidden role="status" style="position:fixed;top:0;left:0;right:0;z-index:150;background:#B3261E;color:#fff;text-align:center;padding:6px;font-weight:700">ماكو إنترنت. أول ما يرجع، كمّل من وين ما وقفت.</div>
+<script>
+/* تشغيل كتطبيق (PWA) */
+(function () {
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  let ev = null;
+  const showBtns = on => document.querySelectorAll('.inst').forEach(b => b.hidden = !on);
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if (!standalone && ios) showBtns(true);
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); ev = e; if (!standalone) showBtns(true); });
+  window.addEventListener('appinstalled', () => { ev = null; showBtns(false); });
+  const M = document.getElementById('instM'), B = document.getElementById('instB');
+  document.getElementById('instX').onclick = () => { M.hidden = true; };
+  document.addEventListener('click', async e => {
+    if (!e.target.closest('.inst')) return;
+    if (ev) { ev.prompt(); const r = await ev.userChoice; if (r.outcome === 'accepted') showBtns(false); ev = null; return; }
+    B.innerHTML = ios ? '<b>على الآيفون (من متصفح Safari):</b><br>١. اضغط زر المشاركة <b>⬆︎</b> بأسفل الشاشة.<br>٢. اختار <b>«إضافة إلى الشاشة الرئيسية»</b>.<br>٣. اضغط <b>«إضافة»</b>، وتطلعلك أيقونة الأكاديمية.'
+      : '<b>على أندرويد (من متصفح Chrome):</b><br>١. اضغط النقاط الثلاث <b>⋮</b> فوگ.<br>٢. اختار <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.<br>٣. اضغط <b>«تثبيت»</b>.';
+    M.hidden = false;
+  });
+  const net = () => { document.getElementById('offBar').hidden = navigator.onLine; };
+  addEventListener('online', net); addEventListener('offline', net); net();
+})();
 </script>
 </body>
 </html>
