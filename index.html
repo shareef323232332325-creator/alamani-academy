@@ -1711,7 +1711,8 @@ async function hRtcMsg(m) {
     const vt = m.sdp.sdp || ''; H.tvOn = /m=video[^]*?a=(sendrecv|sendonly)/.test(vt.split('m=audio')[0]); hTv();
   } else if (m.type === 'ice' && H.pc) { if (H.pc.remoteDescription) H.pc.addIceCandidate(m.c).catch(() => {}); else H.iq.push(m.c); }
 }
-function hTv() { const b = $('#hTv'); if (!b) return; const m = H.lead || 'ai'; b.hidden = !H.tvOn || m === 'ai'; b.classList.toggle('big', m === 'trainer'); const v = b.querySelector('video'); v.muted = m === 'ai'; }
+function hTv() { const b = $('#hTv'); if (!b) return; const m = H.lead || 'ai'; b.hidden = !H.tvOn || m === 'ai'; b.classList.toggle('big', m === 'trainer'); const v = b.querySelector('video'); v.muted = m === 'ai'; if (!v.muted && v.srcObject) { const r = v.play(); if (r && r.catch) r.catch(() => hTapSound(v)); } }
+function hTapSound(v) { if ($('#hSnd')) return; document.body.insertAdjacentHTML('beforeend', '<button id="hSnd" class="btn gold" style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:99;font-size:20px;min-height:60px;padding:0 28px">🔊 اضغط حتى يطلع صوت المدرب</button>'); $('#hSnd').onclick = () => { $('#hSnd').remove(); v.muted = false; v.play().catch(() => {}); }; }
 
 /* ---------- المدرب: البدء والمتابعة ---------- */
 async function vLive() {
@@ -1753,7 +1754,7 @@ async function vLive() {
   $('#openHall').onclick = () => startHall(lec.id, sess);
   const setMode = m => { $$('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m)); send({cmd: 'mode', mode: m}); };
   $$('[data-mode]').forEach(b => b.onclick = async () => { const m = b.dataset.mode; if (m !== 'ai' && !LV.media) await lvMedia(true, m === 'trainer'); if (m === 'ai' && LV.media) await lvMedia(false, false); setMode(m); });
-  $('#mMic').onclick = () => lvMedia(!(LV.media && LV.media.getAudioTracks().length), !!(LV.media && LV.media.getVideoTracks().length));
+  $('#mMic').onclick = async () => { const on = !(LV.media && LV.media.getAudioTracks().length); await lvMedia(on, !!(LV.media && LV.media.getVideoTracks().length)); if (on && !$$('[data-mode]').some(b => b.dataset.mode !== 'ai' && b.getAttribute('aria-pressed') === 'true')) { setMode('shared'); note('صوتك هسه يطلع من شاشة القاعة 🎤'); } };
   $('#mCam').onclick = () => lvMedia(!!(LV.media && LV.media.getAudioTracks().length), !(LV.media && LV.media.getVideoTracks().length));
   $('#shB').onclick = () => send({cmd: 'show', id: +$('#shSel').value});
   $('#shBack').onclick = () => send({cmd: 'resume'});
