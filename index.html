@@ -948,11 +948,11 @@ async function vItem(id) {
     + '<div class="grid"><div><label for="iT">الاسم</label><input id="iT" value="' + esc(l.title) + '"></div><div><label for="iN">رقمه بالترتيب</label><input id="iN" type="number" min="1" value="' + l.sort + '"></div>'
     + (l.section === 'spec' ? '<div><label for="iD">قسم الشركة</label><select id="iD">' + LIB.deps.map(d => '<option value="' + d.id + '"' + (d.id === l.department_id ? ' selected' : '') + '>' + esc(d.name) + '</option>').join('') + '</select></div>' : '') + '</div>'
     + '<label for="iS">نص المحاضرة (منه ينشرح للمتدرب)</label><textarea id="iS" rows="5">' + esc(l.summary || '') + '</textarea>'
-    + '<div class="row"><button class="btn pri" id="iSave">حفظ</button><button class="btn" id="iTry">جرّب الشرح</button><button class="btn red" id="itDel">حذف المحاضرة</button></div>'
+    + '<div class="row"><button class="btn pri" id="iSave">حفظ</button><button class="btn" id="iLearn">📖 المساعد يتعلمها من الفيديو</button><button class="btn" id="iTry">جرّب الشرح</button><button class="btn red" id="itDel">حذف المحاضرة</button></div>'
     + '<details style="margin-top:12px"><summary class="btn sm">+ سؤال بإيدك</summary><div class="grid"><div><label for="qT">الوقت (دقيقة:ثانية)</label><input id="qT" dir="ltr" value="1:00"></div><div><label for="qC">الجواب الصحيح</label><select id="qC">' + [0, 1, 2, 3].map(k => '<option value="' + k + '">الخيار ' + (k + 1) + '</option>').join('') + '</select></div></div><label for="qQ">السؤال</label><input id="qQ"><div class="grid">' + [0, 1, 2, 3].map(k => '<div><label for="qo' + k + '">الخيار ' + (k + 1) + '</label><input id="qo' + k + '"></div>').join('') + '</div><label for="qE">الشرح بعد الجواب</label><input id="qE"><p class="msg" id="qMsg" role="status"></p><button class="btn pri" id="addQ">أضف السؤال</button></details></details>';
   const m = $('#iMsg'), save = async (row, what) => { const r = await sb.from('lectures').update(row).eq('id', id); if (r.error) throw r.error; log(what, l.title); note('انحفظ ✓'); vItem(id); };
   $('#itBack').onclick = () => vLib(l.section, l.department_id);
-  $('#iVf').onchange = async e => { const f = e.target.files[0]; if (!f) return; msg(m, 'جاري رفع الفيديو... لا تسد الصفحة', true); try { const p = await upFile('videos', f, 'lec-' + id); if (l.video_path) await sb.storage.from('videos').remove([l.video_path]); await save({video_path: p, video_url: null}, 'رفع فيديو'); } catch (x) { msg(m, err(x)); } };
+  $('#iVf').onchange = async e => { const f = e.target.files[0]; if (!f) return; msg(m, 'جاري رفع الفيديو... لا تسد الصفحة', true); try { const p = await upFile('videos', f, 'lec-' + id); if (l.video_path) await sb.storage.from('videos').remove([l.video_path]); ai('digest', {lecture_id: id}, 125000).then(() => note('المساعد تعلّم المحاضرة من الفيديو ✓')).catch(() => {}); await save({video_path: p, video_url: null}, 'رفع فيديو'); } catch (x) { msg(m, err(x)); } };
   $('#iFf').onchange = async e => { const f = e.target.files[0]; if (!f) return; msg(m, 'جاري رفع الملف...', true); try { const p = await upFile('files', f, 'lib-' + id); if (l.file_path) await sb.storage.from('files').remove([l.file_path]); await save({file_path: p, file_url: null}, 'رفع ملف'); } catch (x) { msg(m, err(x)); } };
   $('#iLk').onclick = () => { $('#lkBox').hidden = false; $('#iLu').focus(); };
   $('#iLs').onclick = async () => {
@@ -962,6 +962,7 @@ async function vItem(id) {
   };
   $('#iSave').onclick = async () => { const row = {title: $('#iT').value.trim() || l.title, sort: +$('#iN').value || 1, summary: $('#iS').value.trim()}; if ($('#iD')) row.department_id = +$('#iD').value; try { await save(row, 'تعديل بالمكتبة'); } catch (x) { msg(m, err(x)); } };
   $('#itDel').onclick = async () => { const b = $('#itDel'); if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'متأكد؟ اضغط مرة ثانية'; return; } if (l.video_path) await sb.storage.from('videos').remove([l.video_path]); if (l.file_path) await sb.storage.from('files').remove([l.file_path]); const r = await sb.from('lectures').delete().eq('id', id); if (r.error) return msg(m, err(r.error)); log('حذف من المكتبة', l.title); vLib(l.section, l.department_id); };
+  $('#iLearn').onclick = async () => { const b = $('#iLearn'); b.disabled = true; b.textContent = 'يشوف ويتعلم... (دقيقة أو دقيقتين)'; try { const r = await ai('digest', {lecture_id: id}, 125000); $('#iS').value = r.summary || ''; note('تعلّمها ✓'); b.textContent = '✓ تعلّمها'; } catch (x) { b.disabled = false; b.textContent = '📖 المساعد يتعلمها من الفيديو'; msg($('#iMsg'), err(x)); } };
   $('#iTry').onclick = async () => { const o = $('#aiOut'); o.innerHTML = '<p class="muted">جاري التحضير...</p>'; o.scrollIntoView({block: 'nearest'}); try { const r = await ai('explain', {lecture_id: id, part: 0}, 55000); o.innerHTML = '<div class="aibox">' + esc(r.text || '') + '</div>'; } catch (x) { o.innerHTML = '<p class="msg err">' + esc(err(x)) + '</p>'; } };
   $('#iQ').onclick = () => aiQuestions({...l, summary: ($('#iS') && $('#iS').value.trim()) || l.summary}, $('#aiOut'), () => vItem(id));
   $$('[data-dq]').forEach(b => b.onclick = async () => { if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'متأكد؟'; return; } await sb.from('lecture_questions').delete().eq('id', +b.dataset.dq); vItem(id); });
@@ -1852,7 +1853,11 @@ async function startHall(lectureId, existing) {
 
 async function hBegin() {
   H.st = 'intro'; hRender();
-  const L = H.lec, sum = (L.summary || '').trim();
+  const L = H.lec; let sum = (L.summary || '').trim();
+  if (sum.length < 40 && (L.video_path || L.file_path || L.file_url)) {
+    $('#hOv').innerHTML = '<div class="big"><div class="point">المساعد يشوف المحاضرة ويتعلمها أول، حتى يحچي عن محتواها الصحيح...</div></div>';
+    try { const r = await ai('digest', {lecture_id: L.id}, 125000); if (r.summary) { sum = r.summary; L.summary = sum; } } catch (e) {}
+  }
   if (!H.qs.length && sum.length >= 40) {
     $('#hOv').innerHTML = '<div class="big"><div class="point">المساعد يحضّر أسئلة الجلسة...</div></div>';
     try { const r = await ai('gen_questions', {lecture_id: L.id, summary: sum, n: 4}, 45000); const d = H.mode === 'video' ? (H.P.dur() || 600) : 0;
