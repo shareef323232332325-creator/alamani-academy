@@ -41,7 +41,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:right;fon
 .scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .simple h2{font-size:20px}.ititle{font-size:24px!important;margin:12px 0 2px}
-.bigbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.bb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:92px;border:2px solid var(--line);border-radius:18px;background:#fff;font-family:inherit;font-size:30px;cursor:pointer;padding:10px;text-align:center}.bb b{font-size:15px}.bb:hover,.bb:focus-visible{border-color:#2B33A8;background:#F4F6FF}
+.bigbtns{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.bb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:92px;border:2px solid var(--line);border-radius:18px;background:#fff;font-family:inherit;font-size:30px;cursor:pointer;padding:10px;text-align:center}.bb b{font-size:15px}.bb:hover,.bb:focus-visible{border-color:#2B33A8;background:#F4F6FF}
 #lkBox{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}#lkBox input{flex:1 1 220px}
 .bigfile,.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:170px;border-radius:18px;background:var(--soft);font-size:44px;text-decoration:none;color:inherit}.bigfile b,.empty b{font-size:18px}.empty span{font-size:14px;color:var(--mute)}.bigfile{border:2px dashed #2B33A8}
 details.more>summary{cursor:pointer;font-weight:800;font-size:17px;list-style:none}details.more>summary::-webkit-details-marker{display:none}details.more[open]>summary{margin-bottom:10px}
@@ -56,6 +56,7 @@ details.more>summary{cursor:pointer;font-weight:800;font-size:17px;list-style:no
 .gostep{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 16px;padding:18px 20px;border:0;border-radius:20px;background:#13306B;color:#fff;font-family:inherit;cursor:pointer;text-align:right}.gostep>span{flex:none;width:56px;height:56px;border-radius:50%;background:#F5A623;color:#13306B;display:flex;align-items:center;justify-content:center;font-size:24px}.gostep div{flex:1;min-width:0}.gostep small{display:block;opacity:.8}.gostep b{display:block;font-size:19px}.gostep em{font-style:normal;font-weight:800;background:#F5A623;color:#13306B;border-radius:99px;padding:8px 18px}
 .princ{display:flex;gap:16px;align-items:flex-start;background:#1E2275;color:#E4E6FA;border:0}.princ .pn{flex:none;font:800 40px Alexandria,Tahoma,sans-serif;color:#F5A623;line-height:1}.princ .k{color:#F5A623;font-weight:700;font-size:13px}.princ h2{color:#fff;margin:2px 0 6px}.princ p{margin:0 0 6px}.princ .beh{opacity:.9;font-size:14px}.princ .say{flex:none;background:#2E339C;color:#fff;border-color:#3D42A8}
 .say{white-space:nowrap}
+iframe.doc.sys{height:80vh}@media(max-width:520px){.bigbtns{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -881,6 +882,16 @@ async function fileSrc(l) {
   return (l && l.file_url) || null;
 }
 const isPdf = u => /\.pdf($|\?)/i.test(u || '') || /files\/.*\.pdf/i.test(u || '');
+const isOffice = u => /\.(pptx?|docx?|xlsx?)($|\?)/i.test(u || '');
+const isSys = l => !!(l && l.kind === 'system' && l.link_url);
+function docEmbed(u, title) {
+  if (!u) return '';
+  const dv = driveView(u), src = isPdf(u) || dv ? (dv || u) : isOffice(u) ? 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(u) : null;
+  return (src ? '<iframe class="doc" src="' + esc(src) + '" title="' + esc(title || 'الملف') + '" allow="fullscreen"></iframe>' : '') + '<p style="margin:6px 0"><a class="btn sm" href="' + esc(u) + '" target="_blank" rel="noopener">افتح الملف بصفحة كاملة ↗</a></p>';
+}
+function sysEmbed(l) {
+  return '<div class="sysbox"><iframe class="doc sys" src="' + esc(l.link_url) + '" title="' + esc(l.title) + '" allow="fullscreen; clipboard-write; microphone; camera; autoplay"></iframe><p style="margin:6px 0"><a class="btn sm" href="' + esc(l.link_url) + '" target="_blank" rel="noopener">افتحه بصفحة كاملة ↗</a> <small class="muted">إذا ما ظهر داخل الإطار، افتحه بصفحة كاملة.</small></p></div>';
+}
 const driveView = u => { const m = String(u || '').match(/drive\.google\.com\/file\/d\/([^/]+)/); return m ? 'https://drive.google.com/file/d/' + m[1] + '/preview' : null; };
 
 async function vLib(sec, depId) {
@@ -901,7 +912,7 @@ async function vLib(sec, depId) {
   C().innerHTML = '<div class="card simple"><div class="row sp"><button class="btn sm" id="libBack">→ المكتبة</button>' + (sec === 'tests' ? '<button class="btn sm" id="eTests">الاختبارات الإلكترونية</button>' : '') + '</div>'
     + '<div class="sechead" style="--c:' + S.c + ';--bg:' + S.bg + '"><span class="ti">' + ic(S.i, S.c, 34) + '</span><div><h2>' + S.n + '</h2></div></div>'
     + (sec === 'spec' ? '<div class="deps">' + deps.map(d => '<button class="dep" data-dep="' + d.id + '" aria-pressed="' + (d.id === depId) + '">' + esc(d.name) + '</button>').join('') + '<button class="dep" id="depPlus" aria-label="إضافة قسم">+ قسم</button><span class="inl" id="depBox" hidden><input id="newDep" placeholder="اسم القسم" aria-label="اسم قسم جديد" style="max-width:150px"><button class="btn sm pri" id="addDep">أضف</button></span></div>' : '')
-    + '<div class="libl">' + (list.map(l => '<button class="li" data-item="' + l.id + '"><span class="num" style="background:' + S.c + '">' + l.sort + '</span><span class="t"><b>' + esc(l.title) + '</b></span>' + (ready(l) ? '<span class="st ok">✓ جاهز</span>' : '<span class="st no">فارغ</span>') + '</button>').join('') || '<p class="muted" style="padding:10px">ماكو شي بعد.</p>') + '</div>'
+    + '<div class="libl">' + (list.map(l => '<button class="li" data-item="' + l.id + '"><span class="num" style="background:' + S.c + '">' + l.sort + '</span><span class="t"><b>' + esc(l.title) + '</b></span>' + (isSys(l) ? '<span class="st ok">🧩 نظام</span>' : ready(l) ? '<span class="st ok">✓ جاهز</span>' : '<span class="st no">فارغ</span>') + '</button>').join('') || '<p class="muted" style="padding:10px">ماكو شي بعد.</p>') + '</div>'
     + '<button class="btn gold big" id="addItem">+ أضف</button><p class="msg" id="libMsg" role="status"></p></div>';
   $('#libBack').onclick = () => vLib();
   if ($('#eTests')) $('#eTests').onclick = () => go('tests');
@@ -938,13 +949,14 @@ async function aiAdd() {
     note('انضافت للمكتبة'); vLib();
   };
 }
+let SYSMODE = false;
 async function vItem(id) {
   loading(); await libLoad(true);
   const l = LIB.items.find(x => x.id === id); if (!l) return vLib();
   const S = SEC[l.section] || SEC.qual, qs = ((await sb.from('lecture_questions').select('*').eq('lecture_id', id).order('at_seconds')).data) || [];
   const vS = await vsrc(l), fS = await fileSrc(l), dep = l.section === 'spec' ? (LIB.deps.find(d => d.id === l.department_id) || {}).name : '';
-  const view = vS ? '<div class="player">' + (vS.yt ? '<iframe src="https://www.youtube.com/embed/' + vS.yt + '?rel=0&playsinline=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>' : '<video controls playsinline preload="metadata" src="' + esc(vS.url) + '"></video>') + '</div>'
-    : fS ? '<a class="bigfile" href="' + esc(fS) + '" target="_blank" rel="noopener">📄<b>افتح الملف</b></a>'
+  const view = isSys(l) ? sysEmbed(l) : vS ? '<div class="player">' + (vS.yt ? '<iframe src="https://www.youtube.com/embed/' + vS.yt + '?rel=0&playsinline=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>' : '<video controls playsinline preload="metadata" src="' + esc(vS.url) + '"></video>') + '</div>'
+    : fS ? docEmbed(fS, l.title)
     : l.link_url ? '<a class="bigfile" href="' + esc(l.link_url) + '" target="_blank" rel="noopener">🔗<b>افتح الرابط</b></a>'
     : '<div class="empty">📭<b>بعده فارغ</b><span>اضغط واحد من الأزرار الجوة</span></div>';
   C().innerHTML = '<div class="card simple"><button class="btn sm" id="itBack">→ رجوع</button>'
@@ -952,7 +964,7 @@ async function vItem(id) {
     + view + (vS && fS ? '<a class="btn" style="margin-top:10px" href="' + esc(fS) + '" target="_blank" rel="noopener">📄 افتح الملف</a>' : '')
     + '<div class="bigbtns"><label class="bb" for="iVf">🎬<b>' + (vS ? 'غيّر الفيديو' : 'ارفع فيديو') + '</b></label><input type="file" id="iVf" accept="video/mp4,video/webm,video/quicktime" hidden>'
     + '<label class="bb" for="iFf">📄<b>' + (fS ? 'غيّر الملف' : 'ارفع ملف') + '</b></label><input type="file" id="iFf" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,image/*" hidden>'
-    + '<button class="bb" id="iLk">🔗<b>الصق رابط</b></button></div>'
+    + '<button class="bb" id="iLk">🔗<b>الصق رابط</b></button><button class="bb" id="iSy">🧩<b>' + (isSys(l) ? 'غيّر النظام' : 'نظام بداخله') + '</b></button></div>' + (isSys(l) ? '<p style="margin:8px 0 0"><button class="btn sm" id="iSyOff">إلغاء النظام</button></p>' : '')
     + '<div id="lkBox" hidden><input id="iLu" dir="ltr" placeholder="الصق الرابط هنا (يوتيوب، درايف، أي رابط)"><button class="btn pri" id="iLs">حفظ الرابط</button></div>'
     + '<p class="msg" id="iMsg" role="status"></p></div>'
     + '<div class="card simple"><div class="row sp"><h2 style="margin:0">❓ الأسئلة <small class="muted">(' + qs.length + ')</small></h2><button class="btn pri" id="iQ">✨ اصنع أسئلة</button></div><div id="aiOut"></div>'
@@ -967,9 +979,12 @@ async function vItem(id) {
   $('#itBack').onclick = () => vLib(l.section, l.department_id);
   $('#iVf').onchange = async e => { const f = e.target.files[0]; if (!f) return; msg(m, 'جاري رفع الفيديو... لا تسد الصفحة', true); try { const p = await upFile('videos', f, 'lec-' + id); if (l.video_path) await sb.storage.from('videos').remove([l.video_path]); ai('digest', {lecture_id: id}, 125000).then(() => note('المساعد تعلّم المحاضرة من الفيديو ✓')).catch(() => {}); await save({video_path: p, video_url: null}, 'رفع فيديو'); } catch (x) { msg(m, err(x)); } };
   $('#iFf').onchange = async e => { const f = e.target.files[0]; if (!f) return; msg(m, 'جاري رفع الملف...', true); try { const p = await upFile('files', f, 'lib-' + id); if (l.file_path) await sb.storage.from('files').remove([l.file_path]); await save({file_path: p, file_url: null}, 'رفع ملف'); } catch (x) { msg(m, err(x)); } };
-  $('#iLk').onclick = () => { $('#lkBox').hidden = false; $('#iLu').focus(); };
+  $('#iLk').onclick = () => { SYSMODE = false; $('#iLu').placeholder = 'الصق الرابط هنا (يوتيوب، درايف، أي رابط)'; $('#lkBox').hidden = false; $('#iLu').focus(); };
+  $('#iSy').onclick = () => { SYSMODE = true; $('#iLu').placeholder = 'الصق رابط النظام (مثلاً نظام التسويق) حتى يفتح داخل الأكاديمية'; $('#lkBox').hidden = false; $('#iLu').focus(); };
+  if ($('#iSyOff')) $('#iSyOff').onclick = async () => { try { await save({kind: 'individual', link_url: null}, 'إلغاء نظام'); } catch (x) { msg(m, err(x)); } };
   $('#iLs').onclick = async () => {
     const u = $('#iLu').value.trim(); if (!/^https?:\/\//i.test(u)) return msg(m, 'الصق رابط يبدي بـ https://');
+    if (SYSMODE) { try { await save({link_url: u, kind: 'system'}, 'ربط نظام'); } catch (x) { msg(m, err(x)); } return; }
     const row = ytId(u) || /\.(mp4|webm|mov|m4v)(\?|$)/i.test(u) || /vimeo\.com/i.test(u) ? {video_url: u} : /\.(pdf|docx?|pptx?|xlsx?)(\?|$)/i.test(u) || /drive\.google|docs\.google/i.test(u) ? {file_url: u} : {link_url: u};
     try { await save(row, 'إضافة رابط'); } catch (x) { msg(m, err(x)); }
   };
@@ -1052,10 +1067,11 @@ async function vRead(it, lec, peek) {
   clearInterval(timer); loading();
   const u = await fileSrc(lec), dv = driveView(u);
   C().innerHTML = '<div class="card"><div class="row sp"><h2 style="margin:0">📄 ' + esc(lec ? lec.title : it.title) + '</h2><button class="btn sm" id="back">رجوع</button></div>'
-    + (u ? (isPdf(u) || dv ? '<iframe class="doc" src="' + esc(dv || u) + '" title="' + esc(it.title) + '"></iframe>' : '<p><a class="btn gold" href="' + esc(u) + '" target="_blank" rel="noopener">افتح الملف</a></p>') : '')
-    + (lec && lec.link_url ? '<p><a class="btn" href="' + esc(lec.link_url) + '" target="_blank" rel="noopener">🔗 افتح الرابط</a></p>' : '')
+    + (isSys(lec) ? sysEmbed(lec) : '')
+    + (u ? docEmbed(u, it.title) : '')
+    + (lec && lec.link_url && !isSys(lec) ? '<p><a class="btn" href="' + esc(lec.link_url) + '" target="_blank" rel="noopener">🔗 افتح الرابط</a></p>' : '')
     + (lec && (lec.summary || '').trim() ? '<p><button class="btn sm say" data-say="#rdTx">🔊 اسمعها</button></p><div class="readtx" id="rdTx">' + esc(lec.summary).replace(/\n/g, '<br>') + '</div>' : '')
-    + (!u && !(lec && (lec.summary || '').trim()) ? '<p class="muted">المحتوى بعده ما انضاف.</p>' : '')
+    + (!u && !isSys(lec) && !(lec && (lec.summary || '').trim()) ? '<p class="muted">المحتوى بعده ما انضاف.</p>' : '')
     + '<div class="row" style="margin-top:12px"><button class="btn" id="askAi">' + ic('ai', '#6D3FD0', 18) + 'عندي سؤال</button>' + (peek ? '' : '<button class="btn grn" id="done">✓ خلصت القراءة</button>') + '</div><div id="qa"></div><p class="msg" id="wMsg" role="status"></p></div>';
   $('#back').onclick = () => go('track');
   $('#askAi').onclick = () => askBox($('#qa'), lec);
@@ -1479,6 +1495,7 @@ function renderStep(scroll) {
     st = '<span class="pill p-gold">خطوتك الحالية</span>';
     const L = resolveLec(it, me), none = '<p class="wait"><i></i>المحتوى بعده ما انضاف. راجع المدرب.</p>', d = dlv(it);
     if (it.show_trainee === false) act = '<p class="wait"><i></i>بانتظار المدرب يسجل النتيجة</p>';
+    else if (isContent(it) && L && (isSys(L) || (isVid(it) && !(L.video_path || L.video_url) && (L.file_path || L.file_url)))) act = '<button class="btn big gold" data-read="' + it.id + '">' + (isSys(L) ? '🧩 افتح ' + esc(L.title) : '📄 افتح المحاضرة') + '</button>';
     else if (isVid(it)) act = L ? '<button class="btn big ' + (it.type === 'religious' ? 'grn' : 'gold') + '" data-watch="' + it.id + '">▶ شاهد الفيديو</button>' : none;
     else if (isContent(it) && d === 'file') act = L ? '<button class="btn big gold" data-read="' + it.id + '">📄 افتح الملف</button>' : none;
     else if (isContent(it) && d === 'ai') act = L ? '<button class="btn big gold" data-explain="' + it.id + '">🤖 خلّي الذكاء يشرحلك</button>' : none;
