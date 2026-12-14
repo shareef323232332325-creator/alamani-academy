@@ -888,7 +888,8 @@ const isSys = l => !!(l && l.kind === 'system' && l.link_url);
 function docEmbed(u, title) {
   if (!u) return '';
   const dv = driveView(u), src = isPdf(u) || dv ? (dv || u) : isOffice(u) ? 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(u) : null;
-  return (src ? '<iframe class="doc" src="' + esc(src) + '" title="' + esc(title || 'الملف') + '" allow="fullscreen"></iframe>' : '') + '<p style="margin:6px 0"><a class="btn sm" href="' + esc(u) + '" target="_blank" rel="noopener">افتح الملف بصفحة كاملة ↗</a></p>';
+  const full = isOffice(u) ? 'https://view.officeapps.live.com/op/view.aspx?src=' + encodeURIComponent(u) : (dv || u);
+  return (src ? '<iframe class="doc" src="' + esc(src) + '" title="' + esc(title || 'الملف') + '" allow="fullscreen"></iframe>' : '') + '<p style="margin:6px 0"><a class="btn sm" href="' + esc(full) + '" target="_blank" rel="noopener">افتحها بصفحة كاملة ↗</a></p>';
 }
 function sysEmbed(l) {
   return '<div class="sysbox"><iframe class="doc sys" src="' + esc(l.link_url) + '" title="' + esc(l.title) + '" allow="fullscreen; clipboard-write; microphone; camera; autoplay"></iframe><p style="margin:6px 0"><a class="btn sm" href="' + esc(l.link_url) + '" target="_blank" rel="noopener">افتحه بصفحة كاملة ↗</a> <small class="muted">إذا ما ظهر داخل الإطار، افتحه بصفحة كاملة.</small></p></div>';
@@ -973,7 +974,7 @@ async function vItem(id) {
   C().innerHTML = '<div class="card simple"><button class="btn sm" id="itBack">→ رجوع</button>'
     + '<h2 class="ititle">' + esc(l.title) + '</h2><p class="muted" style="margin:0 0 12px">' + S.n + (dep ? ' · ' + esc(dep) : '') + '</p>'
     + '<div class="vis"><button class="vb" data-vis="0" aria-pressed="' + !l.staff_only + '">👁 يشوفها المتدرب</button><button class="vb" data-vis="1" aria-pressed="' + !!l.staff_only + '">🔒 للمدرب بس</button></div>'
-    + view + ((vS || fS || isSys(l)) ? '<p style="margin:8px 0 0"><button class="btn sm" id="iFull">⛶ اعرضها بملء الشاشة</button></p>' : '') + (vS && fS ? '<a class="btn" style="margin-top:10px" href="' + esc(fS) + '" target="_blank" rel="noopener">📄 افتح الملف</a>' : '')
+    + view + ((vS || fS || isSys(l)) ? '<p style="margin:8px 0 0"><button class="btn sm" id="iFull">⛶ اعرضها بملء الشاشة</button></p>' : '') + (vS && fS ? docEmbed(fS, l.title) : '')
     + '<div class="bigbtns"><label class="bb" for="iVf">🎬<b>' + (vS ? 'غيّر الفيديو' : 'ارفع فيديو') + '</b></label><input type="file" id="iVf" accept="video/mp4,video/webm,video/quicktime" hidden>'
     + '<label class="bb" for="iFf">📄<b>' + (fS ? 'غيّر الملف' : 'ارفع ملف') + '</b></label><input type="file" id="iFf" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,image/*" hidden>'
     + '<button class="bb" id="iLk">🔗<b>الصق رابط</b></button><button class="bb" id="iSy">🧩<b>' + (isSys(l) ? 'غيّر النظام' : 'نظام بداخله') + '</b></button></div>' + (isSys(l) ? '<p style="margin:8px 0 0"><button class="btn sm" id="iSyOff">إلغاء النظام</button></p>' : '')
@@ -2092,7 +2093,8 @@ async function hCmd(p) {
     const src = await vsrc(L), fu = await fileSrc(L), dv = driveView(fu);
     if (src && src.yt) box.innerHTML = '<iframe src="https://www.youtube.com/embed/' + src.yt + '?autoplay=1&rel=0" allow="autoplay; fullscreen" title="' + esc(L.title) + '"></iframe>';
     else if (src && src.url) { box.innerHTML = '<video controls autoplay playsinline></video>'; box.querySelector('video').src = src.url; }
-    else if (fu && (isPdf(fu) || dv)) box.innerHTML = '<iframe src="' + esc(dv || fu) + '" title="' + esc(L.title) + '"></iframe>';
+    else if (fu && (isPdf(fu) || dv || isOffice(fu))) box.innerHTML = '<iframe src="' + esc(isOffice(fu) ? 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(fu) : (dv || fu)) + '" title="' + esc(L.title) + '" allow="fullscreen"></iframe>';
+    else if (isSys(L)) box.innerHTML = '<iframe src="' + esc(L.link_url) + '" title="' + esc(L.title) + '" allow="fullscreen"></iframe>';
     else { box.innerHTML = '<div class="point">المساعد يحضّر الشرح...</div>'; try { const r = await ai('explain', {lecture_id: L.id, part: 0}, 50000); if (H.st !== 'stage') return; box.innerHTML = '<div class="point" style="font-size:clamp(20px,2.2vw,30px)">' + esc(r.text || '') + '</div>'; sayP(r.text || ''); } catch (e) { box.innerHTML = '<div class="point">' + esc(L.title) + '</div>'; } }
     return;
   }
