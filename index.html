@@ -57,6 +57,7 @@ details.more>summary{cursor:pointer;font-weight:800;font-size:17px;list-style:no
 .princ{display:flex;gap:16px;align-items:flex-start;background:#1E2275;color:#E4E6FA;border:0}.princ .pn{flex:none;font:800 40px Alexandria,Tahoma,sans-serif;color:#F5A623;line-height:1}.princ .k{color:#F5A623;font-weight:700;font-size:13px}.princ h2{color:#fff;margin:2px 0 6px}.princ p{margin:0 0 6px}.princ .beh{opacity:.9;font-size:14px}.princ .say{flex:none;background:#2E339C;color:#fff;border-color:#3D42A8}
 .say{white-space:nowrap}
 iframe.doc.sys{height:80vh}@media(max-width:520px){.bigbtns{grid-template-columns:1fr 1fr}}
+.vis{display:flex;gap:8px;margin:0 0 12px}.vb{flex:1;padding:10px;border:2px solid var(--line);border-radius:12px;background:#fff;font-family:inherit;font-weight:700;cursor:pointer}.vb[aria-pressed="true"]{border-color:#13306B;background:#13306B;color:#fff}
 </style>
 </head>
 <body>
@@ -912,14 +913,24 @@ async function vLib(sec, depId) {
   C().innerHTML = '<div class="card simple"><div class="row sp"><button class="btn sm" id="libBack">→ المكتبة</button>' + (sec === 'tests' ? '<button class="btn sm" id="eTests">الاختبارات الإلكترونية</button>' : '') + '</div>'
     + '<div class="sechead" style="--c:' + S.c + ';--bg:' + S.bg + '"><span class="ti">' + ic(S.i, S.c, 34) + '</span><div><h2>' + S.n + '</h2></div></div>'
     + (sec === 'spec' ? '<div class="deps">' + deps.map(d => '<button class="dep" data-dep="' + d.id + '" aria-pressed="' + (d.id === depId) + '">' + esc(d.name) + '</button>').join('') + '<button class="dep" id="depPlus" aria-label="إضافة قسم">+ قسم</button><span class="inl" id="depBox" hidden><input id="newDep" placeholder="اسم القسم" aria-label="اسم قسم جديد" style="max-width:150px"><button class="btn sm pri" id="addDep">أضف</button></span></div>' : '')
-    + '<div class="libl">' + (list.map(l => '<button class="li" data-item="' + l.id + '"><span class="num" style="background:' + S.c + '">' + l.sort + '</span><span class="t"><b>' + esc(l.title) + '</b></span>' + (isSys(l) ? '<span class="st ok">🧩 نظام</span>' : ready(l) ? '<span class="st ok">✓ جاهز</span>' : '<span class="st no">فارغ</span>') + '</button>').join('') || '<p class="muted" style="padding:10px">ماكو شي بعد.</p>') + '</div>'
-    + '<button class="btn gold big" id="addItem">+ أضف</button><p class="msg" id="libMsg" role="status"></p></div>';
+    + '<div class="libl">' + (list.map(l => '<button class="li" data-item="' + l.id + '"><span class="num" style="background:' + S.c + '">' + l.sort + '</span><span class="t"><b>' + esc(l.title) + '</b></span>' + (l.staff_only ? '<span class="st no">🔒 للمدرب</span>' : '') + (isSys(l) ? '<span class="st ok">🧩 نظام</span>' : ready(l) ? '<span class="st ok">✓ جاهز</span>' : '<span class="st no">فارغ</span>') + '</button>').join('') || '<p class="muted" style="padding:10px">ماكو شي بعد.</p>') + '</div>'
+    + '<div class="row" style="gap:10px"><button class="btn gold big" id="addItem" style="flex:1">+ أضف محاضرة</button><label class="btn big" for="multiF" style="flex:1;display:flex;align-items:center;justify-content:center">📥 ارفع عدة ملفات مرة وحدة</label><input type="file" id="multiF" multiple hidden accept="video/*,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,image/*"></div><p class="muted" style="margin:6px 0 0;font-size:13px">كل ملف يصير محاضرة لوحده، باسم الملف، وبعدين تكدر تغيّر الاسم.</p><p class="msg" id="libMsg" role="status"></p></div>';
   $('#libBack').onclick = () => vLib();
   if ($('#eTests')) $('#eTests').onclick = () => go('tests');
   $$('[data-dep]').forEach(b => b.onclick = () => vLib('spec', +b.dataset.dep));
   if ($('#depPlus')) $('#depPlus').onclick = () => { $('#depBox').hidden = false; $('#depPlus').hidden = true; $('#newDep').focus(); };
   if ($('#addDep')) $('#addDep').onclick = async () => { const n = $('#newDep').value.trim(); if (!n) return $('#newDep').focus(); const r = await sb.from('departments').insert({name: n, sort: deps.length + 1}).select().single(); if (r.error) return msg($('#libMsg'), err(r.error)); log('إضافة قسم', n); vLib('spec', r.data.id); };
   $$('[data-item]').forEach(b => b.onclick = () => vItem(+b.dataset.item));
+  $('#multiF').onchange = async e => {
+    const fs = [...e.target.files]; if (!fs.length) return; const m = $('#libMsg'); let n = list.reduce((a, l) => Math.max(a, l.sort), 0), ok = 0;
+    for (const f of fs) {
+      n++; msg(m, 'جاري رفع ' + (ok + 1) + ' من ' + fs.length + ': ' + f.name, true);
+      const r = await sb.from('lectures').insert({title: f.name.replace(/\.[^.]+$/, '').slice(0, 150), kind: 'individual', day: 1, section: sec, sort: n, department_id: sec === 'spec' ? depId : null, summary: ''}).select().single();
+      if (r.error) { msg(m, err(r.error)); return; }
+      try { const vid = /^video\//.test(f.type); const p = await upFile(vid ? 'videos' : 'files', f, (vid ? 'lec-' : 'lib-') + r.data.id); await sb.from('lectures').update(vid ? {video_path: p} : {file_path: p}).eq('id', r.data.id); ok++; } catch (x) { msg(m, f.name + ': ' + err(x)); }
+    }
+    log('رفع عدة ملفات', SEC[sec].n + ' · ' + ok); note('انرفعت ' + ok + ' محاضرة ✓'); vLib(sec, depId);
+  };
   $('#addItem').onclick = async () => {
     const n = (list.reduce((m, l) => Math.max(m, l.sort), 0)) + 1;
     const r = await sb.from('lectures').insert({title: sec === 'tests' ? 'ملف جديد' : S.s + ' ' + (ORD[n] || n), kind: 'individual', day: 1, section: sec, sort: n, department_id: sec === 'spec' ? depId : null, summary: ''}).select().single();
@@ -961,7 +972,8 @@ async function vItem(id) {
     : '<div class="empty">📭<b>بعده فارغ</b><span>اضغط واحد من الأزرار الجوة</span></div>';
   C().innerHTML = '<div class="card simple"><button class="btn sm" id="itBack">→ رجوع</button>'
     + '<h2 class="ititle">' + esc(l.title) + '</h2><p class="muted" style="margin:0 0 12px">' + S.n + (dep ? ' · ' + esc(dep) : '') + '</p>'
-    + view + (vS && fS ? '<a class="btn" style="margin-top:10px" href="' + esc(fS) + '" target="_blank" rel="noopener">📄 افتح الملف</a>' : '')
+    + '<div class="vis"><button class="vb" data-vis="0" aria-pressed="' + !l.staff_only + '">👁 يشوفها المتدرب</button><button class="vb" data-vis="1" aria-pressed="' + !!l.staff_only + '">🔒 للمدرب بس</button></div>'
+    + view + ((vS || fS || isSys(l)) ? '<p style="margin:8px 0 0"><button class="btn sm" id="iFull">⛶ اعرضها بملء الشاشة</button></p>' : '') + (vS && fS ? '<a class="btn" style="margin-top:10px" href="' + esc(fS) + '" target="_blank" rel="noopener">📄 افتح الملف</a>' : '')
     + '<div class="bigbtns"><label class="bb" for="iVf">🎬<b>' + (vS ? 'غيّر الفيديو' : 'ارفع فيديو') + '</b></label><input type="file" id="iVf" accept="video/mp4,video/webm,video/quicktime" hidden>'
     + '<label class="bb" for="iFf">📄<b>' + (fS ? 'غيّر الملف' : 'ارفع ملف') + '</b></label><input type="file" id="iFf" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,image/*" hidden>'
     + '<button class="bb" id="iLk">🔗<b>الصق رابط</b></button><button class="bb" id="iSy">🧩<b>' + (isSys(l) ? 'غيّر النظام' : 'نظام بداخله') + '</b></button></div>' + (isSys(l) ? '<p style="margin:8px 0 0"><button class="btn sm" id="iSyOff">إلغاء النظام</button></p>' : '')
@@ -977,8 +989,10 @@ async function vItem(id) {
     + '<details style="margin-top:12px"><summary class="btn sm">+ سؤال بإيدك</summary><div class="grid"><div><label for="qT">الوقت (دقيقة:ثانية)</label><input id="qT" dir="ltr" value="1:00"></div><div><label for="qC">الجواب الصحيح</label><select id="qC">' + [0, 1, 2, 3].map(k => '<option value="' + k + '">الخيار ' + (k + 1) + '</option>').join('') + '</select></div></div><label for="qQ">السؤال</label><input id="qQ"><div class="grid">' + [0, 1, 2, 3].map(k => '<div><label for="qo' + k + '">الخيار ' + (k + 1) + '</label><input id="qo' + k + '"></div>').join('') + '</div><label for="qE">الشرح بعد الجواب</label><input id="qE"><p class="msg" id="qMsg" role="status"></p><button class="btn pri" id="addQ">أضف السؤال</button></details></details>';
   const m = $('#iMsg'), save = async (row, what) => { const r = await sb.from('lectures').update(row).eq('id', id); if (r.error) throw r.error; log(what, l.title); note('انحفظ ✓'); vItem(id); };
   $('#itBack').onclick = () => vLib(l.section, l.department_id);
-  $('#iVf').onchange = async e => { const f = e.target.files[0]; if (!f) return; msg(m, 'جاري رفع الفيديو... لا تسد الصفحة', true); try { const p = await upFile('videos', f, 'lec-' + id); if (l.video_path) await sb.storage.from('videos').remove([l.video_path]); ai('digest', {lecture_id: id}, 125000).then(() => note('المساعد تعلّم المحاضرة من الفيديو ✓')).catch(() => {}); await save({video_path: p, video_url: null}, 'رفع فيديو'); } catch (x) { msg(m, err(x)); } };
-  $('#iFf').onchange = async e => { const f = e.target.files[0]; if (!f) return; msg(m, 'جاري رفع الملف...', true); try { const p = await upFile('files', f, 'lib-' + id); if (l.file_path) await sb.storage.from('files').remove([l.file_path]); await save({file_path: p, file_url: null}, 'رفع ملف'); } catch (x) { msg(m, err(x)); } };
+  $$('[data-vis]').forEach(b => b.onclick = async () => { try { await save({staff_only: b.dataset.vis === '1'}, b.dataset.vis === '1' ? 'محاضرة للمدرب بس' : 'محاضرة يشوفها المتدرب'); } catch (x) { msg(m, err(x)); } });
+  if ($('#iFull')) $('#iFull').onclick = () => { const e = document.querySelector('.card.simple iframe, .card.simple video'); if (e && e.requestFullscreen) e.requestFullscreen().catch(() => {}); };
+  $('#iVf').onchange = async e => { const f = e.target.files[0]; if (!f) return; $$('.bb').forEach(x => x.style.pointerEvents = 'none'); msg(m, 'جاري رفع الفيديو... لا تسد الصفحة', true); try { const p = await upFile('videos', f, 'lec-' + id); if (l.video_path) await sb.storage.from('videos').remove([l.video_path]); ai('digest', {lecture_id: id}, 125000).then(() => note('المساعد تعلّم المحاضرة من الفيديو ✓')).catch(() => {}); await save({video_path: p, video_url: null}, 'رفع فيديو'); } catch (x) { msg(m, err(x)); } };
+  $('#iFf').onchange = async e => { const f = e.target.files[0]; if (!f) return; $$('.bb').forEach(x => x.style.pointerEvents = 'none'); msg(m, 'جاري رفع الملف...', true); try { const p = await upFile('files', f, 'lib-' + id); if (l.file_path) await sb.storage.from('files').remove([l.file_path]); await save({file_path: p, file_url: null}, 'رفع ملف'); } catch (x) { msg(m, err(x)); } };
   $('#iLk').onclick = () => { SYSMODE = false; $('#iLu').placeholder = 'الصق الرابط هنا (يوتيوب، درايف، أي رابط)'; $('#lkBox').hidden = false; $('#iLu').focus(); };
   $('#iSy').onclick = () => { SYSMODE = true; $('#iLu').placeholder = 'الصق رابط النظام (مثلاً نظام التسويق) حتى يفتح داخل الأكاديمية'; $('#lkBox').hidden = false; $('#iLu').focus(); };
   if ($('#iSyOff')) $('#iSyOff').onclick = async () => { try { await save({kind: 'individual', link_url: null}, 'إلغاء نظام'); } catch (x) { msg(m, err(x)); } };
@@ -1494,7 +1508,8 @@ function renderStep(scroll) {
   else {
     st = '<span class="pill p-gold">خطوتك الحالية</span>';
     const L = resolveLec(it, me), none = '<p class="wait"><i></i>المحتوى بعده ما انضاف. راجع المدرب.</p>', d = dlv(it);
-    if (it.show_trainee === false) act = '<p class="wait"><i></i>بانتظار المدرب يسجل النتيجة</p>';
+    if (L && L.staff_only && isContent(it)) act = '<p class="wait"><i></i>📺 هالمحاضرة يعرضها عليك المدرب.</p>';
+    else if (it.show_trainee === false) act = '<p class="wait"><i></i>بانتظار المدرب يسجل النتيجة</p>';
     else if (isContent(it) && L && (isSys(L) || (isVid(it) && !(L.video_path || L.video_url) && (L.file_path || L.file_url)))) act = '<button class="btn big gold" data-read="' + it.id + '">' + (isSys(L) ? '🧩 افتح ' + esc(L.title) : '📄 افتح المحاضرة') + '</button>';
     else if (isVid(it)) act = L ? '<button class="btn big ' + (it.type === 'religious' ? 'grn' : 'gold') + '" data-watch="' + it.id + '">▶ شاهد الفيديو</button>' : none;
     else if (isContent(it) && d === 'file') act = L ? '<button class="btn big gold" data-read="' + it.id + '">📄 افتح الملف</button>' : none;
