@@ -90,11 +90,18 @@ function culture(p) {
 /* ---- الصوت ---- */
 const AC = new (window.AudioContext || window.webkitAudioContext)();
 function tok() { try { const k = Object.keys(localStorage).find(x => x.includes('auth-token')); return JSON.parse(localStorage[k]).access_token; } catch (e) { return null; } }
+function idb(){return new Promise((ok,no)=>{const q=indexedDB.open('promoTTS',1);q.onupgradeneeded=()=>q.result.createObjectStore('a');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error);});}
+async function cGet(t){try{const db=await idb();return await new Promise(ok=>{const r=db.transaction('a').objectStore('a').get(t);r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null);});}catch(e){return null;}}
+async function cPut(t,b){try{const db=await idb();db.transaction('a','readwrite').objectStore('a').put({rate:b.sampleRate,d:b.getChannelData(0).slice()},t);}catch(e){}}
 async function tts(t) {
+  const c = await cGet(t); if (c && c.d) { const b = AC.createBuffer(1, c.d.length, c.rate); b.getChannelData(0).set(c.d); return b; }
+  const b = await ttsNet(t); cPut(t, b); return b;
+}
+async function ttsNet(t) {
   for (let tr = 0; tr < 3; tr++) {
     try {
       const r = await fetch('https://hclfbchtpubtffppewxn.supabase.co/functions/v1/ai', {method: 'POST', headers: {apikey: 'sb_publishable_BU8cBth8glT_7vsYW9vTTg_kncbtIkE', Authorization: 'Bearer ' + tok(), 'Content-Type': 'application/json'}, body: JSON.stringify({action: 'tts', text: t})});
-      const j = await r.json(); if (!j.audio) throw new Error(j.error || 'no audio');
+      const j = await r.json(); if (!j.audio) { const e = new Error(/429/.test(j.why||'') ? 'وصلنا حد الصوت المجاني لليوم، جرّب باچر' : (j.error || 'no audio')); throw e; }
       const bin = atob(j.audio), n = bin.length >> 1, buf = AC.createBuffer(1, n, j.rate || 24000), d = buf.getChannelData(0);
       for (let i = 0; i < n; i++) { let v = bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8); if (v > 32767) v -= 65536; d[i] = v / 32768; }
       return buf;
