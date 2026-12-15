@@ -1867,7 +1867,7 @@ async function hRtcMsg(m) {
     const vt = m.sdp.sdp || ''; H.tvOn = /m=video[^]*?a=(sendrecv|sendonly)/.test(vt.split('m=audio')[0]); hTv();
   } else if (m.type === 'ice' && H.pc) { if (H.pc.remoteDescription) H.pc.addIceCandidate(m.c).catch(() => {}); else H.iq.push(m.c); }
 }
-function hTv() { const b = $('#hTv'); if (!b) return; const m = H.lead || 'ai'; b.hidden = !H.tvOn || m === 'ai'; b.classList.toggle('big', m === 'trainer'); const v = b.querySelector('video'); v.muted = m === 'ai'; if (!v.muted && v.srcObject) { const r = v.play(); if (r && r.catch) r.catch(() => hTapSound(v)); } }
+function hTv() { const b = $('#hTv'); if (!b) return; const m = H.lead || 'ai'; b.hidden = !H.tvOn || m === 'ai'; b.classList.toggle('big', m === 'trainer' && H.st !== 'stage'); const v = b.querySelector('video'); v.muted = m === 'ai'; if (!v.muted && v.srcObject) { const r = v.play(); if (r && r.catch) r.catch(() => hTapSound(v)); } }
 function hTapSound(v) { if ($('#hSnd')) return; document.body.insertAdjacentHTML('beforeend', '<button id="hSnd" class="btn gold" style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:99;font-size:20px;min-height:60px;padding:0 28px">🔊 اضغط حتى يطلع صوت المدرب</button>'); $('#hSnd').onclick = () => { $('#hSnd').remove(); v.muted = false; v.play().catch(() => {}); }; }
 
 /* ---------- المدرب: البدء والمتابعة ---------- */
@@ -1875,14 +1875,24 @@ async function vLive() {
   loading(); await libLoad();
   const [{data: lecs}, {data: qs}, sess] = await Promise.all([sb.from('lectures').select('*').order('day'), sb.from('lecture_questions').select('id,lecture_id'), activeSession()]);
   if (!sess) {
-    const ok = l => !!(l.video_path || l.video_url || (l.summary || '').length >= 40);
-    C().innerHTML = '<div class="banner"><div><h3>القاعة التفاعلية</h3><p class="muted" style="margin:6px 0 0">ثلاث طرق تدير بيها الجلسة، وتبدّل بينها بأي وقت: <b>🤖 الذكاء يدير</b> وإنت توجهه من ورا الشاشة، <b>🤝 مشترك</b> الذكاء يكمل وصورتك وصوتك بالزاوية، <b>👤 أني أدير</b> صورتك وصوتك على الشاشة كاملة. وتعرض أي شي من المكتبة، وتطرح أسئلة، وترسل رسالة لمتدرب بالاسم.</p></div></div>'
-      + '<div class="card"><h2>ابدأ جلسة</h2><label for="lecSel">اختار المحاضرة</label><select id="lecSel">' + (lecs || []).map(l => '<option value="' + l.id + '"' + (ok(l) ? '' : ' disabled') + '>' + esc(l.title) + ' · ' + (l.video_path || l.video_url ? 'فيديو' : (l.summary || '').length >= 40 ? 'شرح من المساعد' : 'تحتاج ملخص أو فيديو') + ' · ' + (qs || []).filter(q => q.lecture_id === l.id).length + ' أسئلة</option>').join('') + '</select>'
-      + '<p class="muted">إذا المحاضرة ما بيها فيديو، المساعد يشرحها من الملخص. وإذا ما بيها أسئلة، المساعد يكتبها.</p>'
-      + '<div class="row"><button class="btn gold" id="startH">' + ic('live', '#0B1F4B') + 'ابدأ، وهالجهاز يصير شاشة القاعة</button><button class="btn" id="startR">ابدأ، وشاشة القاعة بجهاز ثاني</button></div><p class="msg" id="stM" role="status"></p>'
-      + '<p class="muted" style="margin:10px 0 0">«جهاز ثاني»: افتح الموقع على حاسبة البروجكتر بنفس حسابك، وروح لـ «الجلسة المباشرة»، واضغط «افتح شاشة القاعة».</p></div>';
-    $('#startH').onclick = () => startHall(+$('#lecSel').value);
-    $('#startR').onclick = async () => { const r = await sb.from('sessions').insert({lecture_id: +$('#lecSel').value, state: {status: 'ready'}}).select().single(); if (r.error) return msg($('#stM'), err(r.error)); log('بدء جلسة تفاعلية', (lecs.find(l => l.id === +$('#lecSel').value) || {}).title); notify('trainees', 'الجلسة التفاعلية بدت', ((lecs.find(l => l.id === +$('#lecSel').value) || {}).title || '') + '. افتح التطبيق وادخل الجلسة.', './#join'); go('live'); };
+    const kindOf = l => l.video_path || l.video_url ? '🎬 فيديو' : isSys(l) ? '🧩 نظام' : (l.file_path || l.file_url || l.link_url) ? '📄 ملف' : (l.summary || '').length >= 40 ? '📝 ملخص' : '✏️ بالعنوان بس';
+    const all = LIB.items, nq = id => (qs || []).filter(q => q.lecture_id === id).length;
+    C().innerHTML = '<div class="banner"><div><h3>القاعة التفاعلية</h3><p class="muted" style="margin:6px 0 0">إنت تختار أي محاضرة تريدها، وإنت تقرر منو يدير: الذكاء، لو إنت، لو سوية. وبنص الجلسة تكدر تعرض أي شي وتوجّه الذكاء.</p></div></div>'
+      + '<div class="card"><h2>١. اختار المحاضرة</h2><input id="lecQ" placeholder="🔍 دوّر بالاسم..." aria-label="بحث"><select id="lecSel" size="8" style="height:auto;margin-top:8px">' + SECK.map(k => { const its = all.filter(l => l.section === k); return its.length ? '<optgroup label="' + SEC[k].n + '">' + its.map(l => '<option value="' + l.id + '">' + esc(l.title) + ' · ' + kindOf(l) + (nq(l.id) ? ' · ' + nq(l.id) + ' أسئلة' : '') + '</option>').join('') + '</optgroup>' : ''; }).join('') + '</select>'
+      + '<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700;color:#1E3A78">➕ محاضرة جديدة مو موجودة بالمكتبة (مثلاً: التغذية العكسية)</summary><div style="display:grid;gap:8px;margin-top:8px"><input id="nwT" placeholder="اسم المحاضرة"><select id="nwS" aria-label="القسم">' + SECK.map(k => '<option value="' + k + '">' + SEC[k].n + '</option>').join('') + '</select><textarea id="nwN" rows="4" placeholder="شنو تريد الذكاء يشرح؟ اكتب النقاط أو الفكرة (اختياري، وتكدر توجهه بعدين)"></textarea><button class="btn sm" id="nwB">احفظها واختارها</button><p class="msg" id="nwM" role="status"></p></div></details></div>'
+      + '<div class="card"><h2>٢. منو يبدي الجلسة؟</h2><div class="seg" role="group" aria-label="منو يبدي"><button data-lead="ai" aria-pressed="true">🤖 الذكاء يبدي ويشرح</button><button data-lead="trainer" aria-pressed="false">👤 أني أبدي وأعرض</button></div><p class="muted" style="margin:8px 0 0;font-size:13.5px">بأي وقت تبدّل من لوحة التحكم. إذا المحاضرة بيها ملف (باوربوينت أو PDF) ينعرض على الشاشة، وإذا ما بيها شي الذكاء ينتظر توجيهك.</p></div>'
+      + '<div class="card"><h2>٣. ابدأ</h2><div class="row"><button class="btn gold" id="startH">' + ic('live', '#0B1F4B') + 'ابدأ، وهالجهاز يصير شاشة القاعة</button><button class="btn" id="startR">ابدأ، وشاشة القاعة بجهاز ثاني</button></div><p class="msg" id="stM" role="status"></p>'
+      + '<p class="muted" style="margin:10px 0 0">«جهاز ثاني»: افتح الموقع على حاسبة البروجكتر بنفس حسابك، وروح لـ «الجلسة المباشرة»، واضغط «افتح شاشة القاعة». وإنت تتحكم من موبايلك من هالصفحة.</p></div>';
+    const sel = $('#lecSel'); let lead = 'ai';
+    if (sel.options.length) sel.selectedIndex = 0;
+    $('#lecQ').oninput = () => { const q = $('#lecQ').value.trim(); let first = null; [...sel.options].forEach(o => { const v = !q || o.text.includes(q); o.hidden = !v; if (v && !first) first = o; }); if (first) sel.value = first.value; };
+    $$('[data-lead]').forEach(b => b.onclick = () => { lead = b.dataset.lead; $$('[data-lead]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+    $('#nwB').onclick = async () => { const t = $('#nwT').value.trim(); if (!t) return $('#nwT').focus(); const sec = $('#nwS').value, n = all.filter(l => l.section === sec).length + 1;
+      const r = await sb.from('lectures').insert({title: t.slice(0, 150), kind: 'individual', day: 1, section: sec, sort: n, summary: $('#nwN').value.trim()}).select().single(); if (r.error) return msg($('#nwM'), err(r.error));
+      log('محاضرة جديدة من القاعة', t); await libLoad(true); await vLive(); const s2 = $('#lecSel'); if (s2) s2.value = r.data.id; };
+    const pick = () => { const id = +sel.value; if (!id) { msg($('#stM'), 'اختار محاضرة أول'); return 0; } return id; };
+    $('#startH').onclick = () => { const id = pick(); if (id) startHall(id, null, lead); };
+    $('#startR').onclick = async () => { const id = pick(); if (!id) return; const r = await sb.from('sessions').insert({lecture_id: id, state: {status: 'ready', lead}}).select().single(); if (r.error) return msg($('#stM'), err(r.error)); const t = (all.find(l => l.id === id) || {}).title || ''; log('بدء جلسة تفاعلية', t); notify('trainees', 'الجلسة التفاعلية بدت', t + '. افتح التطبيق وادخل الجلسة.', './#join'); go('live'); };
     return;
   }
   const lec = (lecs || []).find(l => l.id === sess.lecture_id) || {};
@@ -1890,7 +1900,7 @@ async function vLive() {
   let lq = (await sb.from('lecture_questions').select('*').eq('lecture_id', lec.id).order('at_seconds')).data || [];
   const tr = (ppl || []).filter(p => p.role === 'trainee'), A = {}, asks = [];
   (an || []).forEach(a => { (A[a.question_id] = A[a.question_id] || {})[a.trainee_id] = a.choice; });
-  C().innerHTML = '<div class="banner"><div><h3>' + esc(lec.title) + '</h3><p class="muted" style="margin:6px 0 0">الحالة: <b id="lvSt"></b></p></div><div class="row"><span class="live"><i></i>مباشر</span><button class="btn sm" id="openHall">افتح شاشة القاعة هنا</button></div></div>'
+  C().innerHTML = '<div class="banner"><div><h3>' + esc(lec.title) + '</h3><p class="muted" style="margin:6px 0 0">الحالة: <b id="lvSt"></b></p></div><div class="row"><span class="live"><i></i>مباشر</span><button class="btn sm" id="openHall">افتح شاشة القاعة هنا</button><button class="btn sm gold" id="swLec">🔄 بدّل المحاضرة</button></div></div>'
     + '<div class="cols" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)"><div style="display:flex;flex-direction:column;gap:16px">'
     + '<div class="cam" id="lvCam" style="aspect-ratio:16/8"><span class="tag">كاميرا القاعة</span><span>شغّل الكاميرا من شاشة القاعة (زر «تشغيل كاميرا القاعة»).</span></div>'
     + '<div class="card"><h2 style="margin:0 0 10px">' + ic('live', '#0B1F4B') + ' تحكم بالقاعة</h2>'
@@ -1907,7 +1917,9 @@ async function vLive() {
     + '<div class="card"><h2>' + ic('star', '#6D5BD0') + ' ما لاحظه المساعد</h2><ul id="lvNotes" style="margin:0;padding-inline-start:18px;line-height:1.8"></ul></div></div>'
     + '<div style="display:flex;flex-direction:column;gap:16px"><div id="lvAsks"></div><div class="card"><div class="row sp"><h2 style="margin:0">المتدربون</h2><span class="pill p-mute" id="lvAtt"></span></div><div class="scroll" id="lvTable" style="margin-top:8px"></div>'
     + '<div class="row muted" style="font-size:12.5px;margin-top:8px;gap:10px">' + sq('y') + 'صح ' + sq('n') + 'خطأ ' + sq('x') + 'ما جاوب ' + sq('w') + 'بعد</div></div></div></div>';
-  $('#openHall').onclick = () => startHall(lec.id, sess);
+  $('#openHall').onclick = () => startHall(lec.id, sess, (sess.state || {}).lead);
+  $('#swLec').onclick = async () => { const x = $('#swLec'); if (x.dataset.sure !== '1') { x.dataset.sure = '1'; x.textContent = 'تنهي هاي وتختار غيرها؟ اضغط مرة ثانية'; return; } try { send({cmd: 'end'}); } catch (e) {} await sb.from('sessions').update({ended_at: new Date().toISOString()}).eq('id', sess.id); log('تبديل محاضرة القاعة', lec.title); go('live'); };
+  if ((sess.state || {}).lead) $$('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === sess.state.lead));
   const setMode = m => { $$('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m)); send({cmd: 'mode', mode: m}); };
   $$('[data-mode]').forEach(b => b.onclick = async () => { const m = b.dataset.mode; if (m !== 'ai' && !LV.media) await lvMedia(true, m === 'trainer'); if (m === 'ai' && LV.media) await lvMedia(false, false); setMode(m); });
   $('#mMic').onclick = async () => { const on = !(LV.media && LV.media.getAudioTracks().length); await lvMedia(on, !!(LV.media && LV.media.getVideoTracks().length)); if (on && !$$('[data-mode]').some(b => b.dataset.mode !== 'ai' && b.getAttribute('aria-pressed') === 'true')) { setMode('shared'); note('صوتك هسه يطلع من شاشة القاعة 🎤'); } };
@@ -1921,7 +1933,7 @@ async function vLive() {
   $('#sayB').onclick = () => { const t = $('#msgT').value.trim(); if (!t) return; send({cmd: 'msg', text: t, voice: true}); $('#msgT').value = ''; };
   $('#showB').onclick = () => { const t = $('#msgT').value.trim(); if (!t) return; send({cmd: 'msg', text: t}); $('#msgT').value = ''; };
   $$('[data-cmd]').forEach(b => b.onclick = () => { const c = b.dataset.cmd; if (c === 'pause' && (sess.state || {}).status === 'paused') return send({cmd: 'resume'}); if (c === 'end' && b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'متأكد؟'; return; } send({cmd: c}); if (c === 'resume') $('#talkBox').hidden = true; });
-  const rSt = () => { const s = sess.state || {}; $('#lvSt').textContent = STATUS[s.status] || 'بانتظار البدء'; $('#lvAi').textContent = s.ai ? '«' + s.ai + '»' : 'المساعد بانتظار بدء الجلسة من شاشة القاعة.'; $('#lvQ').textContent = s.qi >= 0 && s.nq ? 'سؤال ' + (s.qi + 1) + ' من ' + s.nq : ''; $('#pauseB').textContent = s.status === 'paused' ? 'استئناف' : 'إيقاف مؤقت'; $('#lvAtt').textContent = 'حاضر ' + ((s.present || []).length) + ' من ' + tr.length; if (s.nq && s.nq !== lq.length) sb.from('lecture_questions').select('*').eq('lecture_id', lec.id).order('at_seconds').then(r => { lq = r.data || lq; rTable(); }); rTable(); };
+  const rSt = () => { const s = sess.state || {}; if (s.lead) $$('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === s.lead)); $('#lvSt').textContent = STATUS[s.status] || 'بانتظار البدء'; $('#lvAi').textContent = s.ai ? '«' + s.ai + '»' : 'المساعد بانتظار بدء الجلسة من شاشة القاعة.'; $('#lvQ').textContent = s.qi >= 0 && s.nq ? 'سؤال ' + (s.qi + 1) + ' من ' + s.nq : ''; $('#pauseB').textContent = s.status === 'paused' ? 'استئناف' : 'إيقاف مؤقت'; $('#lvAtt').textContent = 'حاضر ' + ((s.present || []).length) + ' من ' + tr.length; if (s.nq && s.nq !== lq.length) sb.from('lecture_questions').select('*').eq('lecture_id', lec.id).order('at_seconds').then(r => { lq = r.data || lq; rTable(); }); rTable(); };
   const rTable = () => {
     const s = sess.state || {}, pres = s.present || [];
     $('#lvTable').innerHTML = '<table><thead><tr><th>الاسم</th><th>الأسئلة</th><th>الدرجة</th></tr></thead><tbody>' + tr.map(p => { let sc = 0; const cells = lq.map((q, i) => { const v = (A[q.id] || {})[p.id]; if (v === undefined) return sq(i < (s.qi ?? -1) || (i === s.qi && s.status !== 'question') ? 'x' : 'w'); if (v === q.correct) { sc++; return sq('y'); } return sq('n'); }).join(' '); return '<tr><td>' + esc(p.full_name) + (pres.includes(p.id) ? '' : ' <span class="pill p-mute">غائب</span>') + '</td><td><span style="display:inline-flex;gap:4px;flex-wrap:wrap">' + cells + '</span></td><td><b>' + sc + '/' + lq.length + '</b></td></tr>'; }).join('') + '</tbody></table>';
@@ -1963,7 +1975,7 @@ function sayP(t) {
 const say = t => { sayP(t); };
 async function waitRun() { while (['paused', 'message', 'stage', 'trainer'].includes(H.st)) await sleep(400); }
 let pushT = null;
-function pushState() { clearTimeout(pushT); pushT = setTimeout(() => { if (!H.sess) return; const q = H.qs[H.qi]; sb.from('sessions').update({state: {status: H.st, qid: q && ['question', 'results'].includes(H.st) ? q.id : null, qi: H.qi, ends_at: H.ends, ai: (H.ai || '').slice(0, 400), present: [...H.present.keys()], nq: H.qs.length, mode: H.mode}}).eq('id', H.sess.id).then(() => {}); }, 250); }
+function pushState() { clearTimeout(pushT); pushT = setTimeout(() => { if (!H.sess) return; const q = H.qs[H.qi]; sb.from('sessions').update({state: {status: H.st, qid: q && ['question', 'results'].includes(H.st) ? q.id : null, qi: H.qi, ends_at: H.ends, ai: (H.ai || '').slice(0, 400), present: [...H.present.keys()], nq: H.qs.length, mode: H.mode, lead: H.lead || 'ai'}}).eq('id', H.sess.id).then(() => {}); }, 250); }
 $('#hVoice').onclick = () => { H.voice = !H.voice; if (!H.voice) try { speechSynthesis.cancel(); } catch (e) {} $('#hVoice').textContent = 'الصوت: ' + (H.voice ? 'يشتغل' : 'مطفي'); };
 $('#hFull').onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : $('#hall').requestFullscreen(); } catch (e) {} };
 function camStop() { clearInterval(H.camT); if (H.stream) H.stream.getTracks().forEach(t => t.stop()); H.stream = null; H.ctrl && H.ctrl.send({type: 'broadcast', event: 'rtc', payload: {to: 'trainer', type: 'renego'}}); $('#hCam').textContent = 'تشغيل كاميرا القاعة'; }
@@ -1980,12 +1992,12 @@ const P = fn => { try { H.P && H.P[fn](); } catch (e) {} };
 function hTapPlay(v) { const box = $('#hPlayer'); if (!box || $('#hTap')) return; box.insertAdjacentHTML('beforeend', '<button id="hTap" class="tapplay">▶<b>اضغط هنا حتى يشتغل الفيديو</b></button>'); $('#hTap').onclick = () => { $('#hTap').remove(); v.muted = false; v.play().catch(() => { v.muted = true; v.play(); }); }; }
 function hUnlock() { const v = $('#hV'); if (v && v.paused) { const r = v.play(); if (r && r.then) r.then(() => { if (H.st !== 'playing') v.pause(); }).catch(() => {}); } try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {} }
 
-async function startHall(lectureId, existing) {
+async function startHall(lectureId, existing, lead0) {
   stopLive();
   const {data: lec} = await sb.from('lectures').select('*').eq('id', lectureId).single();
   const {data: qs} = await sb.from('lecture_questions').select('*').eq('lecture_id', lectureId).order('at_seconds');
   let sess = existing;
-  if (!sess) { const r = await sb.from('sessions').insert({lecture_id: lectureId, state: {status: 'ready'}}).select().single(); if (r.error) return alertMsg(err(r.error)); sess = r.data; notify('trainees', 'الجلسة التفاعلية بدت', (lec && lec.title || '') + '. افتح التطبيق وادخل الجلسة.', './#join'); log('بدء جلسة تفاعلية', lec.title); }
+  if (!sess) { const r = await sb.from('sessions').insert({lecture_id: lectureId, state: {status: 'ready', lead: lead0 || 'ai'}}).select().single(); if (r.error) return alertMsg(err(r.error)); sess = r.data; notify('trainees', 'الجلسة التفاعلية بدت', (lec && lec.title || '') + '. افتح التطبيق وادخل الجلسة.', './#join'); log('بدء جلسة تفاعلية', lec.title); }
   Object.assign(H, {lead: 'ai', tvOn: false, sess, lec, qs: qs || [], qi: -1, st: 'ready', A: {}, ends: 0, asks: [], P: null, present: new Map(), run: true, points: [], ai: '', mode: 'talk'});
   ((await sb.from('session_answers').select('*').eq('session_id', sess.id)).data || []).forEach(a => { (H.A[a.question_id] = H.A[a.question_id] || {})[a.trainee_id] = a.choice; });
   H.names = Object.fromEntries(((await sb.from('profiles').select('id,full_name,role')).data || []).filter(p => p.role === 'trainee').map(p => [p.id, p.full_name]));
@@ -2006,6 +2018,7 @@ async function startHall(lectureId, existing) {
   else if (src && src.url) { H.mode = 'video'; $('#hPlayer').innerHTML = '<video id="hV" playsinline controlslist="nodownload"></video>'; const v = $('#hV'); v.src = src.url; v.onended = hWrap; H.P = {time: () => v.currentTime, dur: () => v.duration || 0, play: () => { const r = v.play(); if (r && r.catch) r.catch(() => hTapPlay(v)); }, pause: () => v.pause(), seek: t => { v.currentTime = t; }, destroy: () => { v.pause(); v.removeAttribute('src'); }}; }
   clearInterval(H.t); H.t = setInterval(hTick, 500);
   hRender(); hSide(); pushState();
+  if (lead0 === 'trainer') { H.prev = 'ready'; await hCmd({cmd: 'mode', mode: 'trainer'}); const fu = await fileSrc(lec).catch(() => null); if (!src && (fu || isSys(lec))) hCmd({cmd: 'show', id: lec.id}); }
 }
 
 async function hBegin() {
@@ -2014,6 +2027,13 @@ async function hBegin() {
   if (sum.length < 40 && (L.video_path || L.file_path || L.file_url)) {
     $('#hOv').innerHTML = '<div class="big"><div class="point">المساعد يشوف المحاضرة ويتعلمها أول، حتى يحچي عن محتواها الصحيح...</div></div>';
     try { const r = await ai('digest', {lecture_id: L.id}, 125000); if (r.summary) { sum = r.summary; L.summary = sum; } } catch (e) {}
+  }
+  if (H.mode === 'talk' && sum.length < 10) {
+    const fu = await fileSrc(L).catch(() => null);
+    await sayP('هلا بيكم بأكاديمية الأماني. محاضرة اليوم: ' + L.title + '.');
+    if (fu || isSys(L)) { hCmd({cmd: 'show', id: L.id}); }
+    else { H.prev = 'paused'; H.st = 'stage'; H.stage = L; hRender(); pushState(); const box = $('#hStage'); if (box) box.innerHTML = '<div class="point" style="font-size:clamp(26px,3vw,44px)">' + esc(L.title) + '</div>'; }
+    return;
   }
   if (!H.qs.length && sum.length >= 40) {
     $('#hOv').innerHTML = '<div class="big"><div class="point">المساعد يحضّر أسئلة الجلسة...</div></div>';
@@ -2088,7 +2108,7 @@ async function hCmd(p) {
   if (p.cmd === 'show') {
     const {data: L} = await sb.from('lectures').select('*').eq('id', p.id).single(); if (!L) return;
     if (!['stage', 'trainer'].includes(H.st)) H.prev = H.st; H.st = 'stage'; P('pause'); try { speechSynthesis.cancel(); } catch (e) {}
-    H.stage = L; hRender(); pushState();
+    H.stage = L; hRender(); pushState(); hTv();
     const box = $('#hStage'); if (!box) return;
     const src = await vsrc(L), fu = await fileSrc(L), dv = driveView(fu);
     if (src && src.yt) box.innerHTML = '<iframe src="https://www.youtube.com/embed/' + src.yt + '?autoplay=1&rel=0" allow="autoplay; fullscreen" title="' + esc(L.title) + '"></iframe>';
@@ -2113,7 +2133,7 @@ async function hCmd(p) {
     try { const r = await ai('gen_questions', {lecture_id: H.lec.id, summary: H.lec.summary, n: 1}, 30000); const q = (r.questions || [])[0]; if (q) { const at = H.mode === 'video' ? Math.floor(H.P.time()) : H.qs.length; const ins = await sb.from('lecture_questions').insert({lecture_id: H.lec.id, at_seconds: at, question: q.question, options: q.options, correct: q.correct, explanation: q.explanation || ''}).select().single(); if (ins.data) { H.qs.splice(H.qi + 1, 0, ins.data); if (H.mode === 'video') hAsk(H.qi + 1); } } } catch (e) {}
   }
   else if (p.cmd === 'end') return hWrap();
-  hRender(); pushState();
+  hRender(); pushState(); hTv();
 }
 function hTl() {
   const el = $('#hTl');
