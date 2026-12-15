@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فيديو شرح النظام · أكاديمية شركة الأماني</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B1240;color:#E4E6FA;font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px}
+canvas{width:min(96vw,1280px);aspect-ratio:16/9;border-radius:14px;box-shadow:0 10px 40px #0008;background:#000}
+.bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+button{font:700 17px 'IBM Plex Sans Arabic',Tahoma,sans-serif;padding:12px 22px;border-radius:12px;border:0;cursor:pointer;background:#F5A623;color:#13306B}
+button.alt{background:#262B94;color:#fff}
+button:disabled{opacity:.5;cursor:default}
+#st{min-height:24px;font-size:16px;color:#CDD0F0;text-align:center}
+</style>
+</head>
+<body>
+<canvas id="cv" width="1920" height="1080"></canvas>
+<div class="bar"><label style="align-self:center">الصوت: <select id="vc" style="font:700 16px 'IBM Plex Sans Arabic';padding:10px;border-radius:10px"><option value="Orus">صوت 1 · Orus (رجالي، رصين)</option><option value="Iapetus">صوت 2 · Iapetus (رجالي، واضح)</option><option value="Rasalgethi">صوت 3 · Rasalgethi (رجالي، إخباري)</option><option value="Algenib">صوت 4 · Algenib (رجالي، عميق)</option><option value="Kore">صوت 5 · Kore (نسائي)</option><option value="Charon">Charon (صوت الفيديو السابق)</option></select></label><button id="smp" class="alt">🔊 اسمع عينة</button><button id="play">▶ شغّل العرض</button><button id="rec" class="alt">⬇ سجّل الفيديو ونزّله</button></div>
+<p id="st" role="status"></p>
+<script>
+const W = 1920, H = 1080, cv = document.getElementById('cv'), g = cv.getContext('2d'), st = document.getElementById('st');
+const NAVY = '#13306B', DEEP = '#0B1A4A', IND = '#1E2275', OR = '#F5A623', SOFT = '#CDD0F0';
+const S = [
+  {k: 'intro', txt: 'أكاديمية شركة الأماني: نظام تدريب متكامل صُمّم داخل الشركة، يرافق الموظف الجديد من يوم انضمامه حتى يصبح جاهزاً للعمل. في هذا العرض نتعرّف على النظام، وعلى ما أُضيف إليه مؤخراً.'},
+  {k: 'hr', txt: 'ونبدأ بالخطوة القادمة: ربط الأكاديمية بنظام الموارد البشرية. فبعد أن تُكمل الموارد مقابلة المتقدّم، تضغط زراً واحداً، فتصل بياناته كاملة إلى الأكاديمية مباشرة، من دون إعادة إدخال. وعندها نفتح له صفحته، ونبدأ معه مسار التدريب فوراً.'},
+  {k: 'shot', img: 'p-dash.jpg', ey: 'لوحة الإدارة', ti: 'الصورة كاملة في شاشة واحدة', pts: ['أعداد المتدربين ومراحلهم', 'تنبيه مبكر لمن يحتاج متابعة', 'تقرير شهري ونسخة احتياطية'], txt: 'تعرض لوحة الإدارة الصورة كاملة في شاشة واحدة: أعداد المتدربين ومراحلهم، وتنبيهات مبكرة بمن تأخر أو يحتاج متابعة، مع تقرير شهري ونسخة احتياطية بضغطة زر.'},
+  {k: 'shot', img: 'p-tday.jpg', ey: 'المدرب يقرّر', ti: 'المسار لا يتقدّم وحده', pts: ['يختار خطوات اليوم ويفتحها', 'يقدّم أو يؤخّر بحسب الحاجة', 'يصل المتدرب إشعار بما فُتح له'], txt: 'والمسار لا يتقدّم وحده؛ فالمدرب يختار كل يوم ما يأخذه المتدربون، ويفتح الخطوات بضغطة، فيقدّم أو يؤخّر بحسب الحاجة، ويصل المتدرب إشعار بما فُتح له.'},
+  {k: 'shot', img: 'p-lib.jpg', ey: 'المكتبة', ti: 'كل المحتوى في مكان واحد', pts: ['التأهيلي والتخصصي والتسويق', 'التدريب الديني العملي والقوانين', 'محاضرات خاصة بالمدرب'], txt: 'وتجمع المكتبة المحتوى كله في مكان واحد: التدريب التأهيلي والتخصصي والتسويق، والتدريب الديني العملي والقوانين، مع محاضرات يعرضها المدرب وحده.'},
+  {k: 'shot', img: 'p-ws.jpg', ey: 'كل شيء داخل النظام', ti: 'لا نوافذ خارجية', pts: ['فيديو وعرض تقديمي وPDF', 'ورش تدريبية كاملة', 'ورشتا مبادئ الأماني في التأهيلي'], txt: 'وكل المحتوى يُعرض داخل النظام نفسه: الفيديو، والعرض التقديمي، وملفات PDF، وحتى الورش التدريبية الكاملة، ومنها ورشتا مبادئ الأماني ضمن التدريب التأهيلي، من دون الانتقال إلى أي نافذة أخرى.'},
+  {k: 'phone', img: 'p-phone.jpg', ey: 'شاشة المتدرب', ti: 'رحلته فقط، وبوضوح', pts: ['خطوة اليوم بزر واحد', 'مبدأ يومي من ثقافة الأماني', 'التقييمات الداخلية تبقى عند الإدارة'], txt: 'أما المتدرب فيرى رحلته فقط وبوضوح: خطوته الحالية بزر واحد، ومبدأً يومياً من ثقافة الأماني يستطيع الاستماع إليه، بينما تبقى التقييمات الداخلية عند الإدارة.'},
+  {k: 'shot', img: 'p-hall2.jpg', ey: 'القاعة التفاعلية', ti: 'المدرب يتحكّم بكل التفاصيل', pts: ['أي محاضرة، أو محاضرة جديدة في لحظتها', 'المساعد يدير، أو المدرب، أو كلاهما', 'الكاميرا والصوت والعرض بيد المدرب'], txt: 'وفي القاعة التفاعلية يختار المدرب أي محاضرة يريدها، أو يضيف محاضرة جديدة في لحظتها، ويقرّر من يدير الجلسة: المساعد الذكي، أو المدرب نفسه، أو كلاهما معاً، مع تحكّم كامل بالكاميرا والصوت وما يُعرض على الشاشة.'},
+  {k: 'shot', img: 'p-sims.jpg', ey: 'محاكي المواقف', ti: 'تدريب على مواقف حقيقية', pts: ['ستة عشر موقفاً في خمسة أنواع', 'الأجوبة تتبدّل في كل محاولة', 'المدرب يضيف مواقفه بنفسه'], txt: 'ومحاكي المواقف يدرّب الموظف على ستة عشر موقفاً واقعياً، في البيع والشكاوى والكاشير والتعامل وروح الفريق. ويستطيع المدرب إضافة مواقف جديدة بنفسه، أو يصف الموقف بجملة واحدة فيكتبه المساعد الذكي، ثم يراجعه قبل حفظه.'},
+  {k: 'shot', img: 'p-found.jpg', ey: 'فترة التأسيس', ti: 'خمسة وأربعون يوماً بعد الاعتماد', pts: ['الاحتضان، ثم التنبيه، ثم التهيئة', 'ملاحظات ومتابعات مسجّلة', 'إنذار مبكر وقرار التخرّج'], txt: 'وبعد الاعتماد تبدأ فترة التأسيس: خمسة وأربعون يوماً بثلاث مراحل؛ الاحتضان، ثم التنبيه، ثم التهيئة، حتى لا تنكسر معنويات الموظف الجديد بسبب الأخطاء البسيطة. تُسجَّل الملاحظات والمتابعات، وينبّه النظام مبكراً إلى من يحتاج دعماً، وفي نهايتها قرار التخرّج.'},
+  {k: 'shot', img: 'p-cards.jpg', ey: 'بطاقة التميّز', ti: 'تكريم داخلي بمبادئ الأماني', pts: ['موظف أو أكثر، ومبدأ أو أكثر', 'تُحفظ في ملف الموظف', 'تُنشر في مجموعة التوجيهات'], txt: 'وبطاقة التميّز تكريم داخلي بمبادئ الأماني؛ يختار المدير موظفاً أو أكثر، ومبدأً أو أكثر، فتُصنع البطاقة فوراً، وتُحفظ في ملف الموظف، وتُنشر في مجموعة التوجيهات.'},
+  {k: 'culture', txt: 'وهكذا يحمل النظام ثقافة الأماني في التعامل والعمل بمبادئها الخمسة: احترام الزبون، وتحمّل المسؤولية، وروح الفريق، والإيجابية والانضباط، والأخلاق والأمانة.'},
+  {k: 'outro', txt: 'أكاديمية شركة الأماني: تدريب أوضح، ومتابعة أدق، وموظف جاهز من يومه الأول. معاً نبني فريقاً أكثر تميزاً.'}
+];
+const PR = ['احترام الزبون', 'تحمّل المسؤولية', 'روح الفريق', 'الإيجابية والانضباط', 'الأخلاق والأمانة'];
+const IMG = {};
+const loadImg = n => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = n; });
+const F = (w, s, f) => w + ' ' + s + 'px ' + (f === 'b' ? "'IBM Plex Sans Arabic'" : 'Alexandria') + ', Tahoma, sans-serif';
+function rr(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function wrap(t, maxW) { const ws = t.split(' '), out = []; let l = ''; ws.forEach(w => { const c = l ? l + ' ' + w : w; if (g.measureText(c).width > maxW && l) { out.push(l); l = w; } else l = c; }); if (l) out.push(l); return out; }
+function txt(t, x, y, font, color, align, maxW, lh) { g.font = font; g.fillStyle = color; g.textAlign = align || 'right'; g.direction = 'rtl'; const ls = maxW ? wrap(t, maxW) : [t]; ls.forEach((l, i) => g.fillText(l, x, y + i * (lh || 0))); return ls.length; }
+const ease = x => x < 0 ? 0 : x > 1 ? 1 : 1 - Math.pow(1 - x, 3);
+function bg() {
+  const gr = g.createLinearGradient(0, 0, W, H); gr.addColorStop(0, DEEP); gr.addColorStop(1, IND); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  g.globalAlpha = .06; g.strokeStyle = '#fff'; g.lineWidth = 2; for (let i = 0; i < 6; i++) { g.beginPath(); g.arc(W * .08, H * 1.05, 220 + i * 120, 0, Math.PI * 2); g.stroke(); } g.globalAlpha = 1;
+}
+function brand() { if (IMG.logo) { g.save(); rr(W - 136, 40, 84, 84, 20); g.clip(); g.drawImage(IMG.logo, W - 136, 40, 84, 84); g.restore(); } txt('أكاديمية شركة الأماني', W - 152, 92, F(700, 28), '#FFFFFF', 'right'); }
+function panel(s, p) {
+  const a = ease(p * 3), x = W - 80;
+  g.globalAlpha = a;
+  txt(s.ey, x, 270, F(700, 30), OR, 'right');
+  const n = txt(s.ti, x, 345, F(800, 52), '#FFFFFF', 'right', 560, 70);
+  let y = 345 + n * 70 + 40;
+  s.pts.forEach((t, i) => { const b = ease(p * 3 - .3 - i * .25); g.globalAlpha = b; g.fillStyle = OR; g.beginPath(); g.arc(x - 10, y - 12, 9, 0, Math.PI * 2); g.fill(); const m = txt(t, x - 36, y, F(500, 30, 'b'), SOFT, 'right', 520, 44); y += m * 46 + 26; });
+  g.globalAlpha = 1;
+}
+function shot(s, p) {
+  const im = IMG[s.img]; if (!im) return;
+  const bw = 1180, bh = bw * im.height / im.width, x = 70, y = (H - bh) / 2 - 30, a = ease(p * 2.5);
+  g.save(); g.globalAlpha = a; g.translate(0, (1 - a) * 40);
+  g.shadowColor = '#0009'; g.shadowBlur = 50; g.shadowOffsetY = 18; g.fillStyle = '#fff'; rr(x, y - 44, bw, bh + 44, 22); g.fill(); g.shadowColor = 'transparent';
+  g.fillStyle = '#E9ECF5'; rr(x, y - 44, bw, 44, 22); g.fill(); g.fillRect(x, y - 20, bw, 20);
+  ['#FF5F57', '#FEBC2E', '#28C840'].forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.arc(x + 30 + i * 26, y - 22, 8, 0, Math.PI * 2); g.fill(); });
+  g.save(); g.beginPath(); g.rect(x, y, bw, bh); g.clip(); const z = 1 + .05 * p; g.drawImage(im, x - (z - 1) * bw * .5, y - (z - 1) * bh * .3, bw * z, bh * z); g.restore();
+  g.restore();
+}
+function phone(s, p) {
+  const im = IMG[s.img]; if (!im) return; const a = ease(p * 2.5), ph = 820, pw = ph * im.width / im.height, x = 330, y = (H - ph) / 2 - 30;
+  g.save(); g.globalAlpha = a; g.translate(0, (1 - a) * 50); g.shadowColor = '#000a'; g.shadowBlur = 60; g.shadowOffsetY = 20; g.fillStyle = '#0A0F2C'; rr(x - 18, y - 18, pw + 36, ph + 36, 58); g.fill(); g.shadowColor = 'transparent';
+  g.save(); rr(x, y, pw, ph, 42); g.clip(); const sc = Math.min(1, p * 1.2); g.drawImage(im, 0, (im.height - im.width * ph / pw) * 0 , im.width, im.width * ph / pw, x, y, pw, ph); g.restore(); g.restore();
+}
+function caption(t) { if (!t) return; g.font = F(500, 34, 'b'); const ls = wrap(t, 1560); const h = ls.length * 50 + 34, y = H - 60 - h; g.fillStyle = 'rgba(8,12,40,.72)'; rr(W / 2 - 840, y, 1680, h, 18); g.fill(); ls.forEach((l, i) => txt(l, W / 2, y + 52 + i * 50, F(500, 34, 'b'), '#FFFFFF', 'center')); }
+function intro(p, title, sub) {
+  const a = ease(p * 2); g.globalAlpha = a;
+  if (IMG.logo) { const s = 230 + 20 * ease(p * 2); g.save(); rr(W / 2 - s / 2, 230 - (s - 230) / 2, s, s, 56); g.clip(); g.drawImage(IMG.logo, W / 2 - s / 2, 230 - (s - 230) / 2, s, s); g.restore(); }
+  txt(title, W / 2, 590, F(800, 84), '#FFFFFF', 'center'); g.fillStyle = OR; rr(W / 2 - 80, 625, 160, 8, 4); g.fill();
+  txt(sub, W / 2, 705, F(500, 40, 'b'), SOFT, 'center'); g.globalAlpha = 1;
+}
+function culture(p) {
+  txt('ثقافة الأماني في التعامل والعمل', W / 2, 250, F(800, 64), '#FFFFFF', 'center'); txt('خمسة مبادئ نلتزم بها كل يوم', W / 2, 320, F(500, 34, 'b'), OR, 'center');
+  const cw = 320, gap = 26, tot = 5 * cw + 4 * gap, x0 = W / 2 + tot / 2;
+  PR.forEach((t, i) => { const a = ease(p * 4 - i * .35); g.globalAlpha = a; const x = x0 - (i + 1) * cw - i * gap, y = 400 + (1 - a) * 40; g.fillStyle = '#262B94'; rr(x, y, cw, 300, 28); g.fill(); txt('0' + (i + 1), x + cw / 2, y + 110, F(800, 76), OR, 'center'); txt(t, x + cw / 2, y + 200, F(700, 32), '#FFFFFF', 'center', cw - 40, 44); });
+  g.globalAlpha = 1;
+}
+function hr(p) {
+  txt('الخطوة القادمة', W / 2, 205, F(700, 32), OR, 'center');
+  txt('ربط الأكاديمية بنظام الموارد البشرية', W / 2, 285, F(800, 62), '#FFFFFF', 'center');
+  const items = [['🤝', 'تُكمل الموارد', 'مقابلة المتقدّم'], ['👆', 'ضغطة زر', 'من نظام الموارد'], ['📄', 'تصل بياناته كاملة', 'بلا إعادة إدخال'], ['🎓', 'نفتح صفحته', 'ونبدأ مسار التدريب']];
+  const bw = 330, gap = 80, tot = 4 * bw + 3 * gap, x0 = W / 2 + tot / 2, y = 400;
+  items.forEach((q, i) => { const a = ease(p * 3.2 - i * .45); g.globalAlpha = a; const x = x0 - (i + 1) * bw - i * gap, yy = y + (1 - a) * 40;
+    g.fillStyle = i === 3 ? '#F5A623' : '#262B94'; rr(x, yy, bw, 330, 30); g.fill();
+    txt(q[0], x + bw / 2, yy + 120, '90px sans-serif', '#fff', 'center');
+    txt(q[1], x + bw / 2, yy + 220, F(800, 36), i === 3 ? '#13306B' : '#FFFFFF', 'center');
+    txt(q[2], x + bw / 2, yy + 275, F(500, 28, 'b'), i === 3 ? '#13306B' : SOFT, 'center');
+    if (i < 3) { const ax = x - gap / 2, ay = yy + 165; g.fillStyle = OR; g.beginPath(); g.moveTo(ax - 22, ay); g.lineTo(ax + 14, ay - 22); g.lineTo(ax + 14, ay + 22); g.closePath(); g.fill(); }
+  });
+  g.globalAlpha = 1;
+}
+/* ---- الصوت ---- */
+const AC = new (window.AudioContext || window.webkitAudioContext)();
+const VOICE = () => document.getElementById('vc').value;
+const SB = 'https://hclfbchtpubtffppewxn.supabase.co', PK = 'sb_publishable_BU8cBth8glT_7vsYW9vTTg_kncbtIkE';
+function tok() { try { const k = Object.keys(localStorage).find(x => x.startsWith('sb-hclfbchtpubtffppewxn') && x.includes('auth-token')); return JSON.parse(localStorage[k]).access_token; } catch (e) { return null; } }
+async function freshTok() { try { const k = Object.keys(localStorage).find(x => x.startsWith('sb-hclfbchtpubtffppewxn') && x.includes('auth-token')); const o = JSON.parse(localStorage[k]); if (o.expires_at && o.expires_at * 1000 > Date.now() + 60000) return o.access_token;
+  const r = await fetch(SB + '/auth/v1/token?grant_type=refresh_token', {method: 'POST', headers: {apikey: PK, 'Content-Type': 'application/json'}, body: JSON.stringify({refresh_token: o.refresh_token})}); if (!r.ok) return null; const n = await r.json(); localStorage[k] = JSON.stringify({...o, ...n}); return n.access_token; } catch (e) { return null; } }
+function idb(){return new Promise((ok,no)=>{const q=indexedDB.open('promoTTS',1);q.onupgradeneeded=()=>q.result.createObjectStore('a');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error);});}
+async function cGet(t){try{const db=await idb();return await new Promise(ok=>{const r=db.transaction('a').objectStore('a').get(t);r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null);});}catch(e){return null;}}
+async function cPut(t,b){try{const db=await idb();db.transaction('a','readwrite').objectStore('a').put({rate:b.sampleRate,d:b.getChannelData(0).slice()},t);}catch(e){}}
+async function tts(t) {
+  const key = VOICE() + '|' + t; const c = await cGet(key); if (c && c.d) { const b = AC.createBuffer(1, c.d.length, c.rate); b.getChannelData(0).set(c.d); return b; }
+  const b = await ttsNet(t); cPut(key, b); return b;
+}
+async function ttsNet(t) {
+  for (let tr = 0; tr < 3; tr++) {
+    try {
+      const r = await fetch('https://hclfbchtpubtffppewxn.supabase.co/functions/v1/ai', {method: 'POST', headers: {apikey: 'sb_publishable_BU8cBth8glT_7vsYW9vTTg_kncbtIkE', Authorization: 'Bearer ' + (await freshTok()), 'Content-Type': 'application/json'}, body: JSON.stringify({action: 'tts', text: t, voice: VOICE()})});
+      const j = await r.json(); if (!j.audio) { const e = new Error(/429/.test(j.why||'') ? 'وصلنا حد الصوت المجاني لليوم، جرّب باچر' : (j.error || 'no audio')); throw e; }
+      const bin = atob(j.audio), n = bin.length >> 1, buf = AC.createBuffer(1, n, j.rate || 24000), d = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) { let v = bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8); if (v > 32767) v -= 65536; d[i] = v / 32768; }
+      return buf;
+    } catch (e) { if (tr === 2) throw e; await new Promise(r => setTimeout(r, 2500)); }
+  }
+}
+let READY = false, T = [];
+async function prepare() {
+  if (READY) return true; if (!(await freshTok())) { st.textContent = 'سجّل دخول بالأكاديمية أول (بنفس المتصفح)، وبعدين افتح هالصفحة.'; return false; }
+  await document.fonts.load('800 40px Alexandria'); await document.fonts.load('500 30px "IBM Plex Sans Arabic"');
+  IMG.logo = await loadImg('logo-icon.png'); for (const s of S) if (s.img) IMG[s.img] = await loadImg(s.img);
+  let t = 0; T = [];
+  for (let i = 0; i < S.length; i++) {
+    st.textContent = 'جاري تحضير الصوت ' + (i + 1) + ' من ' + S.length + '...';
+    const b = await tts(S[i].txt); S[i].buf = b; const d = b.duration + 1.1;
+    const parts = S[i].txt.split(/(?<=[.:،])\s+/).reduce((a, x) => { const l = a[a.length - 1]; if (l && (l + ' ' + x).length < 95) a[a.length - 1] = l + ' ' + x; else a.push(x); return a; }, []);
+    const tot = parts.reduce((a, x) => a + x.length, 0); let c = 0.35; S[i].caps = parts.map(x => { const o = {t: x, a: c}; c += b.duration * x.length / tot; o.b = c; return o; });
+    T.push({s: t, d}); t += d;
+  }
+  READY = true; st.textContent = 'جاهز. المدة ' + Math.round(t) + ' ثانية.'; return true;
+}
+function frame(t) {
+  bg(); let i = T.findIndex(x => t < x.s + x.d); if (i < 0) i = T.length - 1;
+  const s = S[i], lt = t - T[i].s, p = lt / T[i].d;
+  if (s.k === 'intro') intro(p, 'أكاديمية شركة الأماني', 'نظام التدريب الذكي المتكامل');
+  else if (s.k === 'outro') intro(p, 'معاً نبني فريقاً أكثر تميزاً', 'تدريب أوضح · متابعة أدق · موظف جاهز من يومه الأول');
+  else if (s.k === 'culture') { brand(); culture(p); }
+  else if (s.k === 'hr') { brand(); hr(p); }
+  else if (s.k === 'why') { brand(); panel(s, p); const a = ease(p * 2.5); g.globalAlpha = a; [['🔗', 'رابط واحد'], ['📱', 'هاتف وحاسبة'], ['💰', 'بلا اشتراكات']].forEach((q, k) => { const x = 140 + k * 340, y = 380; g.fillStyle = '#262B94'; rr(x, y, 300, 300, 32); g.fill(); txt(q[0], x + 150, y + 150, '96px sans-serif', '#fff', 'center'); txt(q[1], x + 150, y + 245, F(700, 34), '#FFFFFF', 'center'); }); g.globalAlpha = 1; }
+  else { brand(); (s.k === 'phone' ? phone : shot)(s, p); panel(s, p); }
+  const c = (s.caps || []).find(x => lt >= x.a && lt < x.b + .4); if (c && s.k !== 'intro' && s.k !== 'outro') caption(c.t);
+  if (lt < .45 && i > 0) { g.fillStyle = 'rgba(11,26,74,' + (1 - lt / .45) + ')'; g.fillRect(0, 0, W, H); }
+  const tot = T[T.length - 1].s + T[T.length - 1].d; g.fillStyle = OR; g.fillRect(W - W * Math.min(1, t / tot), H - 6, W * Math.min(1, t / tot), 6);
+}
+async function run(record) {
+  for (const b of document.querySelectorAll('button')) b.disabled = true;
+  try {
+    if (AC.state !== 'running') await AC.resume();
+    if (!await prepare()) return;
+    const dest = AC.createMediaStreamDestination(), t0 = AC.currentTime + .4, tot = T[T.length - 1].s + T[T.length - 1].d;
+    S.forEach((s, i) => { const src = AC.createBufferSource(); src.buffer = s.buf; src.connect(AC.destination); src.connect(dest); src.start(t0 + T[i].s + .35); });
+    let rec, chunks = [], mime = '';
+    if (record) {
+      const vs = cv.captureStream(30), ms = new MediaStream([...vs.getVideoTracks(), ...dest.stream.getAudioTracks()]);
+      mime = ['video/mp4;codecs=avc1.640028,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'].find(m => MediaRecorder.isTypeSupported(m)) || '';
+      rec = new MediaRecorder(ms, {mimeType: mime, videoBitsPerSecond: 8000000, audioBitsPerSecond: 160000}); rec.ondataavailable = e => e.data.size && chunks.push(e.data); rec.start(1000);
+      st.textContent = '⏺ جاري التسجيل... خلي الصفحة مفتوحة وقدامك لحد ما يخلص (' + Math.round(tot) + ' ثانية).';
+    } else st.textContent = '▶ جاري العرض';
+    await new Promise(done => { const tick = () => { const t = AC.currentTime - t0; frame(Math.max(0, t)); if (t < tot) { (document.hidden ? setTimeout : requestAnimationFrame)(tick, 33); } else done(); }; tick(); });
+    if (record) {
+      await new Promise(r => { rec.onstop = r; rec.stop(); });
+      const blob = new Blob(chunks, {type: mime.split(';')[0] || 'video/webm'}), ext = /mp4/.test(mime) ? 'mp4' : 'webm', a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'فيديو شرح النظام - أكاديمية شركة الأماني.' + ext; document.body.appendChild(a); a.click();
+      window.__done = {size: blob.size, ext}; st.textContent = '✓ نزل الفيديو (' + (blob.size / 1048576).toFixed(1) + ' ميگا، ' + ext + ') بمجلد التنزيلات.';
+    } else st.textContent = '✓ خلص العرض.';
+  } catch (e) { st.textContent = 'صار خطأ: ' + e.message; window.__err = String(e); }
+  for (const b of document.querySelectorAll('button')) b.disabled = false;
+}
+document.getElementById('play').onclick = () => run(false);
+const qv = new URLSearchParams(location.search).get('voice'); if (qv) document.getElementById('vc').value = qv;
+document.getElementById('vc').onchange = () => { READY = false; };
+document.getElementById('smp').onclick = async () => { const b = document.getElementById('smp'); b.disabled = true; st.textContent = 'جاري تحضير العينة...';
+  try { if (AC.state !== 'running') await AC.resume(); const buf = await tts('أهلاً بكم في أكاديمية شركة الأماني، نظام تدريب متكامل صُمّم داخل الشركة.'); const src = AC.createBufferSource(); src.buffer = buf; src.connect(AC.destination); src.start(); st.textContent = '🔊 هذا صوت ' + document.getElementById('vc').selectedOptions[0].text; }
+  catch (e) { st.textContent = 'صار خطأ: ' + e.message; } b.disabled = false; };
+document.getElementById('rec').onclick = () => run(true);
+(async () => { await document.fonts.load('800 40px Alexandria'); IMG.logo = await loadImg('logo-icon.png'); bg(); intro(1, 'أكاديمية شركة الأماني', 'نظام التدريب الذكي المتكامل'); })();
+window.__frame = async t => { await prepare(); frame(t); };
+</script>
+</body>
+</html>
