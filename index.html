@@ -67,6 +67,7 @@ iframe.doc.sys{height:80vh}@media(max-width:520px){.bigbtns{grid-template-column
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:10px}.cw{display:grid;gap:8px}.cw img{width:100%;border-radius:14px;box-shadow:0 6px 20px rgba(11,31,75,.2)}
 .opc{border:2px solid #D9A441}.opday{padding:10px 0;border-top:1px dashed var(--line)}.opday .pchs{margin-top:6px}
 .sed .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:700px){.sed .g2{grid-template-columns:1fr}}.sest{margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#FAFBFE}.seo{display:grid;grid-template-columns:120px 1fr 1fr;gap:6px;margin-top:6px}@media(max-width:700px){.seo{grid-template-columns:1fr}}.r.off{opacity:.55}
+#inView{position:fixed;inset:0;z-index:9000;background:#0B0E3A;display:flex;flex-direction:column}#inView .ivbar{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#13306B;color:#fff}#inView .ivbar b{flex:1;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#inView iframe{flex:1;width:100%;border:0;background:#fff}button.bigfile{font:inherit;cursor:pointer;width:100%}
 </style>
 </head>
 <body>
@@ -904,10 +905,10 @@ function docEmbed(u, title) {
   if (!u) return '';
   const dv = driveView(u), src = isPdf(u) || dv ? (dv || u) : isOffice(u) ? 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(u) : null;
   const full = isOffice(u) ? 'https://view.officeapps.live.com/op/view.aspx?src=' + encodeURIComponent(u) : (dv || u);
-  return (src ? '<iframe class="doc" src="' + esc(src) + '" title="' + esc(title || 'الملف') + '" allow="fullscreen"></iframe>' : '') + '<p style="margin:6px 0"><a class="btn sm" href="' + esc(full) + '" target="_blank" rel="noopener">افتحها بصفحة كاملة ↗</a></p>';
+  return (src ? '<iframe class="doc" src="' + esc(src) + '" title="' + esc(title || 'الملف') + '" allow="fullscreen"></iframe>' : '') + '<p style="margin:6px 0"><button class="btn sm" data-view="' + esc(full) + '" data-vt="' + esc(title || '') + '">⛶ كبّرها على الشاشة</button></p>';
 }
 function sysEmbed(l) {
-  return '<div class="sysbox"><iframe class="doc sys" src="' + esc(l.link_url) + '" title="' + esc(l.title) + '" allow="fullscreen; clipboard-write; microphone; camera; autoplay"></iframe><p style="margin:6px 0"><a class="btn sm" href="' + esc(l.link_url) + '" target="_blank" rel="noopener">افتحه بصفحة كاملة ↗</a> <small class="muted">إذا ما ظهر داخل الإطار، افتحه بصفحة كاملة.</small></p></div>';
+  return '<div class="sysbox"><iframe class="doc sys" src="' + esc(l.link_url) + '" title="' + esc(l.title) + '" allow="fullscreen; clipboard-write; microphone; camera; autoplay"></iframe><p style="margin:6px 0"><button class="btn sm" data-view="' + esc(l.link_url) + '" data-vt="' + esc(l.title) + '">⛶ كبّره على الشاشة</button></p></div>';
 }
 const driveView = u => { const m = String(u || '').match(/drive\.google\.com\/file\/d\/([^/]+)/); return m ? 'https://drive.google.com/file/d/' + m[1] + '/preview' : null; };
 
@@ -984,7 +985,7 @@ async function vItem(id) {
   const vS = await vsrc(l), fS = await fileSrc(l), dep = l.section === 'spec' ? (LIB.deps.find(d => d.id === l.department_id) || {}).name : '';
   const view = isSys(l) ? sysEmbed(l) : vS ? '<div class="player">' + (vS.yt ? '<iframe src="https://www.youtube.com/embed/' + vS.yt + '?rel=0&playsinline=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>' : '<video controls playsinline preload="metadata" src="' + esc(vS.url) + '"></video>') + '</div>'
     : fS ? docEmbed(fS, l.title)
-    : l.link_url ? '<a class="bigfile" href="' + esc(l.link_url) + '" target="_blank" rel="noopener">🔗<b>افتح الرابط</b></a>'
+    : l.link_url ? '<button class="bigfile" data-view="' + esc(l.link_url) + '" data-vt="' + esc(l.title) + '">🔗<b>افتح الرابط</b></button>'
     : '<div class="empty">📭<b>بعده فارغ</b><span>اضغط واحد من الأزرار الجوة</span></div>';
   C().innerHTML = '<div class="card simple"><button class="btn sm" id="itBack">→ رجوع</button>'
     + '<h2 class="ititle">' + esc(l.title) + '</h2><p class="muted" style="margin:0 0 12px">' + S.n + (dep ? ' · ' + esc(dep) : '') + '</p>'
@@ -1099,7 +1100,7 @@ async function vRead(it, lec, peek) {
   C().innerHTML = '<div class="card"><div class="row sp"><h2 style="margin:0">📄 ' + esc(lec ? lec.title : it.title) + '</h2><button class="btn sm" id="back">رجوع</button></div>'
     + (isSys(lec) ? sysEmbed(lec) : '')
     + (u ? docEmbed(u, it.title) : '')
-    + (lec && lec.link_url && !isSys(lec) ? '<p><a class="btn" href="' + esc(lec.link_url) + '" target="_blank" rel="noopener">🔗 افتح الرابط</a></p>' : '')
+    + (lec && lec.link_url && !isSys(lec) ? '<p><button class="btn" data-view="' + esc(lec.link_url) + '" data-vt="' + esc(lec.title) + '">🔗 افتح الرابط</button></p>' : '')
     + (lec && (lec.summary || '').trim() ? '<p><button class="btn sm say" data-say="#rdTx">🔊 اسمعها</button></p><div class="readtx" id="rdTx">' + esc(lec.summary).replace(/\n/g, '<br>') + '</div>' : '')
     + (!u && !isSys(lec) && !(lec && (lec.summary || '').trim()) ? '<p class="muted">المحتوى بعده ما انضاف.</p>' : '')
     + '<div class="row" style="margin-top:12px"><button class="btn" id="askAi">' + ic('ai', '#6D3FD0', 18) + 'عندي سؤال</button>' + (peek ? '' : '<button class="btn grn" id="done">✓ خلصت القراءة</button>') + '</div><div id="qa"></div><p class="msg" id="wMsg" role="status"></p></div>';
@@ -1356,7 +1357,21 @@ async function doBackup(m) {
 }
 const LOGO_URL = () => new URL('logo-icon.png', location.href).href;
 const PRINT_HEAD = t => '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>' + t + '</title><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet"><style>body{margin:0;font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;color:#1A1D4D}h1,h2,h3{font-family:Alexandria,Tahoma,sans-serif;margin:0}@media print{.np{display:none}}.np{position:fixed;top:12px;left:12px;padding:10px 18px;border:0;border-radius:10px;background:#1E2275;color:#fff;font:600 15px Tahoma;cursor:pointer}</style>';
-function openPrint(html) { const w = window.open('', '_blank'); if (!w) return note('اسمح للموقع يفتح نافذة جديدة (النوافذ المنبثقة)'); w.document.write(html); w.document.close(); }
+function openPrint(html) { openViewer(null, '', html); }
+/* عارض داخل النظام: كلشي ينفتح هنا، ما يطلع لنافذة ثانية */
+function openViewer(url, title, html) {
+  closeViewer();
+  const v = document.createElement('div'); v.id = 'inView'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-label', title || 'عرض');
+  v.innerHTML = '<div class="ivbar"><button class="btn sm" id="ivX">✕ رجوع للنظام</button><b>' + esc(title || '') + '</b>' + (html ? '<button class="btn sm gold" id="ivP">🖨 اطبع / احفظ PDF</button>' : '<button class="btn sm" id="ivF">⛶ شاشة كاملة</button>') + '</div><iframe id="ivF0" allow="fullscreen; clipboard-write; microphone; camera; autoplay" title="' + esc(title || 'عرض') + '"></iframe>';
+  document.body.appendChild(v); document.body.style.overflow = 'hidden';
+  const f = v.querySelector('iframe'); if (html) f.srcdoc = html; else f.src = url;
+  v.querySelector('#ivX').onclick = closeViewer;
+  if (v.querySelector('#ivP')) v.querySelector('#ivP').onclick = () => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) {} };
+  if (v.querySelector('#ivF')) v.querySelector('#ivF').onclick = () => { const r = v.requestFullscreen || v.webkitRequestFullscreen; document.fullscreenElement ? document.exitFullscreen() : r && r.call(v); };
+}
+function closeViewer() { const v = document.getElementById('inView'); if (v) { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); v.remove(); document.body.style.overflow = ''; } }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-view]'); if (b) { e.preventDefault(); openViewer(b.dataset.view, b.dataset.vt); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('inView') && !document.fullscreenElement) closeViewer(); });
 function openCert(p) {
   const fin = itemsOf(p.id).filter(x => x.done_at).map(x => x.done_at).sort().pop(), d = new Date(fin || Date.now()).toLocaleDateString('ar-IQ', {day: 'numeric', month: 'long', year: 'numeric'});
   openPrint(PRINT_HEAD('شهادة ' + esc(p.full_name)) + '<style>@page{size:A4 landscape;margin:0}.c{width:297mm;height:210mm;box-sizing:border-box;padding:16mm;background:#F7F6F2}.f{height:100%;box-sizing:border-box;border:3mm solid #1E2275;outline:1mm solid #F5A623;outline-offset:-6mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6mm;padding:12mm}img{width:30mm;height:30mm;border-radius:6mm}.k{font:700 16pt Alexandria;color:#A3560A}.n{font:800 34pt Alexandria;color:#1E2275}.t{font-size:15pt;max-width:200mm;line-height:1.8}.s{display:flex;gap:40mm;margin-top:8mm;font-size:12pt}.s div{border-top:1px solid #1A1D4D;padding-top:2mm;min-width:55mm}</style></head><body><button class="np" onclick="print()">طباعة / حفظ PDF</button><div class="c"><div class="f"><img src="' + LOGO_URL() + '" alt="شعار شركة الأماني"><p class="k">أكاديمية شركة الأماني للتجارة العامة</p><h1 style="font-size:26pt">شهادة إتمام المسار التدريبي</h1><p class="t">تشهد أكاديمية شركة الأماني بأن</p><p class="n">' + esc(p.full_name) + '</p><p class="t">' + (p.department ? 'من قسم ' + esc(p.department) + '، ' : '') + 'قد أتمّ بنجاح المسار التدريبي الشامل واعتُمد موظفاً في الشركة، ملتزماً بمبادئ ثقافة الأماني في التعامل والعمل.</p><p class="t" style="font-size:12pt">تاريخ الاعتماد: ' + d + '</p><div class="s"><div>إدارة الأكاديمية</div><div>إدارة الشركة</div></div></div></div><script>document.fonts.ready.then(()=>setTimeout(()=>print(),400))<\/script></body></html>');
