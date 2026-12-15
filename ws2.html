@@ -1,0 +1,153 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الورشة الثانية: الإيجابية وروح الفريق والانضباط</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+body{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;color:#1A1D4D}
+section{padding:128px 128px 160px;background:#F7F6F2;counter-increment:page;line-height:1.5;display:flex;flex-direction:column;gap:40px}
+section.dark{background:#1E2275;color:#E4E6FA}
+h1,h2,h3{font-family:'Alexandria',Tahoma,sans-serif;line-height:1.3;margin:0}
+h1{font-size:96px;font-weight:800;color:#FBFAF6}
+h2{font-size:64px;font-weight:800;color:#1E2275}
+h3{font-size:36px;font-weight:700;color:#1E2275}
+.dark h2,.dark h3{color:#FBFAF6}
+p{margin:0}
+.eyebrow{font-family:'Alexandria',Tahoma,sans-serif;font-size:28px;font-weight:700;color:#A3560A}
+.dark .eyebrow{color:#F5A623}
+.head{display:flex;flex-direction:column;gap:12px}
+.lead{font-size:32px;color:#4A4E73}
+.dark .lead{color:#CDD0F0}
+.foot{position:absolute;left:128px;bottom:56px;width:1664px;height:56px;display:flex;justify-content:space-between;align-items:center}
+.foot .ft{font-size:24px;color:#5E6288}
+.dark .foot .ft{color:#A9AEEA}
+.foot .pg{font-family:'Alexandria',Tahoma,sans-serif;font-size:24px;font-weight:700;color:#1E2275}
+.dark .foot .pg{color:#F5A623}
+.pg::after{content:counter(page)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.card{background:#FDFCF9;border:2px solid #E3E1EF;border-radius:24px;padding:36px;display:flex;flex-direction:column;gap:14px}
+.dark .card{background:#262B94;border-color:#353AA6}
+.card .t{font-family:'Alexandria',Tahoma,sans-serif;font-size:34px;font-weight:700;color:#1E2275;line-height:1.35}
+.dark .card .t{color:#FBFAF6}
+.card .d{font-size:28px;color:#4A4E73}
+.dark .card .d{color:#D6D9F5}
+.card .n{font-family:'Alexandria',Tahoma,sans-serif;font-size:44px;font-weight:800;color:#A3560A;line-height:1}
+.dark .card .n{color:#F5A623}
+.row{display:flex;align-items:center;gap:28px}
+.badge{flex:none;width:56px;height:56px;border-radius:28px;background:#1E2275;display:flex;align-items:center;justify-content:center}
+.badge p{font-family:'Alexandria',Tahoma,sans-serif;font-size:28px;font-weight:800;color:#F5A623}
+.steps{display:flex;flex-direction:column;gap:10px}
+.step{display:flex;align-items:center;gap:28px;background:#FDFCF9;border:2px solid #E3E1EF;border-radius:20px;padding:8px 24px}
+.step .t{font-family:'Alexandria',Tahoma,sans-serif;font-size:30px;font-weight:700;color:#1E2275;flex:none;width:330px}
+.step .d{font-size:27px;color:#4A4E73;flex:1}
+.list{margin:0;padding-inline-start:40px;font-size:32px;color:#33375E}
+.list li{margin:0 0 14px}
+.list li::marker{color:#A3560A}
+.dark .list{color:#E4E6FA}
+.dark .list li::marker{color:#F5A623}
+table{width:100%;font-size:26px;color:#33375E;line-height:1.45}
+th{background:#1E2275;color:#FBFAF6;font-weight:700;text-align:right}
+td{text-align:right}
+.tbl-b td.k{font-weight:700;color:#1E2275}
+.quote{font-family:'Alexandria',Tahoma,sans-serif;font-size:52px;font-weight:700;line-height:1.55;color:#FBFAF6}
+.qmark{font-family:'Alexandria',Tahoma,sans-serif;font-size:200px;line-height:0.8;color:#F5A623;font-weight:800}
+.big{font-family:'Alexandria',Tahoma,sans-serif;font-size:72px;font-weight:800;line-height:1.4;color:#FBFAF6}
+.pill{display:inline-block;font-size:26px;font-weight:600;color:#1E2275;background:#F5A623;border-radius:99px;padding:8px 26px}
+.pill2{font-size:26px;font-weight:600;color:#A3560A;background:#FBEBD3;border-radius:99px;padding:6px 22px;align-self:flex-start}
+.bar{width:120px;height:8px;border-radius:4px;background:#F5A623}
+.cover{justify-content:center;gap:30px;padding:128px}
+.cover .logo{position:absolute;right:128px;top:96px;width:180px;height:171px;object-fit:contain}
+.cover .meta{font-size:30px;color:#CDD0F0}
+.no{color:#9B2C2C;font-weight:700}
+.yes{color:#1D6B45;font-weight:700}
+.tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.ph{background:#FDFCF9;border:2px solid #E3E1EF;border-top:10px solid #1E2275;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.ph .w{font-family:'Alexandria',Tahoma,sans-serif;font-size:26px;font-weight:700;color:#A3560A}
+.ph .t{font-family:'Alexandria',Tahoma,sans-serif;font-size:30px;font-weight:700;color:#1E2275;line-height:1.35}
+.ph .d{font-size:24px;color:#4A4E73}
+.ph .o{font-size:24px;font-weight:600;color:#1E2275;border-top:2px solid #E3E1EF;padding-top:10px}
+
+html,body{margin:0;height:100%;background:#0B0E3A;overflow:hidden}
+#st{position:fixed;inset:0 0 54px 0}
+#cv{position:absolute;width:1920px;height:1080px;transform-origin:0 0;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+#cv>section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;display:none}
+#cv>section.on{display:flex}#cv aside{display:none}
+#bar{position:fixed;left:0;right:0;bottom:0;height:54px;display:flex;align-items:center;justify-content:center;gap:10px;font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;color:#CDD0F0}
+#bar button{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:10px;padding:8px 16px;background:#262B94;color:#fff;cursor:pointer}
+#bar button:disabled{opacity:.35}#n{min-width:70px;text-align:center}
+</style></head><body><div id="st"><div id="cv"><section id="cover" lang="ar" dir="rtl" class="dark cover">
+<img src="logo-icon.png" alt="شعار شركة الأماني" style="width:126px;height:120px;object-fit:contain">
+<p class="eyebrow">الورشة التدريبية الثانية</p>
+<h1>الإيجابية وروح الفريق<br>والانضباط</h1>
+<div class="bar"></div>
+<p class="meta">أكاديمية شركة الأماني</p>
+
+</section>
+<section id="goals" lang="ar" dir="rtl">
+<div class="head"><p class="eyebrow">محاور المحاضرة</p><h2>ماذا سنتعلم اليوم؟</h2></div>
+<div class="grid2">
+<div class="card"><p class="n">01</p><p class="d" style="color:#1A1D4D">تمييز السلوك السلبي المتكرر عن النقد المهني ورفع المشكلات.</p></div>
+<div class="card"><p class="n">02</p><p class="d" style="color:#1A1D4D">فهم أثر التذمر والإهمال على حماس الفريق وجودة الخدمة.</p></div>
+<div class="card"><p class="n">03</p><p class="d" style="color:#1A1D4D">تعلّم طريقة تقديم ملاحظة مهنية واقتراح حل بدلاً من نشر الإحباط.</p></div>
+<div class="card"><p class="n">04</p><p class="d" style="color:#1A1D4D">الاتفاق على سلوكيات يومية تدعم روح الفريق والانضباط.</p></div>
+</div>
+<div class="foot"><div class="row" style="gap:16px"><img src="icon-192.png" alt="شعار شركة الأماني" style="width:48px;height:48px;border-radius:12px;object-fit:cover"><p class="ft">أكاديمية الأماني · الورشة الثانية</p></div><p class="pg"></p></div>
+</section>
+<section id="meaning" lang="ar" dir="rtl" class="dark">
+<p class="eyebrow">ما هي الإيجابية؟</p>
+<p class="big">الإيجابية مو معناها نسكت عن الخطأ<br>أو نتظاهر أن كل شيء ممتاز.</p>
+<div class="card" style="max-width:1400px"><p class="t" style="font-size:40px;line-height:1.5">الإيجابية معناها: إذا شفت مشكلة أطرحها بوضوح واحترام، وأساعد في البحث عن حل.</p></div>
+<div class="foot"><div class="row" style="gap:16px"><img src="icon-192.png" alt="شعار شركة الأماني" style="width:48px;height:48px;border-radius:12px;object-fit:cover"><p class="ft">أكاديمية الأماني · الورشة الثانية</p></div><p class="pg"></p></div><aside>الإيجابية مو معناها نسكت عن الخطأ أو نتظاهر أن كل شيء ممتاز. الإيجابية معناها إذا شفت مشكلة أطرحها بوضوح واحترام، وأساعد في البحث عن حل. أما تكرار التذمر أو تعطيل العمل أو التقليل من جهد الزملاء، فهذا سلوك يضر الفريق ويحتاج إلى معالجة. وفي المقابل، على الإدارة أن تسمع الملاحظات الحقيقية وتعالج أسبابها، وألا تترك الموظف المجتهد يتحمل تقصير غيره بصورة دائمة.</aside>
+</section>
+<section id="twosides" lang="ar" dir="rtl">
+<div class="head"><p class="eyebrow">مسؤولية مشتركة</p><h2>الإيجابية تُطلب من الطرفين</h2></div>
+<div class="grid2">
+<div class="card"><p class="pill2">من الموظف</p><p class="t">ما يضر الفريق</p><p class="d">تكرار التذمر أو تعطيل العمل أو التقليل من جهد الزملاء سلوك يضر الفريق ويحتاج إلى معالجة.</p></div>
+<div class="card"><p class="pill2">من الإدارة</p><p class="t">ما يحمي الفريق</p><p class="d">أن تسمع الملاحظات الحقيقية وتعالج أسبابها، وألا تترك الموظف المجتهد يتحمل تقصير غيره بصورة دائمة.</p></div>
+</div>
+<div class="foot"><div class="row" style="gap:16px"><img src="icon-192.png" alt="شعار شركة الأماني" style="width:48px;height:48px;border-radius:12px;object-fit:cover"><p class="ft">أكاديمية الأماني · الورشة الثانية</p></div><p class="pg"></p></div><aside>الإيجابية مو معناها نسكت عن الخطأ أو نتظاهر أن كل شيء ممتاز. الإيجابية معناها إذا شفت مشكلة أطرحها بوضوح واحترام، وأساعد في البحث عن حل. أما تكرار التذمر أو تعطيل العمل أو التقليل من جهد الزملاء، فهذا سلوك يضر الفريق ويحتاج إلى معالجة. وفي المقابل، على الإدارة أن تسمع الملاحظات الحقيقية وتعالج أسبابها، وألا تترك الموظف المجتهد يتحمل تقصير غيره بصورة دائمة.</aside>
+</section>
+<section id="behaviors" lang="ar" dir="rtl">
+<div class="head"><p class="eyebrow">السلوك والبديل</p><h2>ماذا نترك؟ وماذا نفعل بدلاً منه؟</h2></div><table class="tbl-b " style="font-size:30px"><tr><th style="width:46%">✗ السلوك غير المطلوب</th><th style="width:54%">✓ البديل المطلوب</th></tr><tr><td class="k">التذمر أمام الزملاء دون محاولة معالجة السبب.</td><td>رفع المشكلة للمسؤول مع وصف واضح واقتراح حل.</td></tr><tr><td class="k">السخرية من الموظف المجتهد أو إحباطه.</td><td>تقدير جهد الزميل والتعاون معه.</td></tr><tr><td class="k">ترك المهام للآخرين دون توضيح.</td><td>إبلاغ المسؤول مبكراً عند وجود عائق وتحمل الجزء المكلف به.</td></tr><tr><td class="k">نقل الشائعات أو تضخيم الأخطاء.</td><td>التحقق من المعلومة واتباع قناة التواصل المعتمدة.</td></tr><tr><td class="k">رفض المساعدة لمجرد أن المهمة تخص قسماً آخر.</td><td>التعاون ضمن الصلاحيات وتوجيه الطلب للجهة الصحيحة.</td></tr></table>
+<div class="foot"><div class="row" style="gap:16px"><img src="icon-192.png" alt="شعار شركة الأماني" style="width:48px;height:48px;border-radius:12px;object-fit:cover"><p class="ft">أكاديمية الأماني · الورشة الثانية</p></div><p class="pg"></p></div>
+</section>
+<section id="exercise" lang="ar" dir="rtl">
+<div class="head"><p class="eyebrow">تمرين جماعي</p><h2>من الشكوى إلى الحل</h2></div>
+<div class="card" style="background:#FBEBD3;border-color:#F2D3A2"><p class="pill2" style="background:#FDFCF9">الموقف</p><p class="t" style="font-size:38px;line-height:1.5">«تأخر تجهيز طلب، وبدأ موظف يكرر أمام زملائه أن العمل كله فوضى وأن لا فائدة من الالتزام».</p></div>
+<p class="lead">المطلوب من كل مجموعة: إعادة صياغة الموقف إلى بلاغ مهني يجيب عن خمسة أسئلة:</p>
+<div class="grid5">
+<div class="card" style="padding:24px"><p class="n">1</p><p class="t" style="font-size:30px">ما الذي حدث؟</p></div>
+<div class="card" style="padding:24px"><p class="n">2</p><p class="t" style="font-size:30px">ما أثره؟</p></div>
+<div class="card" style="padding:24px"><p class="n">3</p><p class="t" style="font-size:30px">ما المطلوب؟</p></div>
+<div class="card" style="padding:24px"><p class="n">4</p><p class="t" style="font-size:30px">من الجهة المعنية؟</p></div>
+<div class="card" style="padding:24px"><p class="n">5</p><p class="t" style="font-size:30px">ما الحل المقترح؟</p></div>
+</div>
+<div class="foot"><div class="row" style="gap:16px"><img src="icon-192.png" alt="شعار شركة الأماني" style="width:48px;height:48px;border-radius:12px;object-fit:cover"><p class="ft">أكاديمية الأماني · الورشة الثانية</p></div><p class="pg"></p></div>
+</section>
+<section id="answer" lang="ar" dir="rtl">
+<div class="head"><p class="eyebrow">تمرين جماعي</p><h2>نموذج الإجابة</h2></div>
+<div class="grid2">
+<div class="card"><p class="pill2">بدل الشكوى</p><p class="d" style="font-size:32px">«العمل كله فوضى، ولا فائدة من الالتزام.»</p></div>
+<div class="card" style="border-color:#1E2275;border-width:3px"><p class="pill2">البلاغ المهني</p><p class="d" style="font-size:32px;color:#1A1D4D">«تأخر تجهيز الطلب عن الوقت المتوقع، وهذا قد يؤثر على رضا الزبون. نحتاج إلى معرفة سبب التأخير وتحديد جهة تحديث حالة الطلب، مع إبلاغ المبيعات بالوقت الواقعي حتى توضح للزبون.»</p></div>
+</div>
+<div class="foot"><div class="row" style="gap:16px"><img src="icon-192.png" alt="شعار شركة الأماني" style="width:48px;height:48px;border-radius:12px;object-fit:cover"><p class="ft">أكاديمية الأماني · الورشة الثانية</p></div><p class="pg"></p></div>
+</section>
+<section id="pledge" lang="ar" dir="rtl" class="dark">
+<p class="eyebrow">التزام الفريق</p>
+<p class="qmark">«</p>
+<p class="quote">نختلف باحترام، ونرفع المشكلات بوضوح، ولا ننشر الإحباط، ولا نترك زملاءنا يتحملون نتائج إهمالنا، ونعمل بروح الفريق لتحقيق مصلحة الشركة والزبون.</p>
+<div class="foot"><div class="row" style="gap:16px"><img src="icon-192.png" alt="شعار شركة الأماني" style="width:48px;height:48px;border-radius:12px;object-fit:cover"><p class="ft">أكاديمية الأماني · الورشة الثانية</p></div><p class="pg"></p></div>
+</section>
+</div></div>
+<div id="bar"><button id="nx" aria-label="التالي">التالي ‹</button><span id="n"></span><button id="pv" aria-label="السابق">› السابق</button><button id="fs" aria-label="ملء الشاشة">⛶</button></div>
+<script>
+const S=[...document.querySelectorAll('#cv>section')],cv=document.getElementById('cv'),st=document.getElementById('st');let i=0;
+S.forEach((s,k)=>s.style.counterReset='page '+k);
+function fit(){const w=st.clientWidth,h=st.clientHeight,k=Math.min(w/1920,h/1080);cv.style.transform='scale('+k+')';cv.style.left=(w-1920*k)/2+'px';cv.style.top=(h-1080*k)/2+'px';}
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,k)=>s.classList.toggle('on',k===i));document.getElementById('n').textContent=(i+1)+' / '+S.length;document.getElementById('pv').disabled=i===0;document.getElementById('nx').disabled=i===S.length-1;}
+addEventListener('resize',fit);fit();show(0);
+document.getElementById('nx').onclick=()=>show(i+1);document.getElementById('pv').onclick=()=>show(i-1);
+document.getElementById('fs').onclick=()=>{const d=document.documentElement;document.fullscreenElement?document.exitFullscreen():(d.requestFullscreen||d.webkitRequestFullscreen||(()=>0)).call(d);};
+addEventListener('keydown',e=>{if(['ArrowLeft','PageDown',' ','Enter'].includes(e.key))show(i+1);if(['ArrowRight','PageUp','Backspace'].includes(e.key))show(i-1);});
+st.addEventListener('click',e=>{const r=st.getBoundingClientRect();(e.clientX<r.left+r.width/2)?show(i+1):show(i-1);});
+let x0=null;st.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});st.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(dx>0?i+1:i-1);x0=null;});
+</script></body></html>

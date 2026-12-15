@@ -1,0 +1,177 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الورشة الأولى: الزبون لا يُترك بين الموظفين</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+body{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;color:#1A1D4D}
+section{padding:128px 128px 160px;background:#F7F6F2;counter-increment:page;line-height:1.5;display:flex;flex-direction:column;gap:40px}
+section.dark{background:#1E2275;color:#E4E6FA}
+h1,h2,h3{font-family:'Alexandria',Tahoma,sans-serif;line-height:1.3;margin:0}
+h1{font-size:96px;font-weight:800;color:#FBFAF6}
+h2{font-size:64px;font-weight:800;color:#1E2275}
+h3{font-size:36px;font-weight:700;color:#1E2275}
+.dark h2,.dark h3{color:#FBFAF6}
+p{margin:0}
+.eyebrow{font-family:'Alexandria',Tahoma,sans-serif;font-size:28px;font-weight:700;color:#A3560A}
+.dark .eyebrow{color:#F5A623}
+.head{display:flex;flex-direction:column;gap:12px}
+.lead{font-size:32px;color:#4A4E73}
+.dark .lead{color:#CDD0F0}
+.foot{position:absolute;left:128px;bottom:56px;width:1664px;height:56px;display:flex;justify-content:space-between;align-items:center}
+.foot .ft{font-size:24px;color:#5E6288}
+.dark .foot .ft{color:#A9AEEA}
+.foot .pg{font-family:'Alexandria',Tahoma,sans-serif;font-size:24px;font-weight:700;color:#1E2275}
+.dark .foot .pg{color:#F5A623}
+.pg::after{content:counter(page)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.card{background:#FDFCF9;border:2px solid #E3E1EF;border-radius:24px;padding:36px;display:flex;flex-direction:column;gap:14px}
+.dark .card{background:#262B94;border-color:#353AA6}
+.card .t{font-family:'Alexandria',Tahoma,sans-serif;font-size:34px;font-weight:700;color:#1E2275;line-height:1.35}
+.dark .card .t{color:#FBFAF6}
+.card .d{font-size:28px;color:#4A4E73}
+.dark .card .d{color:#D6D9F5}
+.card .n{font-family:'Alexandria',Tahoma,sans-serif;font-size:44px;font-weight:800;color:#A3560A;line-height:1}
+.dark .card .n{color:#F5A623}
+.row{display:flex;align-items:center;gap:28px}
+.badge{flex:none;width:56px;height:56px;border-radius:28px;background:#1E2275;display:flex;align-items:center;justify-content:center}
+.badge p{font-family:'Alexandria',Tahoma,sans-serif;font-size:28px;font-weight:800;color:#F5A623}
+.steps{display:flex;flex-direction:column;gap:10px}
+.step{display:flex;align-items:center;gap:28px;background:#FDFCF9;border:2px solid #E3E1EF;border-radius:20px;padding:8px 24px}
+.step .t{font-family:'Alexandria',Tahoma,sans-serif;font-size:30px;font-weight:700;color:#1E2275;flex:none;width:330px}
+.step .d{font-size:27px;color:#4A4E73;flex:1}
+.list{margin:0;padding-inline-start:40px;font-size:32px;color:#33375E}
+.list li{margin:0 0 14px}
+.list li::marker{color:#A3560A}
+.dark .list{color:#E4E6FA}
+.dark .list li::marker{color:#F5A623}
+table{width:100%;font-size:26px;color:#33375E;line-height:1.45}
+th{background:#1E2275;color:#FBFAF6;font-weight:700;text-align:right}
+td{text-align:right}
+.tbl-b td.k{font-weight:700;color:#1E2275}
+.quote{font-family:'Alexandria',Tahoma,sans-serif;font-size:52px;font-weight:700;line-height:1.55;color:#FBFAF6}
+.qmark{font-family:'Alexandria',Tahoma,sans-serif;font-size:200px;line-height:0.8;color:#F5A623;font-weight:800}
+.big{font-family:'Alexandria',Tahoma,sans-serif;font-size:72px;font-weight:800;line-height:1.4;color:#FBFAF6}
+.pill{display:inline-block;font-size:26px;font-weight:600;color:#1E2275;background:#F5A623;border-radius:99px;padding:8px 26px}
+.pill2{font-size:26px;font-weight:600;color:#A3560A;background:#FBEBD3;border-radius:99px;padding:6px 22px;align-self:flex-start}
+.bar{width:120px;height:8px;border-radius:4px;background:#F5A623}
+.cover{justify-content:center;gap:30px;padding:128px}
+.cover .logo{position:absolute;right:128px;top:96px;width:180px;height:171px;object-fit:contain}
+.cover .meta{font-size:30px;color:#CDD0F0}
+.no{color:#9B2C2C;font-weight:700}
+.yes{color:#1D6B45;font-weight:700}
+.tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.ph{background:#FDFCF9;border:2px solid #E3E1EF;border-top:10px solid #1E2275;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.ph .w{font-family:'Alexandria',Tahoma,sans-serif;font-size:26px;font-weight:700;color:#A3560A}
+.ph .t{font-family:'Alexandria',Tahoma,sans-serif;font-size:30px;font-weight:700;color:#1E2275;line-height:1.35}
+.ph .d{font-size:24px;color:#4A4E73}
+.ph .o{font-size:24px;font-weight:600;color:#1E2275;border-top:2px solid #E3E1EF;padding-top:10px}
+
+html,body{margin:0;height:100%;background:#0B0E3A;overflow:hidden}
+#st{position:fixed;inset:0 0 54px 0}
+#cv{position:absolute;width:1920px;height:1080px;transform-origin:0 0;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+#cv>section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;display:none}
+#cv>section.on{display:flex}#cv aside{display:none}
+#bar{position:fixed;left:0;right:0;bottom:0;height:54px;display:flex;align-items:center;justify-content:center;gap:10px;font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;color:#CDD0F0}
+#bar button{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:10px;padding:8px 16px;background:#262B94;color:#fff;cursor:pointer}
+#bar button:disabled{opacity:.35}#n{min-width:70px;text-align:center}
+</style></head><body><div id="st"><div id="cv"><section id="cover" lang="ar" dir="rtl" class="dark cover">
+<img src="logo-icon.png" alt="شعار شركة الأماني" style="width:126px;height:120px;object-fit:contain">
+<p class="eyebrow">الورشة التدريبية الأولى</p>
+<h1>«الزبون لا يُترك<br>بين الموظفين»</h1>
+<div class="bar"></div>
+<p class="lead">خدمة الزبون من أول تواصل إلى إتمام الخدمة</p>
+<p class="meta">أكاديمية شركة الأماني</p>
+
+</section>
+<section id="goals" lang="ar" dir="rtl">
+<div class="head"><p class="eyebrow">محاور المحاضرة</p><h2>ماذا سنتعلم اليوم؟</h2><p class="lead">في نهاية هذه المحاضرة نستطيع أن:</p></div>
+<ul class="list">
+<li>يشرح معنى احترام الزبون وتحمّل مسؤولية طلبه.</li>
+<li>يميّز بين التحويل العشوائي والتسليم المهني المباشر.</li>
+<li>يطبّق خطوات استقبال الطلب وفهمه وتحديد المختص ومتابعة الحالة.</li>
+<li>يستخدم عبارات مهنية في المواقف الاعتيادية والصعبة.</li>
+<li>يحدد متى يعالج الطلب بنفسه ومتى يصعّده إلى المسؤول.</li>
+</ul>
+<div class="foot"><div class="row" style="gap:16px"><img src="icon-192.png" alt="شعار شركة الأماني" style="width:48px;height:48px;border-radius:12px;object-fit:cover"><p class="ft">أكاديمية الأماني · الورشة الأولى</p></div><p class="pg"></p></div>
+</section>
+<section id="question" lang="ar" dir="rtl" class="dark">
+<p class="eyebrow">نبدأ بسؤال</p>
+<p class="qmark">؟</p>
+<p class="big">كيف يشعر الزبون عندما يُحال<br>من موظف إلى آخر؟</p>
+<div class="foot"><div class="row" style="gap:16px"><img src="icon-192.png" alt="شعار شركة الأماني" style="width:48px;height:48px;border-radius:12px;object-fit:cover"><p class="ft">أكاديمية الأماني · الورشة الأولى</p></div><p class="pg"></p></div><aside>اسمع إجابات المشاركين قبل أن تكمل. نص الافتتاحية: أهلاً بكم. موضوعنا اليوم مو مجرد شلون نستقبل الزبون ونبتسم بوجهه؛ موضوعنا شلون نخلي الزبون يحس أن الشركة مهتمة بيه وأن طلبه إله قيمة. مرات الزبون يدخل يسأل عن موضوع، فينقال له راجع الموظف الفلاني، ومن يروح له ينقال له راجع موظف ثاني، وبالنهاية يطلع وهو متضايق. المشكلة هنا مو فقط أن الزبون ما حصل جواب؛ المشكلة أنه حس أن محد مسؤول عن مساعدته. إحنا في شركة الأماني نريد كل موظف يعرف أن مسؤوليته ما تنتهي بمجرد ما يقول للزبون: هذا مو شغلي. إذا الموضوع مو من اختصاصي، واجبي أساعده يوصل للشخص المختص بطريقة محترمة وواضحة، وأتأكد أن طلبه وصل.</aside>
+</section>
+<section id="problem" lang="ar" dir="rtl">
+<div class="head"><p class="eyebrow">المشكلة</p><h2>ليست أن الزبون ما حصل جواب…</h2></div>
+<div class="grid2">
+<div class="card"><p class="t">ما يحدث أحياناً</p><p class="d">يُقال للزبون: راجع الموظف الفلاني، ثم: راجع موظف ثاني، وبالنهاية يطلع وهو متضايق.</p></div>
+<div class="card"><p class="t">المشكلة الحقيقية</p><p class="d">أنه حسّ أن محد مسؤول عن مساعدته.</p></div>
+</div>
+<div class="card" style="background:#1E2275;border-color:#1E2275"><p class="t" style="color:#FBFAF6;font-size:40px;line-height:1.5">«إذا الموضوع مو من اختصاصي، واجبي أساعده يوصل للشخص المختص بطريقة محترمة وواضحة، وأتأكد أن طلبه وصل.»</p></div>
+<div class="foot"><div class="row" style="gap:16px"><img src="icon-192.png" alt="شعار شركة الأماني" style="width:48px;height:48px;border-radius:12px;object-fit:cover"><p class="ft">أكاديمية الأماني · الورشة الأولى</p></div><p class="pg"></p></div><aside>أهلاً بكم. موضوعنا اليوم مو مجرد شلون نستقبل الزبون ونبتسم بوجهه؛ موضوعنا شلون نخلي الزبون يحس أن الشركة مهتمة بيه وأن طلبه إله قيمة. مرات الزبون يدخل يسأل عن موضوع، فينقال له راجع الموظف الفلاني، ومن يروح له ينقال له راجع موظف ثاني، وبالنهاية يطلع وهو متضايق. المشكلة هنا مو فقط أن الزبون ما حصل جواب؛ المشكلة أنه حس أن محد مسؤول عن مساعدته. إحنا في شركة الأماني نريد كل موظف يعرف أن مسؤوليته ما تنتهي بمجرد ما يقول للزبون: هذا مو شغلي. إذا الموضوع مو من اختصاصي، واجبي أساعده يوصل للشخص المختص بطريقة محترمة وواضحة، وأتأكد أن طلبه وصل.</aside>
+</section>
+<section id="principles" lang="ar" dir="rtl">
+<div class="head"><p class="eyebrow">الجزء الأول</p><h2>المبادئ الخمسة في خدمة الزبون</h2></div><table class="tbl-b "><tr><th style="width:22%">المبدأ</th><th style="width:42%">رسالة المدرب</th><th style="width:36%">مثال عملي</th></tr><tr><td class="k">احترام الزبون</td><td>الزبون يستحق الاهتمام حتى لو كان مستعجلاً أو منزعجاً.</td><td>أترك ما يمكن تأجيله، أستمع، وأخاطبه بهدوء.</td></tr><tr><td class="k">تحمّل المسؤولية</td><td>لا أترك الزبون يبحث وحده عن الشخص المختص.</td><td>أتصل بالمختص وأشرح له الطلب.</td></tr><tr><td class="k">روح الفريق</td><td>مساعدة زميلي في خدمة الزبون تعاون وليست تدخلاً سلبياً.</td><td>أمرر المعلومة الصحيحة وأتأكد من استلامها.</td></tr><tr><td class="k">الإيجابية والانضباط</td><td>أبحث عن طريقة للحل ولا أزيد المشكلة بالتذمر.</td><td>أوضح ما أستطيع فعله والخطوة التالية.</td></tr><tr><td class="k">الأخلاق والأمانة</td><td>لا أعد بما لا أستطيع تنفيذه ولا أخفي المعلومة.</td><td>أقول: أتحقق من المعلومة وأعود إليك.</td></tr></table>
+<div class="foot"><div class="row" style="gap:16px"><img src="icon-192.png" alt="شعار شركة الأماني" style="width:48px;height:48px;border-radius:12px;object-fit:cover"><p class="ft">أكاديمية الأماني · الورشة الأولى</p></div><p class="pg"></p></div>
+</section>
+<section id="steps" lang="ar" dir="rtl">
+<div class="head"><p class="eyebrow">الجزء الثاني</p><h2>الخطوات العملية لخدمة الزبون</h2></div><div class="steps"><div class="step"><div class="badge"><p>1</p></div><p class="t">الترحيب</p><p class="d">استقبل الزبون بعبارة ترحيب واضحة ومحترمة.</p></div><div class="step"><div class="badge"><p>2</p></div><p class="t">الاستماع</p><p class="d">استمع إلى طلبه كاملاً، ثم اسأل سؤالاً محدداً إذا كانت التفاصيل غير واضحة.</p></div><div class="step"><div class="badge"><p>3</p></div><p class="t">تحديد الاختصاص</p><p class="d">حدد هل الموضوع من اختصاصك وصلاحيتك أم يحتاج إلى جهة أخرى.</p></div><div class="step"><div class="badge"><p>4</p></div><p class="t">التنفيذ</p><p class="d">إذا كان من اختصاصك، وضّح الإجراء والمدة المتوقعة ونفّذه.</p></div><div class="step"><div class="badge"><p>5</p></div><p class="t">التسليم للمختص</p><p class="d">إذا لم يكن من اختصاصك، تواصل مع المختص وسلّمه ملخص الطلب مباشرة.</p></div><div class="step"><div class="badge"><p>6</p></div><p class="t">الصدق في الوعود</p><p class="d">لا تقدم وعوداً غير مؤكدة، ولا تترك الزبون دون معرفة من سيتابع طلبه.</p></div><div class="step"><div class="badge"><p>7</p></div><p class="t">التصعيد</p><p class="d">إذا لم يتمكن المختص من الحل، صعّد الحالة إلى المسؤول المحدد وتابع وصولها.</p></div></div>
+<div class="foot"><div class="row" style="gap:16px"><img src="icon-192.png" alt="شعار شركة الأماني" style="width:48px;height:48px;border-radius:12px;object-fit:cover"><p class="ft">أكاديمية الأماني · الورشة الأولى</p></div><p class="pg"></p></div>
+</section>
+<section id="replace" lang="ar" dir="rtl">
+<div class="head"><p class="eyebrow">الجزء الثالث</p><h2>عبارات يجب استبدالها</h2></div><table class="tbl-b " style="font-size:30px"><tr><th style="width:34%">✗ لا نقول</th><th style="width:66%">✓ نقول بدلاً منها</th></tr><tr><td class="k">هذا مو شغلي.</td><td>أساعدك أوصلك للجهة المختصة وأوضح لهم طلبك.</td></tr><tr><td class="k">روح اسأل ذاك الموظف.</td><td>خليني أتواصل وياه حتى يستلم الموضوع منك مباشرة.</td></tr><tr><td class="k">ما أعرف.</td><td>ما عندي المعلومة الدقيقة حالياً، أتحقق منها وأوضح لك.</td></tr><tr><td class="k">انتظر، ما أگدر أسوي شي.</td><td>أوضح لك شنو الإجراء المتاح ومن الجهة المسؤولة عن متابعته.</td></tr><tr><td class="k">مو شغلي، راجع الإدارة.</td><td>الموضوع يحتاج موافقة الإدارة، سأرفع الطلب للجهة المسؤولة وأوضح لك الخطوة التالية.</td></tr></table>
+<div class="foot"><div class="row" style="gap:16px"><img src="icon-192.png" alt="شعار شركة الأماني" style="width:48px;height:48px;border-radius:12px;object-fit:cover"><p class="ft">أكاديمية الأماني · الورشة الأولى</p></div><p class="pg"></p></div>
+</section>
+<section id="phrases" lang="ar" dir="rtl">
+<div class="head"><p class="eyebrow">العبارات المهنية</p><h2>ماذا نقول في المواقف الصعبة؟</h2></div>
+<div class="grid2">
+<div class="card"><p class="pill2">الطلب خارج الاختصاص</p><p class="d" style="color:#1A1D4D">«أهلاً وسهلاً بك، هذا الموضوع يتابعه زميلي المختص، سأقوم بالتواصل معه الآن وأوضح له طلبك حتى لا تحتاج إلى إعادة التفاصيل».</p></div>
+<div class="card"><p class="pill2">الحاجة إلى وقت</p><p class="d" style="color:#1A1D4D">«حتى أعطيك جواباً دقيقاً، أحتاج إلى التأكد من المعلومة. سأتابع الموضوع وأوضح لك الخطوة التالية».</p></div>
+<div class="card"><p class="pill2">حدوث خطأ</p><p class="d" style="color:#1A1D4D">«نعتذر عن هذا الأمر، دعنا نراجع التفاصيل ونحدد الإجراء الصحيح لمعالجته».</p></div>
+<div class="card"><p class="pill2">الزبون غاضب</p><p class="d" style="color:#1A1D4D">«أتفهم انزعاجك، وأشكرك على توضيح المشكلة. دعنا نراجعها معاً ونبحث عن الحل المتاح».</p></div>
+</div>
+<div class="foot"><div class="row" style="gap:16px"><img src="icon-192.png" alt="شعار شركة الأماني" style="width:48px;height:48px;border-radius:12px;object-fit:cover"><p class="ft">أكاديمية الأماني · الورشة الأولى</p></div><p class="pg"></p></div>
+</section>
+<section id="roles" lang="ar" dir="rtl">
+<div class="head"><p class="eyebrow">الجزء الرابع · تمارين المحاكاة</p><h2>أربعة أدوار في كل مجموعة</h2><p class="lead">يقسم المدرب المشاركين إلى مجموعات صغيرة، ولكل موقف:</p></div>
+<div class="grid2">
+<div class="card"><p class="n">01</p><p class="t">الزبون</p><p class="d">يؤدي دور الزبون في الموقف.</p></div>
+<div class="card"><p class="n">02</p><p class="t">الموظف الأول</p><p class="d">يستقبل الطلب ويتحمّل مسؤوليته.</p></div>
+<div class="card"><p class="n">03</p><p class="t">الموظف المختص</p><p class="d">يستلم الحالة ويتابعها.</p></div>
+<div class="card"><p class="n">04</p><p class="t">الملاحظون</p><p class="d">بقية أفراد المجموعة يلاحظون الأداء.</p></div>
+</div>
+<div class="foot"><div class="row" style="gap:16px"><img src="icon-192.png" alt="شعار شركة الأماني" style="width:48px;height:48px;border-radius:12px;object-fit:cover"><p class="ft">أكاديمية الأماني · الورشة الأولى</p></div><p class="pg"></p></div>
+</section>
+<section id="scenarios" lang="ar" dir="rtl">
+<div class="head"><p class="eyebrow">الجزء الرابع · تمارين المحاكاة</p><h2>المواقف</h2></div><table class="tbl-b "><tr><th style="width:30%">الموقف</th><th style="width:40%">المطلوب من الموظف</th><th style="width:30%">ما الذي يلاحظه المدرب؟</th></tr><tr><td class="k">زبون يسأل عن توفر مادة والمعلومة عند المخزن.</td><td>التواصل مع المخزن ونقل المعلومة للزبون دون إحالته عشوائياً.</td><td>الترحيب، تحمّل المسؤولية، دقة المعلومة.</td></tr><tr><td class="k">زبون يتابع طلب توصيل متأخر.</td><td>التحقق من حالة الطلب والتواصل مع التوصيل وتوضيح التحديث.</td><td>الهدوء، عدم إلقاء اللوم، إعطاء معلومة واقعية.</td></tr><tr><td class="k">زبون غاضب بسبب تحويله سابقاً بين موظفين.</td><td>الاعتذار عن التجربة، الاستماع، تعيين جهة متابعة واحدة.</td><td>التعاطف، عدم المجادلة، امتلاك الحالة.</td></tr><tr><td class="k">طلب يحتاج موافقة مسؤول.</td><td>شرح سبب التصعيد والتواصل مع المسؤول وإبلاغ الزبون بالخطوة التالية.</td><td>وضوح الصلاحيات، عدم إعطاء وعد غير مضمون.</td></tr></table>
+<div class="foot"><div class="row" style="gap:16px"><img src="icon-192.png" alt="شعار شركة الأماني" style="width:48px;height:48px;border-radius:12px;object-fit:cover"><p class="ft">أكاديمية الأماني · الورشة الأولى</p></div><p class="pg"></p></div>
+</section>
+<section id="quiz" lang="ar" dir="rtl">
+<div class="head"><p class="eyebrow">للمراجعة والنقاش</p><h2>أربعة أسئلة نختم بها</h2></div>
+<div class="grid2">
+<div class="card"><p class="n">س1</p><p class="d" style="color:#1A1D4D">ما الفرق بين تحويل الزبون عشوائياً وتسليمه للموظف المختص؟</p></div>
+<div class="card"><p class="n">س2</p><p class="d" style="color:#1A1D4D">إذا كان الطلب خارج صلاحيتك، ما الخطوات التي تقوم بها؟</p></div>
+<div class="card"><p class="n">س3</p><p class="d" style="color:#1A1D4D">لماذا لا يجوز أن تعد الزبون بموعد أو نتيجة غير مؤكدة؟</p></div>
+<div class="card"><p class="n">س4</p><p class="d" style="color:#1A1D4D">اذكر مبدأين من المبادئ الخمسة يظهران في موقف خدمة الزبون.</p></div>
+</div>
+<div class="foot"><div class="row" style="gap:16px"><img src="icon-192.png" alt="شعار شركة الأماني" style="width:48px;height:48px;border-radius:12px;object-fit:cover"><p class="ft">أكاديمية الأماني · الورشة الأولى</p></div><p class="pg"></p></div><aside>الإجابة المتوقعة: يُقبل الجواب الذي يوضح التواصل المباشر مع المختص، نقل ملخص الطلب، تأكيد الاستلام، وتوضيح الخطوة التالية للزبون. وتُراجع بقية الإجابات وفق المبادئ والإجراء الموضح في الورشة.</aside>
+</section>
+<section id="pledge" lang="ar" dir="rtl" class="dark">
+<p class="eyebrow">التزام المشارك</p>
+<p class="qmark">«</p>
+<p class="quote">أتعهد أن أستقبل الزبون باحترام، وأستمع إلى طلبه، ولا أتركه يتنقل بين الموظفين دون متابعة، وأتعاون مع زملائي حتى يصل إلى الجهة المختصة ويحصل على توضيح صادق ومحترم.</p>
+<div class="foot"><div class="row" style="gap:16px"><img src="icon-192.png" alt="شعار شركة الأماني" style="width:48px;height:48px;border-radius:12px;object-fit:cover"><p class="ft">أكاديمية الأماني · الورشة الأولى</p></div><p class="pg"></p></div>
+</section>
+</div></div>
+<div id="bar"><button id="nx" aria-label="التالي">التالي ‹</button><span id="n"></span><button id="pv" aria-label="السابق">› السابق</button><button id="fs" aria-label="ملء الشاشة">⛶</button></div>
+<script>
+const S=[...document.querySelectorAll('#cv>section')],cv=document.getElementById('cv'),st=document.getElementById('st');let i=0;
+S.forEach((s,k)=>s.style.counterReset='page '+k);
+function fit(){const w=st.clientWidth,h=st.clientHeight,k=Math.min(w/1920,h/1080);cv.style.transform='scale('+k+')';cv.style.left=(w-1920*k)/2+'px';cv.style.top=(h-1080*k)/2+'px';}
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,k)=>s.classList.toggle('on',k===i));document.getElementById('n').textContent=(i+1)+' / '+S.length;document.getElementById('pv').disabled=i===0;document.getElementById('nx').disabled=i===S.length-1;}
+addEventListener('resize',fit);fit();show(0);
+document.getElementById('nx').onclick=()=>show(i+1);document.getElementById('pv').onclick=()=>show(i-1);
+document.getElementById('fs').onclick=()=>{const d=document.documentElement;document.fullscreenElement?document.exitFullscreen():(d.requestFullscreen||d.webkitRequestFullscreen||(()=>0)).call(d);};
+addEventListener('keydown',e=>{if(['ArrowLeft','PageDown',' ','Enter'].includes(e.key))show(i+1);if(['ArrowRight','PageUp','Backspace'].includes(e.key))show(i-1);});
+st.addEventListener('click',e=>{const r=st.getBoundingClientRect();(e.clientX<r.left+r.width/2)?show(i+1):show(i-1);});
+let x0=null;st.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});st.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(dx>0?i+1:i-1);x0=null;});
+</script></body></html>
