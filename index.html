@@ -1253,7 +1253,7 @@ async function myFoundCard() {
 }
 
 /* ---------- بطاقة التميّز ---------- */
-const CARDS = {sel: new Set(), extra: []};
+const CARDS = {sel: new Set(), extra: [], pr: new Set(), other: ''};
 async function vCards() {
   loading(); if (!D.people.length) await loadAll();
   const {data: hist} = await sb.from('excel_cards').select('*').order('created_at', {ascending: false}).limit(60);
@@ -1261,7 +1261,7 @@ async function vCards() {
   C().innerHTML = '<div class="banner"><div><h3>بطاقة التميّز</h3><p class="muted" style="margin:6px 0 0">تكريم داخلي بمبادئ ثقافة الأماني. تنحفظ بملف الموظف، وتنزّل صورتها وتنشرها بكروب التوجيهات. ما تنطبع ورقة.</p></div></div>'
     + '<div class="card"><h2>١. منو تكرّم؟</h2><input id="cQ" placeholder="🔍 دوّر بالاسم..." aria-label="بحث"><div class="pchs" id="cPpl" style="margin-top:8px;max-height:220px;overflow:auto">' + ppl.map(p => '<button class="pch" data-cp="' + p.id + '" aria-pressed="' + CARDS.sel.has(p.id) + '">' + esc(p.full_name) + (p.department ? ' <small>· ' + esc(p.department) + '</small>' : '') + '</button>').join('') + '</div>'
     + '<div class="inl" style="margin-top:10px"><input id="cX" placeholder="موظف مو بالنظام؟ اكتب اسمه"><input id="cXd" placeholder="قسمه (اختياري)" style="max-width:180px"><button class="btn sm" id="cXB">أضف</button></div><div class="pchs" id="cXL" style="margin-top:6px"></div></div>'
-    + '<div class="card"><h2>٢. بيا مبدأ تميّز؟</h2><div class="pchs">' + PRINC.map((p, i) => '<button class="pch" data-pr="' + i + '" aria-pressed="' + (i === (CARDS.pr || 0)) + '">0' + (i + 1) + ' ' + p[0] + '</button>').join('') + '</div>'
+    + '<div class="card"><h2>٢. بشنو تميّز؟</h2><p class="muted" style="margin:0 0 8px">تگدر تختار أكثر من مبدأ، أو تكتب شي ثاني.</p><div class="pchs">' + PRINC.map((p, i) => '<button class="pch" data-pr="' + i + '" aria-pressed="' + CARDS.pr.has(i) + '">0' + (i + 1) + ' ' + p[0] + '</button>').join('') + '</div><input id="cO" style="margin-top:10px" placeholder="شي ثاني تكتبه إنت (اختياري)، مثلاً: الالتزام بالدوام" value="' + esc(CARDS.other || '') + '">'
     + '<label for="cR" style="margin-top:10px">شنو سوّى؟ (يطلع على البطاقة، اختياري)</label><textarea id="cR" rows="2" placeholder="مثلاً: تابع شكوى زبون لحد ما انحلت بنفسه"></textarea>'
     + '<div class="row" style="margin-top:12px"><button class="btn gold" id="cGo">✨ اصنع البطاقات</button><span class="muted" id="cN"></span></div><p class="msg" id="cM" role="status"></p></div>'
     + '<div id="cOut"></div>'
@@ -1272,16 +1272,19 @@ async function vCards() {
   $('#cQ').oninput = () => { const q = $('#cQ').value.trim(); $$('[data-cp]').forEach(b => b.hidden = q && !b.textContent.includes(q)); };
   $$('[data-cp]').forEach(b => b.onclick = () => { const id = b.dataset.cp; CARDS.sel.has(id) ? CARDS.sel.delete(id) : CARDS.sel.add(id); b.setAttribute('aria-pressed', CARDS.sel.has(id)); cnt(); });
   $('#cXB').onclick = () => { const n = $('#cX').value.trim(); if (!n) return $('#cX').focus(); CARDS.extra.push({name: n, dep: $('#cXd').value.trim()}); $('#cX').value = $('#cXd').value = ''; rX(); cnt(); };
-  $$('[data-pr]').forEach(b => b.onclick = () => { CARDS.pr = +b.dataset.pr; $$('[data-pr]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+  $$('[data-pr]').forEach(b => b.onclick = () => { const i = +b.dataset.pr; CARDS.pr.has(i) ? CARDS.pr.delete(i) : CARDS.pr.add(i); b.setAttribute('aria-pressed', CARDS.pr.has(i)); });
+  $('#cO').oninput = () => { CARDS.other = $('#cO').value; };
   $('#cGo').onclick = async () => {
     const list = [...[...CARDS.sel].map(id => { const p = D.people.find(x => x.id === id); return {id, name: p.full_name, dep: p.department || ''}; }), ...CARDS.extra.map(x => ({id: null, name: x.name, dep: x.dep}))];
     if (!list.length) return msg($('#cM'), 'اختار موظف واحد على الأقل');
-    const pr = PRINC[CARDS.pr || 0][0], why = $('#cR').value.trim();
+    const other = ($('#cO').value || '').trim().replace(/·/g, '-'), parts = [...[...CARDS.pr].sort().map(i => PRINC[i][0]), ...(other ? [other] : [])];
+    if (!parts.length) return msg($('#cM'), 'اختار مبدأ، أو اكتب شي تميّز بيه');
+    const pr = parts.join(' · '), why = $('#cR').value.trim();
     const r = await sb.from('excel_cards').insert(list.map(x => ({person_id: x.id, person_name: x.name, department: x.dep, principle: pr, reason: why}))).select();
     if (r.error) return msg($('#cM'), err(r.error));
     log('بطاقة التميّز', list.map(x => x.name).join('، ') + ' · ' + pr);
     list.forEach(x => { if (x.id) notify([x.id], '🏅 بطاقة التميّز', 'تكرّمت بمبدأ «' + pr + '». شكراً إلك.', './#profile'); });
-    CARDS.sel.clear(); CARDS.extra = []; await vCards(); msg($('#cM'), 'انحفظت ' + list.length + (list.length > 1 ? ' بطاقات' : ' بطاقة') + ' بملفاتهم ✓', true);
+    CARDS.sel.clear(); CARDS.extra = []; CARDS.other = ''; CARDS.pr.clear(); await vCards(); msg($('#cM'), 'انحفظت ' + list.length + (list.length > 1 ? ' بطاقات' : ' بطاقة') + ' بملفاتهم ✓', true);
     showCards(r.data || []);
   };
   $$('[data-ch]').forEach(b => b.onclick = () => showCards([(hist || []).find(h => h.id === +b.dataset.ch)]));
@@ -1317,12 +1320,13 @@ async function drawCard(h, noLogo) {
   let ns = 84; g.font = AF(800, ns); while (g.measureText(h.person_name).width > W - 200 && ns > 44) { ns -= 4; g.font = AF(800, ns); }
   g.fillStyle = '#fff'; g.fillText(h.person_name, W / 2, 640);
   if (h.department) { g.fillStyle = '#AFC0E3'; g.font = PF(600, 32); g.fillText('قسم ' + h.department, W / 2, 725); }
-  const pi = Math.max(0, PRINC.findIndex(p => p[0] === h.principle));
-  g.fillStyle = 'rgba(217,164,65,.14)'; rrect(g, 120, 790, W - 240, 170, 28); g.fill(); g.strokeStyle = 'rgba(217,164,65,.6)'; g.lineWidth = 2; g.stroke();
-  g.fillStyle = '#D9A441'; g.font = PF(600, 28); g.fillText('لتميّزه بمبدأ', W / 2, 835);
-  g.fillStyle = '#fff'; g.font = AF(800, 58); g.fillText('0' + (pi + 1) + '  ' + h.principle, W / 2, 905);
-  let y = 1030; const reason = (h.reason || '').trim() || PRINC[pi][1];
-  g.fillStyle = '#E4EAF8'; g.font = PF(400, 34); wrapT(g, '«' + reason + '»', W / 2, y, W - 260, 52, 3);
+  const items = String(h.principle || '').split(' · ').filter(Boolean), n = Math.max(1, items.length), allP = items.every(x => PRINC.some(p => p[0] === x));
+  const fs = n <= 1 ? 58 : n <= 3 ? 46 : 38, lh = Math.round(fs * 1.35), y0 = 790, boxH = 80 + n * lh;
+  g.fillStyle = 'rgba(217,164,65,.14)'; rrect(g, 120, y0, W - 240, boxH, 28); g.fill(); g.strokeStyle = 'rgba(217,164,65,.6)'; g.lineWidth = 2; g.stroke();
+  g.fillStyle = '#D9A441'; g.font = PF(600, 28); g.fillText(allP ? (n > 1 ? 'لتميّزه بمبادئ' : 'لتميّزه بمبدأ') : 'لتميّزه بـ', W / 2, y0 + 45);
+  items.forEach((it, k) => { const pi = PRINC.findIndex(p => p[0] === it); let f = fs; g.font = AF(800, f); const tx = (pi >= 0 ? '0' + (pi + 1) + '  ' : '') + it; while (g.measureText(tx).width > W - 300 && f > 26) { f -= 2; g.font = AF(800, f); } g.fillStyle = '#fff'; g.fillText(tx, W / 2, y0 + 70 + lh * k + lh / 2); });
+  const one = PRINC.find(p => p[0] === items[0]), reason = (h.reason || '').trim() || (n === 1 && one ? one[1] : ''), ry = y0 + boxH + 70, lines = Math.max(0, Math.min(3, Math.floor((Hh - 170 - ry) / 50) + 1));
+  if (reason && lines) { g.fillStyle = '#E4EAF8'; g.font = PF(400, 34); wrapT(g, '«' + reason + '»', W / 2, ry, W - 260, 50, lines); }
   g.fillStyle = '#AFC0E3'; g.font = PF(400, 26); g.fillText(new Date(h.created_at || Date.now()).toLocaleDateString('ar-IQ', {day: 'numeric', month: 'long', year: 'numeric'}) + '  ·  ثقافة الأماني في التعامل والعمل', W / 2, Hh - 110);
   return cv;
 }
