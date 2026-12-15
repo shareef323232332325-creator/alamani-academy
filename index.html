@@ -65,6 +65,8 @@ iframe.doc.sys{height:80vh}@media(max-width:520px){.bigbtns{grid-template-column
 .flog{display:grid;gap:8px}.fl{display:grid;gap:2px;padding:10px 12px;border-radius:12px;border-inline-start:5px solid #9AA6BF;background:#F7F9FC}.fl small{color:var(--mute)}.fl.k-note{border-color:#1E8E5A}.fl.k-warn{border-color:#D9A441}.fl.k-fine{border-color:#C2571A}.fl.k-checkin{border-color:#2B5BE0}.fl.k-decision{border-color:#13306B;background:#EEF2FA}
 .alr.on{outline:3px solid #D9A441}.pchs{display:flex;flex-wrap:wrap;gap:8px}.pch{border:2px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;font-weight:700;color:#3A4560;cursor:pointer}.pch small{font-weight:400;color:var(--mute)}.pch[aria-pressed=true]{background:#13306B;border-color:#13306B;color:#fff}.pch[aria-pressed=true] small{color:#C9D4EE}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:10px}.cw{display:grid;gap:8px}.cw img{width:100%;border-radius:14px;box-shadow:0 6px 20px rgba(11,31,75,.2)}
+.opc{border:2px solid #D9A441}.opday{padding:10px 0;border-top:1px dashed var(--line)}.opday .pchs{margin-top:6px}
+.sed .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:700px){.sed .g2{grid-template-columns:1fr}}.sest{margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#FAFBFE}.seo{display:grid;grid-template-columns:120px 1fr 1fr;gap:6px;margin-top:6px}@media(max-width:700px){.seo{grid-template-columns:1fr}}.r.off{opacity:.55}
 </style>
 </head>
 <body>
@@ -479,8 +481,9 @@ const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0
 const todayStr = () => ymd(new Date());
 function itemDate(start, day, posts) { if (!start) return null; const [y, m, d] = start.split('-').map(Number); const x = new Date(y, m - 1, d); x.setDate(x.getDate() + (day - 1) + posts.filter(p => p.from_day <= day).length); return x; }
 const showDate = d => d ? d.toLocaleDateString('ar-IQ', {weekday: 'long', day: 'numeric', month: 'numeric'}) : '';
-function isAvail(it, items, start, posts) { if (it.status === 'done') return false; const d = itemDate(start, it.day, posts); if (!d || ymd(d) > todayStr()) return false; return items.every(j => j === it || j.status === 'done' || j.day > it.day || (j.day === it.day && j.sort >= it.sort)); }
-function curDay(start, items, posts) { let n = 0; for (const it of items) { const d = itemDate(start, it.day, posts); if (d && ymd(d) <= todayStr()) n = Math.max(n, it.day); } return n; }
+function isAvail(it, items, start, posts) { return it.status !== 'done' && !!it.opened_at; }
+function curDay(start, items, posts) { let n = 0; for (const it of items) if (it.opened_at || it.status === 'done') n = Math.max(n, it.day); return n; }
+async function openItems(ids, who) { if (!ids.length) return {}; const r = await sb.from('trainee_items').update({opened_at: new Date().toISOString()}).in('id', ids); if (!r.error && who) { const byP = {}; D.items.filter(x => ids.includes(x.id)).forEach(x => (byP[x.trainee_id] = byP[x.trainee_id] || []).push(x.title)); Object.keys(byP).forEach(pid => notify([pid], 'انفتحتلك خطوة جديدة', byP[pid].slice(0, 3).join('، '), './#track')); log('فتح خطوات', who + ' · ' + ids.length); } return r; }
 const curStage = items => { const f = items.find(x => x.status !== 'done'); return f ? f.stage : 7; };
 const lastDay = items => Math.max(0, ...items.map(x => x.day));
 function msg(el, text, ok) { if (!el) return; el.textContent = text; el.className = 'msg ' + (ok ? 'good' : 'err'); }
@@ -605,8 +608,8 @@ $('#lgBtn').onclick = doLogin; $('#lgForm').onsubmit = e => { e.preventDefault()
 $('#lgPass').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); doLogin(); } };
 
 const MENUS = {
-  admin: [['dash', 'الرئيسية', 'home'], ['tday', 'مهام اليوم', 'check'], ['people', 'المتدربون', 'people'], ['lib', 'المكتبة', 'book'], ['path', 'المسار', 'route'], ['live', 'القاعة التفاعلية', 'live'], ['found', 'فترة التأسيس', 'seed'], ['cards', 'بطاقة التميّز', 'medal'], ['tai', 'المساعد الذكي', 'ai'], ['perms', 'الصلاحيات', 'shield']],
-  trainer: [['tday', 'مهام اليوم', 'check'], ['tmine', 'متدربيني', 'people'], ['lib', 'المكتبة', 'book'], ['live', 'القاعة التفاعلية', 'live'], ['found', 'فترة التأسيس', 'seed'], ['cards', 'بطاقة التميّز', 'medal'], ['tai', 'المساعد الذكي', 'ai']],
+  admin: [['dash', 'الرئيسية', 'home'], ['tday', 'مهام اليوم', 'check'], ['people', 'المتدربون', 'people'], ['lib', 'المكتبة', 'book'], ['path', 'المسار', 'route'], ['live', 'القاعة التفاعلية', 'live'], ['found', 'فترة التأسيس', 'seed'], ['cards', 'بطاقة التميّز', 'medal'], ['simsa', 'مواقف التدريب', 'msg'], ['tai', 'المساعد الذكي', 'ai'], ['perms', 'الصلاحيات', 'shield']],
+  trainer: [['tday', 'مهام اليوم', 'check'], ['tmine', 'متدربيني', 'people'], ['lib', 'المكتبة', 'book'], ['live', 'القاعة التفاعلية', 'live'], ['found', 'فترة التأسيس', 'seed'], ['cards', 'بطاقة التميّز', 'medal'], ['simsa', 'مواقف التدريب', 'msg'], ['tai', 'المساعد الذكي', 'ai']],
   trainee: [['track', 'مساري', 'track'], ['tlive', 'الجلسة المباشرة', 'live'], ['results', 'نتائجي', 'star'], ['profile', 'ملفي', 'user']]
 };
 async function boot() {
@@ -636,7 +639,7 @@ function go(p, arg) {
   if (typeof sayStop === 'function') sayStop();
   clearInterval(timer); stopLive(); page = p;
   $$('#menu [data-p], #tnav [data-p], #tpN [data-p]').forEach(b => b.setAttribute('aria-current', b.dataset.p === p ? 'page' : 'false')); window.scrollTo(0, 0);
-  ({tday: vTDay, tmine: vTMine, tai: vTAI, dash: vDash, people: vPeople, person: vPerson, live: vLive, lectures: vLectures, tests: vTests, perms: vPerms, track: vTrack, form: vForm, formtpl: vFormTpl, lib: vLib, path: vPath, sim: vSim, badges: vBadges, tlive: vTLive, results: vResults, profile: vProfile, found: vFound, cards: vCards})[p](arg);
+  ({tday: vTDay, tmine: vTMine, tai: vTAI, dash: vDash, people: vPeople, person: vPerson, live: vLive, lectures: vLectures, tests: vTests, perms: vPerms, track: vTrack, form: vForm, formtpl: vFormTpl, lib: vLib, path: vPath, sim: vSim, badges: vBadges, tlive: vTLive, results: vResults, profile: vProfile, found: vFound, cards: vCards, simsa: vSimA})[p](arg);
 }
 
 /* ---------- تحميل بيانات الكادر ---------- */
@@ -765,16 +768,17 @@ function editInfo(p) {
 }
 function renderTrack(T, p, items, posts) {
   const cd = curDay(p.start_date, items, posts);
-  let h = '<div class="row sp no-print"><span class="pill p-gold">' + (items.length ? 'اليوم ' + cd + ' من ' + lastDay(items) : 'بدون مسار') + '</span><span class="inl"><input type="date" id="reStart" value="' + (p.start_date || todayStr()) + '" aria-label="تاريخ البدء"><button class="btn sm" id="reAssign">إعادة فتح المسار من البداية</button></span></div><p class="msg" id="fMsg" role="status"></p>';
+  let h = '<div class="row sp no-print"><span class="pill p-gold">' + (items.length ? 'وصل ليوم ' + cd + ' من ' + lastDay(items) + ' · إنت تفتح الخطوات' : 'بدون مسار') + '</span><span class="inl"><input type="date" id="reStart" value="' + (p.start_date || todayStr()) + '" aria-label="تاريخ البدء"><button class="btn sm" id="reAssign">إعادة فتح المسار من البداية</button></span></div><p class="msg" id="fMsg" role="status"></p>';
   let ls = 0, ld = -1;
   items.forEach(it => {
     if (it.stage !== ls) { ls = it.stage; h += '<div class="stg">' + STGF[it.stage - 1] + '</div>'; }
-    if (it.day !== ld) { ld = it.day; if (it.day > 0) h += '<div class="dayh"><span>يوم ' + it.day + ' · ' + showDate(itemDate(p.start_date, it.day, posts)) + '</span>' + (it.day >= cd ? '<span class="inl no-print"><input id="pp' + it.day + '" placeholder="سبب التأجيل" aria-label="سبب التأجيل"><button class="btn sm" data-post="' + it.day + '">تأجيل يوم</button></span>' : '') + '</div>'; }
+    if (it.day !== ld) { ld = it.day; { const dis = items.filter(x => x.day === it.day && x.status !== 'done' && !x.opened_at); h += '<div class="dayh"><span>يوم ' + it.day + '</span>' + (dis.length ? '<button class="btn sm gold no-print" data-oday="' + it.day + '">🔓 افتح يوم ' + it.day + ' كله</button>' : '') + '</div>'; } }
     h += '<div class="it ' + (isAvail(it, items, p.start_date, posts) ? 'now' : '') + '"><div class="t"><b>' + esc(it.title) + '</b><small>' + esc(it.mode) + (it.note ? ' · ' + esc(it.note) : '') + '</small></div>' + ctl(it, items, p, posts) + '</div>';
   });
   if (posts.length) h += '<div class="stg">التأجيلات</div>' + posts.map(z => '<p class="muted" style="margin:2px 0">من يوم ' + z.from_day + ': ' + esc(z.reason) + '</p>').join('');
   T.innerHTML = h;
   $('#reAssign').onclick = async () => { const b = $('#reAssign'); if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'متأكد؟ اضغط مرة ثانية (يمسح التقدم)'; return; } const r = await sb.rpc('assign_track', {p_trainee: p.id, p_start: $('#reStart').value}); if (r.error) return msg($('#fMsg'), err(r.error)); await loadAll(); vPerson(); };
+  $$('[data-oday]').forEach(b => b.onclick = async () => { const ids = items.filter(x => x.day === +b.dataset.oday && x.status !== 'done' && !x.opened_at).map(x => x.id); const r = await openItems(ids, p.full_name + ' · يوم ' + b.dataset.oday); if (r.error) return msg($('#fMsg'), err(r.error)); await loadAll(); vPerson(); });
   $$('[data-post]').forEach(b => b.onclick = async () => { const d = +b.dataset.post, inp = $('#pp' + d), reason = inp.value.trim(); if (!reason) { inp.focus(); inp.placeholder = 'السبب مطلوب'; return; } const r = await sb.from('postponements').insert({trainee_id: p.id, from_day: d, reason}); if (r.error) return msg($('#fMsg'), err(r.error)); await log('تأجيل يوم', p.full_name + ' · من يوم ' + d + ' · ' + reason); await loadAll(); vPerson(); });
   $$('[data-act]').forEach(b => b.onclick = () => act(b.dataset.act, +b.dataset.id, items, p));
 }
@@ -782,7 +786,7 @@ function ctl(it, items, p, posts) {
   if (it.status === 'done') return '<span class="pill p-ok">تم</span> <small class="muted">' + esc(it.grade) + '</small>';
   const av = isAvail(it, items, p.start_date, posts), i = it.id;
   if (it.status === 'failed') return '<div class="inl"><span class="pill p-bad">راسب ' + esc(it.grade) + '</span><input type="number" min="1" max="5" value="1" id="rt' + i + '" aria-label="عدد مرات الإعادة" style="max-width:70px"><button class="btn sm" data-act="retake" data-id="' + i + '">اسمح بإعادة</button></div>';
-  if (!av) return '<span class="pill p-mute">مقفول</span>';
+  if (!av) return '<button class="btn sm" data-act="open" data-id="' + i + '">🔓 افتحها</button>';
   if (it.type === 'test' && it.test_id) return '<span class="pill p-gold">بانتظار المتدرب يختبر</span>';
   if (it.type === 'dept') return '<div class="inl"><select id="dp' + i + '" aria-label="القسم">' + LIB.deps.map(d => '<option' + (normA(d.name) === normA(p.department) ? ' selected' : '') + '>' + esc(d.name) + '</option>').join('') + '</select><button class="btn pri sm" data-act="dept" data-id="' + i + '">تثبيت القسم</button></div>';
   if (it.type === 'test') return '<div class="inl"><input type="number" min="0" max="10" id="g' + i + '" placeholder="الدرجة من 10" aria-label="الدرجة"><button class="btn pri sm" data-act="grade" data-id="' + i + '">تسجيل</button></div>';
@@ -796,6 +800,7 @@ async function act(a, id, items, p) {
   if (a === 'ok') { r = await done({note: $('#n' + id).value.trim()}); if (!r.error) await log('اعتماد', p.full_name + ' · ' + it.title); }
   if (a === 'grade') { const v = $('#g' + id).value; if (v === '' || v < 0 || v > 10) return $('#g' + id).focus(); r = await done({grade: v + ' / 10'}); if (!r.error) await log('تسجيل درجة', p.full_name + ' · ' + it.title + ' · ' + v); }
   if (a === 'dept') { const v = $('#dp' + id).value.trim(); if (!v) return $('#dp' + id).focus(); const r0 = await sb.from('profiles').update({department: v}).eq('id', p.id); if (r0.error) return msg(m, err(r0.error)); r = await done({grade: v}); if (!r.error) await log('اختيار القسم', p.full_name + ' · ' + v); }
+  if (a === 'open') r = await openItems([id], p.full_name + ' · ' + it.title);
   if (a === 'retake') r = await sb.rpc('allow_retake', {p_item: id, p_times: +$('#rt' + id).value || 1});
   if (a === 'pass') { r = await done({grade: it.type === 'final' ? 'معتمد' : 'ينتقل للعملي'}); if (!r.error) { if (it.type === 'final') await sb.from('profiles').update({status: 'معتمد', found_start: todayStr()}).eq('id', p.id); await log(it.title, p.full_name + ' · ' + (it.type === 'final' ? 'معتمد' : 'ينتقل للعملي')); } }
   if (a === 'extra') r = await sb.rpc('add_extra_days', {p_item: id, p_days: +$('#x' + id).value || 1});
@@ -1336,7 +1341,7 @@ function toolsHTML() {
 }
 async function doBackup(m) {
   msg(m, 'جاري جمع البيانات...', true);
-  const T = ['profiles', 'trainee_items', 'track_template', 'postponements', 'lectures', 'lecture_questions', 'departments', 'tests', 'test_questions', 'test_attempts', 'sessions', 'session_answers', 'form_template', 'trainee_forms', 'trainer_codes', 'found_log', 'excel_cards', 'audit_log'];
+  const T = ['profiles', 'trainee_items', 'track_template', 'postponements', 'lectures', 'lecture_questions', 'departments', 'tests', 'test_questions', 'test_attempts', 'sessions', 'session_answers', 'form_template', 'trainee_forms', 'trainer_codes', 'found_log', 'excel_cards', 'sims', 'audit_log'];
   const out = {app: 'أكاديمية شركة الأماني', at: new Date().toISOString(), tables: {}}, bad = [];
   for (const t of T) { let rows = [], from = 0; for (;;) { const r = await sb.from(t).select('*').range(from, from + 999); if (r.error) { bad.push(t); break; } rows = rows.concat(r.data || []); if (!r.data || r.data.length < 1000) break; from += 1000; } out.tables[t] = rows; }
   const blob = new Blob([JSON.stringify(out, null, 1)], {type: 'application/json'}), a = document.createElement('a');
@@ -1444,6 +1449,38 @@ async function vTests(selId) {
 /* ================= واجهة المدرب ================= */
 const needsStaff = it => !['lecture', 'religious'].includes(it.type) && !(it.type === 'test' && it.test_id);
 function myTrainees() { const tr = D.people.filter(p => p.role === 'trainee'); const mine = tr.filter(p => p.trainer_id === me.id); return mine.length ? mine : tr; }
+/* المدرب يقرر شنو ياخذ المتدرب اليوم */
+const OPN = {who: null, pick: new Set()};
+function openCardHTML(tr) {
+  const act = tr.filter(p => p.status !== 'معتمد' && itemsOf(p.id).length);
+  if (!act.length) return '';
+  if (!OPN.who) OPN.who = new Set(act.map(p => p.id));
+  const steps = new Map();
+  act.filter(p => OPN.who.has(p.id)).forEach(p => itemsOf(p.id).forEach(x => { if (x.status === 'done' || x.opened_at) return; const k = x.day + '|' + x.sort + '|' + x.title; const v = steps.get(k) || {day: x.day, sort: x.sort, title: x.title, n: 0}; v.n++; steps.set(k, v); }));
+  const L = [...steps.entries()].sort((a, b) => a[1].day - b[1].day || a[1].sort - b[1].sort), days = [...new Set(L.map(e => e[1].day))].slice(0, 6);
+  const openNow = act.map(p => ({p, o: itemsOf(p.id).filter(x => isAvail(x))})).filter(e => e.o.length);
+  return '<div class="card opc"><h2>📂 شنو ياخذون اليوم؟</h2><p class="muted" style="margin:0 0 10px">المسار ما يمشي وحده. إنت تختار الخطوات وتفتحها، ويوصلهم إشعار. تگدر تقدّم أو تأخر براحتك.</p>'
+    + '<b style="font-size:14px">المتدربين:</b><div class="pchs" style="margin:6px 0 12px">' + act.map(p => '<button class="pch" data-ow="' + p.id + '" aria-pressed="' + OPN.who.has(p.id) + '">' + esc(p.full_name) + ' <small>· وصل يوم ' + curDay(p.start_date, itemsOf(p.id), postsOf(p.id)) + '</small></button>').join('') + '</div>'
+    + (L.length ? days.map(d => '<div class="opday"><div class="row sp"><b>يوم ' + d + '</b><button class="btn sm" data-oall="' + d + '">اختار اليوم كله</button></div><div class="pchs">' + L.filter(e => e[1].day === d).map(([k, v]) => '<button class="pch" data-ok="' + esc(k) + '" aria-pressed="' + OPN.pick.has(k) + '">' + esc(v.title) + (v.n < OPN.who.size ? ' <small>(' + v.n + ')</small>' : '') + '</button>').join('') + '</div></div>').join('')
+      + '<div class="row" style="margin-top:12px"><button class="btn gold" id="opGo">🔓 افتح المختارة</button><span class="muted" id="opN"></span></div><p class="msg" id="opM" role="status"></p>'
+      : '<p class="muted">كل الخطوات مفتوحة أو مخلّصة للمتدربين المختارين.</p>')
+    + (openNow.length ? '<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">مفتوح هسه وبعده ما خلصوه</summary>' + openNow.map(e => '<p style="margin:6px 0"><b>' + esc(e.p.full_name) + ':</b> ' + e.o.map(x => esc(x.title) + ' <button class="btn sm" data-ocl="' + x.id + '" title="سدّها">🔒</button>').join(' · ') + '</p>').join('') + '</details>' : '')
+    + '</div>';
+}
+function wireOpenCard(tr) {
+  const cnt = () => { if ($('#opN')) $('#opN').textContent = OPN.pick.size ? OPN.pick.size + ' خطوات مختارة' : ''; };
+  $$('[data-ow]').forEach(b => b.onclick = () => { const id = b.dataset.ow; OPN.who.has(id) ? OPN.who.delete(id) : OPN.who.add(id); OPN.pick.clear(); vTDay(); });
+  $$('[data-ok]').forEach(b => b.onclick = () => { const k = b.dataset.ok; OPN.pick.has(k) ? OPN.pick.delete(k) : OPN.pick.add(k); b.setAttribute('aria-pressed', OPN.pick.has(k)); cnt(); });
+  $$('[data-oall]').forEach(b => b.onclick = () => { $$('[data-ok]').filter(x => x.dataset.ok.split('|')[0] === b.dataset.oall).forEach(x => { OPN.pick.add(x.dataset.ok); x.setAttribute('aria-pressed', 'true'); }); cnt(); });
+  $$('[data-ocl]').forEach(b => b.onclick = async () => { const r = await sb.from('trainee_items').update({opened_at: null}).eq('id', +b.dataset.ocl); if (r.error) return alertMsg(err(r.error)); vTDay(); });
+  if ($('#opGo')) $('#opGo').onclick = async () => {
+    if (!OPN.pick.size) return msg($('#opM'), 'اختار خطوة وحدة على الأقل');
+    const ids = []; tr.filter(p => OPN.who.has(p.id)).forEach(p => itemsOf(p.id).forEach(x => { if (x.status !== 'done' && !x.opened_at && OPN.pick.has(x.day + '|' + x.sort + '|' + x.title)) ids.push(x.id); }));
+    $('#opGo').disabled = true; const r = await openItems(ids, OPN.who.size + ' متدربين'); if (r.error) { $('#opGo').disabled = false; return msg($('#opM'), err(r.error)); }
+    OPN.pick.clear(); note('انفتحت ' + ids.length + ' خطوة ووصلهم إشعار ✓'); vTDay();
+  };
+  cnt();
+}
 async function vTDay() {
   loading(); await loadAll();
   const tr = myTrainees(); const pend = [], late = [];
@@ -1453,10 +1490,12 @@ async function vTDay() {
   const sess = await activeSession();
   C().innerHTML = '<div class="banner"><div><h3>' + (me.role === 'admin' ? 'إدارة الأكاديمية' : 'هلا ' + esc(me.full_name.split(' ')[0])) + '</h3><p class="muted" style="margin:6px 0 0">' + new Date().toLocaleDateString('ar-IQ', {weekday: 'long', day: 'numeric', month: 'long'}) + (sess ? ' · <b style="color:#B83227">أكو جلسة مباشرة شغّالة</b>' : '') + '</p></div><button class="btn pri" id="goLive">' + ic('live', '#fff') + (sess ? 'تابع الجلسة' : 'ابدأ جلسة') + '</button></div>'
     + '<div class="kpis"><div class="kpi a"><span>متدربيني</span><b>' + tr.length + '</b></div><div class="kpi d"><span>بانتظار اعتمادك</span><b>' + pend.length + '</b></div><div class="kpi c"><span>متأخرين</span><b>' + late.length + '</b></div><div class="kpi b"><span>معتمدين</span><b>' + tr.filter(p => p.status === 'معتمد').length + '</b></div></div>'
+    + openCardHTML(tr)
     + '<div class="cols"><div class="card"><h2>بانتظار اعتمادك</h2>' + (pend.map(({p, x}) => '<div class="it"><div class="t"><b>' + esc(p.full_name) + '</b><small>' + esc(x.title) + ' · يوم ' + x.day + '</small></div>' + (['special', 'eval', 'lecture'].includes(x.type) ? '<div class="inl"><input id="qn' + x.id + '" placeholder="ملاحظة" aria-label="ملاحظة" style="max-width:160px"><button class="btn pri sm" data-qa="' + x.id + '" data-pid="' + p.id + '">اعتماد</button></div>' : '<button class="btn sm" data-of="' + p.id + '">فتح الملف</button>') + '</div>').join('') || '<p class="muted">ماكو شي بانتظارك. عاشت إيدك.</p>') + '</div>'
     + '<div class="card"><h2>المتأخرين</h2>' + (late.map(({p, behind, x}) => '<div class="it"><div class="t"><b>' + esc(p.full_name) + '</b><small>متأخر ' + behind + ' يوم · واگف على: ' + esc(x.title) + '</small></div><button class="btn sm" data-of="' + p.id + '">فتح الملف</button></div>').join('') || '<p class="muted">ماكو متأخرين.</p>') + '</div></div>'
     + '<div class="card"><div class="row sp"><h2 style="margin:0">' + ic('star', '#6D5BD0') + ' ملخص اليوم من المساعد الذكي</h2><button class="btn grn sm" id="brief">اكتب الملخص</button></div><div id="briefOut" style="margin-top:10px"></div></div>';
   $('#goLive').onclick = () => go('live');
+  wireOpenCard(tr);
   $$('[data-of]').forEach(b => b.onclick = () => go('person', b.dataset.of));
   $$('[data-qa]').forEach(b => b.onclick = async () => { const id = +b.dataset.qa, p = D.people.find(x => x.id === b.dataset.pid), x = D.items.find(i => i.id === id); b.disabled = true;
     const r = await sb.from('trainee_items').update({status: 'done', note: $('#qn' + id).value.trim(), done_by: me.id, done_at: new Date().toISOString()}).eq('id', id);
@@ -1664,7 +1703,7 @@ async function vTrack() {
   loading(); const {items, posts, lectures} = await myData(); D.lectures = lectures; TP.items = items; TP.posts = posts;
   if (!items.length) { C().innerHTML = '<div class="tphero"><div><h2>هلا ' + esc(me.full_name) + '</h2><p>مسارك بعده ما انفتح. إدارة الأكاديمية راح تفتحه إلك قريباً.</p></div>' + art('doc', 96) + '</div>'; return; }
   const cs = curStage(items), done = items.filter(x => x.status === 'done').length, pc = Math.round(100 * done / items.length);
-  const cur = items.find(x => x.status !== 'done'), cd = curDay(me.start_date, items, posts);
+  const cur = items.find(x => isAvail(x)) || items.find(x => x.status !== 'done'), cd = curDay(me.start_date, items, posts);
   if (TP.sel == null || !items[TP.sel] || CELEB) TP.sel = cur ? items.indexOf(cur) : items.length - 1;
   const today = cur ? items.filter(x => x.day === cur.day) : [];
   C().innerHTML = '<div class="tphero"><div class="tx"><span class="k">' + (cur ? (me.department ? 'قسم ' + esc(me.department) + ' · ' : '') + TSTG[cur.stage - 1] : 'مبروك') + '</span><h2>هلا ' + esc(String(me.full_name).split(' ')[0]) + '، ' + (cur ? 'كمّل رحلتك' : 'كملت المسار!') + '</h2><p>' + (cur ? 'خلصت ' + done + ' خطوة من ' + items.length + (cd > 0 ? ' · اليوم ' + cd + ' من التدريب' : '') : 'تم اعتمادك. بالتوفيق بعملك.') + '</p></div>' + ring(pc) + '</div>'
@@ -1686,7 +1725,7 @@ function renderStep(scroll) {
   let act, st;
   if (it.status === 'done') { st = '<span class="pill p-ok">✓ مكتملة</span>'; act = it.grade ? '<p class="muted" style="margin:0">النتيجة: <b>' + esc(it.grade) + '</b></p>' : ''; }
   else if (it.status === 'failed') { st = '<span class="pill p-bad">ما نجحت</span>'; act = '<p class="muted" style="margin:0">' + esc(it.grade) + ' · المدرب يحدد إعادة الاختبار.</p>'; }
-  else if (!av) { st = '<span class="pill p-mute">🔒 مقفولة</span>'; act = '<p class="muted" style="margin:0">' + (d && ymd(d) > todayStr() ? 'تنفتح ' + showDate(d) + '، بعد ما تخلص الخطوات اللي گبلها.' : 'تنفتح بعد ما تخلص الخطوات اللي گبلها.') + '</p>'; }
+  else if (!av) { st = '<span class="pill p-mute">🔒 مقفولة</span>'; act = '<p class="muted" style="margin:0">المدرب يفتحها إلك بوقتها، ويوصلك إشعار.</p>'; }
   else {
     st = '<span class="pill p-gold">خطوتك الحالية</span>';
     const L = resolveLec(it, me), none = '<p class="wait"><i></i>المحتوى بعده ما انضاف. راجع المدرب.</p>', d = dlv(it);
@@ -1885,12 +1924,75 @@ function face(m, col) {
     + '<circle cx="46" cy="60" r="4.5" fill="#2A1E16"/><circle cx="74" cy="60" r="4.5" fill="#2A1E16"/><path d="M38 ' + (50 + brow) + ' l14 ' + (-brow) + 'M82 ' + (50 + brow) + ' l-14 ' + (-brow) + '" stroke="#2A1E16" stroke-width="3" stroke-linecap="round"/>'
     + '<path d="M44 80 Q60 ' + y + ' 76 80" stroke="#8A3B2A" stroke-width="4" fill="none" stroke-linecap="round" class="mouth"/>' + (m >= 75 ? '<circle cx="38" cy="72" r="5" fill="#F29A9A" opacity=".6"/><circle cx="82" cy="72" r="5" fill="#F29A9A" opacity=".6"/>' : '') + '</svg>';
 }
-function vSim() {
+function vSim() { return vSimT(); }
+function vSim0() {
   const best = simBest();
   C().innerHTML = '<div class="tphero"><div class="tx"><span class="k">تدرّب بدون ضغط</span><h2>محاكي المواقف</h2><p>زبون افتراضي يحچي وياك. اختار الرد الصح وشوف مزاجه شلون يتغير. تكدر تعيد كل موقف قد ما تريد.</p></div>' + art('ws', 96) + '</div>'
     + '<div class="simg">' + SIMS.map(s => '<button class="simc" data-sim="' + s.id + '"><span class="fc">' + face(60, s.c) + '</span><b>' + esc(s.t) + '</b><small>' + esc(s.d) + '</small><span class="stars">' + [1, 2, 3].map(k => '<i class="' + (k <= (best[s.id] || 0) ? 'on' : '') + '">★</i>').join('') + '</span></button>').join('') + '</div>';
   $$('[data-sim]').forEach(b => b.onclick = () => playSim(SIMS.find(s => s.id === b.dataset.sim)));
 }
+/* ---------- مواقف التدريب: من قاعدة البيانات، والمدرب يضيف ---------- */
+const SIMCATS = ['البيع', 'الشكاوى', 'الكاشير', 'التعامل', 'الفريق'];
+let SIMDB = null, SIMCAT = '';
+async function simLoad(force) {
+  if (SIMDB && !force) return SIMDB;
+  const r = await sb.from('sims').select('*').order('sort');
+  SIMDB = r.error || !(r.data || []).length ? SIMS.map(x => ({...x, cat: x.cat || 'البيع', active: true})) : r.data;
+  return SIMDB;
+}
+const shuf = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+async function vSimT() {
+  loading(); const all = (await simLoad(true)).filter(s => s.active !== false && (!s.department || normA(s.department) === normA(me.department || '')) && (s.steps || []).length);
+  const best = simBest(), cats = SIMCATS.filter(c => all.some(s => s.cat === c)), list = all.filter(s => !SIMCAT || s.cat === SIMCAT);
+  const done = all.filter(s => best[s.id]).length;
+  C().innerHTML = '<div class="tphero"><div class="tx"><span class="k">تدرّب بدون ضغط</span><h2>محاكي المواقف</h2><p>' + all.length + ' موقف، خلصت منها ' + done + '. زبون افتراضي يحچي وياك. اختار الرد الصح وشوف مزاجه شلون يتغير. كل مرة الأجوبة تتبدل أماكنها.</p></div>' + art('ws', 96) + '</div>'
+    + (cats.length > 1 ? '<div class="pchs" style="margin:0 0 12px"><button class="pch" data-sc="" aria-pressed="' + !SIMCAT + '">الكل</button>' + cats.map(c => '<button class="pch" data-sc="' + c + '" aria-pressed="' + (SIMCAT === c) + '">' + c + '</button>').join('') + '</div>' : '')
+    + '<div class="simg">' + list.map(s => '<button class="simc" data-sim="' + esc(s.id) + '"><span class="fc">' + face(60, s.c || '#2B5BE0') + '</span><b>' + esc(s.t) + '</b><small>' + esc(s.d || '') + '</small><span class="stars">' + [1, 2, 3].map(k => '<i class="' + (k <= (best[s.id] || 0) ? 'on' : '') + '">★</i>').join('') + '</span></button>').join('') + '</div>';
+  $$('[data-sc]').forEach(b => b.onclick = () => { SIMCAT = b.dataset.sc; vSimT(); });
+  $$('[data-sim]').forEach(b => b.onclick = () => { const s = all.find(x => x.id === b.dataset.sim); playSim({...s, steps: s.steps.map(st => ({q: st.q, o: shuf(st.o)}))}); });
+}
+
+/* إدارة المواقف (المدير والمدرب) */
+async function vSimA() {
+  loading(); const all = await simLoad(true), fromDb = !!(all[0] && all[0].created_at);
+  C().innerHTML = '<div class="banner"><div><h3>مواقف التدريب</h3><p class="muted" style="margin:6px 0 0">هاي المواقف اللي يتدرب عليها المتدرب بـ«تدرّب». تضيف موقف من عندك، أو تحچي للذكاء الموقف بكلمتين ويكتبه، وإنت تراجعه وتعدله گبل ما تحفظه.</p></div></div>'
+    + (fromDb ? '' : '<p class="msg err">جدول المواقف بعده ما انضاف بقاعدة البيانات.</p>')
+    + '<div class="card"><h2>✨ موقف جديد بالذكاء</h2><textarea id="saT" rows="3" placeholder="مثلاً: زبونة تريد ترجع قطعة اكسسوار انفتحت، والموظف لازم يوضح السياسة بلطف"></textarea><div class="row" style="margin-top:8px"><button class="btn gold" id="saGo">✨ اكتبه</button><button class="btn" id="saNew">+ أكتبه بنفسي</button></div><p class="msg" id="saM" role="status"></p></div>'
+    + '<div id="saEd"></div>'
+    + '<div class="card"><h2>المواقف (' + all.length + ')</h2>' + SIMCATS.map(c => { const L = all.filter(s => s.cat === c); return L.length ? '<h3 style="margin:14px 0 6px">' + c + '</h3><div class="plist">' + L.map(s => '<div class="r' + (s.active === false ? ' off' : '') + '"><span style="font-size:26px;flex:none">🎭</span><div style="flex:1"><b>' + esc(s.t) + '</b>' + (s.active === false ? ' <span class="pill p-mute">مخفي</span>' : '') + (s.department ? ' <span class="pill p-blue">' + esc(s.department) + ' بس</span>' : '') + '<br><small class="muted">' + esc(s.d || '') + ' · ' + (s.steps || []).length + ' مراحل</small></div>' + (fromDb ? '<button class="btn sm" data-se="' + esc(s.id) + '">تعديل</button>' : '') + '</div>').join('') + '</div>' : ''; }).join('') + '</div>';
+  $('#saNew').onclick = () => simEditor({id: null, cat: 'البيع', t: '', d: '', who: 'الزبون', c: '#2B5BE0', steps: [{q: '', o: [['', 25, ''], ['', -5, ''], ['', -20, '']]}], active: true});
+  $('#saGo').onclick = async () => { const t = $('#saT').value.trim(); if (!t) return $('#saT').focus(); const b = $('#saGo'); b.disabled = true; msg($('#saM'), 'الذكاء يكتب الموقف...', true);
+    try { const r = await ai('sim', {text: t, dept: ''}, 60000); msg($('#saM'), 'راجعه وعدّل اللي تريده، وبعدين احفظ.', true); simEditor({id: null, cat: SIMCATS.includes(r.cat) ? r.cat : 'البيع', t: r.t || '', d: r.d || t, who: r.who || 'الزبون', c: '#2B5BE0', steps: r.steps || [], active: true}); }
+    catch (x) { msg($('#saM'), aiErr(x)); } b.disabled = false; };
+  $$('[data-se]').forEach(b => b.onclick = () => simEditor(JSON.parse(JSON.stringify(all.find(s => s.id === b.dataset.se)))));
+}
+const SCORE = [[25, '✅ صح'], [-5, '➖ ضعيف'], [-20, '❌ غلط']];
+const scoreK = v => v >= 10 ? 25 : v > -12 ? -5 : -20;
+function simEditor(S) {
+  const box = $('#saEd'); if (!box) return;
+  const opt = (i, j, o) => '<div class="seo"><select data-sv="' + i + '-' + j + '" aria-label="تقييم الرد">' + SCORE.map(x => '<option value="' + x[0] + '"' + (scoreK(+o[1]) === x[0] ? ' selected' : '') + '>' + x[1] + '</option>').join('') + '</select><input data-st="' + i + '-' + j + '" value="' + esc(o[0]) + '" placeholder="رد الموظف"><input data-sf="' + i + '-' + j + '" value="' + esc(o[2] || '') + '" placeholder="التعليق اللي يطلع للمتدرب بعد ما يختار"></div>';
+  box.innerHTML = '<div class="card sed"><div class="row sp"><h2 style="margin:0">' + (S.id ? 'تعديل الموقف' : 'موقف جديد') + '</h2><button class="btn sm" id="seX">سدّ</button></div>'
+    + '<div class="g2"><div><label>العنوان</label><input id="seT" value="' + esc(S.t) + '" placeholder="مثلاً: زبون يريد يرجع قطعة"></div><div><label>النوع</label><select id="seC">' + SIMCATS.map(c => '<option' + (c === S.cat ? ' selected' : '') + '>' + c + '</option>').join('') + '</select></div>'
+    + '<div><label>وصف قصير</label><input id="seD" value="' + esc(S.d) + '"></div><div><label>اسم الزبون</label><input id="seW" value="' + esc(S.who) + '"></div>'
+    + '<div><label>لأي قسم؟</label><select id="seP"><option value="">كل الأقسام</option>' + LIB.deps.map(d => '<option' + (d.name === S.department ? ' selected' : '') + '>' + esc(d.name) + '</option>').join('') + '</select></div><div><label>يطلع للمتدرب؟</label><select id="seA"><option value="1"' + (S.active !== false ? ' selected' : '') + '>👁 إي</option><option value="0"' + (S.active === false ? ' selected' : '') + '>🙈 مخفي</option></select></div></div>'
+    + S.steps.map((st, i) => '<div class="sest"><div class="row sp"><b>المرحلة ' + (i + 1) + '</b>' + (S.steps.length > 1 ? '<button class="btn sm" data-sdel="' + i + '">حذف</button>' : '') + '</div><label>الزبون يگول</label><textarea data-sq="' + i + '" rows="2">' + esc(st.q) + '</textarea><label>الردود (3)</label>' + st.o.map((o, j) => opt(i, j, o)).join('') + '</div>').join('')
+    + '<div class="row" style="margin-top:10px">' + (S.steps.length < 6 ? '<button class="btn sm" id="seAdd">+ أضف مرحلة للحوار</button>' : '') + '</div>'
+    + '<div class="row" style="margin-top:14px"><button class="btn pri" id="seS">💾 احفظ</button><button class="btn" id="seTry">▶ جرّبه</button>' + (S.id ? '<button class="btn red sm" id="seDel">حذف الموقف</button>' : '') + '</div><p class="msg" id="seM" role="status"></p></div>';
+  box.scrollIntoView({behavior: 'smooth'});
+  const read = () => { S.t = $('#seT').value.trim(); S.cat = $('#seC').value; S.d = $('#seD').value.trim(); S.who = $('#seW').value.trim() || 'الزبون'; S.department = $('#seP').value || null; S.active = $('#seA').value === '1';
+    S.steps = S.steps.map((st, i) => ({q: $('[data-sq="' + i + '"]').value.trim(), o: st.o.map((o, j) => [$('[data-st="' + i + '-' + j + '"]').value.trim(), +$('[data-sv="' + i + '-' + j + '"]').value, $('[data-sf="' + i + '-' + j + '"]').value.trim()])})); };
+  $('#seX').onclick = () => { box.innerHTML = ''; };
+  if ($('#seAdd')) $('#seAdd').onclick = () => { read(); S.steps.push({q: '', o: [['', 25, ''], ['', -5, ''], ['', -20, '']]}); simEditor(S); };
+  $$('[data-sdel]').forEach(b => b.onclick = () => { read(); S.steps.splice(+b.dataset.sdel, 1); simEditor(S); });
+  const valid = () => { if (!S.t) return 'اكتب العنوان'; for (const [i, st] of S.steps.entries()) { if (!st.q) return 'اكتب شنو يگول الزبون بالمرحلة ' + (i + 1); if (st.o.some(o => !o[0])) return 'كمّل الردود الثلاثة بالمرحلة ' + (i + 1); if (!st.o.some(o => o[1] > 0)) return 'لازم رد واحد صح بالمرحلة ' + (i + 1); } return ''; };
+  $('#seTry').onclick = () => { read(); const v = valid(); if (v) return msg($('#seM'), v); playSim({...S, id: 'try', back: vSimA, c: S.c || '#2B5BE0', steps: S.steps.map(st => ({q: st.q, o: shuf(st.o)}))}); };
+  $('#seS').onclick = async () => { read(); const v = valid(); if (v) return msg($('#seM'), v);
+    const row = {cat: S.cat, t: S.t, d: S.d, who: S.who, c: S.c || '#2B5BE0', steps: S.steps, department: S.department, active: S.active};
+    const r = S.id ? await sb.from('sims').update(row).eq('id', S.id) : await sb.from('sims').insert({...row, sort: (SIMDB || []).length + 1});
+    if (r.error) return msg($('#seM'), err(r.error)); log(S.id ? 'تعديل موقف تدريب' : 'موقف تدريب جديد', S.t); note('انحفظ الموقف ✓'); vSimA(); };
+  if ($('#seDel')) $('#seDel').onclick = async () => { const b = $('#seDel'); if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'متأكد؟ اضغط مرة ثانية'; return; } const r = await sb.from('sims').delete().eq('id', S.id); if (r.error) return msg($('#seM'), err(r.error)); log('حذف موقف تدريب', S.t); vSimA(); };
+}
+
 function playSim(S) {
   let m = 40, k = 0; const log = [];
   const draw = (fb) => {
@@ -1898,7 +2000,7 @@ function playSim(S) {
     C().innerHTML = '<div class="card simp"><div class="row sp"><button class="btn sm" id="simBack">رجوع للمواقف</button><span class="pill p-blue">الموقف ' + Math.min(k + 1, S.steps.length) + ' من ' + S.steps.length + '</span></div>'
       + '<div class="simtop"><div id="simFace" class="' + (fb ? (fb[1] > 0 ? 'happy' : 'sad') : '') + '">' + face(m, S.c) + '</div><div style="flex:1"><b style="font-size:18px">' + esc(S.who) + '</b><div class="mood"><span>مزاج الزبون</span><div class="mbar"><i style="width:' + m + '%;background:' + (m >= 70 ? '#1E8E5A' : m >= 40 ? '#F2B84B' : '#E0484C') + '"></i></div><b>' + m + '%</b></div></div></div>'
       + '<div class="chat">' + log.join('') + (st ? '<div class="bub c typing" id="typ"><i></i><i></i><i></i></div>' : '') + '</div><div id="simOpts"></div></div>';
-    $('#simBack').onclick = vSim;
+    $('#simBack').onclick = S.back || vSim;
     if (!st) return endSim();
     setTimeout(() => {
       const t = $('#typ'); if (!t) return; t.outerHTML = '<div class="bub c">' + esc(st.q) + '</div>';
@@ -1907,10 +2009,10 @@ function playSim(S) {
     }, fb ? 900 : 600);
   };
   const endSim = () => {
-    const stars = m >= 85 ? 3 : m >= 65 ? 2 : 1, best = simBest(); best[S.id] = Math.max(best[S.id] || 0, stars); try { localStorage.setItem('simBest', JSON.stringify(best)); } catch (e) {}
+    const stars = m >= 85 ? 3 : m >= 65 ? 2 : 1, best = simBest(); if (S.id !== 'try') { best[S.id] = Math.max(best[S.id] || 0, stars); try { localStorage.setItem('simBest', JSON.stringify(best)); } catch (e) {} }
     $('#simOpts').innerHTML = '<div class="simend"><div class="stars big">' + [1, 2, 3].map(q => '<i class="' + (q <= stars ? 'on' : '') + '">★</i>').join('') + '</div><h2>' + (stars === 3 ? 'ممتاز! الزبون طلع مرتاح' : stars === 2 ? 'زين، بس تكدر أحسن' : 'جرّب مرة ثانية') + '</h2><p class="muted">مزاج الزبون النهائي ' + m + '%</p><div class="row" style="justify-content:center"><button class="btn gold" id="again">أعد الموقف</button><button class="btn" id="other">موقف ثاني</button></div></div>';
     if (stars === 3) confetti('خلصت موقف «' + S.t + '» بثلاث نجوم');
-    $('#again').onclick = () => playSim(S); $('#other').onclick = vSim;
+    $('#again').onclick = () => playSim(S); $('#other').onclick = S.back || vSim;
   };
   draw();
 }
