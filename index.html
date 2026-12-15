@@ -58,6 +58,13 @@ details.more>summary{cursor:pointer;font-weight:800;font-size:17px;list-style:no
 .say{white-space:nowrap}
 iframe.doc.sys{height:80vh}@media(max-width:520px){.bigbtns{grid-template-columns:1fr 1fr}}
 .vis{display:flex;gap:8px;margin:0 0 12px}.vb{flex:1;padding:10px;border:2px solid var(--line);border-radius:12px;background:#fff;font-family:inherit;font-weight:700;cursor:pointer}.vb[aria-pressed="true"]{border-color:#13306B;background:#13306B;color:#fff}
+.cols3f{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:10px}@media(max-width:800px){.cols3f{grid-template-columns:1fr}}.fph{border:2px solid;border-radius:16px;padding:12px 14px}.fph b{font-size:17px;display:block}.fph small{color:var(--mute)}.fph p{margin:6px 0 0;font-size:14px}
+.fnever{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:#FDECEA;color:#8E2A20;font-weight:700;font-size:14.5px}.frisk{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:#FDECEA;color:#8E2A20;font-weight:700}
+.fdbar{position:relative;display:block;height:12px;border-radius:99px;margin-top:8px;background:#E3E8F2}.fdbar b{position:absolute;inset-block:0;inset-inline-start:0;background:linear-gradient(270deg,#1E8E5A,#D9A441,#C2571A);border-radius:99px;opacity:.85}.fdbar em{position:absolute;top:-1px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #13306B;box-sizing:border-box;z-index:1}
+.fadd{margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#FAFBFE}.fadd h3{margin:0 0 8px;font-size:16px}.fdec{border-color:#D9A441;background:#FFF8E8}.fmini{margin-top:14px;padding:10px 12px;border-radius:12px;background:#F2F5FB}
+.flog{display:grid;gap:8px}.fl{display:grid;gap:2px;padding:10px 12px;border-radius:12px;border-inline-start:5px solid #9AA6BF;background:#F7F9FC}.fl small{color:var(--mute)}.fl.k-note{border-color:#1E8E5A}.fl.k-warn{border-color:#D9A441}.fl.k-fine{border-color:#C2571A}.fl.k-checkin{border-color:#2B5BE0}.fl.k-decision{border-color:#13306B;background:#EEF2FA}
+.alr.on{outline:3px solid #D9A441}.pchs{display:flex;flex-wrap:wrap;gap:8px}.pch{border:2px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;font-weight:700;color:#3A4560;cursor:pointer}.pch small{font-weight:400;color:var(--mute)}.pch[aria-pressed=true]{background:#13306B;border-color:#13306B;color:#fff}.pch[aria-pressed=true] small{color:#C9D4EE}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:10px}.cw{display:grid;gap:8px}.cw img{width:100%;border-radius:14px;box-shadow:0 6px 20px rgba(11,31,75,.2)}
 </style>
 </head>
 <body>
@@ -457,7 +464,9 @@ const ICON = {
   ai: '<path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9zM5 15l.7 1.6L7 17l-1.3.6L5 19l-.7-1.4L3 17l1.3-.4z"/>',
   mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
   cam: '<rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/>',
-  msg: '<path d="M4 4h16v12H8l-4 4z"/>'
+  msg: '<path d="M4 4h16v12H8l-4 4z"/>',
+  seed: '<path d="M12 21v-9"/><path d="M12 12C12 7 8 4 4 4c0 5 3 8 8 8z"/><path d="M12 14c0-4 3-7 8-7 0 4-3 7-8 7z"/>',
+  medal: '<circle cx="12" cy="15" r="6"/><path d="M8 3l2.5 6.5M16 3l-2.5 6.5M7 3h10"/><path d="M12 12.5l.9 1.8 2 .3-1.4 1.4.3 2-1.8-1-1.8 1 .3-2-1.4-1.4 2-.3z"/>'
 };
 const ic = (n, c = 'currentColor', s = 22) => '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="' + c + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[n] + '</svg>';
 const initials = n => String(n || '؟').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join(' ');
@@ -596,8 +605,8 @@ $('#lgBtn').onclick = doLogin; $('#lgForm').onsubmit = e => { e.preventDefault()
 $('#lgPass').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); doLogin(); } };
 
 const MENUS = {
-  admin: [['dash', 'الرئيسية', 'home'], ['tday', 'مهام اليوم', 'check'], ['people', 'المتدربون', 'people'], ['lib', 'المكتبة', 'book'], ['path', 'المسار', 'route'], ['live', 'القاعة التفاعلية', 'live'], ['tai', 'المساعد الذكي', 'ai'], ['perms', 'الصلاحيات', 'shield']],
-  trainer: [['tday', 'مهام اليوم', 'check'], ['tmine', 'متدربيني', 'people'], ['lib', 'المكتبة', 'book'], ['live', 'القاعة التفاعلية', 'live'], ['tai', 'المساعد الذكي', 'ai']],
+  admin: [['dash', 'الرئيسية', 'home'], ['tday', 'مهام اليوم', 'check'], ['people', 'المتدربون', 'people'], ['lib', 'المكتبة', 'book'], ['path', 'المسار', 'route'], ['live', 'القاعة التفاعلية', 'live'], ['found', 'فترة التأسيس', 'seed'], ['cards', 'بطاقة التميّز', 'medal'], ['tai', 'المساعد الذكي', 'ai'], ['perms', 'الصلاحيات', 'shield']],
+  trainer: [['tday', 'مهام اليوم', 'check'], ['tmine', 'متدربيني', 'people'], ['lib', 'المكتبة', 'book'], ['live', 'القاعة التفاعلية', 'live'], ['found', 'فترة التأسيس', 'seed'], ['cards', 'بطاقة التميّز', 'medal'], ['tai', 'المساعد الذكي', 'ai']],
   trainee: [['track', 'مساري', 'track'], ['tlive', 'الجلسة المباشرة', 'live'], ['results', 'نتائجي', 'star'], ['profile', 'ملفي', 'user']]
 };
 async function boot() {
@@ -627,13 +636,13 @@ function go(p, arg) {
   if (typeof sayStop === 'function') sayStop();
   clearInterval(timer); stopLive(); page = p;
   $$('#menu [data-p], #tnav [data-p], #tpN [data-p]').forEach(b => b.setAttribute('aria-current', b.dataset.p === p ? 'page' : 'false')); window.scrollTo(0, 0);
-  ({tday: vTDay, tmine: vTMine, tai: vTAI, dash: vDash, people: vPeople, person: vPerson, live: vLive, lectures: vLectures, tests: vTests, perms: vPerms, track: vTrack, form: vForm, formtpl: vFormTpl, lib: vLib, path: vPath, sim: vSim, badges: vBadges, tlive: vTLive, results: vResults, profile: vProfile})[p](arg);
+  ({tday: vTDay, tmine: vTMine, tai: vTAI, dash: vDash, people: vPeople, person: vPerson, live: vLive, lectures: vLectures, tests: vTests, perms: vPerms, track: vTrack, form: vForm, formtpl: vFormTpl, lib: vLib, path: vPath, sim: vSim, badges: vBadges, tlive: vTLive, results: vResults, profile: vProfile, found: vFound, cards: vCards})[p](arg);
 }
 
 /* ---------- تحميل بيانات الكادر ---------- */
 async function loadAll() {
-  const [a, b, c, d] = await Promise.all([sb.from('profiles').select('*').order('created_at', {ascending: false}), sb.from('trainee_items').select('*').order('day').order('sort'), sb.from('postponements').select('*'), sb.from('lectures').select('*').order('day')]);
-  D.people = a.data || []; D.items = b.data || []; D.posts = c.data || []; D.lectures = d.data || []; await libLoad(true);
+  const [a, b, c, d, fl] = await Promise.all([sb.from('profiles').select('*').order('created_at', {ascending: false}), sb.from('trainee_items').select('*').order('day').order('sort'), sb.from('postponements').select('*'), sb.from('lectures').select('*').order('day'), sb.from('found_log').select('*')]);
+  D.people = a.data || []; D.items = b.data || []; D.posts = c.data || []; D.lectures = d.data || []; D.flog = (fl && fl.data) || []; await libLoad(true);
   const waiting = D.people.filter(p => p.role === 'trainee').reduce((n, p) => n + itemsOf(p.id).filter(it => isAvail(it, itemsOf(p.id), p.start_date, postsOf(p.id)) && !['lecture', 'religious'].includes(it.type) && !(it.type === 'test' && it.test_id)).length, 0);
   $('#bellN').hidden = !waiting; $('#bellN').textContent = waiting;
   $('#bell').onclick = () => go(me.role === 'trainer' ? 'tday' : 'people');
@@ -673,6 +682,7 @@ async function vDash() {
     + '</div>';
   $('#goLive').onclick = () => go('live'); $('#allP').onclick = () => go('people');
   $$('[data-pid]').forEach(b => b.onclick = () => { D.tab = 'track'; go('person', b.dataset.pid); });
+  $$('[data-fid]').forEach(b => b.onclick = () => go('found', b.dataset.fid));
   if ($('#bkB')) $('#bkB').onclick = () => doBackup($('#bkM'));
   if ($('#rpB')) $('#rpB').onclick = openReport;
 }
@@ -787,7 +797,7 @@ async function act(a, id, items, p) {
   if (a === 'grade') { const v = $('#g' + id).value; if (v === '' || v < 0 || v > 10) return $('#g' + id).focus(); r = await done({grade: v + ' / 10'}); if (!r.error) await log('تسجيل درجة', p.full_name + ' · ' + it.title + ' · ' + v); }
   if (a === 'dept') { const v = $('#dp' + id).value.trim(); if (!v) return $('#dp' + id).focus(); const r0 = await sb.from('profiles').update({department: v}).eq('id', p.id); if (r0.error) return msg(m, err(r0.error)); r = await done({grade: v}); if (!r.error) await log('اختيار القسم', p.full_name + ' · ' + v); }
   if (a === 'retake') r = await sb.rpc('allow_retake', {p_item: id, p_times: +$('#rt' + id).value || 1});
-  if (a === 'pass') { r = await done({grade: it.type === 'final' ? 'معتمد' : 'ينتقل للعملي'}); if (!r.error) { if (it.type === 'final') await sb.from('profiles').update({status: 'معتمد'}).eq('id', p.id); await log(it.title, p.full_name + ' · ' + (it.type === 'final' ? 'معتمد' : 'ينتقل للعملي')); } }
+  if (a === 'pass') { r = await done({grade: it.type === 'final' ? 'معتمد' : 'ينتقل للعملي'}); if (!r.error) { if (it.type === 'final') await sb.from('profiles').update({status: 'معتمد', found_start: todayStr()}).eq('id', p.id); await log(it.title, p.full_name + ' · ' + (it.type === 'final' ? 'معتمد' : 'ينتقل للعملي')); } }
   if (a === 'extra') r = await sb.rpc('add_extra_days', {p_item: id, p_days: +$('#x' + id).value || 1});
   if (r && r.error) return msg(m, err(r.error));
   await loadAll();
@@ -1143,8 +1153,179 @@ function alertsHTML() {
     if (idle != null && idle >= 3 && p.start_date && p.start_date <= todayStr()) why.push('ما تقدّم من ' + idle + ' أيام');
     if (why.length) out.push('<button class="r alr" data-pid="' + p.id + '"><span class="av sm">' + esc(initials(p.full_name)) + '</span><div style="flex:1;text-align:right"><b>' + esc(p.full_name) + '</b><br><small>' + why.join(' · ') + '</small></div><span class="muted">‹</span></button>');
   });
+  out.push(...fAlerts());
   return '<div class="card"><h2>' + '🔔' + ' يحتاجون انتباهك</h2>' + (out.length ? '<div class="plist">' + out.join('') + '</div>' : '<p class="muted" style="margin:0">✓ كل المتدربين ماشين زين.</p>') + '</div>';
 }
+/* ================= فترة التأسيس 45 يوم + بطاقة التميّز ================= */
+const FPH = [
+  {n: 'الاحتضان', d: 'يوم 1 إلى 15', c: '#1E8E5A', bg: '#E3F4EA', e: '🟢', k: 'note', kn: 'ملاحظة تدريبية', rule: 'بدون غرامات على الأخطاء البسيطة. كل غلط ينكتب ملاحظة تدريبية والمدرب يصححه وياه بنفس اليوم.'},
+  {n: 'التنبيه', d: 'يوم 16 إلى 30', c: '#B7791F', bg: '#FFF4DC', e: '🟡', k: 'warn', kn: 'تنبيه', rule: 'بعدها بدون غرامة، بس الغلط ينكتب تنبيه ويوصل للموظف. إذا تكرر نفس الغلط 3 مرات، جلسة خاصة وية المدرب.'},
+  {n: 'التهيئة', d: 'يوم 31 إلى 45', c: '#C2571A', bg: '#FDEBDD', e: '🟠', k: 'fine', kn: 'غرامة', rule: 'الغرامة تنحسب، والمدرب أو الإدارة تگدر تعفي منها إذا الموظف دا يتحسن.'}];
+const FKIND = {note: 'ملاحظة تدريبية', warn: 'تنبيه', fine: 'غرامة', checkin: 'جلسة متابعة', decision: 'قرار التخرّج'};
+const FNEVER = 'ما ينعفى منها بأي مرحلة: الأمانة، الفلوس عن قصد، الإساءة للزبون.';
+const fDay = p => p && p.found_start ? Math.floor((new Date(todayStr()) - new Date(p.found_start)) / 864e5) + 1 : null;
+const fPhase = d => d == null ? -1 : d <= 15 ? 0 : d <= 30 ? 1 : d <= 45 ? 2 : 3;
+const fLogOf = id => (D.flog || []).filter(x => x.person_id === id);
+const fActive = p => p.found_start && !p.found_result;
+function fRisk(p) {
+  const L = fLogOf(p.id), n = L.filter(x => x.kind === 'note').length, w = L.filter(x => x.kind === 'warn').length, f = L.filter(x => x.kind === 'fine' && !x.waived).length;
+  const sc = n + 2 * w + 3 * f; return sc >= 7 ? 'هذا الموظف بخطر: ' + [n && n + ' ملاحظات', w && w + ' تنبيهات', f && f + ' غرامات'].filter(Boolean).join('، ') : '';
+}
+function fDue(p) {
+  const d = fDay(p), L = fLogOf(p.id), out = [];
+  [15, 30, 45].forEach(m => { if (d >= m && !L.some(x => x.kind === 'checkin' && x.day >= m - 2 && x.day <= m + 15)) out.push('جلسة متابعة يوم ' + m); });
+  if (d > 45 && !p.found_result) out.push('بانتظار قرار التخرّج');
+  return out;
+}
+function fBar(d) {
+  const pct = Math.max(0, Math.min(100, (d / 45) * 100));
+  return '<div class="fdbar"><b style="width:' + pct + '%"></b>' + [15, 30, 45].map(m => '<em style="inset-inline-start:calc(' + (m / 45 * 100) + '% - 7px)" title="متابعة يوم ' + m + '"></em>').join('') + '</div>';
+}
+function fAlerts() {
+  const out = [];
+  D.people.filter(fActive).forEach(p => {
+    const why = [...fDue(p)], r = fRisk(p); if (r) why.unshift('⚠️ ' + r);
+    if (why.length) out.push('<button class="r alr" data-fid="' + p.id + '"><span class="av sm">' + esc(initials(p.full_name)) + '</span><div style="flex:1;text-align:right"><b>' + esc(p.full_name) + '</b> <small class="muted">· فترة التأسيس يوم ' + fDay(p) + '</small><br><small>' + esc(why.join(' · ')) + '</small></div><span class="muted">‹</span></button>');
+  });
+  return out;
+}
+
+async function vFound(pid) {
+  loading(); await loadAll();
+  const act = D.people.filter(fActive).sort((a, b) => fDay(b) - fDay(a));
+  const noStart = D.people.filter(p => p.role === 'trainee' && p.status === 'معتمد' && !p.found_start && !p.found_result);
+  const done = D.people.filter(p => p.found_result);
+  if (pid) D.fsel = pid;
+  const sel = D.people.find(p => p.id === D.fsel && p.found_start);
+  C().innerHTML = '<div class="banner"><div><h3>فترة التأسيس · 45 يوم</h3><p class="muted" style="margin:6px 0 0">تبدي من يوم الاعتماد. ثلاث مراحل كل وحدة 15 يوم، وبالنهاية تقييم: ينجح ويثبت، لو ينتهي.</p></div></div>'
+    + '<div class="cols3f">' + FPH.map(f => '<div class="fph" style="border-color:' + f.c + ';background:' + f.bg + '"><b style="color:' + f.c + '">' + f.e + ' ' + f.n + '</b><small>' + f.d + '</small><p>' + f.rule + '</p></div>').join('') + '</div>'
+    + '<p class="fnever">🔴 ' + FNEVER + '</p>'
+    + (sel ? fDetail(sel) : '')
+    + '<div class="card"><h2>بفترة التأسيس هسه (' + act.length + ')</h2>' + (act.length ? '<div class="plist">' + act.map(p => { const d = fDay(p), ph = fPhase(d), f = FPH[Math.min(ph, 2)], r = fRisk(p), due = fDue(p);
+      return '<button class="r alr' + (p.id === D.fsel ? ' on' : '') + '" data-fp="' + p.id + '" style="' + (r ? 'background:#FFF1EE' : '') + '"><span class="av sm">' + esc(initials(p.full_name)) + '</span><div style="flex:1;text-align:right"><b>' + esc(p.full_name) + '</b> <small class="muted">' + esc(p.department || '') + '</small><br><small>' + (ph > 2 ? '⏳ خلصت الـ45 يوم · بانتظار قرارك' : f.e + ' ' + f.n + ' · يوم ' + d + ' من 45') + (r ? ' · ⚠️ بخطر' : '') + (due.length && ph <= 2 ? ' · 📅 ' + esc(due[0]) : '') + '</small>' + fBar(d) + '</div><span class="muted">‹</span></button>'; }).join('') + '</div>' : '<p class="muted" style="margin:0">ماكو أحد بفترة التأسيس هسه.</p>') + '</div>'
+    + (noStart.length ? '<div class="card"><h2>معتمدين وما بدت فترتهم</h2><p class="muted" style="margin:0 0 8px">حدد يوم اعتماده، والنظام يحسب منه.</p>' + noStart.map(p => { const fin = itemsOf(p.id).filter(x => x.type === 'final' && x.done_at).map(x => x.done_at.slice(0, 10)).pop() || todayStr();
+      return '<div class="inl" style="margin-bottom:8px"><b style="min-width:140px">' + esc(p.full_name) + '</b><input type="date" id="fs' + p.id + '" value="' + fin + '" aria-label="يوم الاعتماد"><button class="btn sm pri" data-fs="' + p.id + '">ابدأ فترته</button></div>'; }).join('') + '</div>' : '')
+    + (done.length ? '<details class="card"><summary style="cursor:pointer;font-weight:700">الفترات المنتهية (' + done.length + ')</summary><div class="plist" style="margin-top:8px">' + done.map(p => '<button class="r alr" data-fp="' + p.id + '"><span class="av sm">' + esc(initials(p.full_name)) + '</span><div style="flex:1;text-align:right"><b>' + esc(p.full_name) + '</b><br><small>' + (p.found_result === 'pass' ? '✅ نجح وثبت' : '❌ انتهى') + '</small></div></button>').join('') + '</div></details>' : '');
+  $$('[data-fp]').forEach(b => b.onclick = () => { D.fsel = b.dataset.fp; vFound(); });
+  $$('[data-fs]').forEach(b => b.onclick = async () => { const id = b.dataset.fs, v = $('#fs' + id).value || todayStr(); const r = await sb.from('profiles').update({found_start: v}).eq('id', id); if (r.error) return note(err(r.error)); log('بدء فترة التأسيس', (D.people.find(x => x.id === id) || {}).full_name); D.fsel = id; vFound(); });
+  if (sel) fWire(sel);
+}
+function fDetail(p) {
+  const d = fDay(p), ph = fPhase(d), f = FPH[Math.min(ph, 2)], L = fLogOf(p.id).sort((a, b) => (b.created_at || '').localeCompare(a.created_at || '')), r = fRisk(p), due = fDue(p);
+  const kOpts = ['note', 'warn', 'fine'].map(k => '<option value="' + k + '"' + (k === f.k ? ' selected' : '') + '>' + FKIND[k] + '</option>').join('');
+  return '<div class="card fdet" id="fDet"><div class="row sp"><div><h2 style="margin:0">' + esc(p.full_name) + '</h2><p class="muted" style="margin:2px 0 0">' + esc(p.department || '') + ' · بدت فترته ' + esc(p.found_start) + '</p></div>'
+    + (p.found_result ? '<span class="pill ' + (p.found_result === 'pass' ? 'p-ok' : 'p-bad') + '">' + (p.found_result === 'pass' ? '✅ نجح وثبت' : '❌ انتهى') + '</span>' : '<span class="pill" style="background:' + f.bg + ';color:' + f.c + '">' + (ph > 2 ? '⏳ بانتظار قرار التخرّج' : f.e + ' ' + f.n + ' · يوم ' + d + ' من 45') + '</span>') + '</div>'
+    + fBar(Math.min(d, 45))
+    + (r ? '<p class="frisk">⚠️ ' + esc(r) + '. الحگه قبل يوم 45.</p>' : '')
+    + (!p.found_result && ph <= 2 ? '<p class="muted" style="margin:6px 0 0"><b>' + f.n + ':</b> ' + f.rule + '</p>' : '')
+    + (!p.found_result ? '<div class="fadd"><h3>سجّل غلط أو ملاحظة</h3><div class="inl"><select id="fK" aria-label="النوع">' + kOpts + '</select><input id="fT" placeholder="شنو صار؟ مثلاً: فرق بالكاشير 5 آلاف"><input id="fA" type="number" min="0" placeholder="المبلغ" style="max-width:120px" hidden aria-label="مبلغ الغرامة"><button class="btn pri sm" id="fB">سجّل</button></div><p class="msg" id="fM" role="status"></p></div>'
+      + '<div class="fadd"><h3>📅 جلسة متابعة' + (due.length && due[0].startsWith('جلسة') ? ' <span class="pill p-bad">' + esc(due[0]) + ' مستحقة</span>' : '') + '</h3><div class="inl"><input id="fC" placeholder="شلون حاله؟ شنو اتفقتوا عليه؟"><button class="btn sm gold" id="fCB">سجّل الجلسة</button></div></div>' : '')
+    + (!p.found_result && d >= 45 ? '<div class="fadd fdec"><h3>🎓 قرار التخرّج</h3><input id="fDT" placeholder="سبب القرار بكلمتين (يبقى بملفه)"><div class="row" style="margin-top:8px"><button class="btn pri" id="fPass">✅ نجح، ينتقل للقوانين الكاملة</button><button class="btn red" id="fEnd">❌ ينتهي</button></div></div>' : (!p.found_result ? '<p class="muted" style="font-size:13.5px">قرار التخرّج يفتح يوم 45' + (d < 45 ? ' (باقي ' + (45 - d) + ' يوم)' : '') + '.</p>' : ''))
+    + '<h3 style="margin:16px 0 6px">السجل (' + L.length + ')</h3>' + (L.length ? '<div class="flog">' + L.map(x => '<div class="fl k-' + x.kind + '"><b>' + FKIND[x.kind] + (x.kind === 'fine' && x.amount ? ' · ' + Number(x.amount).toLocaleString('ar-IQ') + ' د.ع' : '') + (x.kind === 'fine' ? (x.waived ? ' <span class="pill p-ok">معفى</span>' : ' <button class="btn sm" data-wv="' + x.id + '">اعفيه</button>') : '') + '</b><span>' + esc(x.text || '') + '</span><small>يوم ' + (x.day || '—') + ' · ' + new Date(x.created_at).toLocaleDateString('ar-IQ') + '</small></div>').join('') + '</div>' : '<p class="muted">ماكو شي مسجل. زين 👍</p>')
+    + '</div>';
+}
+function fWire(p) {
+  const d = fDay(p);
+  const sh = () => { $('#fA').hidden = $('#fK').value !== 'fine'; }; if ($('#fK')) { $('#fK').onchange = sh; sh(); }
+  const add = async row => { const r = await sb.from('found_log').insert({person_id: p.id, day: d, ...row}); if (r.error) { note(err(r.error)); return false; } log('فترة التأسيس · ' + FKIND[row.kind], p.full_name + ': ' + (row.text || '')); return true; };
+  if ($('#fB')) $('#fB').onclick = async () => { const t = $('#fT').value.trim(); if (!t) return $('#fT').focus(); const k = $('#fK').value;
+    if (await add({kind: k, text: t, amount: k === 'fine' ? +($('#fA').value || 0) : null})) { if (k === 'warn') notify([p.id], 'تنبيه بفترة التأسيس', t, './#track'); vFound(); } };
+  if ($('#fCB')) $('#fCB').onclick = async () => { const t = $('#fC').value.trim(); if (!t) return $('#fC').focus(); if (await add({kind: 'checkin', text: t})) vFound(); };
+  $$('[data-wv]').forEach(b => b.onclick = async () => { const r = await sb.from('found_log').update({waived: true}).eq('id', +b.dataset.wv); if (r.error) return note(err(r.error)); log('إعفاء من غرامة', p.full_name); vFound(); });
+  const dec = async res => { const t = ($('#fDT').value || '').trim(); const b = res === 'pass' ? $('#fPass') : $('#fEnd'); if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'متأكد؟ اضغط مرة ثانية'; return; }
+    if (!await add({kind: 'decision', text: (res === 'pass' ? 'نجح وثبت' : 'انتهى') + (t ? ': ' + t : '')})) return;
+    const r = await sb.from('profiles').update({found_result: res}).eq('id', p.id); if (r.error) return note(err(r.error)); vFound(); };
+  if ($('#fPass')) { $('#fPass').onclick = () => dec('pass'); $('#fEnd').onclick = () => dec('end'); }
+}
+/* للمتدرب: كارت فترته */
+async function myFoundCard() {
+  if (!me.found_start || me.found_result) return '';
+  const d = fDay(me), ph = Math.min(fPhase(d), 2), f = FPH[ph];
+  const L = ((await sb.from('found_log').select('*').eq('person_id', me.id)).data || []).filter(x => ['note', 'warn', 'fine', 'checkin'].includes(x.kind)).sort((a, b) => (b.created_at || '').localeCompare(a.created_at || '')).slice(0, 5);
+  return '<div class="card" style="border:2px solid ' + f.c + '"><div class="row sp"><h2 style="margin:0">فترة التأسيس</h2><span class="pill" style="background:' + f.bg + ';color:' + f.c + '">' + f.e + ' ' + f.n + ' · يوم ' + Math.min(d, 45) + ' من 45</span></div>' + fBar(Math.min(d, 45))
+    + '<p style="margin:8px 0 0">' + f.rule + '</p><p class="muted" style="margin:4px 0 0;font-size:13.5px">' + FNEVER + '</p>'
+    + (L.length ? '<div class="flog" style="margin-top:10px">' + L.map(x => '<div class="fl k-' + x.kind + '"><b>' + FKIND[x.kind] + (x.kind === 'fine' && x.waived ? ' <span class="pill p-ok">معفى</span>' : '') + '</b><span>' + esc(x.text || '') + '</span><small>يوم ' + (x.day || '—') + '</small></div>').join('') + '</div>' : '') + '</div>';
+}
+
+/* ---------- بطاقة التميّز ---------- */
+const CARDS = {sel: new Set(), extra: []};
+async function vCards() {
+  loading(); if (!D.people.length) await loadAll();
+  const {data: hist} = await sb.from('excel_cards').select('*').order('created_at', {ascending: false}).limit(60);
+  const ppl = D.people.filter(p => p.role !== 'admin');
+  C().innerHTML = '<div class="banner"><div><h3>بطاقة التميّز</h3><p class="muted" style="margin:6px 0 0">تكريم داخلي بمبادئ ثقافة الأماني. تنحفظ بملف الموظف، وتنزّل صورتها وتنشرها بكروب التوجيهات. ما تنطبع ورقة.</p></div></div>'
+    + '<div class="card"><h2>١. منو تكرّم؟</h2><input id="cQ" placeholder="🔍 دوّر بالاسم..." aria-label="بحث"><div class="pchs" id="cPpl" style="margin-top:8px;max-height:220px;overflow:auto">' + ppl.map(p => '<button class="pch" data-cp="' + p.id + '" aria-pressed="' + CARDS.sel.has(p.id) + '">' + esc(p.full_name) + (p.department ? ' <small>· ' + esc(p.department) + '</small>' : '') + '</button>').join('') + '</div>'
+    + '<div class="inl" style="margin-top:10px"><input id="cX" placeholder="موظف مو بالنظام؟ اكتب اسمه"><input id="cXd" placeholder="قسمه (اختياري)" style="max-width:180px"><button class="btn sm" id="cXB">أضف</button></div><div class="pchs" id="cXL" style="margin-top:6px"></div></div>'
+    + '<div class="card"><h2>٢. بيا مبدأ تميّز؟</h2><div class="pchs">' + PRINC.map((p, i) => '<button class="pch" data-pr="' + i + '" aria-pressed="' + (i === (CARDS.pr || 0)) + '">0' + (i + 1) + ' ' + p[0] + '</button>').join('') + '</div>'
+    + '<label for="cR" style="margin-top:10px">شنو سوّى؟ (يطلع على البطاقة، اختياري)</label><textarea id="cR" rows="2" placeholder="مثلاً: تابع شكوى زبون لحد ما انحلت بنفسه"></textarea>'
+    + '<div class="row" style="margin-top:12px"><button class="btn gold" id="cGo">✨ اصنع البطاقات</button><span class="muted" id="cN"></span></div><p class="msg" id="cM" role="status"></p></div>'
+    + '<div id="cOut"></div>'
+    + '<div class="card"><h2>البطاقات السابقة</h2>' + ((hist || []).length ? '<div class="plist">' + hist.map(h => '<button class="r alr" data-ch="' + h.id + '"><span style="font-size:26px">🏅</span><div style="flex:1;text-align:right"><b>' + esc(h.person_name) + '</b> <small class="muted">' + esc(h.department || '') + '</small><br><small>' + esc(h.principle) + ' · ' + new Date(h.created_at).toLocaleDateString('ar-IQ') + '</small></div><span class="muted">⬇</span></button>').join('') + '</div>' : '<p class="muted" style="margin:0">ما سويت بطاقة بعد.</p>') + '</div>';
+  const cnt = () => { const n = CARDS.sel.size + CARDS.extra.length; $('#cN').textContent = n ? n + (n > 1 ? ' موظفين' : ' موظف') : ''; };
+  const rX = () => { $('#cXL').innerHTML = CARDS.extra.map((x, i) => '<button class="pch" aria-pressed="true" data-xr="' + i + '">' + esc(x.name) + ' ✕</button>').join(''); $$('[data-xr]').forEach(b => b.onclick = () => { CARDS.extra.splice(+b.dataset.xr, 1); rX(); cnt(); }); };
+  rX(); cnt();
+  $('#cQ').oninput = () => { const q = $('#cQ').value.trim(); $$('[data-cp]').forEach(b => b.hidden = q && !b.textContent.includes(q)); };
+  $$('[data-cp]').forEach(b => b.onclick = () => { const id = b.dataset.cp; CARDS.sel.has(id) ? CARDS.sel.delete(id) : CARDS.sel.add(id); b.setAttribute('aria-pressed', CARDS.sel.has(id)); cnt(); });
+  $('#cXB').onclick = () => { const n = $('#cX').value.trim(); if (!n) return $('#cX').focus(); CARDS.extra.push({name: n, dep: $('#cXd').value.trim()}); $('#cX').value = $('#cXd').value = ''; rX(); cnt(); };
+  $$('[data-pr]').forEach(b => b.onclick = () => { CARDS.pr = +b.dataset.pr; $$('[data-pr]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+  $('#cGo').onclick = async () => {
+    const list = [...[...CARDS.sel].map(id => { const p = D.people.find(x => x.id === id); return {id, name: p.full_name, dep: p.department || ''}; }), ...CARDS.extra.map(x => ({id: null, name: x.name, dep: x.dep}))];
+    if (!list.length) return msg($('#cM'), 'اختار موظف واحد على الأقل');
+    const pr = PRINC[CARDS.pr || 0][0], why = $('#cR').value.trim();
+    const r = await sb.from('excel_cards').insert(list.map(x => ({person_id: x.id, person_name: x.name, department: x.dep, principle: pr, reason: why}))).select();
+    if (r.error) return msg($('#cM'), err(r.error));
+    log('بطاقة التميّز', list.map(x => x.name).join('، ') + ' · ' + pr);
+    list.forEach(x => { if (x.id) notify([x.id], '🏅 بطاقة التميّز', 'تكرّمت بمبدأ «' + pr + '». شكراً إلك.', './#profile'); });
+    CARDS.sel.clear(); CARDS.extra = []; await vCards(); msg($('#cM'), 'انحفظت ' + list.length + (list.length > 1 ? ' بطاقات' : ' بطاقة') + ' بملفاتهم ✓', true);
+    showCards(r.data || []);
+  };
+  $$('[data-ch]').forEach(b => b.onclick = () => showCards([(hist || []).find(h => h.id === +b.dataset.ch)]));
+}
+async function showCards(rows) {
+  const out = $('#cOut'); if (!out) return;
+  out.innerHTML = '<div class="card"><div class="row sp"><h2 style="margin:0">البطاقات جاهزة</h2>' + (rows.length > 1 ? '<button class="btn sm pri" id="cAll">⬇ نزّلهن كلهن</button>' : '') + '</div><div class="cgrid" id="cG"></div></div>';
+  await cardFonts();
+  const files = [];
+  for (const h of rows) {
+    let cv = await drawCard(h), url; try { url = cv.toDataURL('image/png'); } catch (e) { cv = await drawCard(h, true); url = cv.toDataURL('image/png'); } const nm = 'بطاقة التميز - ' + h.person_name.replace(/[^\p{L}\p{N} ]/gu, '') + '.png';
+    files.push({url, nm, cv});
+    $('#cG').insertAdjacentHTML('beforeend', '<div class="cw"><img src="' + url + '" alt="بطاقة تميّز ' + esc(h.person_name) + '"><div class="row"><a class="btn sm pri" href="' + url + '" download="' + esc(nm) + '">⬇ نزّل الصورة</a>' + (navigator.canShare ? '<button class="btn sm" data-sh="' + (files.length - 1) + '">↗ شارك</button>' : '') + '</div></div>');
+  }
+  $$('[data-sh]').forEach(b => b.onclick = async () => { const f = files[+b.dataset.sh]; const blob = await new Promise(r => f.cv.toBlob(r, 'image/png')); const file = new File([blob], f.nm, {type: 'image/png'}); try { if (navigator.canShare({files: [file]})) await navigator.share({files: [file], title: 'بطاقة التميّز'}); } catch (e) {} });
+  if ($('#cAll')) $('#cAll').onclick = () => files.forEach((f, i) => setTimeout(() => { const a = document.createElement('a'); a.href = f.url; a.download = f.nm; document.body.appendChild(a); a.click(); a.remove(); }, i * 400));
+  out.scrollIntoView({behavior: 'smooth'});
+}
+async function cardFonts() { try { await Promise.all(['800 60px Alexandria', '700 40px Alexandria', '600 30px "IBM Plex Sans Arabic"', '400 30px "IBM Plex Sans Arabic"'].map(f => document.fonts.load(f))); } catch (e) {} }
+let LOGO_IMG = null;
+async function drawCard(h, noLogo) {
+  const W = 1080, Hh = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = Hh; const g = cv.getContext('2d');
+  if (!LOGO_IMG) LOGO_IMG = await new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = 'logo-icon.png'; });
+  const AF = (w, s) => w + ' ' + s + 'px Alexandria, Cairo, sans-serif', PF = (w, s) => w + ' ' + s + 'px "IBM Plex Sans Arabic", Cairo, sans-serif';
+  const bg = g.createLinearGradient(0, 0, W, Hh); bg.addColorStop(0, '#0E1A55'); bg.addColorStop(1, '#262B94'); g.fillStyle = bg; g.fillRect(0, 0, W, Hh);
+  g.strokeStyle = 'rgba(255,255,255,.06)'; g.lineWidth = 2; for (let r = 120; r < 1400; r += 90) { g.beginPath(); g.arc(0, Hh, r, 0, Math.PI * 2); g.stroke(); }
+  g.strokeStyle = '#D9A441'; g.lineWidth = 6; rrect(g, 40, 40, W - 80, Hh - 80, 36); g.stroke();
+  g.direction = 'rtl'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  if (LOGO_IMG && !noLogo) g.drawImage(LOGO_IMG, W / 2 - 70, 100, 140, 140);
+  g.fillStyle = '#fff'; g.font = AF(700, 36); g.fillText('أكاديمية شركة الأماني', W / 2, 290);
+  g.fillStyle = '#D9A441'; g.font = AF(800, 92); g.fillText('بطاقة التميّز', W / 2, 420);
+  g.fillStyle = '#AFC0E3'; g.font = PF(400, 32); g.fillText('تكرّم إدارة الأكاديمية الزميل', W / 2, 530);
+  let ns = 84; g.font = AF(800, ns); while (g.measureText(h.person_name).width > W - 200 && ns > 44) { ns -= 4; g.font = AF(800, ns); }
+  g.fillStyle = '#fff'; g.fillText(h.person_name, W / 2, 640);
+  if (h.department) { g.fillStyle = '#AFC0E3'; g.font = PF(600, 32); g.fillText('قسم ' + h.department, W / 2, 725); }
+  const pi = Math.max(0, PRINC.findIndex(p => p[0] === h.principle));
+  g.fillStyle = 'rgba(217,164,65,.14)'; rrect(g, 120, 790, W - 240, 170, 28); g.fill(); g.strokeStyle = 'rgba(217,164,65,.6)'; g.lineWidth = 2; g.stroke();
+  g.fillStyle = '#D9A441'; g.font = PF(600, 28); g.fillText('لتميّزه بمبدأ', W / 2, 835);
+  g.fillStyle = '#fff'; g.font = AF(800, 58); g.fillText('0' + (pi + 1) + '  ' + h.principle, W / 2, 905);
+  let y = 1030; const reason = (h.reason || '').trim() || PRINC[pi][1];
+  g.fillStyle = '#E4EAF8'; g.font = PF(400, 34); wrapT(g, '«' + reason + '»', W / 2, y, W - 260, 52, 3);
+  g.fillStyle = '#AFC0E3'; g.font = PF(400, 26); g.fillText(new Date(h.created_at || Date.now()).toLocaleDateString('ar-IQ', {day: 'numeric', month: 'long', year: 'numeric'}) + '  ·  ثقافة الأماني في التعامل والعمل', W / 2, Hh - 110);
+  return cv;
+}
+function rrect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function wrapT(g, t, x, y, mw, lh, max) { const ws = t.split(' '), lines = []; let l = ''; ws.forEach(w => { const s = l ? l + ' ' + w : w; if (g.measureText(s).width > mw && l) { lines.push(l); l = w; } else l = s; }); if (l) lines.push(l); lines.slice(0, max).forEach((s, i) => g.fillText(s, x, y + i * lh)); }
+async function cardsOf(id) { return (await sb.from('excel_cards').select('*').eq('person_id', id).order('created_at', {ascending: false})).data || []; }
+function cardsHTML(list) { return list.length ? '<div class="card"><h2>🏅 بطاقات التميّز (' + list.length + ')</h2><div class="plist">' + list.map(h => '<div class="r"><span style="font-size:26px">🏅</span><div style="flex:1"><b>' + esc(h.principle) + '</b><br><small class="muted">' + esc(h.reason || '') + ' · ' + new Date(h.created_at).toLocaleDateString('ar-IQ') + '</small></div></div>').join('') + '</div></div>' : ''; }
+
 function toolsHTML() {
   let lb = null; try { lb = localStorage.getItem('lastBackup'); } catch (e) {}
   const old = !lb || daysSince(lb) >= 7;
@@ -1155,7 +1336,7 @@ function toolsHTML() {
 }
 async function doBackup(m) {
   msg(m, 'جاري جمع البيانات...', true);
-  const T = ['profiles', 'trainee_items', 'track_template', 'postponements', 'lectures', 'lecture_questions', 'departments', 'tests', 'test_questions', 'test_attempts', 'sessions', 'session_answers', 'form_template', 'trainee_forms', 'trainer_codes', 'audit_log'];
+  const T = ['profiles', 'trainee_items', 'track_template', 'postponements', 'lectures', 'lecture_questions', 'departments', 'tests', 'test_questions', 'test_attempts', 'sessions', 'session_answers', 'form_template', 'trainee_forms', 'trainer_codes', 'found_log', 'excel_cards', 'audit_log'];
   const out = {app: 'أكاديمية شركة الأماني', at: new Date().toISOString(), tables: {}}, bad = [];
   for (const t of T) { let rows = [], from = 0; for (;;) { const r = await sb.from(t).select('*').range(from, from + 999); if (r.error) { bad.push(t); break; } rows = rows.concat(r.data || []); if (!r.data || r.data.length < 1000) break; from += 1000; } out.tables[t] = rows; }
   const blob = new Blob([JSON.stringify(out, null, 1)], {type: 'application/json'}), a = document.createElement('a');
@@ -1807,12 +1988,23 @@ async function vResults() {
   C().innerHTML = '<div class="card"><h2>نتائجي</h2><div class="scroll"><table><thead><tr><th>العنصر</th><th>النتيجة</th></tr></thead><tbody>' + (graded.map(i => '<tr><td>' + esc(i.title) + '</td><td><b>' + esc(i.grade) + '</b></td></tr>').join('') || '<tr><td colspan="2" class="muted">ماكو نتائج بعد.</td></tr>') + '</tbody></table></div>'
     + '<h2 style="margin-top:18px">محاولات الاختبارات</h2><div class="scroll"><table><thead><tr><th>الاختبار</th><th>الدرجة</th><th>النتيجة</th><th>التاريخ</th></tr></thead><tbody>' + ((att || []).map(a => '<tr><td>' + esc(a.tests && a.tests.title) + '</td><td>' + a.score + '</td><td><span class="pill ' + (a.passed ? 'p-ok' : 'p-bad') + '">' + (a.passed ? 'ناجح' : 'راسب') + '</span></td><td>' + new Date(a.created_at).toLocaleDateString('ar-IQ') + '</td></tr>').join('') || '<tr><td colspan="4" class="muted">—</td></tr>') + '</tbody></table></div></div>';
 }
-function vProfile() {
+const _vPerson0 = vPerson;
+vPerson = async function (id) { await _vPerson0(id); const p = D.people.find(x => x.id === D.sel); if (!p || D.tab !== 'info' || !$('#tabC')) return;
+  const cs = await cardsOf(p.id); let h = '';
+  if (p.found_start) { const d = fDay(p), ph = fPhase(d), f = FPH[Math.min(ph, 2)]; h += '<div class="fmini"><b>فترة التأسيس:</b> ' + (p.found_result ? (p.found_result === 'pass' ? '✅ نجح وثبت' : '❌ انتهى') : (ph > 2 ? '⏳ بانتظار قرار التخرّج' : f.e + ' ' + f.n + ' · يوم ' + d + ' من 45')) + ' <button class="btn sm" id="toF">افتحها</button></div>'; }
+  if (cs.length) h += '<h3 style="color:var(--navy);margin:16px 0 6px">🏅 بطاقات التميّز (' + cs.length + ')</h3>' + cs.map(c => '<p style="margin:4px 0">🏅 <b>' + esc(c.principle) + '</b> <small class="muted">' + esc(c.reason || '') + ' · ' + new Date(c.created_at).toLocaleDateString('ar-IQ') + '</small></p>').join('');
+  if (h) { $('#tabC').insertAdjacentHTML('beforeend', h); if ($('#toF')) $('#toF').onclick = () => go('found', p.id); } };
+const _vBadges0 = vBadges;
+vBadges = async function (a) { await _vBadges0(a); const cs = await cardsOf(me.id).catch(() => []); if (cs.length && page === 'badges') C().insertAdjacentHTML('afterbegin', cardsHTML(cs)); };
+const _vTrack0 = vTrack;
+vTrack = async function () { await _vTrack0(); const fc = await myFoundCard().catch(() => ''); if (fc && page === 'track') { const c = C(), first = c.querySelector('.gostep, .card'); first ? first.insertAdjacentHTML('beforebegin', fc) : c.insertAdjacentHTML('afterbegin', fc); } };
+const _vProfile0 = function () {
   C().innerHTML = '<div class="card"><div class="row" style="gap:20px"><span class="av big">' + esc(initials(me.full_name)) + '</span><div><h2 style="margin:0;font-size:24px">' + esc(me.full_name) + '</h2><p class="muted" style="margin:2px 0 8px">' + ROLE[me.role] + (me.department ? ' · ' + esc(me.department) : '') + '</p><span class="pill p-blue">● ' + esc(me.status) + '</span></div></div>'
     + '<div class="info" style="margin-top:16px"><div><span>رقم الموبايل:</span><b dir="ltr">' + esc(me.phone) + '</b></div><div><span>تاريخ البدء:</span><b>' + esc(me.start_date || '—') + '</b></div></div>'
     + '<h3 style="margin:18px 0 6px">تغيير كلمة السر</h3><div class="inl"><input type="password" id="np" placeholder="كلمة السر الجديدة" dir="ltr" aria-label="كلمة السر الجديدة"><button class="btn pri sm" id="npB">حفظ</button></div><p class="msg" id="npM" role="status"></p></div>';
   $('#npB').onclick = async () => { const v = $('#np').value; if (v.length < 6) return msg($('#npM'), 'لازم 6 أحرف أو أكثر'); const {error} = await sb.auth.updateUser({password: v}); msg($('#npM'), error ? err(error) : 'تغيّرت كلمة السر', !error); $('#np').value = ''; };
-}
+};
+async function vProfile() { _vProfile0(); const cs = await cardsOf(me.id).catch(() => []); if (cs.length && page === 'profile') C().insertAdjacentHTML('beforeend', cardsHTML(cs)); }
 
 /* ================= الجلسة التفاعلية ================= */
 let LV = {ch: [], t: null};
