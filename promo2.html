@@ -18,7 +18,7 @@ button:disabled{opacity:.5;cursor:default}
 </head>
 <body>
 <canvas id="cv" width="1920" height="1080"></canvas>
-<div class="bar"><label style="align-self:center">الصوت: <select id="vc" style="font:700 16px 'IBM Plex Sans Arabic';padding:10px;border-radius:10px"><option value="Orus">صوت 1 · Orus (رجالي، رصين)</option><option value="Iapetus">صوت 2 · Iapetus (رجالي، واضح)</option><option value="Rasalgethi">صوت 3 · Rasalgethi (رجالي، إخباري)</option><option value="Algenib">صوت 4 · Algenib (رجالي، عميق)</option><option value="Kore">صوت 5 · Kore (نسائي)</option><option value="Charon">Charon (صوت الفيديو السابق)</option></select></label><button id="smp" class="alt">🔊 اسمع عينة</button><button id="play">▶ شغّل العرض</button><button id="rec" class="alt">⬇ سجّل الفيديو ونزّله</button></div>
+<div class="bar"><label style="align-self:center">الصوت: <select id="vc" style="font:700 16px 'IBM Plex Sans Arabic';padding:10px;border-radius:10px"><option value="Orus">صوت 1 · Orus (رجالي، رصين)</option><option value="Iapetus">صوت 2 · Iapetus (رجالي، واضح)</option><option value="Rasalgethi">صوت 3 · Rasalgethi (رجالي، إخباري)</option><option value="Algenib">صوت 4 · Algenib (رجالي، عميق)</option><option value="Kore">صوت 5 · Kore (نسائي)</option><option value="Charon">Charon (صوت الفيديو السابق)</option></select></label><button id="smp" class="alt">🔊 اسمع عينة</button><button id="el" class="alt">🎙 صوت ElevenLabs</button><button id="play">▶ شغّل العرض</button><button id="rec" class="alt">⬇ سجّل الفيديو ونزّله</button></div>
 <p id="st" role="status"></p>
 <script>
 const W = 1920, H = 1080, cv = document.getElementById('cv'), g = cv.getContext('2d'), st = document.getElementById('st');
@@ -132,16 +132,30 @@ async function prepare() {
   if (READY) return true; if (!(await freshTok())) { st.textContent = 'سجّل دخول بالأكاديمية أول (بنفس المتصفح)، وبعدين افتح هالصفحة.'; return false; }
   await document.fonts.load('800 40px Alexandria'); await document.fonts.load('500 30px "IBM Plex Sans Arabic"');
   IMG.logo = await loadImg('logo-icon.png'); for (const s of S) if (s.img) IMG[s.img] = await loadImg(s.img);
+  for (let i = 0; i < S.length; i++) { st.textContent = 'جاري تحضير الصوت ' + (i + 1) + ' من ' + S.length + '...'; S[i].buf = await tts(S[i].txt); }
+  timing(); READY = true; st.textContent = 'جاهز. المدة ' + Math.round(T[T.length - 1].s + T[T.length - 1].d) + ' ثانية.'; return true;
+}
+function timing() {
   let t = 0; T = [];
   for (let i = 0; i < S.length; i++) {
-    st.textContent = 'جاري تحضير الصوت ' + (i + 1) + ' من ' + S.length + '...';
-    const b = await tts(S[i].txt); S[i].buf = b; const d = b.duration + 1.1;
+    const b = S[i].buf, d = b.duration + 1.1;
     const parts = S[i].txt.split(/(?<=[.:،])\s+/).reduce((a, x) => { const l = a[a.length - 1]; if (l && (l + ' ' + x).length < 95) a[a.length - 1] = l + ' ' + x; else a.push(x); return a; }, []);
     const tot = parts.reduce((a, x) => a + x.length, 0); let c = 0.35; S[i].caps = parts.map(x => { const o = {t: x, a: c}; c += b.duration * x.length / tot; o.b = c; return o; });
     T.push({s: t, d}); t += d;
   }
-  READY = true; st.textContent = 'جاهز. المدة ' + Math.round(t) + ' ثانية.'; return true;
 }
+/* صوت ElevenLabs: يوصل من تبويب ElevenLabs اللي ينفتح من هنا */
+let ELW = null;
+window.__texts = S.map(x => x.txt);
+window.addEventListener('message', async e => {
+  if (e.origin !== 'https://elevenlabs.io' || !e.data || e.data.type !== 'el-audio') return;
+  try { const bufs = e.data.bufs; if (bufs.length !== S.length) throw new Error('عدد المقاطع ' + bufs.length);
+    IMG.logo = IMG.logo || await loadImg('logo-icon.png'); for (const s of S) if (s.img && !IMG[s.img]) IMG[s.img] = await loadImg(s.img);
+    await document.fonts.load('800 40px Alexandria'); await document.fonts.load('500 30px "IBM Plex Sans Arabic"');
+    for (let i = 0; i < S.length; i++) S[i].buf = await AC.decodeAudioData(bufs[i].slice(0));
+    timing(); READY = true; window.__el = true; st.textContent = '✓ وصل صوت ElevenLabs (' + Math.round(T[T.length - 1].s + T[T.length - 1].d) + ' ثانية). اضغط «⬇ سجّل الفيديو ونزّله».';
+  } catch (x) { st.textContent = 'صوت ElevenLabs ما اشتغل: ' + x.message; window.__err = String(x); }
+});
 function frame(t) {
   bg(); let i = T.findIndex(x => t < x.s + x.d); if (i < 0) i = T.length - 1;
   const s = S[i], lt = t - T[i].s, p = lt / T[i].d;
@@ -180,6 +194,7 @@ async function run(record) {
   for (const b of document.querySelectorAll('button')) b.disabled = false;
 }
 document.getElementById('play').onclick = () => run(false);
+document.getElementById('el').onclick = () => { ELW = window.open('https://elevenlabs.io/app/speech-synthesis/text-to-speech', 'eltab'); st.textContent = 'انفتح ElevenLabs. خلي هالصفحة مفتوحة.'; };
 const qv = new URLSearchParams(location.search).get('voice'); if (qv) document.getElementById('vc').value = qv;
 document.getElementById('vc').onchange = () => { READY = false; };
 document.getElementById('smp').onclick = async () => { const b = document.getElementById('smp'); b.disabled = true; st.textContent = 'جاري تحضير العينة...';
