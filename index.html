@@ -2429,7 +2429,9 @@ async function startHall(lectureId, existing, lead0) {
     .subscribe(st => { if (st === 'SUBSCRIBED') ctrl.send({type: 'broadcast', event: 'rtc', payload: {to: 'trainer', type: 'renego'}}); });
   const db = sb.channel('hall-db-' + sess.id).on('postgres_changes', {event: 'INSERT', schema: 'public', table: 'session_answers', filter: 'session_id=eq.' + sess.id}, ({new: a}) => { (H.A[a.question_id] = H.A[a.question_id] || {})[a.trainee_id] = a.choice; if (!H.present.has(a.trainee_id)) H.present.set(a.trainee_id, H.names[a.trainee_id] || ''); if (H.st === 'question') { const n = $('#ansN'); if (n) n.textContent = Object.keys(H.A[a.question_id]).length; if (H.present.size && [...H.present.keys()].every(u => (H.A[a.question_id] || {})[u] !== undefined)) H.ends = Math.min(H.ends, Date.now() + 1500); } }).subscribe();
   H.ch = [ctrl, db]; H.ctrl = ctrl;
-  const src = await vsrc(lec);
+  /* إذا الذكاء يدير والمحاضرة بيها محتوى مكتوب: المقدّم يشرحها بنفسه بدل تشغيل الفيديو */
+  const aiTalk = lead0 !== 'trainer' && (lec.summary || '').trim().length >= 40 && !(existing && existing.state && existing.state.status === 'playing');
+  const src = aiTalk ? null : await vsrc(lec);
   if (src && src.yt) { H.mode = 'video'; await loadYT(); const yp = new YT.Player('hYT', {videoId: src.yt, playerVars: {rel: 0, playsinline: 1}, events: {onStateChange: e => { if (e.data === 0) hWrap(); }}}); H.P = {time: () => yp.getCurrentTime ? yp.getCurrentTime() : 0, dur: () => yp.getDuration ? yp.getDuration() : 0, play: () => yp.playVideo(), pause: () => yp.pauseVideo(), seek: t => yp.seekTo(t, true), destroy: () => yp.destroy()}; }
   else if (src && src.url) { H.mode = 'video'; $('#hPlayer').innerHTML = '<video id="hV" playsinline controlslist="nodownload"></video>'; const v = $('#hV'); v.src = src.url; v.onended = hWrap; H.P = {time: () => v.currentTime, dur: () => v.duration || 0, play: () => { const r = v.play(); if (r && r.catch) r.catch(() => hTapPlay(v)); }, pause: () => v.pause(), seek: t => { v.currentTime = t; }, destroy: () => { v.pause(); v.removeAttribute('src'); }}; }
   clearInterval(H.t); H.t = setInterval(hTick, 500);
@@ -2668,7 +2670,7 @@ sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { me = null; show('pu
   const showBtns = on => document.querySelectorAll('.inst').forEach(b => b.hidden = !on);
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
   /* تحديث تلقائي: إذا نزلت نسخة جديدة، الصفحة تتحدث وحدها من يرجع المستخدم للتطبيق */
-  const BUILD = '2026-12-16e';
+  const BUILD = '2026-12-16f';
   const chkUpd = async () => { try { if (!/^https?:/.test(location.protocol) || document.getElementById('hall') && !document.getElementById('hall').hidden) return; const t = await (await fetch(location.pathname + '?u=' + Date.now(), {cache: 'no-store'})).text(); const m = t.match(/const BUILD = '([^']+)'/); if (m && m[1] !== BUILD) location.reload(); } catch (e) {} };
   setTimeout(chkUpd, 3000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') chkUpd(); }); setInterval(chkUpd, 5 * 60000);
   if (!standalone && ios) showBtns(true);
