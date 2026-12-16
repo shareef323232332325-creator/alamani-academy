@@ -2441,7 +2441,7 @@ window.__T = {vExplain: (...a) => vExplain(...a), vRead: (...a) => vRead(...a), 
 async function hCmd(p) {
   if (p.cmd === 'mode') {
     H.lead = p.mode; hTv(); $('#hS').textContent = {ai: 'جلسة يديرها المساعد', shared: 'المدرب والمساعد سوية', trainer: 'يديرها المدرب مباشرة'}[p.mode] || '';
-    if (p.mode === 'trainer') { if (!['trainer', 'ended'].includes(H.st)) { H.prev = H.st; H.st = 'trainer'; } P('pause'); try { speechSynthesis.cancel(); } catch (e) {} }
+    if (p.mode === 'trainer') { if (!H.bOn) $('#hBc').onclick().catch(() => {}); if (!['trainer', 'ended'].includes(H.st)) { H.prev = H.st; H.st = 'trainer'; } P('pause'); try { speechSynthesis.cancel(); } catch (e) {} }
     else if (H.st === 'trainer') { H.st = H.prev || 'playing'; if (H.st === 'playing') P('play'); }
     hRender(); pushState(); return;
   }
@@ -2513,7 +2513,7 @@ async function vTLive() {
   let qs = (await sb.from('lecture_questions').select('*').eq('lecture_id', sess.lecture_id)).data || [];
   const mine = {}, chat = []; let lastQ = null;
   ((await sb.from('session_answers').select('*').eq('session_id', sess.id).eq('trainee_id', me.id)).data || []).forEach(a => mine[a.question_id] = a.choice);
-  C().innerHTML = '<div class="card" style="background:#0B1F4B;color:#fff;border:0"><div class="row sp"><span class="live"><i></i>مباشر</span><span style="color:#AFC0E3;font-size:13px">واي فاي أو بيانات، لا تسد الصفحة</span></div><h2 style="margin:10px 0 0;font-size:20px">' + esc(lec && lec.title) + '</h2><p style="margin:6px 0 0;color:#AFC0E3;font-size:14px">📺 الفيديو يشتغل على شاشة القاعة الكبيرة، والأسئلة تطلع هنا.</p><div id="tlV" hidden style="margin-top:10px;position:relative"><video id="tlVid" playsinline autoplay muted style="width:100%;border-radius:12px;background:#000;display:block"></video><button class="btn sm gold" id="tlSnd" style="position:absolute;bottom:10px;right:10px">🔊 اضغط حتى تسمع</button></div><button class="btn sm" id="myVid" style="margin-top:10px">▶ أو شوف الفيديو على موبايلك</button><div id="myVidBox" style="margin-top:10px" hidden></div></div><div id="tlQ"></div>'
+  C().innerHTML = '<div class="card" style="background:#0B1F4B;color:#fff;border:0"><div class="row sp"><span class="live"><i></i>مباشر</span><span style="color:#AFC0E3;font-size:13px">واي فاي أو بيانات، لا تسد الصفحة</span></div><h2 style="margin:10px 0 0;font-size:20px">' + esc(lec && lec.title) + '</h2><p style="margin:6px 0 0;color:#AFC0E3;font-size:14px">📺 الفيديو يشتغل على شاشة القاعة الكبيرة، والأسئلة تطلع هنا.</p><p id="tlW" style="margin:8px 0 0;color:#F0C46A;font-size:13px">📡 بانتظار بث المدرب... (نسخة 16/12)</p><div id="tlV" hidden style="margin-top:10px;position:relative"><video id="tlVid" playsinline autoplay muted style="width:100%;border-radius:12px;background:#000;display:block"></video><button class="btn sm gold" id="tlSnd" style="position:absolute;bottom:10px;right:10px">🔊 اضغط حتى تسمع</button></div><button class="btn sm" id="myVid" style="margin-top:10px">▶ أو شوف الفيديو على موبايلك</button><div id="myVidBox" style="margin-top:10px" hidden></div></div><div id="tlQ"></div>'
     + '<div class="card" id="tlStage" hidden></div>'
     + '<div class="card"><label for="askT">عندك سؤال؟ المساعد يجاوبك، وإذا ما يعرف يحوّله للمدرب</label><div class="inl"><input id="askT" placeholder="اكتب سؤالك"><button class="btn pri" id="askB">أرسل</button></div><div id="chat" style="margin-top:10px;display:flex;flex-direction:column;gap:6px"></div></div>';
   $('#myVid').onclick = async () => { const b = $('#myVidBox'); if (!b.hidden) { b.hidden = true; b.innerHTML = ''; return; } const src = await vsrc(lec || {}); b.hidden = false; b.innerHTML = !src ? '<p style="color:#F0C46A">هالمحاضرة ما بيها فيديو.</p>' : '<div class="player">' + (src.yt ? '<iframe src="https://www.youtube.com/embed/' + src.yt + '?rel=0&playsinline=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>' : '<video controls autoplay playsinline src="' + esc(src.url) + '"></video>') + '</div>'; };
@@ -2534,7 +2534,7 @@ async function vTLive() {
     if (m.type === 'offer') {
       try { LV.vpc && LV.vpc.close(); } catch (e) {}
       const pc = new RTCPeerConnection(RTC); pc.iq = []; LV.vpc = pc; const rs = new MediaStream();
-      pc.ontrack = e => { rs.addTrack(e.track); const v = $('#tlVid'); if (!v) return; v.srcObject = rs; v.play().catch(() => {}); $('#tlV').hidden = false; };
+      pc.ontrack = e => { rs.addTrack(e.track); const v = $('#tlVid'); if (!v) return; v.srcObject = rs; v.play().catch(() => {}); $('#tlV').hidden = false; if ($('#tlW')) $('#tlW').hidden = true; };
       pc.onicecandidate = e => { if (e.candidate) ctrl.send({type: 'broadcast', event: 'v', payload: {to: 'hall', from: me.id, type: 'ice', c: e.candidate.toJSON()}}); };
       await pc.setRemoteDescription(m.sdp); await pc.setLocalDescription(await pc.createAnswer());
       ctrl.send({type: 'broadcast', event: 'v', payload: {to: 'hall', from: me.id, type: 'answer', sdp: pc.localDescription.toJSON()}});
