@@ -380,7 +380,7 @@ fieldset.q input{width:20px;min-height:20px;height:20px}
 .live{display:inline-flex;align-items:center;gap:7px;background:#5A1620;color:#FFD4D9;border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700}.live i{width:9px;height:9px;border-radius:50%;background:#FF5A6A;animation:bl 1.2s infinite}@keyframes bl{50%{opacity:.3}}
 .hb{flex:1;display:flex;flex-wrap:wrap;gap:22px;padding:22px 28px;min-height:0}
 .stage2{flex:999 1 560px;display:flex;flex-direction:column;gap:14px;min-width:0}
-.scr{flex:1;position:relative;background:#13306B;border-radius:20px;min-height:440px;overflow:hidden}
+.scr{flex:1;position:relative;background:#13306B;border-radius:20px;min-height:440px;overflow:hidden}#prs{position:absolute;left:1%;bottom:0;height:92%;aspect-ratio:3/4;z-index:3;pointer-events:none;display:none;filter:drop-shadow(0 12px 28px rgba(0,0,0,.35))}.scr.wprs #prs{display:block}.scr.wprs #hOv{padding-left:calc(min(31%,69vh) + 24px)}#prs svg{width:100%;height:100%;display:block}#prs .bd{animation:prsB 4s ease-in-out infinite}@keyframes prsB{50%{transform:translateY(3px)}}#prs #pm{transform-box:fill-box;transform-origin:center;transform:scaleY(var(--m,.16))}#prs.flap #pm{animation:prsF .2s infinite alternate}@keyframes prsF{from{transform:scaleY(.18)}to{transform:scaleY(.95)}}#prs .ey{transform-box:fill-box;transform-origin:center;animation:prsK 5s infinite}@keyframes prsK{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}#prs #pa{transform-box:view-box;transform-origin:78px 272px}#prs.talk #pa{animation:prsG 2.8s ease-in-out infinite}@keyframes prsG{50%{transform:rotate(-14deg)}}#prs #pw{transform-box:view-box;transform-origin:222px 272px;transition:transform .4s}#prs.wave #pw{animation:prsW .45s ease-in-out 6 alternate}@keyframes prsW{from{transform:rotate(-135deg)}to{transform:rotate(-160deg)}}#prs .pn{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);background:#D9A441;color:#0B1F4B;font:800 clamp(12px,1.2vw,17px) Alexandria,sans-serif;padding:4px 14px;border-radius:99px;white-space:nowrap}#prs .hi{position:absolute;top:2%;left:58%;background:#fff;color:#0B1F4B;font:800 clamp(13px,1.4vw,20px) Alexandria,sans-serif;padding:8px 14px;border-radius:16px 16px 16px 4px;white-space:nowrap;opacity:0;transform:translateY(8px);transition:.3s}#prs .hi.on{opacity:1;transform:none}
 #hPlayer,#hOv{position:absolute;inset:0}#hPlayer iframe,#hPlayer video{width:100%;height:100%;border:0;background:#000}
 #hOv{padding:clamp(18px,3vw,34px);display:flex;flex-direction:column;gap:18px;overflow:auto;background:#13306B}
 .hside{flex:1 1 320px;max-width:400px;display:flex;flex-direction:column;gap:14px}
@@ -2137,6 +2137,8 @@ const sq = c => '<i style="display:inline-block;width:20px;height:20px;border-ra
 
 /* ---------- بث مباشر بين المدرب والقاعة (WebRTC) ---------- */
 const RTC = {iceServers: [{urls: 'stun:stun.l.google.com:19302'}]};
+let ICE_OK = false;
+async function iceLoad() { if (ICE_OK) return; try { const r = await ai('turn', {}, 10000); if (r && Array.isArray(r.ice) && r.ice.length) { RTC.iceServers = r.ice; ICE_OK = !!r.turn; } } catch (e) {} }
 async function lvMedia(audio, video) {
   if (LV.media) { LV.media.getTracks().forEach(t => t.stop()); LV.media = null; }
   if (audio || video) { try { LV.media = await navigator.mediaDevices.getUserMedia({audio: !!audio, video: video ? {width: 1280, height: 720} : false}); } catch (e) { note('ما گدرت أشغّل المايك أو الكاميرا: اسمح للمتصفح يستخدمها.'); } }
@@ -2145,7 +2147,7 @@ async function lvMedia(audio, video) {
   lvRtc();
 }
 async function lvRtc() {
-  if (!LV.ctrl) return;
+  if (!LV.ctrl) return; await iceLoad();
   try { LV.pc && LV.pc.close(); } catch (e) {}
   const pc = new RTCPeerConnection(RTC); LV.pc = pc; LV.iq = [];
   const ms = LV.media, vt = ms && ms.getVideoTracks()[0], at = ms && ms.getAudioTracks()[0];
@@ -2166,7 +2168,7 @@ async function lvRtcMsg(m) {
 async function hRtcMsg(m) {
   if (m.to !== 'hall') return;
   if (m.type === 'offer') {
-    try { H.pc && H.pc.close(); } catch (e) {}
+    await iceLoad(); try { H.pc && H.pc.close(); } catch (e) {}
     const pc = new RTCPeerConnection(RTC); H.pc = pc; H.iq = [];
     const rs = new MediaStream();
     pc.ontrack = e => { rs.addTrack(e.track); const v = $('#hTv video'); v.srcObject = rs; v.play().catch(() => {}); H.tvOn = rs.getVideoTracks().some(t => t.readyState === 'live'); hTv(); };
@@ -2276,20 +2278,94 @@ async function vLive() {
 /* ---------- شاشة القاعة: المساعد يدير ---------- */
 const H = {voice: true};
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-function sayP(t) {
-  H.ai = t; $('#aiLine').textContent = t; $('#aiBox').classList.add('talking'); const cp = $('#cap'); if (cp) cp.textContent = t; const ob = $('#hOv .orb'); if (ob) ob.classList.add('on'); pushState();
-  const est = 1500 + t.length * 75;
+/* ---- 🧑‍🏫 المقدّم: شخصية تشرح بالقاعة ---- */
+const PRS_SVG = '<svg viewBox="0 0 300 400" aria-hidden="true"><g class="bd">'
+ + '<path d="M36 400 L50 300 Q60 252 112 240 L188 240 Q240 252 250 300 L264 400 Z" fill="#1E2A55"/>'
+ + '<path d="M124 240 L150 302 L176 240 Z" fill="#F4F1EA"/><path d="M110 240 L150 322 L127 250 Z M190 240 L150 322 L173 250 Z" fill="#162046"/>'
+ + '<path d="M143 250 L157 250 L154 263 L162 330 L150 346 L138 330 L146 263 Z" fill="#D9A441"/><circle cx="206" cy="278" r="7" fill="#D9A441"/>'
+ + '<rect x="131" y="200" width="38" height="48" rx="12" fill="#D7A27A"/>'
+ + '<ellipse cx="92" cy="156" rx="9" ry="15" fill="#E3B089"/><ellipse cx="208" cy="156" rx="9" ry="15" fill="#E3B089"/>'
+ + '<ellipse cx="150" cy="150" rx="58" ry="68" fill="#EDC09A"/>'
+ + '<path d="M92 142 Q88 78 150 76 Q214 78 208 142 Q202 108 180 103 Q150 95 120 104 Q99 111 92 142 Z" fill="#2A211B"/>'
+ + '<path d="M93 150 Q95 207 150 224 Q205 207 207 150 Q201 186 177 193 Q150 201 123 193 Q99 186 93 150 Z" fill="#2A211B"/>'
+ + '<path d="M126 180 Q150 169 174 180 Q150 187 126 180 Z" fill="#2A211B"/>'
+ + '<ellipse id="pm" cx="150" cy="193" rx="13" ry="8" fill="#6B2B24"/>'
+ + '<path d="M115 131 Q128 123 141 130 M159 130 Q172 123 185 131" stroke="#2A211B" stroke-width="5" fill="none" stroke-linecap="round"/>'
+ + '<ellipse class="ey" cx="128" cy="148" rx="6" ry="7" fill="#2A211B"/><ellipse class="ey" cx="172" cy="148" rx="6" ry="7" fill="#2A211B"/>'
+ + '<path d="M150 150 Q145 167 150 172 Q154 172 157 169" stroke="#C98F66" stroke-width="3" fill="none" stroke-linecap="round"/>'
+ + '<g id="pa"><path d="M78 272 L62 345 L106 318" stroke="#1E2A55" stroke-width="34" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="112" cy="314" r="14" fill="#EDC09A"/></g>'
+ + '<g id="pw"><path d="M222 272 L238 345 L198 330" stroke="#1E2A55" stroke-width="34" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="192" cy="330" r="14" fill="#EDC09A"/></g>'
+ + '</g></svg>';
+function prsShow() {
+  const s = $('.scr'); if (!s || !H.lec) return;
+  if (!$('#prs')) s.insertAdjacentHTML('beforeend', '<div id="prs">' + PRS_SVG + '<div class="hi" id="prsHi"></div><div class="pn">مساعد الأكاديمية</div></div>');
+  const on = H.lead !== 'trainer' && ['ready', 'intro', 'point', 'question', 'results', 'wrap', 'message', 'paused'].includes(H.st);
+  s.classList.toggle('wprs', on);
+}
+function prsWave(txt) {
+  const p = $('#prs'); if (!p) return; const hi = $('#prsHi');
+  p.classList.remove('wave'); void p.offsetWidth; p.classList.add('wave');
+  if (hi && txt) { hi.textContent = txt; hi.classList.add('on'); clearTimeout(H.hiT); H.hiT = setTimeout(() => { hi.classList.remove('on'); p.classList.remove('wave'); }, 3200); }
+}
+function prsTalk(on, flap) { const p = $('#prs'); if (!p) return; p.classList.toggle('talk', on); p.classList.toggle('flap', !!(on && flap)); if (!on) p.style.setProperty('--m', '.16'); }
+/* صوت طبيعي (Gemini) مع حفظ مؤقت، وإذا ما اشتغل يرجع لصوت المتصفح */
+const TTSC = new Map();
+function hTts(t) {
+  if (!TTSC.has(t)) TTSC.set(t, Promise.race([ai('tts', {text: t, voice: H.vc || 'Charon'}, 45000).then(r => r && r.audio ? pcmWav(r.audio, r.rate || 24000) : null).catch(() => null), sleep(45000).then(() => null)]));
+  return TTSC.get(t);
+}
+function hPrefetch(list) { (list || []).filter(Boolean).slice(0, 12).forEach(t => hTts(t)); }
+function hHush() { try { speechSynthesis.cancel(); } catch (e) {} const a = H.au; if (a) { H.au = null; try { a.pause(); } catch (e) {} a.onended && a.onended(); } }
+function hAudio(url) {
   return new Promise(res => {
-    const done = () => { $('#aiBox').classList.remove('talking'); const o = $('#hOv .orb'); if (o) o.classList.remove('on'); res(); };
-    if (!H.voice || !window.speechSynthesis) return setTimeout(done, Math.min(est, 9000));
-    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'ar-SA'; const v = speechSynthesis.getVoices().find(x => x.lang && x.lang.startsWith('ar')); if (v) u.voice = v; let fin = false; const f = () => { if (!fin) { fin = true; done(); } }; u.onend = f; u.onerror = f; speechSynthesis.speak(u); setTimeout(f, est + 4000); } catch (e) { setTimeout(done, est); }
+    const a = new Audio(url); H.au = a; let fin = false; const f = () => { if (fin) return; fin = true; cancelAnimationFrame(H.raf); if (H.au === a) H.au = null; res(true); };
+    a.onended = f; a.onerror = f;
+    try { H.ac = H.ac || new (window.AudioContext || window.webkitAudioContext)(); H.ac.resume(); const an = H.ac.createAnalyser(); an.fftSize = 512; H.ac.createMediaElementSource(a).connect(an); an.connect(H.ac.destination);
+      const buf = new Uint8Array(an.fftSize), p = $('#prs');
+      const tick = () => { an.getByteTimeDomainData(buf); let sum = 0; for (let i = 0; i < buf.length; i++) { const v = (buf[i] - 128) / 128; sum += v * v; } const m = Math.min(1, .16 + Math.sqrt(sum / buf.length) * 5); if (p) p.style.setProperty('--m', m.toFixed(2)); H.raf = requestAnimationFrame(tick); }; tick();
+    } catch (e) { prsTalk(true, true); }
+    const r = a.play(); if (r && r.catch) r.catch(() => { hTapSound && hTapSound(a); f(); });
+  });
+}
+/* الترحيب بكل واحد يدخل */
+function hGreet(uid, name) {
+  if (H.lead === 'trainer' || !name) return; H.greeted = H.greeted || new Set(); if (H.greeted.has(uid)) return; H.greeted.add(uid);
+  const f = String(name).trim().split(/\s+/)[0]; prsWave('هلا ' + f + ' 👋');
+  if (H.st === 'ready') { const g = ['هلا بيك يا ' + f + '، نوّرت القاعة.', 'أهلاً ' + f + '، حيّاك الله، استريح وراح نبدي بعد شوية.', 'هلا ' + f + '، الله يحييك.'][H.greeted.size % 3]; H.gq = (H.gq || Promise.resolve()).then(() => H.st === 'ready' ? sayP(g) : null); }
+  else (H.late = H.late || []).push(f);
+}
+/* أسئلة المتدربين: المساعد يقرأها ويجاوب بصوت عالي */
+function hAskQ(p) { if (H.lead === 'trainer' || !p || !p.answer || !p.text) return; (H.aq = H.aq || []).push(p); prsWave('سؤال من ' + String(p.name || '').split(/\s+/)[0] + ' ✋'); if (H.mode === 'video' && H.st === 'playing') hBreak(); }
+async function hBreak() {
+  if (H.busy || !H.run) return; H.busy = true;
+  try {
+    if (H.late && H.late.length) { const n = H.late.splice(0); await sayP('هلا ب' + (n.length > 1 ? n.slice(0, -1).join('، ') + ' و' + n[n.length - 1] : n[0]) + (n.length > 1 ? '، التحقتوا بينا. نكمل.' : '، التحقت بينا. نكمل.')); }
+    while (H.aq && H.aq.length && H.run) {
+      const p = H.aq.shift(), prev = H.st, vid = H.mode === 'video' && prev === 'playing'; if (vid) P('pause');
+      H.st = 'message'; H.msg = p.text; H.msgTo = 'سؤال ' + (p.name || ''); hRender(); pushState();
+      await sayP(String(p.name || '').split(/\s+/)[0] + ' يسأل: ' + String(p.text).replace(/[.؟?!،\s]+$/, '') + '؟ ' + p.answer);
+      if (H.st === 'message') { H.st = prev; H.msgTo = ''; if (vid) P('play'); hRender(); pushState(); }
+    }
+  } finally { H.busy = false; }
+}
+function sayP(t) {
+  hHush(); H.ai = t; $('#aiLine').textContent = t; $('#aiBox').classList.add('talking'); const cp = $('#cap'); if (cp) cp.textContent = t; const ob = $('#hOv .orb'); if (ob) ob.classList.add('on'); pushState();
+  const est = 1500 + t.length * 75, my = (H.sayN = (H.sayN || 0) + 1);
+  return new Promise(async res => {
+    let fin = false; const done = () => { if (fin) return; fin = true; if (H.sayN === my) { $('#aiBox').classList.remove('talking'); const o = $('#hOv .orb'); if (o) o.classList.remove('on'); prsTalk(false); } res(); };
+    prsTalk(true, !H.voice);
+    if (!H.voice) return setTimeout(done, Math.min(est, 9000));
+    if (H.nv !== false) { const url = await hTts(t); if (H.sayN !== my) return done(); if (url) { prsTalk(true, false); await hAudio(url); return done(); } }
+    if (!window.speechSynthesis) return setTimeout(done, Math.min(est, 9000));
+    prsTalk(true, true);
+    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'ar-SA'; const v = speechSynthesis.getVoices().find(x => x.lang && x.lang.startsWith('ar')); if (v) u.voice = v; u.onend = done; u.onerror = done; speechSynthesis.speak(u); setTimeout(done, est + 4000); } catch (e) { setTimeout(done, est); }
   });
 }
 const say = t => { sayP(t); };
 async function waitRun() { while (['paused', 'message', 'stage', 'trainer'].includes(H.st)) await sleep(400); }
 let pushT = null;
 function pushState() { clearTimeout(pushT); pushT = setTimeout(() => { if (!H.sess) return; const q = H.qs[H.qi]; sb.from('sessions').update({state: {status: H.st, qid: q && ['question', 'results'].includes(H.st) ? q.id : null, qi: H.qi, ends_at: H.ends, ai: (H.ai || '').slice(0, 400), present: [...H.present.keys()], nq: H.qs.length, mode: H.mode, lead: H.lead || 'ai', stage: H.st === 'stage' && H.stage ? H.stage.id : null}}).eq('id', H.sess.id).then(() => {}); }, 250); }
-$('#hVoice').onclick = () => { H.voice = !H.voice; if (!H.voice) try { speechSynthesis.cancel(); } catch (e) {} $('#hVoice').textContent = 'الصوت: ' + (H.voice ? 'يشتغل' : 'مطفي'); };
+$('#hVoice').onclick = () => { H.voice = !H.voice; if (!H.voice) hHush(); $('#hVoice').textContent = 'الصوت: ' + (H.voice ? 'يشتغل' : 'مطفي'); };
 $('#hFull').onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : $('#hall').requestFullscreen(); } catch (e) {} };
 /* بث مباشر من شاشة القاعة لموبايلات المتدربين: صورة المدرب وصوته، أو كاميرا القاعة */
 H.bpc = new Map(); H.bOn = false;
@@ -2297,10 +2373,10 @@ function bSrc() { const v = $('#hTv video'), rs = v && v.srcObject, live = x => 
 function bRefresh() { if (!H.bpc || !H.bpc.size) return; const src = bSrc(); H.bpc.forEach(pc => pc.getTransceivers().forEach(t => { const k = t.receiver.track.kind, tr = src && (k === 'video' ? src.getVideoTracks()[0] : src.getAudioTracks()[0]); if (t.sender.track !== (tr || null)) t.sender.replaceTrack(tr || null).catch(() => {}); })); }
 function bInfo() { const b = $('#hBc'); if (b) b.textContent = H.bOn ? '📱 البث شغّال · ' + [...H.bpc.values()].filter(pc => pc.connectionState === 'connected').length + ' موبايل' : '📱 بث للموبايلات'; }
 async function bOffer(uid) {
-  if (!H.bOn || !H.ctrl) return; try { const o = H.bpc.get(uid); o && o.close(); } catch (e) {}
+  if (!H.bOn || !H.ctrl) return; await iceLoad(); try { const o = H.bpc.get(uid); o && o.close(); } catch (e) {}
   const pc = new RTCPeerConnection(RTC); pc.iq = []; H.bpc.set(uid, pc);
   const src = bSrc(), vt = src && src.getVideoTracks()[0], at = src && src.getAudioTracks()[0];
-  pc.addTransceiver(vt || 'video', {direction: 'sendonly', streams: src ? [src] : []}); pc.addTransceiver(at || 'audio', {direction: 'sendonly', streams: src ? [src] : []});
+  pc.addTransceiver(vt || 'video', {direction: 'sendonly', streams: src ? [src] : [], sendEncodings: [{maxBitrate: 700000}]}); pc.addTransceiver(at || 'audio', {direction: 'sendonly', streams: src ? [src] : []});
   pc.onicecandidate = e => { if (e.candidate) H.ctrl.send({type: 'broadcast', event: 'v', payload: {to: uid, type: 'ice', c: e.candidate.toJSON()}}); };
   pc.onconnectionstatechange = () => { if (['failed', 'closed'].includes(pc.connectionState) && H.bpc.get(uid) === pc) H.bpc.delete(uid); bInfo(); };
   await pc.setLocalDescription(await pc.createOffer());
@@ -2337,7 +2413,7 @@ async function startHall(lectureId, existing, lead0) {
   const {data: qs} = await sb.from('lecture_questions').select('*').eq('lecture_id', lectureId).order('at_seconds');
   let sess = existing;
   if (!sess) { const r = await sb.from('sessions').insert({lecture_id: lectureId, state: {status: 'ready', lead: lead0 || 'ai'}}).select().single(); if (r.error) return alertMsg(err(r.error)); sess = r.data; notify('trainees', 'الجلسة التفاعلية بدت', (lec && lec.title || '') + '. افتح التطبيق وادخل الجلسة.', './#join'); log('بدء جلسة تفاعلية', lec.title); }
-  Object.assign(H, {lead: 'ai', tvOn: false, sess, lec, qs: qs || [], qi: -1, st: 'ready', A: {}, ends: 0, asks: [], P: null, present: new Map(), run: true, points: [], ai: '', mode: 'talk'});
+  Object.assign(H, {lead: 'ai', tvOn: false, sess, lec, qs: qs || [], qi: -1, st: 'ready', A: {}, ends: 0, asks: [], P: null, present: new Map(), run: true, points: [], ai: '', mode: 'talk', greeted: new Set(), late: [], aq: [], busy: false, nv: localStorage.getItem('hallNV') !== '0'});
   ((await sb.from('session_answers').select('*').eq('session_id', sess.id)).data || []).forEach(a => { (H.A[a.question_id] = H.A[a.question_id] || {})[a.trainee_id] = a.choice; });
   H.names = Object.fromEntries(((await sb.from('profiles').select('id,full_name,role')).data || []).filter(p => p.role === 'trainee').map(p => [p.id, p.full_name]));
   show('hall'); $('#hT').innerHTML = esc(lec.title) + '<small>' + ((SEC[lec.section] || {}).n || '') + '</small>'; $('#hS').textContent = 'جلسة تفاعلية يديرها المساعد';
@@ -2345,8 +2421,8 @@ async function startHall(lectureId, existing, lead0) {
   $('#hPlayer').innerHTML = '<div id="hYT"></div>';
   const ctrl = sb.channel('hall-' + sess.id)
     .on('broadcast', {event: 'cmd'}, ({payload}) => hCmd(payload))
-    .on('broadcast', {event: 'join'}, ({payload}) => { if (H.bOn && !H.bpc.has(payload.uid)) bOffer(payload.uid); if (!H.present.has(payload.uid)) { H.present.set(payload.uid, payload.name); pushState(); hRender(); } })
-    .on('broadcast', {event: 'ask'}, ({payload}) => { H.asks.unshift(payload); hSide(); })
+    .on('broadcast', {event: 'join'}, ({payload}) => { if (H.bOn && !H.bpc.has(payload.uid)) bOffer(payload.uid); if (!H.present.has(payload.uid)) { H.present.set(payload.uid, payload.name); pushState(); hRender(); } hGreet(payload.uid, payload.name); })
+    .on('broadcast', {event: 'ask'}, ({payload}) => { H.asks.unshift(payload); hSide(); hAskQ(payload); })
     .on('broadcast', {event: 'reply'}, ({payload}) => { const a = H.asks.find(x => x.uid === payload.to && x.text === payload.q); if (a) a.reply = payload.text; hSide(); if (payload.voice) sayP('سؤال ' + payload.name + ': ' + payload.q + '. جواب المدرب: ' + payload.text); })
     .on('broadcast', {event: 'rtc'}, ({payload}) => hRtcMsg(payload))
     .on('broadcast', {event: 'v'}, ({payload}) => bMsg(payload))
@@ -2362,6 +2438,7 @@ async function startHall(lectureId, existing, lead0) {
 }
 
 async function hBegin() {
+  try { H.ac = H.ac || new (window.AudioContext || window.webkitAudioContext)(); H.ac.resume(); } catch (e) {}
   H.st = 'intro'; hRender();
   const L = H.lec; let sum = (L.summary || '').trim();
   if (sum.length < 40 && (L.video_path || L.file_path || L.file_url)) {
@@ -2388,6 +2465,7 @@ async function hBegin() {
   }
   let intro = 'هلا بيكم بأكاديمية الأماني. اليوم محاضرة ' + L.title + '. راح أسألكم خلال الجلسة، وتجاوبون من موبايلاتكم. وإذا عندكم سؤال اكتبوه، وأني أجاوبكم.';
   try { intro = (await ai('intro', {title: L.title, summary: sum, mode: H.mode, nq: H.qs.length}, 20000)).text || intro; } catch (e) {}
+  hPrefetch([intro].concat(H.points || [], H.qs.map((q, i) => 'سؤال ' + (i + 1) + ': ' + q.question)));
   hRender(); await sayP(intro); await waitRun();
   if (!H.run) return;
   if (H.mode === 'video') { H.st = 'playing'; P('play'); hRender(); pushState(); return; }
@@ -2397,10 +2475,12 @@ async function hBegin() {
   else { let asked = 0; for (let i = 0; i < np; i++) { plan.push(i); const target = Math.round((i + 1) * nq / np); while (asked < target) { plan.push('q'); asked++; } } }
   for (const step of plan) {
     if (!H.run) return;
+    await hBreak(); if (!H.run) return;
     if (step === 'q') { if (H.qi + 1 < H.qs.length) await hAskWait(H.qi + 1); }
     else { H.pi = step; H.st = 'point'; hRender(); pushState(); await sayP(H.points[step]); await waitRun(); await sleep(700); }
   }
   while (H.run && H.qi + 1 < H.qs.length) await hAskWait(H.qi + 1);
+  await hBreak();
   hWrap();
 }
 function hAskWait(i) { return new Promise(res => { H.onDone = res; hAsk(i); }); }
@@ -2441,13 +2521,13 @@ window.__T = {vExplain: (...a) => vExplain(...a), vRead: (...a) => vRead(...a), 
 async function hCmd(p) {
   if (p.cmd === 'mode') {
     H.lead = p.mode; hTv(); $('#hS').textContent = {ai: 'جلسة يديرها المساعد', shared: 'المدرب والمساعد سوية', trainer: 'يديرها المدرب مباشرة'}[p.mode] || '';
-    if (p.mode === 'trainer') { if (!H.bOn) $('#hBc').onclick().catch(() => {}); if (!['trainer', 'ended'].includes(H.st)) { H.prev = H.st; H.st = 'trainer'; } P('pause'); try { speechSynthesis.cancel(); } catch (e) {} }
+    if (p.mode === 'trainer') { if (!H.bOn) $('#hBc').onclick().catch(() => {}); if (!['trainer', 'ended'].includes(H.st)) { H.prev = H.st; H.st = 'trainer'; } P('pause'); hHush(); }
     else if (H.st === 'trainer') { H.st = H.prev || 'playing'; if (H.st === 'playing') P('play'); }
     hRender(); pushState(); return;
   }
   if (p.cmd === 'show') {
     const {data: L} = await sb.from('lectures').select('*').eq('id', p.id).single(); if (!L) return;
-    if (!['stage', 'trainer'].includes(H.st)) H.prev = H.st; H.st = 'stage'; P('pause'); try { speechSynthesis.cancel(); } catch (e) {}
+    if (!['stage', 'trainer'].includes(H.st)) H.prev = H.st; H.st = 'stage'; P('pause'); hHush();
     H.stage = L; hRender(); pushState(); hTv();
     const box = $('#hStage'); if (!box) return;
     const src = await vsrc(L), fu = await fileSrc(L), dv = driveView(fu);
@@ -2463,12 +2543,12 @@ async function hCmd(p) {
     let t = ''; try { t = (await ai('guide', {title: H.lec.title, summary: H.lec.summary || '', instruction: p.text, last: H.ai || ''}, 30000)).text || ''; } catch (e) {}
     if (t) await sayP(t); if (was === 'playing' && H.st === 'playing') P('play'); return;
   }
-  if (p.cmd === 'to') { if (H.st !== 'message') H.prev = H.st; H.st = 'message'; H.msg = p.text || ''; H.msgTo = p.name || ''; P('pause'); try { speechSynthesis.cancel(); } catch (e) {} hRender(); pushState(); sayP((p.name ? p.name + '، ' : '') + H.msg); return; }
-  if (p.cmd === 'pause' && !['paused', 'ended'].includes(H.st)) { H.prev = H.st; H.st = 'paused'; P('pause'); try { speechSynthesis.pause(); } catch (e) {} }
-  else if (p.cmd === 'resume' && ['paused', 'message', 'stage'].includes(H.st)) { H.msgTo = ''; const sb2 = $('#hStage'); if (sb2) sb2.innerHTML = ''; try { speechSynthesis.resume(); } catch (e) {} H.st = H.prev || 'playing'; if (H.st === 'question') H.ends = Date.now() + 20000; if (H.st === 'playing') P('play'); }
-  else if (p.cmd === 'msg') { if (H.st !== 'message') H.prev = H.st; H.st = 'message'; H.msg = p.text || ''; H.msgTo = ''; P('pause'); try { speechSynthesis.cancel(); } catch (e) {} hRender(); pushState(); if (p.voice) sayP('رسالة من المدرب: ' + H.msg); return; }
+  if (p.cmd === 'to') { if (H.st !== 'message') H.prev = H.st; H.st = 'message'; H.msg = p.text || ''; H.msgTo = p.name || ''; P('pause'); hHush(); hRender(); pushState(); sayP((p.name ? p.name + '، ' : '') + H.msg); return; }
+  if (p.cmd === 'pause' && !['paused', 'ended'].includes(H.st)) { H.prev = H.st; H.st = 'paused'; P('pause'); try { speechSynthesis.pause(); } catch (e) {} if (H.au) H.au.pause(); }
+  else if (p.cmd === 'resume' && ['paused', 'message', 'stage'].includes(H.st)) { H.msgTo = ''; const sb2 = $('#hStage'); if (sb2) sb2.innerHTML = ''; try { speechSynthesis.resume(); } catch (e) {} if (H.au) H.au.play().catch(() => {}); H.st = H.prev || 'playing'; if (H.st === 'question') H.ends = Date.now() + 20000; if (H.st === 'playing') P('play'); }
+  else if (p.cmd === 'msg') { if (H.st !== 'message') H.prev = H.st; H.st = 'message'; H.msg = p.text || ''; H.msgTo = ''; P('pause'); hHush(); hRender(); pushState(); if (p.voice) sayP('رسالة من المدرب: ' + H.msg); return; }
   else if (p.cmd === 'back' && H.P) { const t = Math.max(0, H.P.time() - 60); H.P.seek(t); H.qi = H.qs.filter(q => q.at_seconds < t).length - 1; }
-  else if (p.cmd === 'next' && H.qi + 1 < H.qs.length && ['playing', 'point'].includes(H.st)) { if (H.mode === 'video') hAsk(H.qi + 1); else { try { speechSynthesis.cancel(); } catch (e) {} } }
+  else if (p.cmd === 'next' && H.qi + 1 < H.qs.length && ['playing', 'point'].includes(H.st)) { if (H.mode === 'video') hAsk(H.qi + 1); else { hHush(); } }
   else if (p.cmd === 'aiq' && (H.lec.summary || '').length >= 40 && ['playing', 'point', 'results'].includes(H.st)) {
     try { const r = await ai('gen_questions', {lecture_id: H.lec.id, summary: H.lec.summary, n: 1}, 30000); const q = (r.questions || [])[0]; if (q) { const at = H.mode === 'video' ? Math.floor(H.P.time()) : H.qs.length; const ins = await sb.from('lecture_questions').insert({lecture_id: H.lec.id, at_seconds: at, question: q.question, options: q.options, correct: q.correct, explanation: q.explanation || ''}).select().single(); if (ins.data) { H.qs.splice(H.qi + 1, 0, ins.data); if (H.mode === 'video') hAsk(H.qi + 1); } } } catch (e) {}
   }
@@ -2501,7 +2581,7 @@ function hRender() {
   if (H.st === 'trainer') ov.innerHTML = '<div class="big"><span class="live"><i></i>المدرب يتحدث</span></div>';
   if (H.st === 'stage' && !$('#hStage')) ov.innerHTML = '<div class="hstage"><div class="row sp"><span class="pill p-gold" style="font-size:16px">' + esc(H.stage ? H.stage.title : '') + '</span></div><div id="hStage"></div></div>';
   if (H.st === 'ended') { const tot = {}; H.qs.forEach(qq => Object.entries(H.A[qq.id] || {}).forEach(([t, c]) => { tot[t] = (tot[t] || 0) + (c === qq.correct ? 1 : 0); })); const top = Object.entries(tot).sort((x, y) => y[1] - x[1]).slice(0, 3); ov.innerHTML = '<div class="big"><span class="pill p-ok" style="font-size:16px">انتهت الجلسة</span><div class="point">شكراً إلكم</div><p style="margin:0;color:#DCE5F7;font-size:18px">' + (top.length ? 'الأعلى: ' + top.map(([t, sc]) => esc(H.names[t] || '') + ' (' + sc + '/' + H.qs.length + ')').join('، ') : '') + '</p></div>'; }
-  hTl();
+  hTl(); prsShow();
 }
 
 /* ---------- المتدرب: الجلسة المباشرة (موبايل) ---------- */
@@ -2513,7 +2593,7 @@ async function vTLive() {
   let qs = (await sb.from('lecture_questions').select('*').eq('lecture_id', sess.lecture_id)).data || [];
   const mine = {}, chat = []; let lastQ = null;
   ((await sb.from('session_answers').select('*').eq('session_id', sess.id).eq('trainee_id', me.id)).data || []).forEach(a => mine[a.question_id] = a.choice);
-  C().innerHTML = '<div class="card" style="background:#0B1F4B;color:#fff;border:0"><div class="row sp"><span class="live"><i></i>مباشر</span><span style="color:#AFC0E3;font-size:13px">واي فاي أو بيانات، لا تسد الصفحة</span></div><h2 style="margin:10px 0 0;font-size:20px">' + esc(lec && lec.title) + '</h2><p style="margin:6px 0 0;color:#AFC0E3;font-size:14px">📺 الفيديو يشتغل على شاشة القاعة الكبيرة، والأسئلة تطلع هنا.</p><p id="tlW" style="margin:8px 0 0;color:#F0C46A;font-size:13px">📡 بانتظار بث المدرب... (نسخة 16/12 ب)</p><div id="tlV" hidden style="margin-top:10px;position:relative"><video id="tlVid" playsinline autoplay muted style="width:100%;border-radius:12px;background:#000;display:block"></video><button class="btn sm gold" id="tlSnd" style="position:absolute;bottom:10px;right:10px">🔊 اضغط حتى تسمع</button></div><button class="btn sm" id="myVid" style="margin-top:10px">▶ أو شوف الفيديو على موبايلك</button><div id="myVidBox" style="margin-top:10px" hidden></div></div><div id="tlQ"></div>'
+  C().innerHTML = '<div class="card" style="background:#0B1F4B;color:#fff;border:0"><div class="row sp"><span class="live"><i></i>مباشر</span><span style="color:#AFC0E3;font-size:13px">واي فاي أو بيانات، لا تسد الصفحة</span></div><h2 style="margin:10px 0 0;font-size:20px">' + esc(lec && lec.title) + '</h2><p style="margin:6px 0 0;color:#AFC0E3;font-size:14px">📺 الفيديو يشتغل على شاشة القاعة الكبيرة، والأسئلة تطلع هنا.</p><p id="tlW" style="margin:8px 0 0;color:#F0C46A;font-size:13px">📡 بانتظار بث المدرب... (نسخة 16/12 ج)</p><div id="tlV" hidden style="margin-top:10px;position:relative"><video id="tlVid" playsinline autoplay muted style="width:100%;border-radius:12px;background:#000;display:block"></video><button class="btn sm gold" id="tlSnd" style="position:absolute;bottom:10px;right:10px">🔊 اضغط حتى تسمع</button></div><button class="btn sm" id="myVid" style="margin-top:10px">▶ أو شوف الفيديو على موبايلك</button><div id="myVidBox" style="margin-top:10px" hidden></div></div><div id="tlQ"></div>'
     + '<div class="card" id="tlStage" hidden></div>'
     + '<div class="card"><label for="askT">عندك سؤال؟ المساعد يجاوبك، وإذا ما يعرف يحوّله للمدرب</label><div class="inl"><input id="askT" placeholder="اكتب سؤالك"><button class="btn pri" id="askB">أرسل</button></div><div id="chat" style="margin-top:10px;display:flex;flex-direction:column;gap:6px"></div></div>';
   $('#myVid').onclick = async () => { const b = $('#myVidBox'); if (!b.hidden) { b.hidden = true; b.innerHTML = ''; return; } const src = await vsrc(lec || {}); b.hidden = false; b.innerHTML = !src ? '<p style="color:#F0C46A">هالمحاضرة ما بيها فيديو.</p>' : '<div class="player">' + (src.yt ? '<iframe src="https://www.youtube.com/embed/' + src.yt + '?rel=0&playsinline=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>' : '<video controls autoplay playsinline src="' + esc(src.url) + '"></video>') + '</div>'; };
@@ -2532,7 +2612,7 @@ async function vTLive() {
     if (m.to !== me.id && m.to !== '*') return;
     if (m.type === 'stop') { try { LV.vpc && LV.vpc.close(); } catch (e) {} LV.vpc = null; $('#tlV').hidden = true; return; }
     if (m.type === 'offer') {
-      try { LV.vpc && LV.vpc.close(); } catch (e) {}
+      await iceLoad(); try { LV.vpc && LV.vpc.close(); } catch (e) {}
       const pc = new RTCPeerConnection(RTC); pc.iq = []; LV.vpc = pc; const rs = new MediaStream();
       pc.ontrack = e => { rs.addTrack(e.track); const v = $('#tlVid'); if (!v) return; v.srcObject = rs; v.play().catch(() => {}); $('#tlV').hidden = false; if ($('#tlW')) $('#tlW').hidden = true; };
       pc.onicecandidate = e => { if (e.candidate) ctrl.send({type: 'broadcast', event: 'v', payload: {to: 'hall', from: me.id, type: 'ice', c: e.candidate.toJSON()}}); };
@@ -2586,7 +2666,7 @@ sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { me = null; show('pu
   const showBtns = on => document.querySelectorAll('.inst').forEach(b => b.hidden = !on);
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
   /* تحديث تلقائي: إذا نزلت نسخة جديدة، الصفحة تتحدث وحدها من يرجع المستخدم للتطبيق */
-  const BUILD = '2026-12-16b';
+  const BUILD = '2026-12-16d';
   const chkUpd = async () => { try { if (!/^https?:/.test(location.protocol) || document.getElementById('hall') && !document.getElementById('hall').hidden) return; const t = await (await fetch(location.pathname + '?u=' + Date.now(), {cache: 'no-store'})).text(); const m = t.match(/const BUILD = '([^']+)'/); if (m && m[1] !== BUILD) location.reload(); } catch (e) {} };
   setTimeout(chkUpd, 3000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') chkUpd(); }); setInterval(chkUpd, 5 * 60000);
   if (!standalone && ios) showBtns(true);
