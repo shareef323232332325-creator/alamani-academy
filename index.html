@@ -676,6 +676,7 @@ async function vDash() {
     + '<div class="kpi c"><span>' + ic('track', '#C76A12', 30) + '</span><b>' + active + '</b><span>قيد التدريب</span></div>'
     + '<div class="kpi d"><span>' + ic('shield', '#6D5BD0', 30) + '</span><b>' + waiting + '</b><span>بانتظار اعتمادك</span></div>'
     + '</div>'
+    + '<div class="card" id="aiMgr"><div class="row sp"><h2 style="margin:0">🧠 مدير الأكاديمية الذكي</h2><button class="btn sm" id="aiMgrR">🔄 حدّث</button></div><div id="aiMgrOut" class="aibox" style="margin-top:10px;white-space:pre-wrap">يجهز خطة اليوم...</div><div class="row" id="aiMgrAct" style="margin-top:10px"></div></div>'
     + '<div class="cols2">' + alertsHTML() + (me.role === 'admin' ? toolsHTML() : '') + '</div>'
     + '<div class="banner"><div><h3>معاً نبني فريقاً<br>أكثر تميزاً</h3><p class="muted" style="margin:6px 0 0">' + (me.role === 'admin' ? 'لوحة إدارة الأكاديمية' : 'لوحة المدرب') + ' · ' + new Date().toLocaleDateString('ar-IQ', {weekday: 'long', day: 'numeric', month: 'long'}) + '</p></div><button class="btn pri" id="goLive">' + ic('live', '#fff') + 'ابدأ جلسة تفاعلية</button></div>'
     + '<div class="cols">'
@@ -689,6 +690,28 @@ async function vDash() {
   $$('[data-fid]').forEach(b => b.onclick = () => go('found', b.dataset.fid));
   if ($('#bkB')) $('#bkB').onclick = () => doBackup($('#bkM'));
   if ($('#rpB')) $('#rpB').onclick = openReport;
+  aiMgr(tr).catch(() => {});
+}
+async function aiMgr(tr, force) {
+  const out = $('#aiMgrOut'), act = $('#aiMgrAct'); if (!out) return;
+  $('#aiMgrR').onclick = () => aiMgr(tr, true);
+  let ready = [], last = null;
+  try { const {data} = await sb.storage.from('files').list('decks', {limit: 1000}); const ids = new Set((data || []).map(x => +x.name)); await libLoad(); ready = LIB.items.filter(l => ids.has(l.id)); } catch (e) {}
+  try { const {data} = await sb.from('sessions').select('state,ended_at').order('id', {ascending: false}).limit(10); const x = (data || []).find(y => y.ended_at && y.state && y.state.report); last = x && x.state.report; } catch (e) {}
+  act.innerHTML = '<button class="btn gold sm" id="amLive">▶ شغّل محاضرة بالقاعة</button>' + (last ? '<button class="btn sm" id="amRep">📊 آخر تقرير' + (last.avg !== null ? ' · ' + last.avg + '%' : '') + '</button>' : '') + '<button class="btn sm" id="amLib">🎓 المحاضرات الجاهزة (' + ready.length + ')</button>';
+  $('#amLive').onclick = () => go('live'); $('#amLib').onclick = () => go('lib'); if ($('#amRep')) $('#amRep').onclick = () => openSessRep(last);
+  const key = 'aiMgr:' + todayStr() + ':' + (me && me.id);
+  if (!force) { const c = localStorage.getItem(key); if (c) { out.textContent = c; return; } }
+  const act2 = tr.filter(p => p.status !== 'معتمد');
+  const late = act2.filter(p => { const it = itemsOf(p.id), cur = it.find(x => x.status !== 'done'); return cur && curDay(p.start_date, it, postsOf(p.id)) - cur.day >= 2; }).length;
+  const fails = act2.filter(p => itemsOf(p.id).some(x => x.status === 'failed')).length, fa = fAlerts().length, pend = +($('#bellN') ? $('#bellN').textContent || 0 : 0);
+  const facts = 'المتدربين: ' + tr.length + '، قيد التدريب: ' + act2.length + '، متأخرين عن جدولهم: ' + late + '، عندهم خطوة ما نجحوا بيها: ' + fails + '، تنبيهات فترة التأسيس: ' + fa + '، بانتظار اعتماد: ' + pend + '.\n'
+    + 'محاضرات جاهزة يشرحها المقدّم بالقاعة: ' + (ready.map(l => l.title).join('، ') || 'ماكو') + '.\n'
+    + (last ? 'آخر جلسة: «' + last.title + '» متوسط الفهم ' + (last.avg === null ? 'بلا إجابات' : last.avg + '%') + '.' : 'ماكو جلسات سابقة بتقرير.');
+  out.textContent = 'مدير الأكاديمية الذكي يقرا الوضع...';
+  try { const r = await ai('free', {question: 'أنت مدير أكاديمية شركة الأماني الذكي. هذا وضع الأكاديمية اليوم:\n' + facts + '\nاكتب خطة اليوم للإدارة: من 3 لـ5 نقاط قصيرة، كل نقطة بسطر تبدي بشرطة: منو نتابع وليش (بالأرقام)، أي محاضرة نشغّل بالقاعة اليوم، وشنو نعيد إذا الفهم ضعيف. بعدها سطر واحد يبدي بـ «💡» بنصيحة عملية. بدون مقدمة.'}, 40000);
+    const t = String((r && r.text) || '').replace(/[*#]/g, '').trim(); if (t) { out.textContent = t; localStorage.setItem(key, t); } else out.textContent = facts; }
+  catch (e) { out.textContent = facts; }
 }
 
 /* ================= المتدربون ================= */
@@ -2209,8 +2232,10 @@ async function vLive() {
       + '<div class="card"><h2>٢. منو يبدي الجلسة؟</h2><div class="seg" role="group" aria-label="منو يبدي"><button data-lead="ai" aria-pressed="true">🤖 الذكاء يبدي ويشرح</button><button data-lead="trainer" aria-pressed="false">👤 أني أبدي وأعرض</button></div><p class="muted" style="margin:8px 0 0;font-size:13.5px">بأي وقت تبدّل من لوحة التحكم. إذا المحاضرة بيها ملف (باوربوينت أو PDF) ينعرض على الشاشة، وإذا ما بيها شي الذكاء ينتظر توجيهك.</p></div>'
       + '<div class="card"><h2>٣. ابدأ</h2><div class="row"><button class="btn gold" id="startH">' + ic('live', '#0B1F4B') + 'ابدأ، وهالجهاز يصير شاشة القاعة</button><button class="btn" id="startR">ابدأ، وشاشة القاعة بجهاز ثاني</button></div><p class="msg" id="stM" role="status"></p>'
       + '<p class="muted" style="margin:10px 0 0">«جهاز ثاني»: افتح الموقع على حاسبة البروجكتر بنفس حسابك، وروح لـ «الجلسة المباشرة»، واضغط «افتح شاشة القاعة». وإنت تتحكم من موبايلك من هالصفحة.</p></div>';
+    (async () => { try { const {data} = await sb.from('sessions').select('id,state,ended_at').order('id', {ascending: false}).limit(12); const rs = (data || []).filter(x => x.ended_at && x.state && x.state.report).slice(0, 6); if (!rs.length) return; C().insertAdjacentHTML('beforeend', '<div class="card"><h2>📊 تقارير آخر الجلسات</h2><div class="libl">' + rs.map((x, k) => '<button class="li" data-rep="' + k + '"><span class="t"><b>' + esc(x.state.report.title) + '</b><small class="muted"> · ' + new Date(x.state.report.at).toLocaleDateString('ar-IQ') + '</small></span><span class="st ' + ((x.state.report.avg || 0) >= 70 ? 'ok' : 'no') + '">' + (x.state.report.avg === null ? 'بلا إجابات' : 'الفهم ' + x.state.report.avg + '%') + '</span></button>').join('') + '</div></div>'); $$('[data-rep]').forEach(b => b.onclick = () => openSessRep(rs[+b.dataset.rep].state.report)); } catch (e) {} })();
     const sel = $('#lecSel'); let lead = 'ai';
     if (sel.options.length) sel.selectedIndex = 0;
+    (async () => { try { const {data} = await sb.storage.from('files').list('decks', {limit: 1000}); const ok = new Set((data || []).map(x => String(+x.name))); [...sel.options].forEach(o => { if (ok.has(o.value)) { o.text = '🎓 ' + o.text + ' · جاهزة للمقدّم'; o.style.fontWeight = '700'; } }); sel.onchange = () => { if (ok.has(sel.value)) { const b = $('[data-lead="ai"]'); if (b) b.click(); } }; } catch (e) {} })();
     $('#lecQ').oninput = () => { const q = $('#lecQ').value.trim(); let first = null; [...sel.options].forEach(o => { const v = !q || o.text.includes(q); o.hidden = !v; if (v && !first) first = o; }); if (first) sel.value = first.value; };
     $$('[data-lead]').forEach(b => b.onclick = () => { lead = b.dataset.lead; $$('[data-lead]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
     $('#nwB').onclick = async () => { const t = $('#nwT').value.trim(); if (!t) return $('#nwT').focus(); const sec = $('#nwS').value, n = all.filter(l => l.section === sec).length + 1;
@@ -2289,6 +2314,30 @@ async function vLive() {
 /* ---------- شاشة القاعة: المساعد يدير ---------- */
 const H = {voice: true};
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+/* ---- 📊 تقرير ما بعد المحاضرة: شگد ترسّخ؟ ---- */
+async function sessReport() {
+  const qs = H.qs, names = H.names || {}, ids = new Set(); qs.forEach(q => Object.keys(H.A[q.id] || {}).forEach(t => ids.add(t)));
+  const Q = qs.map((q, i) => { const a = H.A[q.id] || {}, n = Object.keys(a).length, r = Object.values(a).filter(v => v === q.correct).length; return {i: i + 1, q: q.question, ans: q.options[q.correct], n, r, pct: n ? Math.round(100 * r / n) : null}; });
+  const T = [...ids].map(t => { const sc = qs.filter(q => (H.A[q.id] || {})[t] === q.correct).length, ans = qs.filter(q => (H.A[q.id] || {})[t] !== undefined).length; return {id: t, name: names[t] || H.present.get(t) || 'متدرب', sc, ans, of: qs.length, pct: Math.round(100 * sc / (qs.length || 1))}; }).sort((a, b) => b.pct - a.pct);
+  const answered = Q.filter(x => x.pct !== null), avg = answered.length ? Math.round(answered.reduce((s, x) => s + x.pct, 0) / answered.length) : null;
+  let ai_ = '';
+  if (answered.length) { try { ai_ = (await ai('free', {question: 'هاي نتائج أسئلة محاضرة «' + H.lec.title + '» بالقاعة. لكل سؤال نسبة الإجابة الصحيحة:\n' + Q.map(x => x.i + '. ' + x.q + ' — ' + (x.pct === null ? 'محد جاوب' : x.pct + '% من ' + x.n)).join('\n') + '\nالمتدربين: ' + T.map(x => x.name + ' ' + x.sc + '/' + x.of).join('، ') + '\nاكتب للمدرب تقرير قصير ومرتب: شنو اللي ترسّخ عند المتدربين، شنو اللي ضعيف ويحتاج إعادة شرح، ومنو يحتاج متابعة. بدون مقدمة.'}, 40000)).text || ''; } catch (e) {} }
+  const rep = {at: new Date().toISOString(), title: H.lec.title, lecture_id: H.lec.id, present: H.present.size, avg, Q, T, ai: ai_};
+  try { const {data} = await sb.from('sessions').select('state').eq('id', H.sess.id).single(); await sb.from('sessions').update({state: Object.assign({}, (data && data.state) || {}, {report: rep})}).eq('id', H.sess.id); } catch (e) {}
+  H.report = rep; return rep;
+}
+function reportHTML(r) {
+  const bar = p => p === null ? '<span style="color:#999">محد جاوب</span>' : '<div style="display:flex;align-items:center;gap:8px"><div style="flex:1;height:10px;background:#eee;border-radius:9px;overflow:hidden"><i style="display:block;height:100%;width:' + p + '%;background:' + (p >= 70 ? '#2E9E6B' : p >= 45 ? '#D9A441' : '#C0453B') + '"></i></div><b>' + p + '%</b></div>';
+  return '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>body{font-family:Alexandria,Tahoma,sans-serif;margin:0;padding:28px;color:#0B1F4B;background:#fff}h1{margin:0 0 4px;font-size:24px}small{color:#667}table{width:100%;border-collapse:collapse;margin:10px 0 22px}td,th{border-bottom:1px solid #e6e9f2;padding:9px 6px;text-align:right;font-size:14px;vertical-align:middle}th{background:#F3F6FC}.k{display:flex;gap:14px;margin:16px 0}.k div{flex:1;background:#F3F6FC;border-radius:12px;padding:12px}.k b{display:block;font-size:26px}.ai{background:#FFF8E8;border:1px solid #F0D9A6;border-radius:12px;padding:14px;white-space:pre-wrap;line-height:1.9}h2{font-size:17px;margin:22px 0 6px}</style></head><body>'
+    + '<small>أكاديمية شركة الأماني · تقرير الجلسة</small><h1>' + esc(r.title) + '</h1><small>' + new Date(r.at).toLocaleString('ar-IQ') + '</small>'
+    + '<div class="k"><div>الحضور<b>' + r.present + '</b></div><div>متوسط الفهم<b>' + (r.avg === null ? '—' : r.avg + '%') + '</b></div><div>الأسئلة<b>' + r.Q.length + '</b></div></div>'
+    + (r.ai ? '<h2>🧠 قراءة الذكاء للنتائج</h2><div class="ai">' + esc(r.ai) + '</div>' : '')
+    + '<h2>الفهم حسب كل سؤال</h2><table><tr><th>#</th><th>السؤال والجواب الصحيح</th><th style="width:34%">نسبة الصح</th></tr>' + r.Q.map(x => '<tr><td>' + x.i + '</td><td>' + esc(x.q) + '<br><small>✓ ' + esc(x.ans) + '</small></td><td>' + bar(x.pct) + '</td></tr>').join('') + '</table>'
+    + '<h2>المتدربين</h2>' + (r.T.length ? '<table><tr><th>المتدرب</th><th>الدرجة</th><th style="width:34%">النسبة</th></tr>' + r.T.map(t => '<tr><td>' + esc(t.name) + '</td><td>' + t.sc + ' / ' + t.of + (t.ans < t.of ? ' <small>(جاوب ' + t.ans + ')</small>' : '') + '</td><td>' + bar(t.pct) + '</td></tr>').join('') + '</table>' : '<p><small>محد جاوب من التليفون.</small></p>')
+    + '</body></html>';
+}
+function openSessRep(r) { openViewer(null, '📊 تقرير الجلسة · ' + r.title, reportHTML(r)); }
+
 /* ===== 🎓 المقدّم على المسرح: تجهيز المحاضرة + قاعة المسرح ===== */
 const JSZIP_URL = 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js';
 const PDFJS_URL = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/build/pdf.min.mjs', PDFW_URL = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/build/pdf.worker.min.mjs';
@@ -2464,13 +2513,14 @@ function hStageRender() {
       + q.options.map((o, k) => { const c = Object.values(a).filter(v => v === k).length, pc = Math.round(100 * c / n); return '<div class="s3opt ' + (res ? (k === q.correct ? 'ok' : 'dim') : '') + '"><b>' + L4[k] + '</b><span>' + esc(o) + '</span>' + (res ? '<em>' + pc + '%</em><i style="width:' + pc + '%"></i>' : '') + '</div>'; }).join('') + '</div></div>';
   }
   else if (H.st === 'point' && H.pi < 0) scr = '<div class="s3card"><small>وصلنا للنهاية</small><h2>فقرة الأسئلة</h2><p>جاوبوا من موبايلاتكم</p></div>';
-  else if (H.st === 'wrap' || H.st === 'ended') scr = '<div class="s3card"><small>' + esc(H.lec.title) + '</small><h2>شكراً لحسن الاستماع</h2><p>النتائج انحفظت بملفات المتدربين</p></div>';
+  else if (H.st === 'wrap' || H.st === 'ended') scr = '<div class="s3card"><small>' + esc(H.lec.title) + '</small><h2>شكراً لحسن الاستماع</h2><p>النتائج انحفظت بملفات المتدربين</p>' + (H.st === 'ended' && H.qs.length ? (H.report ? '<button class="btn gold" id="s3Rep">📊 تقرير الجلسة' + (H.report.avg !== null ? ' · الفهم ' + H.report.avg + '%' : '') + '</button>' : '<p><small>تقرير الجلسة ينكتب...</small></p>') : '') + '</div>';
   else if (H.st === 'message') scr = '<div class="s3card"><small>' + (H.msgTo ? '💬 ' + esc(H.msgTo) : '📢 رسالة من إدارة الأكاديمية') + '</small><h2 style="font-size:clamp(20px,2.2vw,34px)">' + esc(H.msg || '') + '</h2></div>';
   else { const s = D.slides[Math.max(0, H.pi || 0)] || D.slides[0]; scr = s3slide(s, Math.max(0, H.pi || 0), N) + (H.st === 'paused' ? '<div class="s3pause">متوقفة مؤقتاً</div>' : ''); }
   ov.innerHTML = '<div class="stg3"><div class="s3wall"></div><div class="s3beam a"></div><div class="s3beam b"></div><div class="s3steps">' + steps + '</div>'
     + '<div class="s3scr"><div class="s3in">' + scr + '</div></div><div class="s3floor"></div><div class="s3glow"></div>' + PODIUM
     + '<div class="s3cap"' + (H.st === 'question' || (H.st === 'message' && !H.msgTo) ? ' hidden' : '') + '><span id="s3cap">' + esc(H.capNow || '') + '</span></div>' + audSvg() + '</div>';
   if ($('#hGo')) $('#hGo').onclick = () => { hUnlock(); hBegin(); };
+  if ($('#s3Rep')) $('#s3Rep').onclick = () => openSessRep(H.report);
 }
 /* ترجمة متزامنة: نقسم الكلام لمقاطع قصيرة ونمشي وياه */
 function capSplit(t) { const ps = String(t || '').replace(/\s+/g, ' ').split(/(?<=[.!؟?،:])\s+/), out = []; let c = ''; ps.forEach(p => { if ((c + ' ' + p).trim().length > 120 && c) { out.push(c.trim()); c = p; } else c = (c + ' ' + p).trim(); }); if (c) out.push(c); return out.length ? out : ['']; }
@@ -2758,6 +2808,7 @@ async function hEnd(tot) {
   await sb.from('sessions').update({ended_at: new Date().toISOString()}).eq('id', H.sess.id);
   tot = tot || {}; for (const [t, sc] of Object.entries(tot)) await sb.from('trainee_items').update({status: 'done', grade: sc + '/' + H.qs.length + ' أسئلة', done_by: me.id, done_at: new Date().toISOString()}).eq('trainee_id', t).eq('lecture_id', H.lec.id).neq('status', 'done');
   log('إنهاء جلسة تفاعلية', H.lec.title + ' · شارك ' + Object.keys(tot).length);
+  if (H.qs.length) sessReport().then(() => { if (H.st === 'ended') hRender(); }).catch(() => {});
 }
 window.hCmd = (...a) => hCmd(...a);
 window.__T = {vExplain: (...a) => vExplain(...a), vRead: (...a) => vRead(...a), lib: () => LIB};
@@ -2913,7 +2964,7 @@ sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { me = null; show('pu
   const showBtns = on => document.querySelectorAll('.inst').forEach(b => b.hidden = !on);
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
   /* تحديث تلقائي: إذا نزلت نسخة جديدة، الصفحة تتحدث وحدها من يرجع المستخدم للتطبيق */
-  const BUILD = '2026-12-17h';
+  const BUILD = '2026-12-17j';
   const chkUpd = async () => { try { if (!/^https?:/.test(location.protocol) || document.getElementById('hall') && !document.getElementById('hall').hidden) return; const t = await (await fetch(location.pathname + '?u=' + Date.now(), {cache: 'no-store'})).text(); const m = t.match(/const BUILD = '([^']+)'/); if (m && m[1] !== BUILD) location.reload(); } catch (e) {} };
   setTimeout(chkUpd, 3000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') chkUpd(); }); setInterval(chkUpd, 5 * 60000);
   if (!standalone && ios) showBtns(true);
