@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نموذج قاعة المحاضرات · أكاديمية شركة الأماني</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#050b1c;font-family:Alexandria,sans-serif;color:#fff;overflow:hidden}
+.wrap{position:fixed;inset:0;display:grid;place-items:center}
+.hall{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;overflow:hidden;background:radial-gradient(120% 90% at 50% -10%,#22397a 0%,#0d1a40 45%,#060d22 100%)}
+.wall{position:absolute;inset:0 0 30% 0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 2px,transparent 2px 7.5%);mask:linear-gradient(#000,transparent)}
+.beam{position:absolute;top:-8%;height:95%;width:34%;background:linear-gradient(180deg,rgba(255,232,180,.20),rgba(255,232,180,0) 80%);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);filter:blur(4px);pointer-events:none}
+.b1{left:-4%}.b2{left:42%;width:44%;opacity:.55}
+.top{position:absolute;top:2.2%;right:2.5%;left:2.5%;display:flex;align-items:center;justify-content:space-between;z-index:6}
+.brand{display:flex;align-items:center;gap:.8vw}.logo{width:2.6vw;height:2.6vw;border-radius:.7vw;background:#D9A441;display:grid;place-items:center;color:#0B1F4B;font-weight:800;font-size:1.3vw}
+.brand b{font-size:1.25vw}.brand small{display:block;font-size:.8vw;color:#AFC0E3;font-weight:400}
+.ttl{font-size:1.25vw;font-weight:800;text-align:center}.ttl small{display:block;font-size:.8vw;color:#F0C46A;font-weight:600}
+.live{display:flex;align-items:center;gap:.5vw;background:rgba(220,40,60,.18);border:1px solid rgba(255,90,100,.4);padding:.35vw .9vw;border-radius:99px;font-size:.85vw}.live i{width:.6vw;height:.6vw;border-radius:50%;background:#ff4d5e;animation:pl 1.4s infinite}@keyframes pl{50%{opacity:.25}}
+.steps{position:absolute;top:9.5%;left:50%;transform:translateX(-50%);display:flex;gap:.5vw;z-index:6}
+.steps span{font-size:.72vw;padding:.3vw .8vw;border-radius:99px;background:rgba(255,255,255,.06);color:#8FA3CF;border:1px solid rgba(255,255,255,.08);transition:.4s}
+.steps span.on{background:#D9A441;color:#0B1F4B;font-weight:800;border-color:#D9A441}.steps span.dn{color:#D9E3FA;background:rgba(217,164,65,.15)}
+.screen{position:absolute;right:4%;top:15%;width:59%;aspect-ratio:16/9;z-index:2;border-radius:.9vw;padding:.55vw;background:linear-gradient(#1a2547,#0c1430);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 2vw 5vw rgba(0,0,0,.55),0 0 6vw rgba(80,130,255,.18)}
+.screen .in{position:relative;width:100%;height:100%;border-radius:.5vw;overflow:hidden;background:#fff}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .6s}
+.screen .tag{position:absolute;left:1.2vw;bottom:-1.9vw;font-size:.75vw;color:#AFC0E3}
+.qcard{position:absolute;inset:0;background:linear-gradient(135deg,#0B1F4B,#13306B);display:flex;flex-direction:column;justify-content:center;padding:3vw;gap:1.4vw;opacity:0;transition:opacity .6s}
+.qcard.on{opacity:1}.qcard .qh{display:flex;justify-content:space-between;align-items:center}
+.pill{background:#D9A441;color:#0B1F4B;font-weight:800;font-size:.95vw;padding:.35vw 1vw;border-radius:99px}
+.qcard h3{margin:0;font-size:2vw;line-height:1.5}.opts{display:grid;grid-template-columns:1fr 1fr;gap:1vw}
+.opt{position:relative;display:flex;gap:.8vw;align-items:center;padding:1vw 1.2vw;border-radius:.8vw;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:1.15vw;overflow:hidden}
+.opt b{width:2.2vw;height:2.2vw;border-radius:.5vw;background:#D9A441;color:#0B1F4B;display:grid;place-items:center;flex:none}
+.opt .bar{position:absolute;inset:auto 0 0 0;height:.3vw;background:#D9A441;width:0;transition:width 1.2s}.opt em{margin-right:auto;font-style:normal;color:#F0C46A;font-weight:800}
+.opt.ok{background:rgba(46,180,120,.25);border-color:#4fd69c}.opt.dim{opacity:.45}
+.cnt{font-size:1vw;color:#AFC0E3}.cnt b{color:#fff;font-size:1.4vw}
+.floor{position:absolute;left:-5%;right:-5%;bottom:0;height:33%;background:linear-gradient(180deg,#14234f 0%,#0b1636 60%,#070f27 100%);clip-path:polygon(7% 0,93% 0,100% 100%,0 100%);z-index:1}
+.floor:before{content:"";position:absolute;left:0;right:0;top:0;height:.25vw;background:linear-gradient(90deg,transparent,#D9A441,transparent);opacity:.8}
+.glow{position:absolute;left:3%;bottom:12%;width:26%;height:12%;background:radial-gradient(closest-side,rgba(255,230,170,.28),transparent);z-index:1}
+#prs{position:absolute;left:6%;bottom:9%;width:19%;aspect-ratio:3/4;z-index:3;filter:drop-shadow(0 1.2vw 2vw rgba(0,0,0,.5))}
+#prs svg{width:100%;height:100%}
+#prs .bd{animation:prsB 4s ease-in-out infinite}@keyframes prsB{50%{transform:translateY(3px)}}
+#prs #pm{transform-box:fill-box;transform-origin:center;transform:scaleY(.16)}#prs.talk #pm{animation:prsF .18s infinite alternate}@keyframes prsF{from{transform:scaleY(.2)}to{transform:scaleY(.9)}}
+#prs .ey{transform-box:fill-box;transform-origin:center;animation:prsK 5s infinite}@keyframes prsK{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+#prs #pa{transform-box:view-box;transform-origin:78px 272px}#prs.talk #pa{animation:prsG 2.8s ease-in-out infinite}@keyframes prsG{50%{transform:rotate(-14deg)}}
+#prs #pw{transform-box:view-box;transform-origin:222px 272px}#prs.point #pw{transform:rotate(-120deg);transition:transform .6s}
+.podium{position:absolute;left:8.2%;bottom:7.5%;width:14.5%;z-index:4}
+.cap{position:absolute;right:4%;width:59%;bottom:17.5%;z-index:7;text-align:center;font-size:1.35vw;line-height:1.75;min-height:3.2vw}
+.cap span{background:rgba(3,8,22,.72);padding:.35vw .9vw;border-radius:.5vw;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:opacity .3s}
+.aud{position:absolute;left:0;right:0;bottom:-1%;height:17%;z-index:5;pointer-events:none}
+.ctl{position:absolute;left:50%;bottom:1.2%;transform:translateX(-50%);display:flex;gap:.5vw;z-index:9;opacity:.25;transition:.3s}.ctl:hover{opacity:1}
+.ctl button{font:inherit;font-size:.9vw;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:.35vw 1vw;cursor:pointer}
+.note{position:absolute;right:2.5%;bottom:1.2%;font-size:.7vw;color:#7f93bf;z-index:9}
+.big{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1vw;background:linear-gradient(135deg,#0B1F4B,#13306B);opacity:0;transition:opacity .6s;text-align:center;padding:2vw}
+.big.on{opacity:1}.big h2{margin:0;font-size:2.6vw}.big p{margin:0;color:#AFC0E3;font-size:1.2vw}
+</style></head><body><div class="wrap"><div class="hall" id="hall">
+<div class="wall"></div><div class="beam b1"></div><div class="beam b2"></div>
+<div class="top"><div class="brand"><div class="logo">أ</div><div><b>أكاديمية شركة الأماني</b><small>قاعة المحاضرات</small></div></div>
+<div class="ttl">المحاضرة التأهيلية الثانية: التأهيل العام<small>المحاضر: مساعد الأكاديمية</small></div><div class="live"><i></i>مباشر · الحضور 12</div></div>
+<div class="steps" id="steps"></div>
+<div class="screen"><div class="in"><img id="sl" src="decks/21/s1.jpg" alt="">
+<div class="big" id="bg"><h2 id="bgh"></h2><p id="bgp"></p></div>
+<div class="qcard" id="qc"><div class="qh"><span class="pill" id="qn">سؤال 1 من 3</span><span class="cnt">جاوب <b id="qa">0</b> من 12</span></div><h3 id="qt"></h3><div class="opts" id="qo"></div></div>
+</div></div>
+<div class="floor"></div><div class="glow"></div>
+<div id="prs"><svg viewBox="0 0 300 400" aria-hidden="true"><g class="bd"><path d="M36 400 L50 300 Q60 252 112 240 L188 240 Q240 252 250 300 L264 400 Z" fill="#1E2A55"/><path d="M124 240 L150 302 L176 240 Z" fill="#F4F1EA"/><path d="M110 240 L150 322 L127 250 Z M190 240 L150 322 L173 250 Z" fill="#162046"/><path d="M143 250 L157 250 L154 263 L162 330 L150 346 L138 330 L146 263 Z" fill="#D9A441"/><circle cx="206" cy="278" r="7" fill="#D9A441"/><rect x="131" y="200" width="38" height="48" rx="12" fill="#D7A27A"/><ellipse cx="92" cy="156" rx="9" ry="15" fill="#E3B089"/><ellipse cx="208" cy="156" rx="9" ry="15" fill="#E3B089"/><ellipse cx="150" cy="150" rx="58" ry="68" fill="#EDC09A"/><path d="M92 142 Q88 78 150 76 Q214 78 208 142 Q202 108 180 103 Q150 95 120 104 Q99 111 92 142 Z" fill="#2A211B"/><path d="M93 150 Q95 207 150 224 Q205 207 207 150 Q201 186 177 193 Q150 201 123 193 Q99 186 93 150 Z" fill="#2A211B"/><path d="M126 180 Q150 169 174 180 Q150 187 126 180 Z" fill="#2A211B"/><ellipse id="pm" cx="150" cy="193" rx="13" ry="8" fill="#6B2B24"/><path d="M115 131 Q128 123 141 130 M159 130 Q172 123 185 131" stroke="#2A211B" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse class="ey" cx="128" cy="148" rx="6" ry="7" fill="#2A211B"/><ellipse class="ey" cx="172" cy="148" rx="6" ry="7" fill="#2A211B"/><path d="M150 150 Q145 167 150 172 Q154 172 157 169" stroke="#C98F66" stroke-width="3" fill="none" stroke-linecap="round"/><g id="pa"><path d="M78 272 L62 345 L106 318" stroke="#1E2A55" stroke-width="34" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="112" cy="314" r="14" fill="#EDC09A"/></g><g id="pw"><path d="M222 272 L238 345 L198 330" stroke="#1E2A55" stroke-width="34" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="192" cy="330" r="14" fill="#EDC09A"/></g></g></svg></div>
+<svg class="podium" viewBox="0 0 200 170" aria-hidden="true"><defs><linearGradient id="pg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1d2d5c"/><stop offset="1" stop-color="#0c1736"/></linearGradient></defs><path d="M10 18 H190 L178 30 H22 Z" fill="#D9A441"/><path d="M26 30 H174 L162 168 H38 Z" fill="url(#pg)" stroke="rgba(255,255,255,.12)"/><circle cx="100" cy="86" r="22" fill="none" stroke="#D9A441" stroke-width="3"/><text x="100" y="94" text-anchor="middle" font-family="Alexandria" font-weight="800" font-size="22" fill="#D9A441">أ</text><text x="100" y="126" text-anchor="middle" font-family="Alexandria" font-size="14" fill="#AFC0E3">شركة الأماني</text></svg>
+<div class="cap" id="cap"><span id="capt"></span></div>
+<svg class="aud" id="aud" viewBox="0 0 1600 170" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div class="ctl"><button id="bp">⏮ السابق</button><button id="bt">⏸ إيقاف</button><button id="bn">التالي ⏭</button></div>
+<div class="note">نموذج للشكل والتسلسل · الكلام هنا مثال، وبالنظام يكتبه الذكاء من شرائح المحاضرة</div>
+</div></div>
+<script>
+const SEC=['الافتتاحية','مقدمة','المحل والشركة','العامل والموظف','السيرة الذاتية','الأسئلة','الختام'];
+const S=[
+ {sec:0,img:1,big:['المحاضرة التأهيلية الثانية: التأهيل العام','المحاضرة تبدأ بعد لحظات'],t:['أهلاً وسهلاً بيكم جميعاً بأكاديمية شركة الأماني.','محاضرتنا اليوم «التأهيل العام»، وهي الأساس اللي نبني عليه طريقنا المهني داخل الشركة.']},
+ {sec:0,img:1,t:['راح نمر على أربعة محاور بالترتيب: مقدمة، ثم مقارنة بين المحل والشركة، ثم الفرق بين تفكير العامل والموظف، وأخيراً السيرة الذاتية للموظف.','والأسئلة كلها راح تكون بنهاية المحاضرة، وأي استفسار اكتبوه من موبايلاتكم.']},
+ {sec:1,img:2,t:['نبدأ بأبيات تختصر روح هذي المحاضرة: لا تحسبَ المجدَ تمراً أنتَ آكلُهُ، لن تبلغَ المجدَ حتى تلعقَ الصبرا.','المعنى واضح: النجاح المهني ما يجي بسهولة، يحتاج صبر وعزيمة، وعلى قدر أهل العزم تأتي العزائم.']},
+ {sec:2,img:3,t:['بعد ما عرفنا قيمة العزيمة، خلونا ننتقل للفرق بين المحل والشركة.','المحل يخدم عملاء الحي، وقراره بيد المالك، وغايته الصمود.','أما الشركة فعملاؤها من كل المدن، وقرارها بيد مجلس إدارة، وغايتها التوسع. وإحنا اليوم جزء من شركة.']},
+ {sec:3,img:4,t:['وهذا يوصلنا لفرق أعمق: تفكير العامل وتفكير الموظف.','العامل يشتغل حتى يخلص المهمة ويأخذ أجره، والموظف يشتغل حتى يحقق نتيجة ويضيف قيمة.','العامل يسأل: ليش أسوي؟ والموظف يسأل: شلون أسوي بأفضل طريقة؟']},
+ {sec:4,img:5,t:['وآخر محور: سيرتك الذاتية كموظف.','مهاراتك مثل التواصل والتفاوض، وخبراتك بالإكسل والوورد والذكاء الاصطناعي، ومعلوماتك وتجاربك وقدراتك على تحمل الضغط.','هذي كلها تبني مسارك المهني داخل الشركة.']},
+ {sec:5,img:5,big:['فقرة الأسئلة','جاوبوا من موبايلاتكم'],t:['وصلنا لنهاية الشرح. خلاصته إن الموظف يبني قيمته بالعزيمة والنظام والتطور.','هسه فقرة الأسئلة، جاوبوا من موبايلاتكم.']},
+ {sec:5,q:{n:1,t:'شنو الفرق بين المحل والشركة من حيث العملاء؟',o:['المحل لعملاء الحي، والشركة لعملاء من كل المدن','المحل لعملاء كل المدن، والشركة لعملاء الحي','المحل والشركة عدهم نفس العملاء','الشركة تشتغل بس ويا المتاجر الصغيرة'],c:0,p:[9,1,1,1]},t:['السؤال الأول: شنو الفرق بين المحل والشركة من حيث العملاء؟','أحسنتم، تسعة من اثني عشر جاوبوا صح: المحل لعملاء الحي، والشركة لعملاء من كل المدن.']},
+ {sec:5,q:{n:2,t:'شنو السؤال اللي يسأله الموظف قبل ما ينفذ التعليمات؟',o:['ليش أسوي؟','شلون أسوي بأفضل طريقة؟','منو راح يشوفني؟','شگد راح آخذ؟'],c:1,p:[2,10,0,0]},t:['السؤال الثاني: شنو السؤال اللي يسأله الموظف قبل ما ينفذ التعليمات؟','ممتاز، الجواب: شلون أسوي بأفضل طريقة؟']},
+ {sec:6,img:1,big:['شكراً لحسن الاستماع','النتائج انحفظت بملفاتكم'],t:['شكراً إلكم على حسن الاستماع والمشاركة.','نتائجكم انحفظت بملفاتكم، ونلتقي بالمحاضرة الجاية إن شاء الله.']}
+];
+// audience
+(function(){let h='';for(let r=0;r<2;r++){const n=r?17:21,y=r?150:112,s=r?1.25:1,c=r?'#040916':'#081129';for(let i=0;i<n;i++){const x=(i+.5+(r?0:.3))*1600/n+(i%3-1)*9;h+=`<g fill="${c}"><circle cx="${x}" cy="${y-38*s}" r="${21*s}"/><path d="M${x-44*s} ${y+40} Q${x-40*s} ${y-14*s} ${x} ${y-14*s} Q${x+40*s} ${y-14*s} ${x+44*s} ${y+40} Z"/></g>`}}document.getElementById('aud').innerHTML=h})();
+const $=id=>document.getElementById(id),prs=$('prs');
+$('steps').innerHTML=SEC.map(x=>'<span>'+x+'</span>').join('');
+let k=0,line=0,play=true,tm=0;
+function show(){const st=S[k];[...$('steps').children].forEach((e,i)=>{e.className=i===st.sec?'on':i<st.sec?'dn':''});
+ if(st.img){$('sl').src='decks/21/s'+st.img+'.jpg'}
+ $('bg').classList.toggle('on',!!st.big&&line===0);if(st.big){$('bgh').textContent=st.big[0];$('bgp').textContent=st.big[1]}
+ const q=st.q;$('qc').classList.toggle('on',!!q);
+ if(q){$('qn').textContent='سؤال '+q.n+' من 2';$('qt').textContent=q.t;const rev=line>0;const tot=q.p.reduce((a,b)=>a+b,0);
+  $('qa').textContent=rev?tot:0;$('qo').innerHTML=q.o.map((o,i)=>'<div class="opt '+(rev?(i===q.c?'ok':'dim'):'')+'"><b>'+'أبجد'[i]+'</b>'+o+(rev?'<em>'+Math.round(100*q.p[i]/tot)+'%</em>':'')+'<i class="bar" style="width:'+(rev?Math.round(100*q.p[i]/tot):0)+'%"></i></div>').join('')}
+ const t=st.t[line];$('capt').textContent=t;prs.className='talk'+(st.sec>=1&&st.sec<=4&&line===0?' point':'');
+ clearTimeout(tm);tm=setTimeout(()=>prs.classList.remove('talk'),Math.min(9000,1800+t.length*62));
+ if(play)tm2();}
+let t2=0;function tm2(){clearTimeout(t2);const t=S[k].t[line];t2=setTimeout(next,2600+t.length*62)}
+function next(){if(line+1<S[k].t.length)line++;else if(k+1<S.length){k++;line=0}else{play=false;$('bt').textContent='▶ تشغيل';return}show()}
+function prev(){if(line>0)line--;else if(k>0){k--;line=0}show()}
+$('bn').onclick=()=>{next()};$('bp').onclick=()=>{prev()};
+$('bt').onclick=()=>{play=!play;$('bt').textContent=play?'⏸ إيقاف':'▶ تشغيل';if(play)tm2();else clearTimeout(t2)};
+show();
+</script></body></html>
