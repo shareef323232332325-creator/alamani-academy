@@ -2321,8 +2321,8 @@ async function sessReport() {
   const T = [...ids].map(t => { const sc = qs.filter(q => (H.A[q.id] || {})[t] === q.correct).length, ans = qs.filter(q => (H.A[q.id] || {})[t] !== undefined).length; return {id: t, name: names[t] || H.present.get(t) || 'متدرب', sc, ans, of: qs.length, pct: Math.round(100 * sc / (qs.length || 1))}; }).sort((a, b) => b.pct - a.pct);
   const answered = Q.filter(x => x.pct !== null), avg = answered.length ? Math.round(answered.reduce((s, x) => s + x.pct, 0) / answered.length) : null;
   let ai_ = '';
-  if (answered.length) { try { ai_ = (await ai('free', {question: 'هاي نتائج أسئلة محاضرة «' + H.lec.title + '» بالقاعة. لكل سؤال نسبة الإجابة الصحيحة:\n' + Q.map(x => x.i + '. ' + x.q + ' — ' + (x.pct === null ? 'محد جاوب' : x.pct + '% من ' + x.n)).join('\n') + '\nالمتدربين: ' + T.map(x => x.name + ' ' + x.sc + '/' + x.of).join('، ') + '\nاكتب للمدرب تقرير قصير ومرتب: شنو اللي ترسّخ عند المتدربين، شنو اللي ضعيف ويحتاج إعادة شرح، ومنو يحتاج متابعة. بدون مقدمة.'}, 40000)).text || ''; } catch (e) {} }
-  const rep = {at: new Date().toISOString(), title: H.lec.title, lecture_id: H.lec.id, present: H.present.size, avg, Q, T, ai: ai_};
+  if (answered.length) { try { ai_ = (await ai('free', {question: 'هاي نتائج أسئلة محاضرة «' + H.lec.title + '» بالقاعة. لكل سؤال نسبة الإجابة الصحيحة:\n' + Q.map(x => x.i + '. ' + x.q + ' — ' + (x.pct === null ? 'محد جاوب' : x.pct + '% من ' + x.n)).join('\n') + '\nالمتدربين: ' + T.map(x => x.name + ' ' + x.sc + '/' + x.of).join('، ') + (H.deck && H.deck.goals ? '\nأهداف المحاضرة:\n' + String(H.deck.goals).slice(0, 600) + '\nابدأ بتقييم كل هدف بسطر: الهدف ← ترسّخ / متوسط / ضعيف (حسب الأسئلة القريبة منه).' : '') + '\nاكتب للمدرب تقرير قصير ومرتب: شنو اللي ترسّخ عند المتدربين، شنو اللي ضعيف ويحتاج إعادة شرح، ومنو يحتاج متابعة. بدون مقدمة.'}, 40000)).text || ''; } catch (e) {} }
+  const rep = {at: new Date().toISOString(), title: H.lec.title, goals: (H.deck && H.deck.goals) || '', lecture_id: H.lec.id, present: H.present.size, avg, Q, T, ai: ai_};
   try { const {data} = await sb.from('sessions').select('state').eq('id', H.sess.id).single(); await sb.from('sessions').update({state: Object.assign({}, (data && data.state) || {}, {report: rep})}).eq('id', H.sess.id); } catch (e) {}
   H.report = rep; return rep;
 }
@@ -2331,6 +2331,7 @@ function reportHTML(r) {
   return '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>body{font-family:Alexandria,Tahoma,sans-serif;margin:0;padding:28px;color:#0B1F4B;background:#fff}h1{margin:0 0 4px;font-size:24px}small{color:#667}table{width:100%;border-collapse:collapse;margin:10px 0 22px}td,th{border-bottom:1px solid #e6e9f2;padding:9px 6px;text-align:right;font-size:14px;vertical-align:middle}th{background:#F3F6FC}.k{display:flex;gap:14px;margin:16px 0}.k div{flex:1;background:#F3F6FC;border-radius:12px;padding:12px}.k b{display:block;font-size:26px}.ai{background:#FFF8E8;border:1px solid #F0D9A6;border-radius:12px;padding:14px;white-space:pre-wrap;line-height:1.9}h2{font-size:17px;margin:22px 0 6px}</style></head><body>'
     + '<small>أكاديمية شركة الأماني · تقرير الجلسة</small><h1>' + esc(r.title) + '</h1><small>' + new Date(r.at).toLocaleString('ar-IQ') + '</small>'
     + '<div class="k"><div>الحضور<b>' + r.present + '</b></div><div>متوسط الفهم<b>' + (r.avg === null ? '—' : r.avg + '%') + '</b></div><div>الأسئلة<b>' + r.Q.length + '</b></div></div>'
+    + (r.goals ? '<h2>🎯 أهداف المحاضرة</h2><ul>' + String(r.goals).split('\n').filter(x => x.trim()).map(g => '<li>' + esc(g) + '</li>').join('') + '</ul>' : '')
     + (r.ai ? '<h2>🧠 قراءة الذكاء للنتائج</h2><div class="ai">' + esc(r.ai) + '</div>' : '')
     + '<h2>الفهم حسب كل سؤال</h2><table><tr><th>#</th><th>السؤال والجواب الصحيح</th><th style="width:34%">نسبة الصح</th></tr>' + r.Q.map(x => '<tr><td>' + x.i + '</td><td>' + esc(x.q) + '<br><small>✓ ' + esc(x.ans) + '</small></td><td>' + bar(x.pct) + '</td></tr>').join('') + '</table>'
     + '<h2>المتدربين</h2>' + (r.T.length ? '<table><tr><th>المتدرب</th><th>الدرجة</th><th style="width:34%">النسبة</th></tr>' + r.T.map(t => '<tr><td>' + esc(t.name) + '</td><td>' + t.sc + ' / ' + t.of + (t.ans < t.of ? ' <small>(جاوب ' + t.ans + ')</small>' : '') + '</td><td>' + bar(t.pct) + '</td></tr>').join('') + '</table>' : '<p><small>محد جاوب من التليفون.</small></p>')
@@ -2359,7 +2360,7 @@ async function deckGet(id) {
   return null;
 }
 async function deckSave(id, d) {
-  const out = {v: 1, title: d.title, src: d.src, at: new Date().toISOString(), slides: d.slides.map(s => ({title: s.title || '', text: s.text || '', img: d.static ? null : (s.img || null), pic: s.pic || null, surl: s.surl || (d.static && s.url ? s.url : undefined)})), script: d.script || null};
+  const out = {v: 1, title: d.title, src: d.src, at: new Date().toISOString(), slides: d.slides.map(s => ({title: s.title || '', text: s.text || '', img: d.static ? null : (s.img || null), pic: s.pic || null, surl: s.surl || (d.static && s.url ? s.url : undefined)})), script: d.script || null, goals: d.goals || ''};
   const r = await sb.storage.from('files').upload(deckPath(id), new Blob([JSON.stringify(out)], {type: 'application/json'}), {upsert: true, cacheControl: '30', contentType: 'application/json'});
   if (r.error) throw r.error;
 }
@@ -2427,7 +2428,7 @@ async function prepScript(D, title, say) {
   const N = D.slides.length, skip0 = N > 2 && String(D.slides[0].text || '').replace(/ملاحظات المحاضر:.*/s, '').length < 260;
   const idx = D.slides.map((_, i) => i).filter(i => !(i === 0 && skip0)), parts = D.slides.map(() => '');
   const ttl = s => { const a = String(s.text || '').split('\n').map(clean).filter(Boolean); let t = clean(s.title || a[0] || ''); if (t.length < 14 && a[1] && a[1] !== t) t += ' ' + a[1]; return t.slice(0, 80); };
-  const outline = idx.map((i, k) => (k + 1) + '. ' + ttl(D.slides[i])).join('\n') + (skip0 ? '\n(عناوين المحاور حسب شريحة العنوان: ' + clean(String(D.slides[0].text || '').split('\n').slice(1).join('، ')).slice(0, 300) + ')' : '');
+  const G = String(D.goals || '').trim(), outline = (G ? 'أهداف المحاضرة اللي لازم تترسّخ عند الموظفين (ركّز عليها بالشرح ووضّحها):\n' + G.slice(0, 600) + '\n\nالمحاور:\n' : '') + idx.map((i, k) => (k + 1) + '. ' + ttl(D.slides[i])).join('\n') + (skip0 ? '\n(عناوين المحاور حسب شريحة العنوان: ' + clean(String(D.slides[0].text || '').split('\n').slice(1).join('، ')).slice(0, 300) + ')' : '');
   let done = 0; say && say(0, idx.length + 1);
   const intro = ai('lecture', {kind: 'intro', title, outline}, 90000).then(r => { done++; say && say(done, idx.length + 1); return (r && r.text) || ''; }).catch(() => '');
   const run = async k => { const i = idx[k]; try { const r = await ai('lecture', {kind: 'part', title, outline, i: k, n: idx.length, text: D.slides[i].text, prev: k ? ttl(D.slides[idx[k - 1]]) : ''}, 120000); parts[i] = (r && r.text) || D.slides[i].text; } catch (e) { parts[i] = D.slides[i].text; } done++; say && say(done, idx.length + 1); };
@@ -2436,8 +2437,8 @@ async function prepScript(D, title, say) {
   return {intro: (await intro) || ('أهلاً وسهلاً بيكم بأكاديمية شركة الأماني. محاضرتنا اليوم: ' + title + '.'), parts, v: 1};
 }
 async function deckQs(L, D) {
-  const full = D.slides.map(s => s.text).join('\n\n').slice(0, 9000);
-  const r = await ai('gen_questions', {lecture_id: L.id, summary: full, n: 5}, 60000);
+  const G = String(D.goals || '').split('\n').map(clean).filter(Boolean), full = (G.length ? 'أهداف المحاضرة (اكتب سؤال واحد على الأقل لكل هدف، وبنفس ترتيبها):\n' + G.map((g, i) => (i + 1) + '. ' + g).join('\n') + '\n\n' : '') + D.slides.map(s => s.text).join('\n\n').slice(0, 9000);
+  const r = await ai('gen_questions', {lecture_id: L.id, summary: full, n: Math.min(8, Math.max(5, G.length))}, 60000);
   const rows = (r.questions || []).map((q, i) => ({lecture_id: L.id, at_seconds: i, question: q.question, options: q.options, correct: q.correct, explanation: q.explanation || ''}));
   if (!rows.length) return [];
   const ins = await sb.from('lecture_questions').insert(rows).select(); return (ins.data || []).sort((a, b) => a.at_seconds - b.at_seconds);
@@ -2454,7 +2455,7 @@ async function prepDeck(l, say) {
   if (!slides.length && (l.summary || '').trim().length > 60) { kind = 'text'; slides = textSlides(l.summary); }
   if (!slides.length) throw new Error('ما لگيت كلام أشرحه. ارفع ملف PDF أو باوربوينت أو وورد، أو اكتب نص المحاضرة.');
   try { const r = await fetch('decks/' + l.id + '/deck.json?v=' + Date.now(), {cache: 'no-store'}); if (r.ok) { const st = await r.json(); if (st.slides && st.slides.length === slides.length) slides.forEach((s, i) => { if (!s.img && st.slides[i].img) s.surl = 'decks/' + l.id + '/' + st.slides[i].img; }); } } catch (e) {}
-  const D = {title: l.title, src: kind, slides};
+  const D = {title: l.title, src: kind, slides, goals: l._goals || ''};
   D.script = await prepScript(D, l.title, (a, b) => say('الذكاء يكتب نص المحاضرة... ' + a + ' / ' + b));
   say('أحفظ...'); await deckSave(l.id, D);
   const full = slides.map(s => s.text).join('\n\n');
@@ -2471,14 +2472,17 @@ async function prsCard(l) {
   let D = await deckGet(l.id).catch(() => null);
   const has = !!(l.file_path || l.file_url || (l.summary || '').trim().length > 60);
   st.innerHTML = D && D.script ? '<span class="pill p-ok">جاهزة ✓ · ' + D.slides.length + ' شريحة</span>' : D ? '<span class="pill p-gold">الشرائح جاهزة · النص ينكتب بالقاعة</span>' : '<span class="pill">مو مجهزة بعد</span>';
-  btns.innerHTML = (D ? '<button class="btn gold" id="prsGo">▶️ شغّلها بالقاعة</button><button class="btn" id="prsEdB">📝 نص الشرح</button>' : '') + '<button class="btn ' + (D ? '' : 'pri') + '" id="prsMk"' + (has ? '' : ' disabled') + '>' + (D ? '🔄 جهّزها من جديد' : '🎓 جهّزها للمقدّم') + '</button>';
+  if (!$('#prsGoals')) btns.insertAdjacentHTML('beforebegin', '<label for="prsGoals" style="display:block;font-weight:700;margin:4px 0">🎯 أهداف المحاضرة: شنو لازم يترسّخ عند المتدرب؟ (كل هدف بسطر)</label><textarea id="prsGoals" rows="3" placeholder="مثال:\nيفرّق بين تفكير العامل وتفكير الموظف\nيعرف شلون يكتب سيرته الذاتية" style="margin-bottom:8px"></textarea>');
+  $('#prsGoals').value = (D && D.goals) || $('#prsGoals').value || '';
+  btns.innerHTML = (D ? '<button class="btn gold" id="prsGo">▶️ شغّلها بالقاعة</button><button class="btn" id="prsEdB">📝 نص الشرح</button>' : '') + (D ? '<button class="btn" id="prsGs">💾 احفظ الأهداف</button>' : '') + '<button class="btn ' + (D ? '' : 'pri') + '" id="prsMk"' + (has ? '' : ' disabled') + '>' + (D ? '🔄 جهّزها من جديد' : '🎓 جهّزها للمقدّم') + '</button>';
   if (!has && !D) msg(m, 'ارفع ملف المحاضرة (PDF أو باوربوينت أو وورد) أو اكتب نصها، وبعدين جهّزها.');
   const auto = sessionStorage.getItem('autoPrep') === String(l.id);
   $('#prsMk').onclick = async () => {
     $$('#prsBtns button').forEach(b => b.disabled = true);
-    try { await prepDeck(l, t => msg(m, t + ' — لا تسد الصفحة', true)); note('المحاضرة جاهزة للمقدّم ✓'); msg(m, ''); prsCard(l); }
+    try { l._goals = $('#prsGoals').value.trim(); await prepDeck(l, t => msg(m, t + ' — لا تسد الصفحة', true)); note('المحاضرة جاهزة للمقدّم ✓'); msg(m, ''); prsCard(l); }
     catch (x) { msg(m, err(x)); $$('#prsBtns button').forEach(b => b.disabled = false); }
   };
+  if ($('#prsGs')) $('#prsGs').onclick = async () => { D.goals = $('#prsGoals').value.trim(); try { await deckSave(l.id, D); note('انحفظت الأهداف ✓ — حتى يتغير الشرح والأسئلة عليها اضغط «جهّزها من جديد»'); log('أهداف المحاضرة', l.title); } catch (x) { msg(m, err(x)); } };
   if (auto && has) { sessionStorage.removeItem('autoPrep'); setTimeout(() => $('#prsMk') && $('#prsMk').click(), 300); }
   if ($('#prsGo')) $('#prsGo').onclick = () => { if (!confirm('تبدي جلسة جديدة بالقاعة على هالجهاز، والمتدربين يوصلهم إشعار. نكمل؟')) return; startHall(l.id, null, 'ai'); };
   if ($('#prsEdB')) $('#prsEdB').onclick = async () => {
@@ -2652,7 +2656,7 @@ function sayP(t) {
 const say = t => { sayP(t); };
 async function waitRun() { while (['paused', 'message', 'stage', 'trainer'].includes(H.st)) await sleep(400); }
 let pushT = null;
-function pushState() { clearTimeout(pushT); pushT = setTimeout(() => { if (!H.sess) return; const q = H.qs[H.qi]; sb.from('sessions').update({state: {status: H.st, qid: q && ['question', 'results'].includes(H.st) ? q.id : null, qi: H.qi, ends_at: H.ends, ai: (H.ai || '').slice(0, 400), present: [...H.present.keys()], nq: H.qs.length, mode: H.mode, lead: H.lead || 'ai', stage: H.st === 'stage' && H.stage ? H.stage.id : null, slide: H.deck && H.st === 'point' && H.deck.slides[H.pi] ? (H.deck.slides[H.pi].url || '') : null}}).eq('id', H.sess.id).then(() => {}); }, 250); }
+function pushState() { clearTimeout(pushT); pushT = setTimeout(() => { if (!H.sess) return; const q = H.qs[H.qi]; sb.from('sessions').update({state: {status: H.st, qid: q && ['question', 'results'].includes(H.st) ? q.id : null, qi: H.qi, ends_at: H.ends, ai: (H.ai || '').slice(0, 400), present: [...H.present.keys()], nq: H.qs.length, mode: H.mode, lead: H.lead || 'ai', stage: H.st === 'stage' && H.stage ? H.stage.id : null, slide: H.deck && ['point', 'intro'].includes(H.st) && H.deck.slides[H.pi] ? (H.deck.slides[H.pi].url || '') : null, stitle: H.deck && ['point', 'intro'].includes(H.st) && H.deck.slides[H.pi] ? clean(H.deck.slides[H.pi].title || '').slice(0, 120) : null, sn: H.deck && H.pi >= 0 ? (H.pi + 1) + ' / ' + H.deck.slides.length : null}}).eq('id', H.sess.id).then(() => {}); }, 250); }
 $('#hVoice').onclick = () => { H.voice = !H.voice; if (!H.voice) hHush(); $('#hVoice').textContent = 'الصوت: ' + (H.voice ? 'يشتغل' : 'مطفي'); };
 $('#hFull').onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : $('#hall').requestFullscreen(); } catch (e) {} };
 /* بث مباشر من شاشة القاعة لموبايلات المتدربين: صورة المدرب وصوته، أو كاميرا القاعة */
@@ -2927,7 +2931,7 @@ async function vTLive() {
     if (s.status === 'question' && q) { const my = mine[q.id]; if (lastQ !== q.id) { lastQ = q.id; try { navigator.vibrate && navigator.vibrate([150, 80, 150]); } catch (e) {} }
       h = '<div class="card" style="border:2px solid #D9A441"><div class="row sp"><span class="pill p-gold" style="font-size:14px">سؤال ' + ((s.qi || 0) + 1) + (s.nq ? ' من ' + s.nq : '') + '</span><b id="tcd" style="font-size:22px;color:#B4441A"></b></div><p style="font-weight:800;font-size:20px;line-height:1.6;margin:12px 0">' + esc(q.question) + '</p><div class="ans">' + q.options.map((o, k) => '<button data-a="' + k + '" aria-pressed="' + (my === k) + '" ' + (my !== undefined ? 'disabled' : '') + ' style="min-height:64px;font-size:17px"><span class="lt" style="width:44px;height:44px;font-size:20px">' + L4[k] + '</span>' + esc(o) + '</button>').join('') + '</div>' + (my !== undefined ? '<p class="msg good" style="text-align:center">انحفظ جوابك ✓ شوف النتيجة على الشاشة</p>' : '') + '</div>'; }
     else if (s.status === 'results' && q) { const my = mine[q.id], ok = my === q.correct; h = '<div class="card" style="text-align:center;border:2px solid ' + (ok ? '#1E8E5A' : '#E07B39') + '"><div style="font-size:44px">' + (ok ? '✓' : my === undefined ? '—' : '✗') + '</div><h2 style="margin:4px 0">' + (ok ? 'جوابك صحيح' : my === undefined ? 'ما جاوبت على هالسؤال' : 'جوابك غلط') + '</h2><p style="font-size:17px">الجواب الصحيح: <b>' + L4[q.correct] + ') ' + esc(q.options[q.correct]) + '</b></p>' + (q.explanation ? '<p class="muted">' + esc(q.explanation) + '</p>' : '') + '</div>'; }
-    else h = '<div class="card" style="text-align:center"><b style="color:var(--navy)">' + (STATUS[s.status] || 'الجلسة راح تبدي بعد شوية') + '</b>' + (s.slide ? '<img src="' + esc(s.slide) + '" alt="" style="width:100%;border-radius:12px;margin-top:10px;border:1px solid var(--line)">' : '') + (s.ai ? '<div class="aibox" style="margin-top:10px;text-align:right">' + esc(s.ai) + '</div>' : '') + (s.status === 'ended' ? '<p class="muted">نتيجتك انحفظت بمسارك.</p>' : '') + '</div>';
+    else h = '<div class="card" style="text-align:center"><b style="color:var(--navy)">' + (STATUS[s.status] || 'الجلسة راح تبدي بعد شوية') + '</b>' + (s.slide ? '<img src="' + esc(s.slide) + '" alt="" style="width:100%;border-radius:12px;margin-top:10px;border:1px solid var(--line)">' : s.stitle ? '<div style="margin-top:10px;padding:14px;border-radius:12px;background:#FBF8F1;border:1px solid #EADFC4;text-align:right"><small style="color:#8a7a55">' + esc(s.sn || '') + '</small><div style="font-weight:800;font-size:18px;color:#0B1F4B;margin-top:4px">' + esc(s.stitle) + '</div></div>' : '') + (s.ai ? '<div class="aibox" style="margin-top:10px;text-align:right">' + esc(s.ai) + '</div>' : '') + (s.status === 'ended' ? '<p class="muted">نتيجتك انحفظت بمسارك.</p>' : '') + '</div>';
     $('#tlQ').innerHTML = h;
     showStage(s.status === 'stage' ? s.stage : null);
     $$('[data-a]').forEach(b => b.onclick = async () => { const k = +b.dataset.a; $$('[data-a]').forEach(x => x.disabled = true); b.setAttribute('aria-pressed', 'true'); const r = await sb.from('session_answers').insert({session_id: sess.id, question_id: q.id, choice: k}); if (r.error && !/duplicate/i.test(r.error.message)) { alertMsg(err(r.error)); $$('[data-a]').forEach(x => x.disabled = false); return; } mine[q.id] = k; render(); });
@@ -2964,7 +2968,7 @@ sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { me = null; show('pu
   const showBtns = on => document.querySelectorAll('.inst').forEach(b => b.hidden = !on);
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
   /* تحديث تلقائي: إذا نزلت نسخة جديدة، الصفحة تتحدث وحدها من يرجع المستخدم للتطبيق */
-  const BUILD = '2026-12-17j';
+  const BUILD = '2026-12-17k';
   const chkUpd = async () => { try { if (!/^https?:/.test(location.protocol) || document.getElementById('hall') && !document.getElementById('hall').hidden) return; const t = await (await fetch(location.pathname + '?u=' + Date.now(), {cache: 'no-store'})).text(); const m = t.match(/const BUILD = '([^']+)'/); if (m && m[1] !== BUILD) location.reload(); } catch (e) {} };
   setTimeout(chkUpd, 3000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') chkUpd(); }); setInterval(chkUpd, 5 * 60000);
   if (!standalone && ios) showBtns(true);
