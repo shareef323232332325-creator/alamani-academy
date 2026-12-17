@@ -2328,7 +2328,8 @@ async function pptxSlides(buf, id, say) {
     let picPath = null;
     if (pic && id) { picPath = 'decks/' + id + '/m' + (i + 1) + '.' + pic.ext; const r = await sb.storage.from('files').upload(picPath, new Blob([pic.b], {type: 'image/' + (pic.ext === 'jpg' ? 'jpeg' : pic.ext)}), {upsert: true}); if (r.error) picPath = null; }
     say && say('أقرا الشرائح... ' + (i + 1) + ' / ' + order.length);
-    out.push({title: title || paras[0] || '', text: paras.join('\n') + (notes ? '\nملاحظات المحاضر: ' + notes : ''), pic: picPath});
+    title = title || paras[0] || ''; if (title.length < 14 && paras[1] && paras[1] !== title) title = clean(title + ' ' + paras[1]).slice(0, 90);
+    out.push({title, text: paras.join('\n') + (notes ? '\nملاحظات المحاضر: ' + notes : ''), pic: picPath});
   }
   return out.filter(s => s.text.trim());
 }
@@ -2365,12 +2366,13 @@ function textSlides(t) {
   return out.slice(0, 30).map(s => ({title: s.title, text: s.text}));
 }
 async function prepScript(D, title, say) {
-  const N = D.slides.length, outline = D.slides.map((s, i) => (i + 1) + '. ' + clean(s.title || String(s.text).split('\n')[0]).slice(0, 70)).join('\n');
-  const skip0 = N > 2 && String(D.slides[0].text || '').replace(/ملاحظات المحاضر:.*/s, '').length < 260;
+  const N = D.slides.length, skip0 = N > 2 && String(D.slides[0].text || '').replace(/ملاحظات المحاضر:.*/s, '').length < 260;
   const idx = D.slides.map((_, i) => i).filter(i => !(i === 0 && skip0)), parts = D.slides.map(() => '');
+  const ttl = s => { const a = String(s.text || '').split('\n').map(clean).filter(Boolean); let t = clean(s.title || a[0] || ''); if (t.length < 14 && a[1] && a[1] !== t) t += ' ' + a[1]; return t.slice(0, 80); };
+  const outline = idx.map((i, k) => (k + 1) + '. ' + ttl(D.slides[i])).join('\n') + (skip0 ? '\n(عناوين المحاور حسب شريحة العنوان: ' + clean(String(D.slides[0].text || '').split('\n').slice(1).join('، ')).slice(0, 300) + ')' : '');
   let done = 0; say && say(0, idx.length + 1);
   const intro = ai('lecture', {kind: 'intro', title, outline}, 90000).then(r => { done++; say && say(done, idx.length + 1); return (r && r.text) || ''; }).catch(() => '');
-  const run = async k => { const i = idx[k]; try { const r = await ai('lecture', {kind: 'part', title, outline, i: k, n: idx.length, text: D.slides[i].text, prev: k ? clean(D.slides[idx[k - 1]].title).slice(0, 100) : ''}, 120000); parts[i] = (r && r.text) || D.slides[i].text; } catch (e) { parts[i] = D.slides[i].text; } done++; say && say(done, idx.length + 1); };
+  const run = async k => { const i = idx[k]; try { const r = await ai('lecture', {kind: 'part', title, outline, i: k, n: idx.length, text: D.slides[i].text, prev: k ? ttl(D.slides[idx[k - 1]]) : ''}, 120000); parts[i] = (r && r.text) || D.slides[i].text; } catch (e) { parts[i] = D.slides[i].text; } done++; say && say(done, idx.length + 1); };
   const q = idx.map((_, k) => k), workers = [0, 1, 2].map(async () => { while (q.length) await run(q.shift()); });
   await Promise.all(workers);
   return {intro: (await intro) || ('أهلاً وسهلاً بيكم بأكاديمية شركة الأماني. محاضرتنا اليوم: ' + title + '.'), parts, v: 1};
@@ -2884,7 +2886,7 @@ sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { me = null; show('pu
   const showBtns = on => document.querySelectorAll('.inst').forEach(b => b.hidden = !on);
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
   /* تحديث تلقائي: إذا نزلت نسخة جديدة، الصفحة تتحدث وحدها من يرجع المستخدم للتطبيق */
-  const BUILD = '2026-12-17c';
+  const BUILD = '2026-12-17d';
   const chkUpd = async () => { try { if (!/^https?:/.test(location.protocol) || document.getElementById('hall') && !document.getElementById('hall').hidden) return; const t = await (await fetch(location.pathname + '?u=' + Date.now(), {cache: 'no-store'})).text(); const m = t.match(/const BUILD = '([^']+)'/); if (m && m[1] !== BUILD) location.reload(); } catch (e) {} };
   setTimeout(chkUpd, 3000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') chkUpd(); }); setInterval(chkUpd, 5 * 60000);
   if (!standalone && ios) showBtns(true);
