@@ -961,7 +961,7 @@ async function vLib(sec, depId) {
   if ($('#depPlus')) $('#depPlus').onclick = () => { $('#depBox').hidden = false; $('#depPlus').hidden = true; $('#newDep').focus(); };
   if ($('#addDep')) $('#addDep').onclick = async () => { const n = $('#newDep').value.trim(); if (!n) return $('#newDep').focus(); const r = await sb.from('departments').insert({name: n, sort: deps.length + 1}).select().single(); if (r.error) return msg($('#libMsg'), err(r.error)); log('إضافة قسم', n); vLib('spec', r.data.id); };
   $$('[data-item]').forEach(b => b.onclick = () => vItem(+b.dataset.item));
-  { const sys = list.filter(l => isSys(l) && (!l.staff_only || (me && me.role !== 'trainee'))); if (sys.length) { const first = C().querySelector('.card'); const h = '<div class="sysHero">' + sys.map(l => '<button class="sysT" data-sys="' + l.id + '" style="--c:' + S.c + '"><span class="sysI">🧩</span><span><b>' + esc(l.title) + '</b><small>نظام تدريب تفاعلي · اضغط حتى ينفتح هنا داخل الأكاديمية</small></span><span class="sysGo">فتح ←</span></button>').join('') + '</div>'; if (first) first.insertAdjacentHTML('afterend', h); else C().insertAdjacentHTML('afterbegin', h); $$('[data-sys]').forEach(b => b.onclick = () => { const l = sys.find(x => x.id === +b.dataset.sys); openViewer(l.link_url, l.title); log('فتح نظام تدريب', l.title); }); } }
+  { const sys = list.filter(l => isSys(l) && (!l.staff_only || (me && me.role !== 'trainee'))); if (sys.length) { const first = C().querySelector('.card'); const h = '<div class="sysHero">' + sys.map(l => '<button class="sysT" data-sys="' + l.id + '" style="--c:' + S.c + '"><span class="sysI">🧩</span><span><b>' + esc(l.title) + '</b><small>نظام تدريب تفاعلي · اضغط حتى ينفتح هنا داخل الأكاديمية</small></span><span class="sysGo">فتح ←</span></button>').join('') + '</div>'; C().insertAdjacentHTML('afterbegin', h); $$('[data-sys]').forEach(b => b.onclick = () => { const l = sys.find(x => x.id === +b.dataset.sys); openViewer(l.link_url, l.title); log('فتح نظام تدريب', l.title); }); } }
   if (me && me.role !== 'trainee' && list.length) {
     let done = new Set(); try { const {data} = await sb.storage.from('files').list('decks', {limit: 1000}); (data || []).forEach(x => done.add(+x.name)); } catch (e) {}
     list.forEach(l => { const b = $('[data-item="' + l.id + '"] .t'); if (b && done.has(l.id)) b.insertAdjacentHTML('beforeend', ' <span class="st ok" style="font-size:12px">🎓 جاهزة للمقدّم</span>'); });
@@ -2972,7 +2972,7 @@ sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { me = null; show('pu
   const showBtns = on => document.querySelectorAll('.inst').forEach(b => b.hidden = !on);
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
   /* تحديث تلقائي: إذا نزلت نسخة جديدة، الصفحة تتحدث وحدها من يرجع المستخدم للتطبيق */
-  const BUILD = '2026-12-17m';
+  const BUILD = '2026-12-17n';
   const chkUpd = async () => { try { if (!/^https?:/.test(location.protocol) || document.getElementById('hall') && !document.getElementById('hall').hidden) return; const t = await (await fetch(location.pathname + '?u=' + Date.now(), {cache: 'no-store'})).text(); const m = t.match(/const BUILD = '([^']+)'/); if (m && m[1] !== BUILD) location.reload(); } catch (e) {} };
   setTimeout(chkUpd, 3000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') chkUpd(); }); setInterval(chkUpd, 5 * 60000);
   if (!standalone && ios) showBtns(true);
