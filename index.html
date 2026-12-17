@@ -2479,7 +2479,7 @@ async function hStageRun() {
   H.pi = 0; H.st = 'intro'; hRender(); pushState(); await sayP(intro); await waitRun(); if (!H.run) return;
   for (let i = 0; i < N; i++) {
     if (!H.run) return; const t = S.parts[i]; if (!t) continue;
-    const nx = S.parts.slice(i + 1).find(Boolean); if (nx) hTts(nx);
+    const nx = S.parts.slice(i + 1).find(Boolean); if (nx) hTts(ttsChunks(nx)[0]);
     H.pi = i; H.st = 'point'; hRender(); pushState(); await sayP(t); await waitRun(); await sleep(400);
   }
   if (!H.run) return;
@@ -2524,7 +2524,8 @@ function hTts(t) {
   if (!TTSC.has(t)) TTSC.set(t, Promise.race([ai('tts', {text: t, voice: H.vc || 'Charon'}, 45000).then(r => r && r.audio ? pcmWav(r.audio, r.rate || 24000) : null).catch(() => null), sleep(45000).then(() => null)]));
   return TTSC.get(t);
 }
-function hPrefetch(list) { (list || []).filter(Boolean).slice(0, 12).forEach(t => hTts(t)); }
+function ttsChunks(t) { const ps = String(t || '').replace(/\s+/g, ' ').split(/(?<=[.!؟?])\s+/), out = []; let c = ''; ps.forEach(p => { if ((c + ' ' + p).trim().length > 240 && c) { out.push(c.trim()); c = p; } else c = (c + ' ' + p).trim(); }); if (c) out.push(c); const fin = []; out.forEach(x => { while (x.length > 320) { const k = x.lastIndexOf('،', 300) > 120 ? x.lastIndexOf('،', 300) + 1 : 300; fin.push(x.slice(0, k).trim()); x = x.slice(k).trim(); } if (x) fin.push(x); }); return fin; }
+function hPrefetch(list) { (list || []).filter(Boolean).slice(0, 8).forEach(t => hTts(ttsChunks(t)[0])); }
 function hHush() { try { speechSynthesis.cancel(); } catch (e) {} const a = H.au; if (a) { H.au = null; try { a.pause(); } catch (e) {} a.onended && a.onended(); } }
 function hAudio(url) {
   return new Promise(res => {
@@ -2532,7 +2533,7 @@ function hAudio(url) {
     a.onended = f; a.onerror = f;
     try { H.ac = H.ac || new (window.AudioContext || window.webkitAudioContext)(); H.ac.resume(); const an = H.ac.createAnalyser(); an.fftSize = 512; H.ac.createMediaElementSource(a).connect(an); an.connect(H.ac.destination);
       const buf = new Uint8Array(an.fftSize), p = $('#prs');
-      const tick = () => { an.getByteTimeDomainData(buf); let sum = 0; for (let i = 0; i < buf.length; i++) { const v = (buf[i] - 128) / 128; sum += v * v; } const m = Math.min(1, .16 + Math.sqrt(sum / buf.length) * 5); if (p) p.style.setProperty('--m', m.toFixed(2)); if (a.duration) capSet(a.currentTime / a.duration); H.raf = requestAnimationFrame(tick); }; tick();
+      const tick = () => { an.getByteTimeDomainData(buf); let sum = 0; for (let i = 0; i < buf.length; i++) { const v = (buf[i] - 128) / 128; sum += v * v; } const m = Math.min(1, .16 + Math.sqrt(sum / buf.length) * 5); if (p) p.style.setProperty('--m', m.toFixed(2)); if (a.duration) (H.capF || capSet)(a.currentTime / a.duration); H.raf = requestAnimationFrame(tick); }; tick();
     } catch (e) { prsTalk(true, true); }
     const r = a.play(); if (r && r.catch) r.catch(() => { hTapSound && hTapSound(a); f(); });
   });
@@ -2566,10 +2567,22 @@ function sayP(t) {
     let fin = false; const done = () => { if (fin) return; fin = true; if (H.sayN === my) clearInterval(H.capTm); if (H.sayN === my) { $('#aiBox').classList.remove('talking'); const o = $('#hOv .orb'); if (o) o.classList.remove('on'); prsTalk(false); } res(); };
     prsTalk(true, !H.voice);
     if (!H.voice) return setTimeout(done, Math.min(est, 9000));
-    if (H.nv !== false) { const url = await hTts(t); if (H.sayN !== my) return done(); if (url) { prsTalk(true, false); await hAudio(url); return done(); } }
+    if (H.nv !== false) {
+      const ch = ttsChunks(t), tot = t.length || 1; let off = 0, played = false;
+      for (let k = 0; k < ch.length; k++) {
+        const url = await hTts(ch[k]); if (H.sayN !== my) return done();
+        if (k + 1 < ch.length) hTts(ch[k + 1]);
+        if (!url) break;
+        const o = off; H.capF = f => capSet((o + f * ch[k].length) / tot);
+        prsTalk(true, false); played = true; await hAudio(url); H.capF = null; off += ch[k].length + 1; if (H.sayN !== my) return done();
+        while (H.st === 'paused' && H.sayN === my) await sleep(300);
+      }
+      if (played && off >= tot - 2) return done();
+      if (played || !speechSynthesis.getVoices().some(v => /^ar/.test(v.lang))) { prsTalk(true, true); const rest = Math.max(1500, (tot - off) * 70), t1 = Date.now(), f0 = off / tot; H.capB = true; const iv = setInterval(() => { if (H.sayN === my) capSet(f0 + (1 - f0) * Math.min(1, (Date.now() - t1) / rest)); }, 400); await sleep(rest); clearInterval(iv); return done(); }
+    }
     if (!window.speechSynthesis) return setTimeout(done, Math.min(est, 9000));
     prsTalk(true, true);
-    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'ar-SA'; const v = speechSynthesis.getVoices().find(x => x.lang && x.lang.startsWith('ar')); if (v) u.voice = v; u.onend = done; u.onerror = done; u.onboundary = e => { H.capB = true; capSet(e.charIndex / (t.length || 1)); }; speechSynthesis.speak(u); setTimeout(done, est + 4000); } catch (e) { setTimeout(done, est); }
+    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'ar-SA'; const v = speechSynthesis.getVoices().find(x => x.lang && x.lang.startsWith('ar')); if (v) u.voice = v; const ok = () => { const el = Date.now() - t0; if (el < est * .35 && H.sayN === my) setTimeout(done, est * .7 - el); else done(); }; u.onend = ok; u.onerror = ok; u.onboundary = e => { H.capB = true; capSet(e.charIndex / (t.length || 1)); }; speechSynthesis.speak(u); setTimeout(done, est + 4000); } catch (e) { setTimeout(done, est); }
   });
 }
 const say = t => { sayP(t); };
@@ -2886,7 +2899,7 @@ sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { me = null; show('pu
   const showBtns = on => document.querySelectorAll('.inst').forEach(b => b.hidden = !on);
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
   /* تحديث تلقائي: إذا نزلت نسخة جديدة، الصفحة تتحدث وحدها من يرجع المستخدم للتطبيق */
-  const BUILD = '2026-12-17d';
+  const BUILD = '2026-12-17e';
   const chkUpd = async () => { try { if (!/^https?:/.test(location.protocol) || document.getElementById('hall') && !document.getElementById('hall').hidden) return; const t = await (await fetch(location.pathname + '?u=' + Date.now(), {cache: 'no-store'})).text(); const m = t.match(/const BUILD = '([^']+)'/); if (m && m[1] !== BUILD) location.reload(); } catch (e) {} };
   setTimeout(chkUpd, 3000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') chkUpd(); }); setInterval(chkUpd, 5 * 60000);
   if (!standalone && ios) showBtns(true);
