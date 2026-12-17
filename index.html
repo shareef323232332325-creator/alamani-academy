@@ -2468,6 +2468,7 @@ function capSet(frac) {
   for (; k < s.length; k++) { acc += s[k].length; if (acc / tot >= frac) break; }
   k = Math.min(k, s.length - 1); if (H.capK === k) return; H.capK = k; H.capNow = s[k]; const el = $('#s3cap'); if (el) el.textContent = s[k];
 }
+const stripGreet = t => { let x = String(t || '').trim(); for (let k = 0; k < 2; k++) { const m = x.match(/^[^.!؟?]*[.!؟?]\s*/); if (m && /^(\s*)(حياكم|حيّاكم|أهلا|أهلاً|اهلا|مرحب|السلام عليكم|هلا|يا هلا)/.test(m[0]) && x.length - m[0].length > 80) x = x.slice(m[0].length).trim(); else break; } return x; };
 async function hStageRun() {
   const D = H.deck, L = H.lec, N = D.slides.length;
   const wait = t => { $('#hOv').querySelector('.s3in').innerHTML = '<div class="s3card"><small>' + esc(L.title) + '</small><h2 style="font-size:clamp(20px,2.2vw,32px)">' + esc(t) + '</h2></div>'; };
@@ -2478,7 +2479,7 @@ async function hStageRun() {
   hPrefetch([intro].concat(S.parts.filter(Boolean).slice(0, 2)));
   H.pi = 0; H.st = 'intro'; hRender(); pushState(); await sayP(intro); await waitRun(); if (!H.run) return;
   for (let i = 0; i < N; i++) {
-    if (!H.run) return; const t = S.parts[i]; if (!t) continue;
+    if (!H.run) return; const t = stripGreet(S.parts[i]); if (!t) continue;
     const nx = S.parts.slice(i + 1).find(Boolean); if (nx) hTts(ttsChunks(nx)[0]);
     H.pi = i; H.st = 'point'; hRender(); pushState(); await sayP(t); await waitRun(); await sleep(400);
   }
@@ -2574,7 +2575,7 @@ function sayP(t) {
         if (k + 1 < ch.length) hTts(ch[k + 1]);
         if (!url) break;
         const o = off; H.capF = f => capSet((o + f * ch[k].length) / tot);
-        prsTalk(true, false); played = true; await hAudio(url); H.capF = null; off += ch[k].length + 1; if (H.sayN !== my) return done();
+        prsTalk(true, false); played = true; H.capB = true; await hAudio(url); H.capF = null; off += ch[k].length + 1; if (H.sayN !== my) return done();
         while (H.st === 'paused' && H.sayN === my) await sleep(300);
       }
       if (played && off >= tot - 2) return done();
@@ -2899,7 +2900,7 @@ sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { me = null; show('pu
   const showBtns = on => document.querySelectorAll('.inst').forEach(b => b.hidden = !on);
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
   /* تحديث تلقائي: إذا نزلت نسخة جديدة، الصفحة تتحدث وحدها من يرجع المستخدم للتطبيق */
-  const BUILD = '2026-12-17e';
+  const BUILD = '2026-12-17f';
   const chkUpd = async () => { try { if (!/^https?:/.test(location.protocol) || document.getElementById('hall') && !document.getElementById('hall').hidden) return; const t = await (await fetch(location.pathname + '?u=' + Date.now(), {cache: 'no-store'})).text(); const m = t.match(/const BUILD = '([^']+)'/); if (m && m[1] !== BUILD) location.reload(); } catch (e) {} };
   setTimeout(chkUpd, 3000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') chkUpd(); }); setInterval(chkUpd, 5 * 60000);
   if (!standalone && ios) showBtns(true);
