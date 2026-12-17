@@ -938,6 +938,15 @@ async function vLib(sec, depId) {
   if ($('#depPlus')) $('#depPlus').onclick = () => { $('#depBox').hidden = false; $('#depPlus').hidden = true; $('#newDep').focus(); };
   if ($('#addDep')) $('#addDep').onclick = async () => { const n = $('#newDep').value.trim(); if (!n) return $('#newDep').focus(); const r = await sb.from('departments').insert({name: n, sort: deps.length + 1}).select().single(); if (r.error) return msg($('#libMsg'), err(r.error)); log('إضافة قسم', n); vLib('spec', r.data.id); };
   $$('[data-item]').forEach(b => b.onclick = () => vItem(+b.dataset.item));
+  if (me && me.role !== 'trainee' && list.length) {
+    let done = new Set(); try { const {data} = await sb.storage.from('files').list('decks', {limit: 1000}); (data || []).forEach(x => done.add(+x.name)); } catch (e) {}
+    list.forEach(l => { const b = $('[data-item="' + l.id + '"] .t'); if (b && done.has(l.id)) b.insertAdjacentHTML('beforeend', ' <span class="st ok" style="font-size:12px">🎓 جاهزة للمقدّم</span>'); });
+    const todo = list.filter(l => !done.has(l.id) && (/\.(pdf|pptx|docx)$/i.test(l.file_path || l.file_url || '') || (l.summary || '').trim().length > 60));
+    if (todo.length) { $('#libMsg').insertAdjacentHTML('beforebegin', '<button class="btn" id="prepAll" style="margin-bottom:10px">🎓 جهّز ' + todo.length + ' محاضرة للمقدّم دفعة وحدة</button>');
+      $('#prepAll').onclick = async () => { const bt = $('#prepAll'); bt.disabled = true; let ok = 0;
+        for (const [k, l] of todo.entries()) { try { await prepDeck(l, t => msg($('#libMsg'), (k + 1) + ' / ' + todo.length + ' · ' + l.title + ' — ' + t, true)); ok++; } catch (x) { msg($('#libMsg'), l.title + ': ' + err(x)); await sleep(1500); } }
+        note('تجهّزت ' + ok + ' محاضرة للمقدّم ✓'); vLib(sec, depId); }; }
+  }
   $('#multiF').onchange = async e => {
     const fs = [...e.target.files]; if (!fs.length) return; const m = $('#libMsg'); let n = list.reduce((a, l) => Math.max(a, l.sort), 0), ok = 0;
     for (const f of fs) {
@@ -1011,7 +1020,7 @@ async function vItem(id) {
   $$('[data-vis]').forEach(b => b.onclick = async () => { try { await save({staff_only: b.dataset.vis === '1'}, b.dataset.vis === '1' ? 'محاضرة للمدرب بس' : 'محاضرة يشوفها المتدرب'); } catch (x) { msg(m, err(x)); } });
   if ($('#iFull')) $('#iFull').onclick = () => { const e = document.querySelector('.card.simple iframe, .card.simple video'); if (e && e.requestFullscreen) e.requestFullscreen().catch(() => {}); };
   $('#iVf').onchange = async e => { const f = e.target.files[0]; if (!f) return; $$('.bb').forEach(x => x.style.pointerEvents = 'none'); msg(m, 'جاري رفع الفيديو... لا تسد الصفحة', true); try { const p = await upFile('videos', f, 'lec-' + id); if (l.video_path) await sb.storage.from('videos').remove([l.video_path]); ai('digest', {lecture_id: id}, 125000).then(() => note('المساعد تعلّم المحاضرة من الفيديو ✓')).catch(() => {}); await save({video_path: p, video_url: null}, 'رفع فيديو'); } catch (x) { msg(m, err(x)); } };
-  $('#iFf').onchange = async e => { const f = e.target.files[0]; if (!f) return; $$('.bb').forEach(x => x.style.pointerEvents = 'none'); msg(m, 'جاري رفع الملف...', true); try { const p = await upFile('files', f, 'lib-' + id); if (l.file_path) await sb.storage.from('files').remove([l.file_path]); await save({file_path: p, file_url: null}, 'رفع ملف'); } catch (x) { msg(m, err(x)); } };
+  $('#iFf').onchange = async e => { const f = e.target.files[0]; if (!f) return; $$('.bb').forEach(x => x.style.pointerEvents = 'none'); msg(m, 'جاري رفع الملف...', true); try { const p = await upFile('files', f, 'lib-' + id); if (l.file_path) await sb.storage.from('files').remove([l.file_path]); if (/\.(pdf|pptx|docx)$/i.test(f.name)) sessionStorage.setItem('autoPrep', String(id)); await save({file_path: p, file_url: null}, 'رفع ملف'); } catch (x) { msg(m, err(x)); } };
   $('#iLk').onclick = () => { SYSMODE = false; $('#iLu').placeholder = 'الصق الرابط هنا (يوتيوب، درايف، أي رابط)'; $('#lkBox').hidden = false; $('#iLu').focus(); };
   $('#iSy').onclick = () => { SYSMODE = true; $('#iLu').placeholder = 'الصق رابط النظام (مثلاً نظام التسويق) حتى يفتح داخل الأكاديمية'; $('#lkBox').hidden = false; $('#iLu').focus(); };
   if ($('#iSyOff')) $('#iSyOff').onclick = async () => { try { await save({kind: 'individual', link_url: null}, 'إلغاء نظام'); } catch (x) { msg(m, err(x)); } };
@@ -2415,11 +2424,13 @@ async function prsCard(l) {
   st.innerHTML = D && D.script ? '<span class="pill p-ok">جاهزة ✓ · ' + D.slides.length + ' شريحة</span>' : D ? '<span class="pill p-gold">الشرائح جاهزة · النص ينكتب بالقاعة</span>' : '<span class="pill">مو مجهزة بعد</span>';
   btns.innerHTML = (D ? '<button class="btn gold" id="prsGo">▶️ شغّلها بالقاعة</button><button class="btn" id="prsEdB">📝 نص الشرح</button>' : '') + '<button class="btn ' + (D ? '' : 'pri') + '" id="prsMk"' + (has ? '' : ' disabled') + '>' + (D ? '🔄 جهّزها من جديد' : '🎓 جهّزها للمقدّم') + '</button>';
   if (!has && !D) msg(m, 'ارفع ملف المحاضرة (PDF أو باوربوينت أو وورد) أو اكتب نصها، وبعدين جهّزها.');
+  const auto = sessionStorage.getItem('autoPrep') === String(l.id);
   $('#prsMk').onclick = async () => {
     $$('#prsBtns button').forEach(b => b.disabled = true);
     try { await prepDeck(l, t => msg(m, t + ' — لا تسد الصفحة', true)); note('المحاضرة جاهزة للمقدّم ✓'); msg(m, ''); prsCard(l); }
     catch (x) { msg(m, err(x)); $$('#prsBtns button').forEach(b => b.disabled = false); }
   };
+  if (auto && has) { sessionStorage.removeItem('autoPrep'); setTimeout(() => $('#prsMk') && $('#prsMk').click(), 300); }
   if ($('#prsGo')) $('#prsGo').onclick = () => { if (!confirm('تبدي جلسة جديدة بالقاعة على هالجهاز، والمتدربين يوصلهم إشعار. نكمل؟')) return; startHall(l.id, null, 'ai'); };
   if ($('#prsEdB')) $('#prsEdB').onclick = async () => {
     if (!ed.hidden && ed.innerHTML) { ed.innerHTML = ''; return; }
@@ -2458,7 +2469,7 @@ function hStageRender() {
   else { const s = D.slides[Math.max(0, H.pi || 0)] || D.slides[0]; scr = s3slide(s, Math.max(0, H.pi || 0), N) + (H.st === 'paused' ? '<div class="s3pause">متوقفة مؤقتاً</div>' : ''); }
   ov.innerHTML = '<div class="stg3"><div class="s3wall"></div><div class="s3beam a"></div><div class="s3beam b"></div><div class="s3steps">' + steps + '</div>'
     + '<div class="s3scr"><div class="s3in">' + scr + '</div></div><div class="s3floor"></div><div class="s3glow"></div>' + PODIUM
-    + '<div class="s3cap"><span id="s3cap">' + esc(H.capNow || '') + '</span></div>' + audSvg() + '</div>';
+    + '<div class="s3cap"' + (H.st === 'question' ? ' hidden' : '') + '><span id="s3cap">' + esc(H.capNow || '') + '</span></div>' + audSvg() + '</div>';
   if ($('#hGo')) $('#hGo').onclick = () => { hUnlock(); hBegin(); };
 }
 /* ترجمة متزامنة: نقسم الكلام لمقاطع قصيرة ونمشي وياه */
@@ -2900,7 +2911,7 @@ sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { me = null; show('pu
   const showBtns = on => document.querySelectorAll('.inst').forEach(b => b.hidden = !on);
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
   /* تحديث تلقائي: إذا نزلت نسخة جديدة، الصفحة تتحدث وحدها من يرجع المستخدم للتطبيق */
-  const BUILD = '2026-12-17f';
+  const BUILD = '2026-12-17g';
   const chkUpd = async () => { try { if (!/^https?:/.test(location.protocol) || document.getElementById('hall') && !document.getElementById('hall').hidden) return; const t = await (await fetch(location.pathname + '?u=' + Date.now(), {cache: 'no-store'})).text(); const m = t.match(/const BUILD = '([^']+)'/); if (m && m[1] !== BUILD) location.reload(); } catch (e) {} };
   setTimeout(chkUpd, 3000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') chkUpd(); }); setInterval(chkUpd, 5 * 60000);
   if (!standalone && ios) showBtns(true);
