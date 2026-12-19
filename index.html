@@ -2622,13 +2622,13 @@ const SYS_PAGES = {21: 'tahil-21.html'};
 const SS = {};
 const hsh = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
 async function ssAudioUrl(lecId, chunk) {
-  const key = 'decks/' + lecId + '/v/' + hsh(chunk) + '.wav';
+  const key = 'decks/' + lecId + '/v3/' + hsh(chunk) + '.wav';
   if (SS.have && SS.have.has(key)) { const {data} = await sb.storage.from('files').createSignedUrl(key, 3600); if (data && data.signedUrl) return data.signedUrl; }
   const u = await hTts(chunk); if (!u) return null;
   if (TTSRC.get(u) === 'eleven') try { const b = await (await fetch(u)).blob(); const r = await sb.storage.from('files').upload(key, b, {upsert: true, contentType: 'audio/wav'}); if (!r.error && SS.have) SS.have.add(key); } catch (e) {}
   return u;
 }
-async function ssLoadHave(lecId) { SS.have = new Set(); try { const {data} = await sb.storage.from('files').list('decks/' + lecId + '/v', {limit: 1000}); (data || []).forEach(x => SS.have.add('decks/' + lecId + '/v/' + x.name)); } catch (e) {} }
+async function ssLoadHave(lecId) { SS.have = new Set(); try { const {data} = await sb.storage.from('files').list('decks/' + lecId + '/v3', {limit: 1000}); (data || []).forEach(x => SS.have.add('decks/' + lecId + '/v3/' + x.name)); } catch (e) {} }
 async function ssSay(t) {
   const my = (SS.n = (SS.n || 0) + 1), ch = ttsChunks(t), tot = t.length || 1; let off = 0;
   H.capS = capSplit(t); H.capK = -1; capSet(0); prsTalk(true, false);
@@ -2700,7 +2700,7 @@ async function ssRecord(l, say) {
   const D = await deckGet(l.id); if (!D || !D.script) throw new Error('جهّز المحاضرة أول');
   await ssLoadHave(l.id); SS.lec = l; SS.on = true;
   const all = [WELCOME, SLOGAN, WELCOME1 + ' ' + stripGreet(D.script.intro || ''), stripGreet(D.script.intro || '')].concat(D.script.parts.map(stripGreet)).filter(Boolean).flatMap(ttsChunks); let ok = 0, miss = 0;
-  for (const [k, c] of all.entries()) { say('أسجّل صوت الشرح... ' + (k + 1) + ' / ' + all.length); const key = 'decks/' + l.id + '/v/' + hsh(c) + '.wav'; if (SS.have.has(key)) { ok++; continue; } const u = await ssAudioUrl(l.id, c); if (u && SS.have.has(key)) ok++; else { miss++; await sleep(2500); } }
+  for (const [k, c] of all.entries()) { say('أسجّل صوت الشرح... ' + (k + 1) + ' / ' + all.length); const key = 'decks/' + l.id + '/v3/' + hsh(c) + '.wav'; if (SS.have.has(key)) { ok++; continue; } const u = await ssAudioUrl(l.id, c); if (u && SS.have.has(key)) ok++; else { miss++; await sleep(2500); } }
   SS.on = false; return {ok, miss, all: all.length};
 }
 
@@ -3119,7 +3119,7 @@ sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { me = null; show('pu
   const showBtns = on => document.querySelectorAll('.inst').forEach(b => b.hidden = !on);
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
   /* تحديث تلقائي: إذا نزلت نسخة جديدة، الصفحة تتحدث وحدها من يرجع المستخدم للتطبيق */
-  const BUILD = '2026-12-19g';
+  const BUILD = '2026-12-19h';
   const chkUpd = async () => { try { if (!/^https?:/.test(location.protocol) || document.getElementById('hall') && !document.getElementById('hall').hidden) return; const t = await (await fetch(location.pathname + '?u=' + Date.now(), {cache: 'no-store'})).text(); const m = t.match(/const BUILD = '([^']+)'/); if (m && m[1] !== BUILD) location.reload(); } catch (e) {} };
   setTimeout(chkUpd, 3000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') chkUpd(); }); setInterval(chkUpd, 5 * 60000);
   if (!standalone && ios) showBtns(true);
