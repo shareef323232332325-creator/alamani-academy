@@ -1237,6 +1237,7 @@
             <p style="font-size: 1.1rem; margin: 8px 0;">تشهد أكاديمية <strong>شركة الأماني للتجارة العامة</strong> بأن الموظف:</p>
             <h3 id="cert-person-name" style="font-size: 1.6rem; color: #fde047; margin: 10px 0;">موظف الأماني</h3>
             <p style="font-size: 1rem; color: #e0f2fe;">قد أتم بنجاح محطات محاضرة <strong>التأهيل العام</strong> بنتيجة <strong id="cert-score">100</strong> / 100.</p>
+            <p style="font-size:1.3rem;color:#fcd34d;font-weight:800;margin-top:14px">«وعند الأماني، تتحقق الأماني»</p>
         </div>
     </div>
 </div>
@@ -1263,7 +1264,7 @@ function pcmWav(b64, rate) {
 }
 function stationText(n) {
   const P = NARR.parts || [];
-  if (n === 1) return [NARR.intro, stripGreet(P[1])].filter(Boolean);
+  if (n === 1) return ['هلا والله وغلا! حيّاك الله يا بطل، نوّرت أكاديمية الأماني. فرحانين بيك وبحرصك على التعلم، وإن شاء الله تطلع من هاي المحاضرة بفايدة كبيرة.', stripGreet(NARR.intro), stripGreet(P[1])].filter(Boolean);
   return [stripGreet(P[n] || '')].filter(Boolean);
 }
 
@@ -1450,7 +1451,7 @@ function syncTraineeName(v) {
   const c = String(v || '').trim(); ['trainee-name', 'active-trainee-input'].forEach(id => { const e = document.getElementById(id); if (e && e.value !== c) e.value = c; });
   if (!c) return; try { localStorage.setItem('t21:name', c); } catch (e) {}
   saveProgress('بدأ التدريب');
-  if (getActiveStepNum() === 1 && !heard[1]) { userGesture = true; talk(['هلا بيك يا ' + c.split(/\s+/)[0] + '، نوّرت. خلّي نبدي بالمحطة الأولى.'], '👏 أهلاً يا ' + c.split(/\s+/)[0] + '!', () => talkStation(1)); }
+  if (getActiveStepNum() === 1 && !heard[1]) { userGesture = true; talk(['يا هلا ' + c.split(/\s+/)[0] + '! خلّي نبدي بالمحطة الأولى.'], '👏 أهلاً يا ' + c.split(/\s+/)[0] + '!', () => talkStation(1)); }
 }
 async function saveProgress(status) {
   const name = document.getElementById('active-trainee-input').value.trim(); if (!name) return;
@@ -1466,7 +1467,7 @@ function finishCourse() {
   document.getElementById('tab-5').classList.add('done'); document.getElementById('final-cert').style.display = 'block';
   document.getElementById('final-cert').scrollIntoView({behavior: 'smooth'});
   saveProgress('أكمل المحاضرة 🏆');
-  talk(['مبروك يا ' + name.split(/\s+/)[0] + '، أكملت محاضرة التأهيل العام بنتيجة ' + score + ' من مية. تذكر دائماً: الموظف يشتغل حتى يحقق نتيجة ويضيف قيمة.'], '🎓 مبروك التخرج!', () => animateCoach('cheer'));
+  talk(['مبروك يا ' + name.split(/\s+/)[0] + '، أكملت محاضرة التأهيل العام بنتيجة ' + score + ' من مية. تذكر دائماً: الموظف يشتغل حتى يحقق نتيجة ويضيف قيمة. وقبل ما نتفارق، لا تنسى شعارنا الأساسي والمهم، الشعار اللي نشتغل بيه كل يوم ويا كل زبون: وعند الأماني، تتحقق الأماني!'], '🎓 مبروك التخرج!', () => animateCoach('cheer'));
 }
 
 /* ===== البداية ===== */
