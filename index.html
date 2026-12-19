@@ -961,7 +961,7 @@ async function vLib(sec, depId) {
   if ($('#depPlus')) $('#depPlus').onclick = () => { $('#depBox').hidden = false; $('#depPlus').hidden = true; $('#newDep').focus(); };
   if ($('#addDep')) $('#addDep').onclick = async () => { const n = $('#newDep').value.trim(); if (!n) return $('#newDep').focus(); const r = await sb.from('departments').insert({name: n, sort: deps.length + 1}).select().single(); if (r.error) return msg($('#libMsg'), err(r.error)); log('إضافة قسم', n); vLib('spec', r.data.id); };
   $$('[data-item]').forEach(b => b.onclick = () => vItem(+b.dataset.item));
-  { const sys = list.filter(l => isSys(l) && (!l.staff_only || (me && me.role !== 'trainee'))); if (sys.length) { const first = C().querySelector('.card'); const h = '<div class="sysHero">' + sys.map(l => '<button class="sysT" data-sys="' + l.id + '" style="--c:' + S.c + '"><span class="sysI">🧩</span><span><b>' + esc(l.title) + '</b><small>نظام تدريب تفاعلي · اضغط حتى ينفتح هنا داخل الأكاديمية</small></span><span class="sysGo">فتح ←</span></button>').join('') + '</div>'; C().insertAdjacentHTML('afterbegin', h); $$('[data-sys]').forEach(b => b.onclick = () => { const l = sys.find(x => x.id === +b.dataset.sys); openViewer(l.link_url, l.title); log('فتح نظام تدريب', l.title); }); } }
+  { const sys = list.filter(l => isSys(l) && (!l.staff_only || (me && me.role !== 'trainee'))).concat(list.filter(l => SYS_PAGES[l.id]).map(l => ({id: l.id, title: l.title + ' — تدريب ذاتي ويا المدرب 🎧', link_url: SYS_PAGES[l.id]}))); if (sys.length) { const first = C().querySelector('.card'); const h = '<div class="sysHero">' + sys.map(l => '<button class="sysT" data-sys="' + l.id + '" style="--c:' + S.c + '"><span class="sysI">🧩</span><span><b>' + esc(l.title) + '</b><small>نظام تدريب تفاعلي · اضغط حتى ينفتح هنا داخل الأكاديمية</small></span><span class="sysGo">فتح ←</span></button>').join('') + '</div>'; C().insertAdjacentHTML('afterbegin', h); $$('[data-sys]').forEach(b => b.onclick = () => { const l = sys.find(x => x.id === +b.dataset.sys); openViewer(l.link_url, l.title); log('فتح نظام تدريب', l.title); }); } }
   if (me && me.role !== 'trainee' && list.length) {
     let done = new Set(); try { const {data} = await sb.storage.from('files').list('decks', {limit: 1000}); (data || []).forEach(x => done.add(+x.name)); } catch (e) {}
     list.forEach(l => { const b = $('[data-item="' + l.id + '"] .t'); if (b && done.has(l.id)) b.insertAdjacentHTML('beforeend', ' <span class="st ok" style="font-size:12px">🎓 جاهزة للمقدّم</span>'); });
@@ -2110,7 +2110,7 @@ async function vWatch(it) {
     + '<div style="margin-top:12px"><div class="row sp"><b>نسبة المشاهدة</b><b id="pct">0%</b></div><div class="bar"><i id="bar"></i></div><p class="muted" style="margin:6px 0 0">ما تگدر تقدّم الفيديو لگدام. الدرس يكتمل من تشوف 90% منه على الأقل.</p></div>'
     + '<p class="msg" id="wMsg" role="status"></p><button class="btn grn" id="done" disabled>إنهاء الدرس</button></div>';
   $('#back').onclick = () => go('track');
-  if (lec && lec.id) deckGet(lec.id).then(D => { if (D && D.script && $('#back')) { $('#back').closest('.card').insertAdjacentHTML('afterbegin', '<button class="sysT" id="ssGo" style="--c:#13306B;margin-bottom:12px"><span class="sysI">🎧</span><span><b>ادرسها ويا المقدّم</b><small>المقدّم يشرحها بصوت محطة محطة، وبعد كل محطة سؤال</small></span><span class="sysGo">ابدأ ←</span></button>'); $('#ssGo').onclick = () => ssOpen(lec); } }).catch(() => {});
+  if (lec && lec.id && SYS_PAGES[lec.id]) { $('#back').closest('.card').insertAdjacentHTML('afterbegin', '<button class="sysT" id="ssGo" style="--c:#13306B;margin-bottom:12px"><span class="sysI">🎧</span><span><b>ادرسها ويا المدرب</b><small>المدرب يشرحها محطة محطة، وبعد كل محطة سؤال، وبالأخير امتحان وشهادة</small></span><span class="sysGo">ابدأ ←</span></button>'); $('#ssGo').onclick = () => { openViewer(SYS_PAGES[lec.id], lec.title); log('فتح تدريب ذاتي', lec.title); }; } else if (lec && lec.id) deckGet(lec.id).then(D => { if (D && D.script && $('#back')) { $('#back').closest('.card').insertAdjacentHTML('afterbegin', '<button class="sysT" id="ssGo" style="--c:#13306B;margin-bottom:12px"><span class="sysI">🎧</span><span><b>ادرسها ويا المقدّم</b><small>المقدّم يشرحها بصوت محطة محطة، وبعد كل محطة سؤال</small></span><span class="sysGo">ابدأ ←</span></button>'); $('#ssGo').onclick = () => ssOpen(lec); } }).catch(() => {});
   let max = 0, dur = 0;
   const upd = () => { const p = dur ? Math.min(100, Math.round(100 * max / dur)) : 0; $('#pct').textContent = p + '%'; $('#bar').style.width = p + '%'; $('#done').disabled = p < 90; return p; };
   if (url && id) { await loadYT(); const pl = new YT.Player('yt', {videoId: id, playerVars: {rel: 0, playsinline: 1}}); timer = setInterval(() => { if (!pl.getCurrentTime) return; const t = pl.getCurrentTime(); dur = pl.getDuration() || dur; if (t > max + 3) pl.seekTo(max, true); else if (t > max) max = t; if (pl.getPlayerState && pl.getPlayerState() === 0) max = dur; upd(); }, 1000); }
@@ -2487,7 +2487,7 @@ async function prsCard(l) {
     try { l._goals = $('#prsGoals').value.trim(); await prepDeck(l, t => msg(m, t + ' — لا تسد الصفحة', true)); note('المحاضرة جاهزة للمقدّم ✓'); msg(m, ''); prsCard(l); }
     catch (x) { msg(m, err(x)); $$('#prsBtns button').forEach(b => b.disabled = false); }
   };
-  if ($('#prsSS')) $('#prsSS').onclick = () => ssOpen(l);
+  if ($('#prsSS')) $('#prsSS').onclick = () => SYS_PAGES[l.id] ? openViewer(SYS_PAGES[l.id], l.title) : ssOpen(l);
   if ($('#prsRec')) $('#prsRec').onclick = async () => { $$('#prsBtns button').forEach(b => b.disabled = true); try { const r = await ssRecord(l, t => msg(m, t + ' — لا تسد الصفحة', true)); msg(m, r.miss ? 'تسجّل ' + r.ok + ' من ' + r.all + ' مقطع. الباقي ما تسجّل (رصيد الصوت المجاني خلص)، اضغط مرة ثانية باچر حتى يكمل.' : 'تسجّل صوت الشرح كامل ✓ (' + r.all + ' مقطع). المتدربين يسمعوه فوراً.', !r.miss); } catch (x) { msg(m, err(x)); } $$('#prsBtns button').forEach(b => b.disabled = false); };
   if ($('#prsGs')) $('#prsGs').onclick = async () => { D.goals = $('#prsGoals').value.trim(); try { await deckSave(l.id, D); note('انحفظت الأهداف ✓ — حتى يتغير الشرح والأسئلة عليها اضغط «جهّزها من جديد»'); log('أهداف المحاضرة', l.title); } catch (x) { msg(m, err(x)); } };
   if (auto && has) { sessionStorage.removeItem('autoPrep'); setTimeout(() => $('#prsMk') && $('#prsMk').click(), 300); }
@@ -2563,6 +2563,7 @@ async function hStageRun() {
 }
 
 /* ===== 🎧 ادرسها ويا المقدّم: تدريب ذاتي بصوت ===== */
+const SYS_PAGES = {21: 'tahil-21.html'};
 const SS = {};
 const hsh = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
 async function ssAudioUrl(lecId, chunk) {
@@ -3061,7 +3062,7 @@ sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { me = null; show('pu
   const showBtns = on => document.querySelectorAll('.inst').forEach(b => b.hidden = !on);
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
   /* تحديث تلقائي: إذا نزلت نسخة جديدة، الصفحة تتحدث وحدها من يرجع المستخدم للتطبيق */
-  const BUILD = '2026-12-17o';
+  const BUILD = '2026-12-19a';
   const chkUpd = async () => { try { if (!/^https?:/.test(location.protocol) || document.getElementById('hall') && !document.getElementById('hall').hidden) return; const t = await (await fetch(location.pathname + '?u=' + Date.now(), {cache: 'no-store'})).text(); const m = t.match(/const BUILD = '([^']+)'/); if (m && m[1] !== BUILD) location.reload(); } catch (e) {} };
   setTimeout(chkUpd, 3000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') chkUpd(); }); setInterval(chkUpd, 5 * 60000);
   if (!standalone && ios) showBtns(true);
