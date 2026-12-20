@@ -2399,7 +2399,7 @@ function openSessRep(r) { openViewer(null, '📊 تقرير الجلسة · ' + 
 /* ===== 🎓 المحاضر على المسرح: تجهيز المحاضرة + قاعة المسرح ===== */
 const JSZIP_URL = 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js';
 const PDFJS_URL = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/build/pdf.min.mjs', PDFW_URL = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/build/pdf.worker.min.mjs';
-const TOQ = 'وبهذا نكون أكملنا شرح المحاضرة. هسه ننتقل لفقرة الأسئلة، جاوبوا من موبايلاتكم، وخلي نشوف شگد استفدنا.';
+const TOQ = 'وبهذا نكون قد أتممنا شرح المحاضرة. ننتقل الآن إلى فقرة الأسئلة، فأرجو أن تجيبوا من هواتفكم، لنرى معاً مقدار ما استفدناه.';
 function loadJs(src) { return new Promise((res, rej) => { if (document.querySelector('script[src="' + src + '"]')) return res(); const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('ما گدرت أحمّل أداة القراءة، تأكد من الإنترنت')); document.head.appendChild(s); }); }
 const deckPath = id => 'decks/' + id + '/deck.json';
 const clean = s => String(s || '').replace(/[\u200e\u200f\u202a-\u202e\uf0a7\uf0b7•▪■◆►]/g, ' ').replace(/[ \t\u00a0]+/g, ' ').trim();
@@ -2595,10 +2595,10 @@ function capSet(frac) {
   k = Math.min(k, s.length - 1); if (H.capK === k) return; H.capK = k; H.capNow = s[k]; const el = $('#s3cap'); if (el) el.textContent = s[k];
 }
 const stripGreet = t => { let x = String(t || '').trim(); for (let k = 0; k < 2; k++) { const m = x.match(/^[^.!؟?]*[.!؟?]\s*/); if (m && /^(\s*)(حياكم|حيّاكم|أهلا|أهلاً|اهلا|مرحب|السلام عليكم|هلا|يا هلا)/.test(m[0]) && x.length - m[0].length > 80) x = x.slice(m[0].length).trim(); else break; } return x; };
-const WELCOME = 'هلا والله، هلا بيكم، ويا هلا ومرحبا بأحلى فريق! حيّاكم الله يا أهل الأماني، نوّرتوا القاعة ونوّرتوا الأكاديمية. والله فرحانين بيكم وبوجودكم ويانا اليوم، وإن شاء الله تطلعون من هاي المحاضرة بفايدة كبيرة.';
-const WELCOME1 = 'هلا والله وغلا! حيّاك الله يا بطل، نوّرت أكاديمية الأماني. فرحانين بيك وبحرصك على التعلم، وإن شاء الله تطلع من هاي المحاضرة بفايدة كبيرة.';
-const SLOGAN = 'وقبل ما نتفارق، لا تنسون شعارنا الأساسي والمهم، الشعار اللي نشتغل بيه كل يوم ويا كل زبون: وعند الأماني، تتحقق الأماني!';
-const SLOGAN1 = 'وقبل ما نتفارق، لا تنسى شعارنا الأساسي والمهم، الشعار اللي نشتغل بيه كل يوم ويا كل زبون: وعند الأماني، تتحقق الأماني!';
+const WELCOME = 'السلام عليكم ورحمة الله وبركاته. أهلاً وسهلاً بكم، زملائي الكرام، في قاعة أكاديمية شركة الأماني. يسعدني لقاؤكم اليوم، وأشكر لكم حضوركم والتزامكم، فحرصكم على التعلّم هو الخطوة الأولى في طريق التميّز. وأرجو أن تكون هذه المحاضرة نافعة لكم في عملكم وفي حياتكم.';
+const WELCOME1 = 'السلام عليكم ورحمة الله وبركاته. أهلاً وسهلاً بك، زميلي العزيز، في أكاديمية شركة الأماني. يسعدني أن نتعلّم معاً، وأشكر لك حرصك على التطوّر، فهو الخطوة الأولى في طريق التميّز. وأرجو أن تكون هذه المحاضرة نافعة لك في عملك وفي حياتك.';
+const SLOGAN = 'وقبل أن نختم، أذكّركم بشعارنا الذي نعمل به كل يوم، ومع كل زبون: وعند الأماني، تتحقق الأماني. شكراً لحسن إصغائكم، وبالتوفيق للجميع.';
+const SLOGAN1 = 'وقبل أن نختم، أذكّرك بشعارنا الذي نعمل به كل يوم، ومع كل زبون: وعند الأماني، تتحقق الأماني. شكراً لحسن إصغائك، وبالتوفيق.';
 async function hStageRun() {
   const D = H.deck, L = H.lec, N = D.slides.length;
   const wait = t => { $('#hOv').querySelector('.s3in').innerHTML = '<div class="s3card"><small>' + esc(L.title) + '</small><h2 style="font-size:clamp(20px,2.2vw,32px)">' + esc(t) + '</h2></div>'; };
@@ -2631,15 +2631,15 @@ async function hExamRun() {
   const L = H.lec, n = H.qs.length, sec = examSecs(L);
   H.pi = -1; H.st = 'intro'; hRender(); pushState();
   await sayP(WELCOME); if (!H.run) return;
-  if (!n) { await sayP('هذا الاختبار بعده ما بيه أسئلة. خلّي الإدارة تضيف أسئلة إله.'); return hEnd({}); }
-  await sayP('اليوم عدنا اختبار: ' + L.title + '. راح أعرض عليكم ' + n + ' سؤال، ولكل سؤال عندكم ' + sec + ' ثانية تجاوبون من موبايلاتكم. بعد كل سؤال أوضحلكم الجواب الصحيح. ركّزوا زين، وبالتوفيق للجميع.');
+  if (!n) { await sayP('هذا الاختبار لا يحتوي على أسئلة بعد، وستضيفها الإدارة لاحقاً.'); return hEnd({}); }
+  await sayP('لدينا اليوم اختبار بعنوان: ' + L.title + '. سأعرض عليكم ' + n + ' سؤالاً، ولكل سؤال ' + sec + ' ثانية، تجيبون خلالها من هواتفكم. وبعد كل سؤال أوضّح لكم الإجابة الصحيحة. أرجو التركيز، وبالتوفيق للجميع.');
   await waitRun(); if (!H.run) return;
   while (H.run && H.qi + 1 < n) await hAskWait(H.qi + 1);
   if (!H.run) return;
   try { const {data} = await sb.from('profiles').select('id,full_name'); H.names = Object.fromEntries((data || []).map(p => [p.id, p.full_name])); } catch (e) {}
   H.board = examBoard(); H.st = 'wrap'; hRender(); pushState();
   const top = H.board.filter(x => x.sc > 0).slice(0, 3);
-  await sayP(top.length ? 'خلص الاختبار. وهسه نعلن الأوائل: ' + top.map((x, i) => ['الأول', 'الثاني', 'الثالث'][i] + ' ' + String(x.name).split(/\s+/).slice(0, 2).join(' ') + ' بـ ' + x.sc + ' من ' + n).join('، و') + '. مبروك إلكم، وعاشت إيد الجميع.' : 'خلص الاختبار. شكراً لمشاركتكم، والنتائج انحفظت.');
+  await sayP(top.length ? 'انتهى الاختبار، ونعلن الآن أسماء الأوائل: ' + top.map((x, i) => ['الأول', 'الثاني', 'الثالث'][i] + ' ' + String(x.name).split(/\s+/).slice(0, 2).join(' ') + ' بـ ' + x.sc + ' من ' + n).join('، و') + '. ألف مبروك لكم، وشكراً لجميع المشاركين على جهدهم.' : 'انتهى الاختبار. شكراً لمشاركتكم، وقد حُفظت النتائج.');
   if (H.run) await sayP(SLOGAN);
   const tot = {}; H.board.forEach(x => { tot[x.id] = x.sc; }); hEnd(tot);
 }
@@ -2689,13 +2689,13 @@ const SYS_PAGES = {21: 'tahil-21.html'};
 const SS = {};
 const hsh = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
 async function ssAudioUrl(lecId, chunk) {
-  const key = 'decks/' + lecId + '/v3/' + hsh(chunk) + '.wav';
+  const key = 'decks/' + lecId + '/v4/' + hsh(chunk) + '.wav';
   if (SS.have && SS.have.has(key)) { const {data} = await sb.storage.from('files').createSignedUrl(key, 3600); if (data && data.signedUrl) return data.signedUrl; }
   const u = await hTts(chunk); if (!u) return null;
   if (TTSRC.get(u) === 'eleven') try { const b = await (await fetch(u)).blob(); const r = await sb.storage.from('files').upload(key, b, {upsert: true, contentType: 'audio/wav'}); if (!r.error && SS.have) SS.have.add(key); } catch (e) {}
   return u;
 }
-async function ssLoadHave(lecId) { SS.have = new Set(); try { const {data} = await sb.storage.from('files').list('decks/' + lecId + '/v3', {limit: 1000}); (data || []).forEach(x => SS.have.add('decks/' + lecId + '/v3/' + x.name)); } catch (e) {} }
+async function ssLoadHave(lecId) { SS.have = new Set(); try { const {data} = await sb.storage.from('files').list('decks/' + lecId + '/v4', {limit: 1000}); (data || []).forEach(x => SS.have.add('decks/' + lecId + '/v4/' + x.name)); } catch (e) {} }
 async function ssSay(t) {
   const my = (SS.n = (SS.n || 0) + 1), ch = ttsChunks(t), tot = t.length || 1; let off = 0;
   H.capS = capSplit(t); H.capK = -1; capSet(0); prsTalk(true, false);
@@ -2752,8 +2752,8 @@ function ssQuiz(i, q, tries) {
   SS.max += tries ? 0 : 10;
   $$('#ssS [data-o]').forEach(b => b.onclick = async () => {
     const k = +b.dataset.o, ok = k === q.correct; const fin = ok || tries; $$('#ssS [data-o]').forEach(x => { x.disabled = true; const j = +x.dataset.o; x.classList.add(fin && j === q.correct ? 'ok' : j === k ? 'bad' : 'dim'); });
-    if (ok) { prsPose('welcome'); SS.pts += tries ? 5 : 10; $('#ssPr').textContent = '🏆 ' + SS.pts + ' نقطة'; $('.s3cap').hidden = false; await ssSay(['أحسنت، جوابك صحيح.', 'ممتاز، بالضبط.', 'عاشت إيدك، صح.'][i % 3] + ' ' + (q.explanation || '')); if (SS.on && SS.st === i) { $('#ssNx').disabled = false; $('#ssNx').focus(); } }
-    else { prsPose('sad'); $('.s3cap').hidden = false; await ssSay('مو هذا الجواب. خلي نوضحها: ' + (tries ? 'الجواب الصحيح هو ' + q.options[q.correct] + '. ' + (q.explanation || '') : 'ركّز على اللي شرحناه بهالمحطة، وجرّب مرة ثانية.')); if (!SS.on || SS.st !== i) return; if (!tries) ssQuiz(i, q, 1); else $('#ssNx').disabled = false; }
+    if (ok) { prsPose('welcome'); SS.pts += tries ? 5 : 10; $('#ssPr').textContent = '🏆 ' + SS.pts + ' نقطة'; $('.s3cap').hidden = false; await ssSay(['أحسنت، إجابتك صحيحة.', 'ممتاز، هذه هي الإجابة الصحيحة.', 'بارك الله فيك، إجابة صحيحة.'][i % 3] + ' ' + (q.explanation || '')); if (SS.on && SS.st === i) { $('#ssNx').disabled = false; $('#ssNx').focus(); } }
+    else { prsPose('sad'); $('.s3cap').hidden = false; await ssSay('هذه ليست الإجابة الصحيحة. دعنا نوضّحها: ' + (tries ? 'الجواب الصحيح هو ' + q.options[q.correct] + '. ' + (q.explanation || '') : 'راجع ما شرحناه في هذه المحطة، وحاول مرة أخرى.')); if (!SS.on || SS.st !== i) return; if (!tries) ssQuiz(i, q, 1); else $('#ssNx').disabled = false; }
   });
 }
 async function ssEnd() {
@@ -2767,7 +2767,7 @@ async function ssRecord(l, say) {
   const D = await deckGet(l.id); if (!D || !D.script) throw new Error('جهّز المحاضرة أول');
   await ssLoadHave(l.id); SS.lec = l; SS.on = true;
   const all = [WELCOME, SLOGAN, WELCOME1 + ' ' + stripGreet(D.script.intro || ''), stripGreet(D.script.intro || '')].concat(D.script.parts.map(stripGreet)).filter(Boolean).flatMap(ttsChunks); let ok = 0, miss = 0;
-  for (const [k, c] of all.entries()) { say('أسجّل صوت الشرح... ' + (k + 1) + ' / ' + all.length); const key = 'decks/' + l.id + '/v3/' + hsh(c) + '.wav'; if (SS.have.has(key)) { ok++; continue; } const u = await ssAudioUrl(l.id, c); if (u && SS.have.has(key)) ok++; else { miss++; await sleep(2500); } }
+  for (const [k, c] of all.entries()) { say('أسجّل صوت الشرح... ' + (k + 1) + ' / ' + all.length); const key = 'decks/' + l.id + '/v4/' + hsh(c) + '.wav'; if (SS.have.has(key)) { ok++; continue; } const u = await ssAudioUrl(l.id, c); if (u && SS.have.has(key)) ok++; else { miss++; await sleep(2500); } }
   SS.on = false; return {ok, miss, all: all.length};
 }
 
@@ -2979,7 +2979,7 @@ async function hBegin() {
     try { H.points = ((await ai('points', {title: L.title, summary: sum}, 40000)).points || []).slice(0, 6); } catch (e) {}
     if (!H.points.length) H.points = sum.split(/[.\n؟!]+/).map(x => x.trim()).filter(x => x.length > 12).slice(0, 5);
   }
-  let intro = 'اليوم محاضرة ' + L.title + '. راح أسألكم خلال الجلسة، وتجاوبون من موبايلاتكم. وإذا عندكم سؤال اكتبوه، وأني أجاوبكم.';
+  let intro = 'محاضرتنا اليوم: ' + L.title + '. سأطرح عليكم أسئلة خلال الجلسة، وتجيبون عنها من هواتفكم، ومن لديه سؤال فليكتبه، وسأجيب عنه.';
   try { intro = (await ai('intro', {title: L.title, summary: sum, mode: H.mode, nq: H.qs.length}, 20000)).text || intro; } catch (e) {}
   hPrefetch([intro].concat(H.points || [], H.qs.map((q, i) => 'سؤال ' + (i + 1) + ': ' + q.question)));
   hRender(); await sayP(stripGreet(intro)); await waitRun();
@@ -3011,7 +3011,7 @@ async function hResults() {
   const q = H.qs[H.qi], a = H.A[q.id] || {}, n = Object.keys(a).length, c = Object.values(a).filter(v => v === q.correct).length, rate = n ? c / n : 0;
   H.st = 'results'; H.hold = 0; hRender(); pushState();
   const counts = q.options.map((_, k) => Object.values(a).filter(v => v === k).length);
-  let t = n ? (rate >= .6 ? 'أحسنتم، ' + c + ' من ' + n + ' جاوبوا صح. الجواب الصحيح: ' + q.options[q.correct] + '. ' + (q.explanation || '') : c + ' بس من ' + n + ' جاوبوا صح. خلّي أوضح: الجواب الصحيح ' + q.options[q.correct] + '. ' + (q.explanation || '')) : 'ما وصلتني إجابات. الجواب الصحيح: ' + q.options[q.correct] + '. ' + (q.explanation || '');
+  let t = n ? (rate >= .6 ? 'أحسنتم، أجاب ' + c + ' من ' + n + ' إجابة صحيحة. والإجابة الصحيحة هي: ' + q.options[q.correct] + '. ' + (q.explanation || '') : 'أجاب ' + c + ' فقط من ' + n + ' إجابة صحيحة. دعوني أوضّح: الإجابة الصحيحة هي ' + q.options[q.correct] + '. ' + (q.explanation || '')) : 'لم تصلني إجابات. والإجابة الصحيحة هي: ' + q.options[q.correct] + '. ' + (q.explanation || '');
   $('#aiLine').textContent = 'المحاضر يفكر...'; $('#aiSt').textContent = 'يفكر';
   try { t = (await ai('comment', {question: q.question, options: q.options, correct: q.correct, counts, explanation: q.explanation || ''}, 12000)).text || t; } catch (e) {}
   if (H.st !== 'results') return;
@@ -3187,7 +3187,7 @@ sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { me = null; show('pu
   const showBtns = on => document.querySelectorAll('.inst').forEach(b => b.hidden = !on);
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
   /* تحديث تلقائي: إذا نزلت نسخة جديدة، الصفحة تتحدث وحدها من يرجع المستخدم للتطبيق */
-  const BUILD = '2026-12-19i';
+  const BUILD = '2026-12-20a';
   const chkUpd = async () => { try { if (!/^https?:/.test(location.protocol) || document.getElementById('hall') && !document.getElementById('hall').hidden) return; const t = await (await fetch(location.pathname + '?u=' + Date.now(), {cache: 'no-store'})).text(); const m = t.match(/const BUILD = '([^']+)'/); if (m && m[1] !== BUILD) location.reload(); } catch (e) {} };
   setTimeout(chkUpd, 3000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') chkUpd(); }); setInterval(chkUpd, 5 * 60000);
   if (!standalone && ios) showBtns(true);
