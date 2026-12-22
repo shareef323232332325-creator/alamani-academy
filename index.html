@@ -2523,6 +2523,45 @@ async function prepDeck(l, say) {
   return D;
 }
 /* بطاقة المحاضر بصفحة المحاضرة */
+/* ===== 👤 مدرب لكل محاضرة أو لكل قسم ===== */
+const TRN = {cfg: null, urls: {}};
+async function trnCfg(force) {
+  if (TRN.cfg && !force) return TRN.cfg;
+  try { const r = await sb.storage.from('files').download('trainers/config.json'); TRN.cfg = r.data ? JSON.parse(await r.data.text()) : {}; } catch (e) { TRN.cfg = {}; }
+  TRN.cfg.sec = TRN.cfg.sec || {}; TRN.cfg.lec = TRN.cfg.lec || {}; return TRN.cfg;
+}
+async function trnSave() { const r = await sb.storage.from('files').upload('trainers/config.json', new Blob([JSON.stringify(TRN.cfg)], {type: 'application/json'}), {upsert: true}); if (r.error) throw r.error; }
+async function trnUrl(path) { if (!path) return 'presenter.webp'; if (!TRN.urls[path]) { const r = await sb.storage.from('files').createSignedUrl(path, 86400); TRN.urls[path] = (r.data && r.data.signedUrl) || ''; } return TRN.urls[path] || 'presenter.webp'; }
+async function trnFor(l) {
+  const c = await trnCfg(), own = l && c.lec[l.id], sec = l && c.sec[l.section], t = own || sec || null;
+  return {name: (t && t.name) || 'المحاضر', url: await trnUrl(t && t.img), from: own ? 'lec' : sec ? 'sec' : 'def'};
+}
+async function trnApply() {
+  let t = null; try { t = await trnFor(H.lec); } catch (e) {} const p = $('#prs'); if (!p || !t) return;
+  const im = p.querySelector('.prp img'); if (im && im.getAttribute('src') !== t.url) im.src = t.url;
+  const pn = p.querySelector('.pn'); if (pn) pn.textContent = t.name;
+}
+function trnShrink(file) {
+  return new Promise((res, rej) => { const u = URL.createObjectURL(file), im = new Image(); im.onload = () => { const k = Math.min(1, 1000 / im.height), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); c.toBlob(b => b ? res(b) : rej(new Error('ما گدرت أقرا الصورة')), 'image/webp', .9); }; im.onerror = () => rej(new Error('الملف مو صورة')); im.src = u; });
+}
+async function trnUI(l, box) {
+  if (!box) return; const t = await trnFor(l).catch(() => ({name: 'المحاضر', url: 'presenter.webp', from: 'def'})), secN = (SEC[l.section] || {}).n || 'هذا القسم';
+  box.innerHTML = '<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;padding:10px;margin:8px 0;background:#FBF8F1">'
+    + '<img src="' + esc(t.url) + '" alt="" style="width:64px;height:84px;object-fit:cover;object-position:top;border-radius:10px;background:#0B1F4B">'
+    + '<div style="flex:1;min-width:200px"><b>👤 مدرب هالمحاضرة: ' + esc(t.name) + '</b><div class="muted" style="font-size:13px">' + {lec: 'مخصص لهالمحاضرة', sec: 'مدرب قسم «' + esc(secN) + '»', def: 'المدرب الافتراضي'}[t.from] + '</div>'
+    + '<div class="inl" style="margin-top:6px;flex-wrap:wrap;gap:6px"><input id="trnN" placeholder="اسم المدرب" value="' + esc(t.from === 'def' ? '' : t.name) + '" style="max-width:180px"><input type="file" id="trnF" accept="image/*" style="max-width:220px">'
+    + '<select id="trnS"><option value="lec">لهالمحاضرة بس</option><option value="sec">لكل محاضرات «' + esc(secN) + '»</option></select><button class="btn sm gold" id="trnGo">💾 احفظ المدرب</button>' + (t.from !== 'def' ? '<button class="btn sm" id="trnDel">↺ رجّع الافتراضي</button>' : '') + '</div>'
+    + '<div class="muted" style="font-size:12px;margin-top:4px">أحسن صورة: نص الجسم، واقف، وخلفيتها شفافة (PNG).</div><p class="msg" id="trnM"></p></div></div>';
+  $('#trnGo').onclick = async () => {
+    const f = $('#trnF').files[0], nm = $('#trnN').value.trim(), sc = $('#trnS').value, m = $('#trnM'), c = await trnCfg(true), key = sc === 'lec' ? l.id : l.section, cur = (sc === 'lec' ? c.lec : c.sec)[key] || {};
+    if (!f && !cur.img) return msg(m, 'اختار صورة المدرب أول.');
+    try { msg(m, 'أرفع الصورة...', true); let img = cur.img;
+      if (f) { const b = await trnShrink(f), path = 'trainers/' + Date.now() + '.webp', r = await sb.storage.from('files').upload(path, b, {upsert: true, contentType: 'image/webp'}); if (r.error) throw r.error; img = path; }
+      (sc === 'lec' ? c.lec : c.sec)[key] = {name: nm || cur.name || 'المحاضر', img}; await trnSave(); note('انحفظ المدرب ✓'); log('مدرب المحاضرة', (nm || '') + ' — ' + (sc === 'lec' ? l.title : secN)); trnUI(l, box);
+    } catch (x) { msg(m, err(x)); }
+  };
+  if ($('#trnDel')) $('#trnDel').onclick = async () => { const c = await trnCfg(true); if (t.from === 'lec') delete c.lec[l.id]; else delete c.sec[l.section]; try { await trnSave(); trnUI(l, box); } catch (x) { msg($('#trnM'), err(x)); } };
+}
 async function prsCard(l) {
   const box = $('#prsCard'); if (!box) return;
   const st = $('#prsSt'), btns = $('#prsBtns'), m = $('#prsMsg'), ed = $('#prsEd');
@@ -2531,6 +2570,7 @@ async function prsCard(l) {
   st.innerHTML = D && D.script ? '<span class="pill p-ok">جاهزة ✓ · ' + D.slides.length + ' شريحة</span>' : D ? '<span class="pill p-gold">الشرائح جاهزة · النص ينكتب بالقاعة</span>' : '<span class="pill">مو مجهزة بعد</span>';
   if (!$('#prsGoals')) btns.insertAdjacentHTML('beforebegin', '<label for="prsGoals" style="display:block;font-weight:700;margin:4px 0">🎯 أهداف المحاضرة: شنو لازم يترسّخ عند المتدرب؟ (كل هدف بسطر)</label><textarea id="prsGoals" rows="3" placeholder="مثال:\nيفرّق بين تفكير العامل وتفكير الموظف\nيعرف شلون يكتب سيرته الذاتية" style="margin-bottom:8px"></textarea>');
   $('#prsGoals').value = (D && D.goals) || $('#prsGoals').value || '';
+  if (!$('#trnBox')) $('#prsGoals').insertAdjacentHTML('afterend', '<div id="trnBox"></div>'); trnUI(l, $('#trnBox'));
   btns.innerHTML = (D ? '<button class="btn gold" id="prsGo">▶️ شغّلها بالقاعة</button><button class="btn" id="prsEdB">📝 نص الشرح</button>' + (D.script ? '<button class="btn" id="prsSS">🎧 جرّبها كمتدرب</button><button class="btn" id="prsRec">🎙️ سجّل صوت الشرح</button>' : '') : '') + (D ? '<button class="btn" id="prsGs">💾 احفظ الأهداف</button>' : '') + '<button class="btn ' + (D ? '' : 'pri') + '" id="prsMk"' + (has ? '' : ' disabled') + '>' + (D ? '🔄 جهّزها من جديد' : '🎓 جهّزها للمقدّم') + '</button>';
   if (!has && !D) msg(m, 'ارفع ملف المحاضرة (PDF أو باوربوينت أو وورد) أو اكتب نصها، وبعدين جهّزها.');
   const auto = sessionStorage.getItem('autoPrep') === String(l.id);
@@ -2778,7 +2818,8 @@ const PRS_SVG = '<div class="prp"><img src="presenter.webp" alt="المحاضر"
 function prsPose(k) { const p = $('#prs'); if (!p || !p.querySelector('[data-pose]')) return; $$('#prs [data-pose]').forEach(im => im.classList.toggle('on', im.dataset.pose === k)); }
 function prsShow() {
   const s = $('.scr'); if (!s || !H.lec) return;
-  if (!$('#prs')) s.insertAdjacentHTML('beforeend', '<div id="prs">' + PRS_SVG + '<div class="hi" id="prsHi"></div><div class="pn">المحاضر</div></div>');
+  if (!$('#prs')) { s.insertAdjacentHTML('beforeend', '<div id="prs">' + PRS_SVG + '<div class="hi" id="prsHi"></div><div class="pn">المحاضر</div></div>'); trnApply(); }
+  if (H.trnL !== H.lec.id) { H.trnL = H.lec.id; trnApply(); }
   const on = H.lead !== 'trainer' && ['ready', 'intro', 'point', 'question', 'results', 'wrap', 'message', 'paused'].includes(H.st);
   const stg = stageOn(); s.classList.toggle('stg', stg); s.classList.toggle('wprs', on && !stg); const hl = $('#hall'); if (hl) { hl.classList.toggle('stgm', stg); if (stg && !hl.dataset.mv) { hl.dataset.mv = '1'; let t = 0; const show = () => { hl.classList.add('mv'); clearTimeout(t); t = setTimeout(() => hl.classList.remove('mv'), 2600); }; hl.addEventListener('mousemove', show); hl.addEventListener('touchstart', show); } if (stg && !$('#hCapT')) { const c = $('.hctl'); if (c) { c.insertAdjacentHTML('beforeend', '<button id="hCapT">الترجمة: تظهر</button>'); $('#hCapT').onclick = () => { const n = hl.classList.toggle('nocap'); $('#hCapT').textContent = 'الترجمة: ' + (n ? 'مخفية' : 'تظهر'); }; } } }
   const p = $('#prs'), st3 = $('.stg3'); if (stg && p && st3 && p.parentNode !== st3) st3.insertBefore(p, st3.querySelector('.s3pod'));
@@ -3206,7 +3247,7 @@ sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { me = null; show('pu
   const showBtns = on => document.querySelectorAll('.inst').forEach(b => b.hidden = !on);
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
   /* تحديث تلقائي: إذا نزلت نسخة جديدة، الصفحة تتحدث وحدها من يرجع المستخدم للتطبيق */
-  const BUILD = '2026-12-22c';
+  const BUILD = '2026-12-22d';
   const chkUpd = async () => { try { if (!/^https?:/.test(location.protocol) || document.getElementById('hall') && !document.getElementById('hall').hidden) return; const t = await (await fetch(location.pathname + '?u=' + Date.now(), {cache: 'no-store'})).text(); const m = t.match(/const BUILD = '([^']+)'/); if (m && m[1] !== BUILD) location.reload(); } catch (e) {} };
   setTimeout(chkUpd, 3000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') chkUpd(); }); setInterval(chkUpd, 5 * 60000);
   if (!standalone && ios) showBtns(true);
