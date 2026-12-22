@@ -230,6 +230,35 @@ Deno.serve(async (req) => {
       return json({ audio: part.inlineData.data, rate, why });
     }
 
+    if (b.action === "hall_msg") {
+      const id = +b.lecture_id;
+      const lec = (await rest("lectures?select=title,summary&id=eq." + id))[0] || {};
+      let script = "";
+      try { const r = await fetch(URL_ + "/storage/v1/object/files/decks/" + id + "/deck.json", { headers: hdr, signal: AbortSignal.timeout(8000) }); if (r.ok) { const d = await r.json(); const s = d?.script; if (s) script = [s.intro || "", ...(s.parts || [])].filter(Boolean).join("\n"); if (!script) script = (d?.slides || []).map((x: any) => x.text || "").join("\n"); } } catch { }
+      const content = cut([lec.summary || "", script].filter(Boolean).join("\n"), 9000);
+      const nm = String(b.name || "").trim().split(/\s+/)[0] || "زميلي";
+      const t = await gen(
+        `أنت المحاضر في قاعة «أكاديمية شركة الأماني»، وتشرح الآن محاضرة «${lec.title || ""}» لموظفين جدد. أرسل لك المتدرب «${nm}» هذه الرسالة من هاتفه أثناء الشرح:\n"${cut(b.text, 500)}"\n\n` +
+        (b.current ? `النقطة التي كنت تشرحها لحظة وصول الرسالة:\n"""\n${cut(b.current, 1500)}\n"""\n\n` : "") +
+        `محتوى المحاضرة:\n"""\n${content}\n"""\n\n` +
+        "افهم قصد المتدرب أولاً، ثم حدد نوع رسالته:\n" +
+        "pause: يطلب التوقف أو الانتظار قليلاً (مثل: توقف، انتظر، لحظة، دقيقة، استنى).\n" +
+        "resume: يطلب المتابعة بعد توقف (مثل: كمل، استمر، يلا، تمام نكمل).\n" +
+        "repeat: لم يفهم ويطلب إعادة الشرح (مثل: عيد، ما فهمت، مرة ثانية).\n" +
+        "question: سؤال أو استفسار عن أي شيء.\n" +
+        "comment: تعليق أو شكر أو مداخلة ليست سؤالاً.\n\n" +
+        "ثم اكتب reply: ما تقوله أنت بصوتك للقاعة، موجهاً للمتدرب باسمه، بعربية فصيحة مبسّطة مهذبة، من دون كلام عامي.\n" +
+        "- pause: جملة قصيرة تؤكد أنك ستتوقف وتنتظره، ولا تذكر المدرب.\n" +
+        "- resume: جملة قصيرة تؤكد أنكم ستكملون.\n" +
+        "- repeat: جملة قصيرة تؤكد أنك ستعيد شرح النقطة.\n" +
+        "- question: أعد صياغة سؤاله في نصف جملة، ثم أجب إجابة واضحة ومباشرة في جملتين إلى أربع، معتمداً على محتوى المحاضرة أولاً، وإن لم يغطّه المحتوى فأجب من معرفتك المهنية العامة بما يخدم عمله في الشركة. لا تخترع أسعاراً أو أرقاماً أو سياسات خاصة بالشركة غير مذكورة؛ في هذه الحالة فقط أجب بما تعرفه ثم قل إن التفاصيل الدقيقة يؤكدها المدرب. لا تقل «سؤال جيد» ولا تبدأ بالمديح.\n" +
+        "- comment: رد قصير لطيف ومناسب لكلامه.\n\n" +
+        'أرجع JSON فقط: {"type":"pause|resume|repeat|question|comment","reply":"..."}', true, [], 30000, 900);
+      let p: any = {}; try { p = JSON.parse(t.replace(/^```json|```$/g, "")); } catch { }
+      const type = ["pause", "resume", "repeat", "question", "comment"].includes(p.type) ? p.type : "question";
+      return json({ type, reply: String(p.reply || "").trim() });
+    }
+
     if (b.action === "ask") {
       const lec = (await rest("lectures?select=title,summary&id=eq." + (+b.lecture_id)))[0];
       const qs = await rest("lecture_questions?select=question,explanation&lecture_id=eq." + (+b.lecture_id));
