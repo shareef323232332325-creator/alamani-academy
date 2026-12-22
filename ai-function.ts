@@ -82,7 +82,32 @@ async function oaGen(prompt: string, asJson = false, extra: any[] = [], tmo = 0,
   return t;
 }
 
+async function clGen(prompt: string, asJson = false, extra: any[] = [], tmo = 0, mx = 0): Promise<string> {
+  const k = (Deno.env.get("ANTHROPIC_API_KEY") || "").trim();
+  const content: any[] = [];
+  for (const p of extra) {
+    const d = p?.inlineData; if (!d) { if (p?.text) content.push({ type: "text", text: p.text }); continue; }
+    const mt = String(d.mimeType || "");
+    if (/^image\//.test(mt)) content.push({ type: "image", source: { type: "base64", media_type: mt, data: d.data } });
+    else if (/pdf/.test(mt)) content.push({ type: "document", source: { type: "base64", media_type: "application/pdf", data: d.data } });
+  }
+  content.push({ type: "text", text: prompt + (asJson ? "\n\nأرجع JSON صالح فقط، بدون أي كلام قبله أو بعده." : "") });
+  const r: any = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST", signal: AbortSignal.timeout(tmo ? tmo + 15000 : (extra.length ? 70000 : 45000)),
+    headers: { "x-api-key": k, "anthropic-version": "2023-06-01", "Content-Type": "application/json" },
+    body: JSON.stringify({ model: Deno.env.get("ANTHROPIC_MODEL") || "claude-sonnet-5-5", max_tokens: Math.max(mx || 0, asJson ? 6000 : 2500), system: SYS, messages: [{ role: "user", content }] }),
+  });
+  const j: any = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error("claude " + r.status + " " + (j?.error?.message || ""));
+  let t = (j.content || []).filter((c: any) => c.type === "text").map((c: any) => c.text).join("").trim();
+  if (asJson) { const m = t.match(/[\[{][\s\S]*[\]}]/); if (m) t = m[0]; try { JSON.parse(t); } catch { throw new Error("claude bad json " + j.stop_reason); } }
+  if (!t) throw new Error("claude empty");
+  return t;
+}
 async function gen(prompt: string, asJson = false, extra: any[] = [], tmo = 0, mx = 0): Promise<string> {
+  if (Deno.env.get("ANTHROPIC_API_KEY") && !extra.some((p: any) => p?.fileData || (p?.inlineData && !/^image\/|pdf/.test(String(p.inlineData.mimeType || ""))))) {
+    try { return await clGen(prompt, asJson, extra, tmo, mx); } catch (e) { console.log("claude", String(e).slice(0, 200)); }
+  }
   if (Deno.env.get("OPENAI_API_KEY") && !extra.some((p: any) => p?.fileData || (p?.inlineData && !/^image\/|pdf/.test(String(p.inlineData.mimeType || ""))))) {
     try { return await oaGen(prompt, asJson, extra, tmo, mx); } catch (e) { console.log("openai", String(e).slice(0, 200)); if (!Deno.env.get("GEMINI_API_KEY") && !Deno.env.get("OPENROUTER_API_KEY")) throw e; }
   }
