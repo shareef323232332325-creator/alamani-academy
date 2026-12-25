@@ -62,4 +62,5 @@ drop policy if exists "own del" on public.bank_entries;    create policy "own de
 insert into public.bank_criteria (name, sort) select v.n, v.s from (values ('روح التعاون',1),('المسؤولية',2)) v(n, s)
 where not exists (select 1 from public.bank_criteria);
 
+grant select, insert, update, delete on public.bank_people, public.bank_criteria, public.bank_entries to authenticated;
 select (select count(*) from public.departments) as deps, (select count(*) from public.bank_criteria) as criteria;
