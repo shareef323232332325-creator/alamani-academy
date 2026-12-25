@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أكاديمية الأماني للإكسسوارات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--deep:#0a1230;--blue:#3250a3;--blue2:#4a6fd8;--sky:#9fb7ff;--ink:#f4f6ff;--mute:#b3bddc;--line:#ffffff22;--glass:#ffffff12;--rose:#ff5d73;--ok:#45d39a;--gold:#ffc85c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,Tahoma,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--glass);border-radius:14px;padding:10px 16px;min-height:44px}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+input{width:100%;font-size:17px;background:#ffffff10;border:1px solid var(--line);border-radius:14px;padding:13px 16px;color:var(--ink)}
+input::placeholder{color:#c5cdea88}
+h1,h2,h3{line-height:1.15;margin:0}
+.mute{color:var(--mute)}.small{font-size:13.5px;color:var(--mute)}
+img{max-width:100%}
+.stage{flex:1;min-height:100%;background:radial-gradient(120% 80% at 80% 0%,#3250a3 0%,#14205a 45%,#0a1230 100%);padding:max(3vw,16px);display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1240px;width:100%;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700}
+.ghost{background:transparent;border-color:var(--line)}
+.title{font-size:clamp(34px,5vw,52px);font-weight:700;line-height:1.05}
+.lead{font-size:17px;color:var(--mute);max-width:34em;margin:12px 0 20px}
+.voices{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.voices button{flex:1;min-width:88px;display:flex;align-items:center;justify-content:center;gap:8px}
+.voices button[aria-pressed=true]{background:#fff;color:var(--blue);border-color:#fff;font-weight:700}
+.wav{display:inline-flex;gap:2px;align-items:center;height:14px}.wav s{width:3px;background:currentColor;border-radius:2px;height:40%}.wav s:nth-child(2){height:100%}.wav s:nth-child(3){height:65%}
+.call-btn{width:100%;background:var(--ok);color:#06281a;border:0;font-size:19px;font-weight:700;padding:15px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:10px}
+.call-btn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.resume{min-height:1.4em;margin:8px 0 0;font-size:14px;color:var(--gold)}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:#fff;background:var(--rose);border-radius:999px;padding:2px 10px;font-weight:700;flex:none}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff}
+.callwrap{position:relative;flex:1;min-height:100%;display:flex;flex-direction:column;overflow:hidden;background:#0a1230}
+.backdrop{position:absolute;inset:-40px;background-position:center;background-size:cover;opacity:.35;filter:blur(18px)}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,#14205acc 0%,#0a123066 35%,#0a1230ee 75%,#0a1230 100%)}
+.callwrap>.inner{position:relative;flex:1;display:flex;flex-direction:column;max-width:760px;width:100%;margin:0 auto;padding:max(2.5vw,16px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pill{background:#0a123099;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+.track{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:14px}
+.track div{height:6px;border-radius:6px;background:#ffffff26;overflow:hidden}
+.track div span{display:block;height:100%;background:var(--ok);border-radius:6px;transition:width .4s}
+.track div.cur span{background:var(--sky)}
+.partname{margin-top:8px;font-size:14.5px;color:var(--mute);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.face{position:relative;width:min(210px,44vw);aspect-ratio:1;margin:clamp(14px,4vh,36px) auto 10px}
+.face img{position:relative;z-index:2;width:100%;height:100%;border-radius:26px;object-fit:cover;object-position:50% 15%;border:4px solid #ffffff33;box-shadow:0 20px 60px #0009}
+.halo{position:absolute;inset:0;border-radius:30px;background:var(--blue2);opacity:0;z-index:1}
+.speaking .halo{animation:halo 1.6s ease-out infinite}
+.speaking .halo.h2,.listening .halo.h2{animation-delay:.8s}
+.listening .halo{background:var(--ok);animation:halo 1.4s ease-out infinite}
+@keyframes halo{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.25);opacity:0}}
+.who{text-align:center}.who h2{font-size:28px}
+.state{display:flex;align-items:center;justify-content:center;gap:10px;min-height:32px;color:var(--mute);margin-top:4px}
+.eq{display:none;gap:3px;align-items:center;height:20px}
+.eq s{width:4px;height:100%;background:var(--sky);border-radius:3px;transform:scaleY(.3);animation:eq 1s ease-in-out infinite}
+.eq s:nth-child(2){animation-delay:.15s}.eq s:nth-child(3){animation-delay:.3s}.eq s:nth-child(4){animation-delay:.45s}.eq s:nth-child(5){animation-delay:.6s}
+.speaking .eq,.listening .eq{display:flex}.listening .eq s{background:var(--ok)}
+.dots3{display:none;gap:4px}.dots3 s{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:eq 1s infinite}.dots3 s:nth-child(2){animation-delay:.2s}.dots3 s:nth-child(3){animation-delay:.4s}
+.thinking .dots3,.ending .dots3{display:inline-flex}
+@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.sub{margin:clamp(12px,3vh,26px) 0 14px;background:#0a1230cc;border:1px solid var(--line);border-radius:20px;padding:16px 18px;min-height:110px;font-size:clamp(17px,2.2vw,20px);line-height:1.7;white-space:pre-wrap}
+.sub .lbl{display:block;font-size:13.5px;color:var(--mute);margin-bottom:4px}
+.sub.me{border-color:#45d39a66}.sub.me .lbl{color:var(--ok)}
+.sub em{font-style:normal;color:var(--gold);font-weight:700}
+.dock{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:clamp(14px,4vw,28px);padding:8px 0 4px}
+.round{width:58px;height:58px;border-radius:50%;padding:0;display:grid;place-items:center;background:#ffffff1c;border:1px solid var(--line)}
+.round svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.round.off{background:#fff;color:#0a1230}
+.mic{width:84px;height:84px;background:#fff;color:var(--blue);border:0}
+.mic svg{width:34px;height:34px}
+.mic.on{background:var(--ok);color:#06281a}
+.endb{background:var(--rose);border:0;color:#fff}
+.endb svg{transform:rotate(135deg)}
+.dlabel{display:flex;justify-content:center;gap:clamp(14px,4vw,28px);font-size:13px;color:var(--mute);text-align:center}
+.dlabel span{width:58px}.dlabel span.m{width:84px}
+.typeRow{display:flex;gap:8px;margin-top:12px}.typeRow input{flex:1}
+details{margin-top:12px;background:#0a1230aa;border:1px solid var(--line);border-radius:16px;padding:8px 14px}
+summary{cursor:pointer;color:var(--mute);min-height:32px;display:flex;align-items:center}
+.log p{margin:8px 0}.log b{color:var(--sky);font-weight:500}.log p.me b{color:var(--ok)}
+.wrap{max-width:1000px;width:100%;margin:0 auto}
+.rep{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:20px;align-items:start;margin-top:18px}
+.panel{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:18px}
+.panel h3{font-size:18px;margin:4px 0 10px}
+.ring{--p:0;--c:var(--ok);width:180px;aspect-ratio:1;border-radius:50%;margin:6px auto;background:conic-gradient(var(--c) calc(var(--p)*1%),#ffffff1f 0);display:grid;place-items:center}
+.ring>div{width:78%;aspect-ratio:1;border-radius:50%;background:#101b45;display:grid;place-items:center;text-align:center}
+.ring b{font-size:44px;line-height:1;color:var(--c)}
+.ring.fail{background:conic-gradient(var(--c) calc(var(--p)*1%),color-mix(in srgb,var(--c) 30%,transparent) 0);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 55%,transparent)}
+.ring .rtag{display:inline-block;margin-top:6px;padding:3px 12px;border-radius:999px;font-weight:800;font-size:13px;background:var(--c);color:#fff}.ring .rtag.y{color:#1d1600}
+.badge.y{background:var(--gold);color:#1d1600}
+.verdict{text-align:center;font-weight:700;margin-top:8px}
+.prow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;margin:8px 0;font-size:14.5px}
+.prow .t{height:8px;border-radius:8px;background:#ffffff1f;overflow:hidden}.prow .t span{display:block;height:100%;background:var(--ok)}
+.fix{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0;background:#0a123066}
+.fix .ok{display:block;margin-top:6px;color:var(--gold)}
+.crit{border:1px solid #ff5d7388;background:#ff5d7318;border-radius:16px;padding:10px 14px;margin:10px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{background:#45d39a22;color:#bff3dc;border-radius:999px;padding:4px 12px;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.kpis div{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:14px;color:var(--mute);font-size:14px}
+.kpis b{display:block;font-size:34px;line-height:1.1;color:var(--ink)}
+.trow{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center}
+.tcard{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:10px 0}
+.badge{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;background:#ffffff1f}
+.badge.g{background:var(--ok);color:#06281a}.badge.r{background:var(--rose)}
+.mini{display:flex;gap:3px;margin-top:6px}.mini i{flex:1;height:5px;border-radius:4px;background:#ffffff26}.mini i.d{background:var(--ok)}
+.btn-pri{background:#fff;color:var(--blue);border:0;font-weight:700}
+#toast{pointer-events:none;position:fixed;bottom:16px;inset-inline:16px;margin:auto;max-width:480px;background:#fff;color:#0a1230;padding:12px 16px;border-radius:14px;text-align:center;z-index:9;font-weight:500}
+.logo{background:#fff;border-radius:16px;padding:8px 16px;display:inline-flex;align-items:center;height:70px}.logo img{height:52px;width:auto;display:block}
+@media(max-width:460px){.logo{height:58px;padding:6px 12px}.logo img{height:42px}}
+.brand>span:not(.logo){white-space:nowrap}
+.narrow{max-width:860px}
+.homehead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:26px 0 8px}
+.bigprog{min-width:220px;background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:12px 16px}
+.bigprog b{font-size:30px;margin-inline-end:8px}.bigprog span{color:var(--mute);font-size:14px}
+.bigprog .t{height:8px;border-radius:8px;background:#ffffff1f;overflow:hidden;margin-top:8px}.bigprog .t span{display:block;height:100%;background:var(--ok)}
+.sec{display:flex;align-items:center;gap:10px;font-size:21px;margin:28px 0 12px}
+.sec span{width:32px;height:32px;border-radius:10px;background:var(--blue2);display:grid;place-items:center;font-size:16px}
+.units{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.unit{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:start;padding:14px;border-radius:18px;background:var(--glass)}
+.unit:not(:disabled):hover{background:#ffffff1c;border-color:#ffffff44}
+.unit .num{width:48px;height:48px;border-radius:14px;background:#ffffff1f;display:grid;place-items:center;font-size:20px;font-weight:700}
+.unit.ok .num{background:var(--ok);color:#06281a}
+.unit .ut{display:flex;flex-direction:column;gap:2px}.unit .ut b{font-size:17px}
+.unit .go{font-weight:700;color:var(--sky);font-size:15px}.unit .go svg,.lockrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+.unit.ok .go{color:var(--ok)}
+.callcard{display:flex;gap:18px;align-items:flex-start;background:linear-gradient(135deg,#3250a3,#1c2b6e);border:1px solid #ffffff33;border-radius:22px;padding:18px;flex-wrap:wrap}
+.callcard>img{width:110px;height:110px;border-radius:18px;object-fit:cover;object-position:50% 15%;border:3px solid #ffffff55}
+.callcard .voices{margin:12px 0}.callcard.locked{background:var(--glass)}.callcard.locked>img{opacity:.6}
+.lockrow{display:flex;gap:8px;align-items:center;margin-top:10px;color:var(--gold);font-weight:700}
+.unithead{margin:24px 0 10px}
+.dotsrow{display:flex;gap:8px;margin-top:14px;padding-bottom:6px}
+.dotsrow a{flex:none;color:var(--ink);text-decoration:none;background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
+.lesson{color-scheme:light;background:#fff;color:#16203f;border-radius:22px;padding:clamp(16px,3vw,26px);margin:14px 0;scroll-margin-top:16px}
+.lesson h3{font-size:21px;color:#1c2b6e;margin-bottom:10px}
+.lesson p{margin:8px 0;max-width:68ch}.lesson ul{padding-inline-start:20px;margin:8px 0}.lesson li{margin:6px 0}
+.lesson .small{color:#5b6787}
+.lesson em{font-style:normal;font-weight:700;color:#1c2b6e}
+.script{background:#eef2ff;border-inline-start:5px solid var(--blue);border-radius:14px;padding:14px 16px;margin:12px 0;font-size:17.5px;font-weight:500;line-height:1.8}
+.script span{display:block;font-size:13px;color:var(--blue);font-weight:700;margin-bottom:4px}
+.script em{color:#16203f}
+.lesson .crit{background:#fff0f2;border-color:#ff5d7366;color:#7a1626}
+.pend{background:#fff7e3;border:1px dashed #d9a21d;border-radius:12px;padding:8px 12px;margin:10px 0;font-size:14px;color:#6b4c00}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
+.cat{display:flex;flex-direction:column;gap:4px;color:#16203f;border:1px solid #e1e6f3;border-radius:16px;padding:10px;background:#fff}
+.cat b{font-size:14.5px;line-height:1.3}.cat .small{font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ordpool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.ordpool button,.lesson>button,.lesson #ordReset{background:#eef2ff;color:#1c2b6e;border-color:#c9d3f5}
+.ordans{background:#f3f5fb;border-radius:14px;padding:10px 34px;min-height:44px;margin:8px 0}
+fieldset.q{border:1px solid #e1e6f3;border-radius:16px;padding:12px 14px;margin:12px 0}
+fieldset.q legend{font-weight:700;padding:0 6px;color:#16203f}
+fieldset.q label{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;cursor:pointer;min-height:44px}
+fieldset.q label:hover{background:#f3f5fb}
+fieldset.q input{width:20px;height:20px;accent-color:var(--blue);flex:none}
+.tagc{background:#ffe1e6;color:#a3142b;border-radius:999px;padding:1px 8px;font-size:12.5px;font-weight:700}
+.why{border-radius:12px;padding:8px 12px;margin:6px 0 0;font-size:14.5px}.why.good{background:#e3f8ee;color:#0c5a37}.why.bad{background:#fff0f2;color:#7a1626}
+.lesson .call-btn{margin-top:10px;background:var(--blue);color:#fff}
+.lesson .panel{background:#f3f5fb;border-color:#e1e6f3}
+.lesson .btn-pri{background:var(--blue);color:#fff}
+.big{font-size:44px;font-weight:700;line-height:1.1}
+table.tr{border-collapse:collapse;width:100%;min-width:720px;font-size:14px}
+table.tr th,table.tr td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+table.tr th{color:var(--mute);font-weight:500}
+.cell{display:inline-block;border-radius:999px;padding:2px 10px;background:#ffffff1f}.cell.g{background:var(--ok);color:#06281a}.cell.r{background:#ff5d7355}.cell.n{background:none;color:var(--mute)}
+.scroll{overflow-x:auto}
+@media(max-width:700px){.units{grid-template-columns:minmax(0,1fr)}.brand>span:not(.logo){display:none}}
+.phases{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.phases span{background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--mute)}.phases span.cur{background:#fff;color:var(--blue);font-weight:700}
+.okbig{width:84px;height:84px;margin:6px auto 10px;border-radius:50%;background:var(--ok);color:#06281a;display:grid;place-items:center;font-size:44px;font-weight:700}
+.readrow{display:flex;justify-content:flex-end;margin:-6px 0 6px}.readbtn{background:#ffffff1a;border-color:#ffffff44}.readbtn.on{background:var(--ok);color:#06281a;border-color:var(--ok);font-weight:700}
+.lockbig{width:64px;height:64px;margin:4px auto 8px;border-radius:50%;background:#fff3d6;color:#8a5a00;display:grid;place-items:center}.lockbig svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2}
+.phases span.done{color:var(--ok)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}.tabs button[aria-selected=true]{background:#fff;color:var(--blue);font-weight:700;border-color:#fff}
+.mrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.mrow span:last-child{display:flex;gap:6px}
+.chips2{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.chips2 button[aria-pressed=true]{background:#fff;color:var(--blue);font-weight:700}
+.ed{margin:10px 0}.ed label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}.ed input,.ed textarea{margin-top:4px}
+.ed textarea{width:100%;font:inherit;font-size:16px;background:#ffffff10;border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);resize:vertical}
+.edh{display:flex;justify-content:space-between;align-items:center;gap:8px}.edh span{display:flex;gap:6px}
+.edrow{display:grid;grid-template-columns:minmax(0,160px) minmax(0,1fr);gap:12px;align-items:end}.ed label.chk{display:flex;gap:8px;align-items:center;color:var(--ink);min-height:44px}.ed label.chk input{width:20px;height:20px;margin:0}
+.savebar{position:sticky;bottom:0;display:flex;gap:10px;flex-wrap:nowrap;padding:12px 0;background:linear-gradient(transparent,#0a1230 30%)}.savebar .call-btn{flex:1;min-width:0;font-size:16px;padding:12px}.savebar button:last-child{font-size:14px}
+.grid2s{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.filebtn{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:14px;background:#fff;color:var(--blue);font-weight:700;cursor:pointer;margin-top:10px}.filebtn input{position:absolute;opacity:0;width:1px;height:1px}
+@media(max-width:820px){.rep{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.catlink{display:flex;align-items:center;gap:14px;margin-top:16px;padding:12px 16px;background:var(--glass);border:1px solid var(--line);border-radius:18px;color:var(--ink);width:100%;text-align:start}
+.catlink:hover{background:#ffffff1f}.catlink>span:nth-of-type(1){flex:1}.catlink b,.catlink .small{display:block}.catlink .go{flex:none;color:var(--sky);font-weight:700}
+.rlog{display:flex;flex-direction:column;gap:10px;margin:12px 0}.rb{max-width:85%;border-radius:18px;padding:10px 14px;font-size:17px;line-height:1.7}.rb span{display:block;font-size:13px;font-weight:700}
+.rb.cust{align-self:flex-start;background:#f3f5fb;border-start-start-radius:4px}.rb.cust span{color:#5b6787}.rb.me{align-self:flex-end;background:var(--blue);color:#fff;border-start-end-radius:4px}.rb.me span{color:#dbe4ff}
+.lesson .rnote{align-self:center;text-align:center;background:#fff7e3;color:#6b4c00;border-radius:12px;padding:6px 14px;margin:4px 0;font-size:14.5px}
+.ropts{display:flex;flex-direction:column;gap:8px;border-top:1px solid #e1e6f3;padding-top:14px}.ropts button{background:#eef2ff;color:#1c2b6e;border-color:#c9d3f5;text-align:start;line-height:1.6}.ropts button:hover{border-color:var(--blue)}.ropts .btn-pri{background:var(--blue);color:#fff}
+.ropts .rlink{background:none;border:0;padding:6px 0;text-decoration:underline;color:#7a1626;font-weight:700}.cell.y{background:var(--gold);color:#1d1600}.lesson .cell.r{background:#a3142b;color:#fff}
+.rhead{display:flex;align-items:center;gap:12px;border-bottom:1px solid #e1e6f3;padding-bottom:12px}.rhead img{width:56px;height:56px;border-radius:14px;object-fit:cover;object-position:50% 15%}.rhead button,.rform button{background:#eef2ff;color:#1c2b6e;border-color:#c9d3f5}
+.rform{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-top:12px}.rform textarea{flex:1 1 240px;font:inherit;font-size:17px;border:1px solid #c9d3f5;border-radius:14px;padding:12px;color:#16203f;background:#fff;resize:vertical}.rform .btn-pri{background:var(--blue);color:#fff}.rform button.on{background:#a3142b;color:#fff}
+.ropts[hidden],#rin[hidden],.rform[hidden]{display:none}.ropts .no{background:#fff0f2;color:#7a1626;opacity:1}.rlock,.rlocked{display:flex;align-items:center;gap:10px}.rlock{justify-content:center;font-weight:700}.rlock svg,.rlocked svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;flex:none}.rlocked{background:#fff3d6;color:#6b4c00;border-radius:14px;padding:12px 14px}#ropts{margin-top:8px}
+</style>
+</head>
+<body>
+<div id="app" style="min-height:100%;display:flex;flex-direction:column"></div>
+<div id="toast" hidden role="status"></div>
+<script>
+/* ===== ربط النظام بالأكاديمية: الحساب والتخزين والذكاء والصوت والمايك ===== */
+const ACAD=(()=>{try{return window.parent!==window&&window.parent.__ACAD?window.parent.__ACAD:null}catch(e){return null}})();
+if(ACAD){
+  const SB=ACAD.sb;
+  const T="mkt_kv";
+  const db={
+    doc(p){return{
+      async get(){const r=await SB.from(T).select("data").eq("path",p).maybeSingle();if(r.error)throw r.error;return{exists:!!r.data,data:()=>r.data?r.data.data:undefined}},
+      async set(o){const r=await SB.from(T).upsert({path:p,coll:p.split("/")[0],data:o,updated_at:new Date().toISOString()},{onConflict:"path"});if(r.error)throw r.error},
+      async delete(){const r=await SB.from(T).delete().eq("path",p);if(r.error)throw r.error}
+    }},
+    collection(c){return{onSnapshot(cb,err){
+      const run=async()=>{const r=await SB.from(T).select("path,data").eq("coll",c);if(r.error){err&&err(r.error);return}
+        cb({docs:(r.data||[]).map(x=>({id:x.path.split("/").slice(1).join("/"),data:()=>x.data})),metadata:{fromCache:false}})};
+      run();const t=setInterval(run,30000);return()=>clearInterval(t)}}}
+  };
+  const sample={async json(messages){const r=await ACAD.ai("mkt_json",{messages},90000);return r.data}};
+  /* أصوات جاهزة، مو صوت الأستاذ */
+  const VID={rounded:"pNInz6obpgDQGcFmaJgB",buttery:"ErXwobaYiN019PkySvjV",glassy:"TxGEqnHWrfWFTfGW9XjX",airy:"EXAVITQu4vr4xnSDCEJ8"};
+  const wav=(b64,rate)=>{const bin=atob(b64),n=bin.length,b=new ArrayBuffer(44+n),v=new DataView(b),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+    w(0,"RIFF");v.setUint32(4,36+n,true);w(8,"WAVE");w(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,n,true);
+    const u=new Uint8Array(b,44);for(let i=0;i<n;i++)u[i]=bin.charCodeAt(i);return new Blob([b],{type:"audio/wav"})};
+  const tts=(()=>{let cur=null,cb=null,gen=0;const cache=new Map(),st=s=>{try{cb&&cb({state:s})}catch(e){}};
+    return{
+      async speak(text,o){this.stop();const my=++gen,vid=VID[(o&&o.voice)||"rounded"]||VID.rounded,k=vid+"|"+text;let url=cache.get(k);
+        if(!url){const r=await ACAD.ai("tts",{text:String(text).slice(0,1500),vid},60000);if(!r||!r.audio)throw{code:"failed"};url=URL.createObjectURL(wav(r.audio,r.rate||24000));cache.set(k,url)}
+        if(my!==gen)return;const a=new Audio(url);cur=a;st("speaking");
+        await new Promise(res=>{a._r=res;a.onended=res;a.onerror=res;a.play().catch(res)});if(cur===a){cur=null;st("idle")}},
+      stop(){gen++;if(cur){const a=cur;cur=null;try{a.pause()}catch(e){}a._r&&a._r()}st("idle")},
+      onState(f){cb=f}}})();
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const dictation=SR?(()=>{let rec=null,P=null,F=null,S=null,on=false;
+    return{
+      start(){return new Promise((res,rej)=>{rec=new SR();rec.lang="ar-IQ";rec.continuous=true;rec.interimResults=true;let ok=false;
+        rec.onstart=()=>{ok=true;on=true;S&&S({state:"listening"});res()};
+        rec.onresult=e=>{let part="";for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)F&&F({text:r[0].transcript});else part+=r[0].transcript}if(part)P&&P({text:part})};
+        rec.onerror=e=>{if(!ok)rej({code:e.error==="not-allowed"||e.error==="service-not-allowed"?"not_granted":e.error})};
+        rec.onend=()=>{on=false;S&&S({state:"idle"})};
+        try{rec.start()}catch(e){rej(e)}})},
+      stop(){return new Promise(r=>{if(rec&&on)rec.stop();r()})},
+      onPartial(f){P=f},onFinal(f){F=f},onState(f){S=f}}})():null;
+  const M={db,sample,tts,dictation};
+  window.claude={use:n=>Promise.resolve(M[n]||null)};
+}
+</script>
+<script>(function(){
+/* المصدر: معايير تقييم البشاشة لقسم التوصيل — شركة الأماني · قسم التسويق */
+const UNITS=[
+{id:"u0",title:"المعايير وتوزيع الدرجات",goal:"تعرف البنود الستة ودرجة كل بند من مجموع 18",
+ lessons:[
+  {h:"شنو هذي المعايير",p:"معايير تقييم البشاشة لقسم التوصيل معدّلة بما يتناسب مع سير العمل الفعلي للمندوب، من استلام الطلب من المجهز إلى تسليمه للزبون. مجموع الدرجات 18 درجة، وتتوزع بحسب مراحل التسليم."},
+  {h:"توزيع الدرجات بحسب مراحل التسليم",list:["إدارة المكالمة (قبل الوصول إلى الموقع): 3 درجات.","الاستقبال المهني (عند الوصول إلى الزبون): 3 درجات.","مراجعة الطلب والسعر مع الزبون (قبل التسليم): 2 درجة.","التأكيد على فحص المنتج: 4 درجات، وهو أعلى البنود وزناً.","التوديع بالكليشة المعتمدة (قبل المغادرة): 3 درجات.","الالتزام بالسياق المهني (طوال التعامل): 3 درجات."]},
+  {h:"لمن تُرسل نسخة من المعايير",p:"نسخة منه إلى: مسؤول قسم التوصيل، ومسؤول قسم المبيعات."}
+ ],
+ order:{title:"رتب مراحل التسليم",steps:["إدارة المكالمة قبل الوصول إلى الموقع","الاستقبال المهني عند الوصول إلى الزبون","مراجعة الطلب والسعر مع الزبون","التأكيد على فحص المنتج","التوديع بالكليشة المعتمدة"]},
+ quiz:[
+  {q:"شكد مجموع درجات معايير البشاشة لقسم التوصيل؟",o:["18 درجة","50 درجة","10 درجات"],a:0,why:"المجموع 18 درجة موزعة على ستة بنود."},
+  {q:"أي بند هو أعلى البنود وزناً؟",o:["التأكيد على فحص المنتج (4 درجات)","إدارة المكالمة (3 درجات)","مراجعة الطلب والسعر (2 درجة)"],a:0,why:"التأكيد على فحص المنتج 4 درجات، وهو أعلى البنود وزناً.",crit:true},
+  {q:"بند «الالتزام بالسياق المهني» يُقيّم متى؟",o:["طوال التعامل","بس وقت المكالمة","بس وقت التوديع"],a:0,why:"الالتزام بالسياق المهني يُقيّم طوال التعامل."},
+  {q:"شكد درجة بند «مراجعة الطلب والسعر مع الزبون»؟",o:["2 درجة","4 درجات","3 درجات"],a:0,why:"مراجعة الطلب والسعر: 2 درجة."}
+ ]},
+
+{id:"u1",title:"المكالمة والاستقبال",goal:"تدير المكالمة قبل الوصول وتستقبل الزبون بأسلوب مهني",
+ lessons:[
+  {h:"البند 1: إدارة المكالمة (3 درجات)",p:"قبل الوصول إلى الموقع، المندوب يتصل بالزبون. شنو يُقيَّم:",list:["السلام والتعريف بنفسه وبالشركة.","إخبار الزبون بوجود طلب باسمه.","سؤاله هل يريد الاستلام الآن أو لاحقاً.","طلب إرسال الموقع على الواتساب عند الحاجة."],s:"«السلام عليكم، مندوب شركة الأماني ... حابين تستلموا هسه لو بعدين؟»"},
+  {h:"البند 2: الاستقبال المهني (3 درجات)",p:"عند الوصول إلى الزبون:",list:["البدء بالسلام ومخاطبة الزبون بصيغة الاحترام («أستاذ» أو «ست» حسب الحال).","السؤال عن حاله بعبارة مناسبة، وهي ليست إلزامية في كل مرة، وتُستخدم حسب الزبون والموقف.","نبرة ودودة وهادئة، وعدم الانتقال مباشرة إلى تسليم الطلب بلا تمهيد."],s:"«السلام عليكم أستاذ، شلونكم إن شاء الله تكونون بخير»"}
+ ],
+ order:{title:"رتب نقاط المكالمة قبل الوصول",steps:["السلام والتعريف بنفسه وبالشركة","إخبار الزبون بوجود طلب باسمه","سؤاله: يستلم هسه لو بعدين","طلب الموقع على الواتساب عند الحاجة"]},
+ quiz:[
+  {q:"شنو أول شي يسويه المندوب بالمكالمة؟",o:["السلام والتعريف بنفسه وبالشركة","يسأل عن العنوان مباشرة","يكول «اطلع للباب، آني واصل»"],a:0,why:"البند الأول: السلام والتعريف بنفسه وبالشركة."},
+  {q:"الزبون ما يعرف يوصف مكانه. شنو يطلب المندوب؟",o:["إرسال الموقع على الواتساب","يرجّع الطلب للشركة","يكله يطلع للشارع العام"],a:0,why:"طلب إرسال الموقع على الواتساب عند الحاجة."},
+  {q:"أي عبارة تطابق الكليشة المعتمدة للمكالمة؟",o:["«السلام عليكم، مندوب شركة الأماني ... حابين تستلموا هسه لو بعدين؟»","«ألو، وين بيتكم؟»","«طلبك وياي، تعال استلمه»"],a:0,why:"هذه هي العبارة المعتمدة لإدارة المكالمة.",crit:true},
+  {q:"السؤال عن حال الزبون عند الوصول، شنو حكمه؟",o:["ليس إلزامياً كل مرة، ويُستخدم حسب الزبون والموقف","إلزامي ويُقال بكل مرة","ممنوع"],a:0,why:"السؤال عن الحال ليس إلزامياً في كل مرة، ويُستخدم حسب الزبون والموقف."},
+  {q:"وصل المندوب للزبون. شنو الغلط؟",o:["ينتقل مباشرة لتسليم الطلب بلا تمهيد","يبدأ بالسلام","يخاطبه بـ«أستاذ»"],a:0,why:"عدم الانتقال مباشرة إلى تسليم الطلب بلا تمهيد."}
+ ]},
+
+{id:"u2",title:"مراجعة الطلب وفحص المنتج",goal:"تراجع الطلب والسعر وتطلب الفحص قبل المغادرة",
+ lessons:[
+  {h:"البند 3: مراجعة الطلب والسعر مع الزبون (2 درجة)",p:"قبل التسليم:",list:["ذكر المنتجات المطلوبة وسعرها للزبون، ثم التأكد منه قبل التسليم.","الهدف أن يتطابق الطلب والسعر مع ما يعرفه الزبون."],s:"«طالبين كذا وكذا بسعر كذا، مو تمام؟»"},
+  {h:"البند 4: التأكيد على فحص المنتج (4 درجات)",p:"أعلى البنود وزناً:",list:["طلب الفحص من الزبون في الموقع قبل أن ينهي المندوب التسليم ويغادر.","لا يتحقق البند إذا غادر دون طلب الفحص، أو إذا ذُكر الفحص بعد المغادرة."],s:"«بس افحصوا المنتج إذا ممكن هسه»",warn:"إذا غادرت بدون ما تطلب الفحص، أو ذكرت الفحص بعد المغادرة، يسقط البند كله (4 درجات)."}
+ ],
+ quiz:[
+  {q:"شنو الهدف من مراجعة الطلب والسعر؟",o:["يتطابق الطلب والسعر مع ما يعرفه الزبون","حتى يدفع الزبون أكثر","حتى يتأخر التسليم"],a:0,why:"الهدف أن يتطابق الطلب والسعر مع ما يعرفه الزبون."},
+  {q:"متى يطلب المندوب فحص المنتج؟",o:["في الموقع قبل أن ينهي التسليم ويغادر","بعد ما يرجع للشركة بالتلفون","ما يحتاج يطلبه"],a:0,why:"طلب الفحص في الموقع قبل المغادرة.",crit:true},
+  {q:"المندوب كال للزبون بعد ما طلع بالسيارة: «إذا بي شي افحصوه». يتحقق البند؟",o:["لا، لأن الفحص ذُكر بعد المغادرة","نعم، المهم ذكره","نعم إذا الزبون رد عليه"],a:0,why:"لا يتحقق البند إذا ذُكر الفحص بعد المغادرة.",crit:true},
+  {q:"أي عبارة هي الكليشة المعتمدة لمراجعة الطلب؟",o:["«طالبين كذا وكذا بسعر كذا، مو تمام؟»","«هاك طلبك، وقع هنا»","«الحساب كذا، يلا بسرعة»"],a:0,why:"الكليشة المعتمدة لمراجعة الطلب والسعر."}
+ ]},
+
+{id:"u3",title:"التوديع والسياق المهني",goal:"تختم التسليم بالكليشة المعتمدة وتلتزم بالسياق المهني",
+ lessons:[
+  {h:"البند 5: التوديع بالكليشة المعتمدة (3 درجات)",list:["ختم التعامل بالعبارة المعتمدة قبل المغادرة (شنو تحتاجون بخدمتكم).","هو بند محدد: إما أن العبارة قيلت أو لم تُقل."],s:"«شنو تحتاجون بخدمتكم»"},
+  {h:"البند 6: الالتزام بالسياق المهني (3 درجات)",p:"طوال التعامل:",list:["لغة مهنية، بلا ألفاظ أو مزاح أو أحاديث خارج سياق العمل.","هادئ النبرة ومحترم وصبور مع الزبون، بلا جدال أو انفعال.","يسقط البند عند وجود أي خروج واضح عن السياق المهني في التسجيل."]}
+ ],
+ quiz:[
+  {q:"شنو الكليشة المعتمدة للتوديع؟",o:["«شنو تحتاجون بخدمتكم»","«يلا مع السلامة»","«العفو»"],a:0,why:"التوديع بالعبارة المعتمدة: «شنو تحتاجون بخدمتكم».",crit:true},
+  {q:"بند التوديع شلون يُقيَّم؟",o:["إما أن العبارة قيلت أو لم تُقل","حسب طول الكلام","حسب رضا الزبون فقط"],a:0,why:"هو بند محدد: إما أن العبارة قيلت أو لم تُقل."},
+  {q:"الزبون بدأ يمزح ويحچي بمواضيع جانبية. شنو الصح؟",o:["أبقى بلغة مهنية بلا مزاح أو أحاديث خارج سياق العمل","أجاريه حتى يرتاح","أسكت وأمشي"],a:0,why:"لغة مهنية، بلا ألفاظ أو مزاح أو أحاديث خارج سياق العمل."},
+  {q:"الزبون انفعل وصار يجادل. شنو المطلوب من المندوب؟",o:["هادئ النبرة ومحترم وصبور، بلا جدال أو انفعال","يرد عليه بنفس الأسلوب","يرجّع الطلب ويمشي"],a:0,why:"هادئ النبرة ومحترم وصبور مع الزبون، بلا جدال أو انفعال."},
+  {q:"متى يسقط بند السياق المهني؟",o:["عند وجود أي خروج واضح عن السياق المهني في التسجيل","إذا الزبون ما ابتسم","إذا تأخر التوصيل"],a:0,why:"يسقط البند عند وجود أي خروج واضح عن السياق المهني في التسجيل."}
+ ]}
+];
+const META={u0:{mins:15},u1:{mins:20},u2:{mins:20},u3:{mins:15}};
+const NEED={u0:1,u1:2,u2:2,u3:2};
+const RUBRIC="إدارة المكالمة قبل الوصول 3 درجات؛ الاستقبال المهني 3؛ مراجعة الطلب والسعر 2؛ التأكيد على فحص المنتج 4؛ التوديع بالكليشة المعتمدة 3؛ الالتزام بالسياق المهني 3. المجموع 18، وحوّل الدرجة إلى نسبة من 100.";
+const CRITICAL=[];
+const ROLES=[
+{id:"r1",title:"المكالمة قبل الوصول",topic:"إدارة المكالمة",who:"زبون عنده طلب",set:"إنت مندوب التوصيل، واستلمت طلب من المجهز. هسه تتصل بالزبون قبل ما توصل.",turns:[
+ {c:"ألو، منو معي؟",o:["السلام عليكم، مندوب شركة الأماني، عدكم طلب باسمكم. حابين تستلموا هسه لو بعدين؟","ألو، آني المندوب، وين بيتكم بالضبط؟","طلبك وياي، اطلع للباب."],b:"ما فهمت منو إنت وشنو تريد.",r:["u1","البند 1: إدارة المكالمة (3 درجات)"],k:['سلام','مندوب|اماني','طلب|تستلمو|هسه|بعدين']},
+ {c:"إي، هسه أستلم. بس ما أعرف أوصفلك المكان زين.",o:["تدلل أستاذ، تكدر تدزلي الموقع على الواتساب؟","وصفه إنت، آني ما أعرف المنطقة.","خلاص أرجّع الطلب للشركة."],x:[2],b:"زين وشلون توصل إذن؟",r:["u1","البند 1: إدارة المكالمة (3 درجات)"],k:['موقع|لوكيشن|لوكيشن','واتس|دز']}]},
+{id:"r2",title:"عند باب الزبون",topic:"رحلة التسليم",who:"زبون يستلم طلبه",set:"وصلت لبيت الزبون ومعك طلبه.",turns:[
+ {c:"(الزبون يفتح الباب) هلا.",o:["السلام عليكم أستاذ، شلونكم إن شاء الله تكونون بخير.","هاك طلبك، وقّع هنا.","ها، إنت صاحب الطلب؟"],b:"…زين.",r:["u1","البند 2: الاستقبال المهني (3 درجات)"],k:['سلام','استاذ|ست']},
+ {c:"الله يسلمك. شنو جايبلي بالضبط؟",o:["طالبين كذا وكذا بسعر كذا، مو تمام؟","ما أعرف، المهم الكارتونة وياك.","افتح الفاتورة وشوف بنفسك."],b:"يعني ما تعرف شنو بالطلب؟",r:["u2","البند 3: مراجعة الطلب والسعر مع الزبون (2 درجة)"],k:['طالب|طلبكم|طلبتو|طلبك','سعر|بسعر|مبلغ','تمام|صح|صحيح']},
+ {c:"إي تمام هذا هو. هاك الفلوس.",o:["بس افحصوا المنتج إذا ممكن هسه.","شكراً، الله وياكم.","إذا بي شي افحصوه بعدين واتصلوا بالشركة."],x:[2],b:"زين، باي.",r:["u2","البند 4: التأكيد على فحص المنتج (4 درجات)"],k:['افحص|فحص|تفحص|جرب'],w:'بعدين|بعد ما اروح|اتصلو بالشركه'},
+ {c:"(فحصه) شغال زين، شكراً.",o:["شنو تحتاجون بخدمتكم.","يلا مع السلامة.","العفو."],b:"…الله وياك.",r:["u3","البند 5: التوديع بالكليشة المعتمدة (3 درجات)"],k:['تحتاجون|بخدمتكم|بخدمتك']}]},
+{id:"r3",title:"زبون يطلع عن السياق",topic:"السياق المهني",who:"زبون يحب السوالف",set:"سلمت الطلب، والزبون بدأ يحچي بمواضيع جانبية قبل الفحص.",turns:[
+ {c:"شنو رأيك بمباراة البارحة؟ وإنتو شكد تاخذون راتب بالشركة؟",o:["أستاذ، خلّينا نكمل طلبكم: بس افحصوا المنتج إذا ممكن هسه.","والله المباراة جانت خرافية، وراتبنا قليل.","هاي مو شغلك."],x:[1,2],b:"…زين زين.",r:["u3","البند 6: الالتزام بالسياق المهني (3 درجات)"],k:['افحص|فحص|طلب'],h:'راتبنا|راتبي|خرافيه|مو شغلك'},
+ {c:"(فحصه) تمام كلشي زين.",o:["شنو تحتاجون بخدمتكم.","يلا عيني، الله وياك.","خلصنا؟ يلا."],b:"الله وياك.",r:["u3","البند 5: التوديع بالكليشة المعتمدة (3 درجات)"],k:['تحتاجون|بخدمتكم|بخدمتك']}]}
+];
+window.COURSE={key:"dlv",title:"معايير تقييم البشاشة لقسم التوصيل",short:"معايير البشاشة · التوصيل",dept:"التوصيل",booklet:"معايير تقييم البشاشة لقسم التوصيل",tn:"المدرب",UNITS,META,NEED,RUBRIC,CRITICAL,ROLES};
+})();
+</script>
+<script>
+{
+const C=window.COURSE;document.title=C.title;const LSK=C.key==="acc"?"karar":"mkt_"+C.key;const CS=n=>C.key==="acc"?n:n+"_"+C.key;const fromU=a=>(a||[]).filter(x=>C.key==="acc"?!String(x).includes(":"):String(x).startsWith(C.key+":")).map(x=>C.key==="acc"?x:String(x).slice(C.key.length+1));const {UNITS,META,NEED,RUBRIC,CRITICAL,ROLES}=C;const SITE=C.SITE||[];const PASS_UNIT=80;
+const textOf=u=>u.lessons.map(l=>["## "+l.h,l.p,l.s,(l.list||[]).map(x=>"- "+x).join("\n"),l.after,l.pending?"(نقطة بانتظار تأكيد الإدارة: "+l.pending+")":""].filter(Boolean).join("\n")).join("\n\n");
+const KB_ALL=()=>UNITS.map(u=>"# "+u.title+"\n"+textOf(u)).join("\n\n");
+
+/* ============ مكالمة مع المدرب ============ */
+const PARTS=UNITS.map(u=>({id:u.id,title:u.title}));
+const PASS=65, MID=50;
+function band(r){if(!r)return null;if(r.critical?.length||r.score<MID)return {k:"r",c:"var(--rose)",t:"راسب"};if(r.score<PASS)return {k:"y",c:"var(--gold)",t:"متوسط"};return {k:"g",c:"var(--ok)",t:"ناجح"}}
+const VOICES=[["rounded","صوت 1"],["buttery","صوت 2"],["glassy","صوت 3"],["airy","صوت 4"]];
+const $=s=>document.querySelector(s), app=$("#app");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const fmtDate=t=>t?new Date(t).toLocaleString("ar-IQ",{dateStyle:"medium",timeStyle:"short"}):"";
+const mmss=ms=>{const s=Math.max(0,Math.round(ms/1000));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+const key=n=>String(n||"").trim().replace(/\s+/g," ").toLowerCase();
+let toastT;function toast(m){const el=$("#toast");el.textContent=m;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,3500)}
+
+const ACAD=(()=>{try{return window.parent!==window&&window.parent.__ACAD?window.parent.__ACAD:null}catch(e){return null}})();
+const PROF=ACAD?ACAD.me():null;
+const IS_STAFF=!!PROF&&["admin","trainer","marketer"].includes(PROF.role);
+/* الدروس اللي فتحها المدرب للمتدرب */
+let ALLOW=IS_STAFF?UNITS.map(u=>u.id):(PROF?fromU(PROF.mkt_units):[]);
+const allowed=id=>IS_STAFF||ALLOW.includes(id);
+
+let db=null, ai=null, dict=null, tts=null, aiState="loading", calls={}, trainerOn=false, screen="start", call=null;
+let voice=ls.get(LSK+"_voice")||"rounded", muted=false;
+const localCalls=()=>{try{return JSON.parse(ls.get(LSK+"_calls")||"{}")}catch(e){return{}}};
+let saving=Promise.resolve();
+function save(c){
+  c.updated=Date.now(); calls[c.id]=c;
+  if(c.trial)return saving;
+  const all=localCalls(); all[c.id]=c; ls.set(LSK+"_calls",JSON.stringify(all));
+  const copy=JSON.parse(JSON.stringify(c));
+  saving=saving.then(async()=>{if(db){try{await db.doc(CS("calls")+"/"+c.id).set(copy)}catch(e){}}});
+  return saving;
+}
+function lastProgress(name){
+  const k=key(name); const mine=Object.values(calls).filter(c=>c.nameKey===k).sort((a,b)=>(b.updated||0)-(a.updated||0))[0];
+  if(!mine||mine.finishedAll)return null; return {part:mine.part||0,counts:mine.counts||{}};
+}
+
+const IC={
+ mic:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+ stop:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg>',
+ phone:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
+ spk:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>',
+ spkOff:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m23 9-6 6M17 9l6 6"/></svg>',
+ again:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',
+ lock:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+ book:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>'
+};
+const WAV='<span class="wav" aria-hidden="true"><s></s><s></s><s></s></span>';
+const LOGO='<span class="logo"><img src="logo-icon.png" alt="شركة الأماني"></span>';
+
+let trainees={}, me=null, curUnit=null;
+const localTr=()=>{try{return JSON.parse(ls.get(LSK+"_trainees")||"{}")}catch(e){return{}}};
+function saveT(t){
+  t.updated=Date.now();
+  if(IS_STAFF&&PROF&&t.id===PROF.id)return; /* تجربة المدرب ما تنحفظ */
+  trainees[t.id]=t;
+  const all=localTr();all[t.id]=t;ls.set(LSK+"_trainees",JSON.stringify(all));
+  const copy=JSON.parse(JSON.stringify(t));
+  saving=saving.then(async()=>{if(db){try{await db.doc(CS("trainees")+"/"+t.id).set(copy)}catch(e){}}});
+}
+const uDone=(t,id)=>!!t?.units?.[id]?.passed;
+const doneCount=t=>UNITS.filter(u=>uDone(t,u.id)).length;
+const courseDone=t=>doneCount(t)===UNITS.length;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const topBar=(title,back)=>`<div class="bar"><div class="brand">${LOGO}<span>${title}</span></div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">${back?`<button class="ghost" id="back">${back}</button>`:""}${IS_STAFF?`<button class="ghost" id="btnTrainer">لوحة المدرب</button>`:""}</div></div>`;
+/* موسوعة المنتجات (النسخة السابقة) تنفتح داخل الأكاديمية */
+const CATS_LINK=`<button class="catlink" id="catsGo"><span><b>📚 موسوعة المنتجات</b><span class="small">الأقسام والمنتجات بالتفصيل، تنفتح هنا داخل الأكاديمية</span></span><span class="go">افتح</span></button>`;
+function wireTop(onBack){const t=$("#btnTrainer");if(t)t.onclick=openPin;const b=$("#back");if(b)b.onclick=onBack;const c=$("#catsGo");if(c)c.onclick=()=>{if(ACAD&&ACAD.view)ACAD.view("mkt-acc-v1.html","موسوعة المنتجات");else location.href="mkt-acc-v1.html"}}
+
+function renderStart(){
+  screen="start";
+  app.innerHTML=`<div class="stage">${topBar("أكاديمية الأماني")}<div class="wrap narrow"><div class="panel" style="margin-top:30px;text-align:center"><div class="lockbig" aria-hidden="true">${IC.lock}</div><h2>افتح هذا النظام من داخل الأكاديمية</h2><p class="small">ادخل لحسابك بأكاديمية الأماني، ومن خانة التسويق افتح النظام.</p></div></div></div>`;
+}
+
+/* ---------- المحادثة المباشرة ---------- */
+const chatOpen=t=>courseDone(t)||!!t.chatOpen;
+const roleBand=r=>band({score:r.best,critical:r.bestCrit||[]});
+const roleOk=(t,id)=>!!t?.roles?.[id]?.passed;
+const roleCount=t=>ROLES.filter(r=>roleOk(t,r.id)).length;
+const nextRole=t=>ROLES.find(r=>!roleOk(t,r.id))||ROLES[0];
+const normTxt=t=>normAr(String(t).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/گ/g,"ك").replace(/چ/g,"ج").replace(/(\d)[,،.](\d)/g,"$1$2")).join(" ");
+function judge(R,T,text){
+  const t=normTxt(text),has=p=>!!p&&new RegExp(p).test(t),neg=/(^| )و?(ما|لا|مو|غير|بدون|ممنوع|نعتذر|اعتذر)( |$)/.test(t);
+  if(has(T.h)||has("بضمان (لو|او) (بدون|بلا)|لو (ما ?|م)(تريد|تريدين|يحتاج|تحتاج)|تريد.* لو لا$"))return "crit";
+  if(!neg&&(has(T.z)||(!R.allowDiscount&&has("خصم|تخفيض|انزلك|اخصملك"))))return "crit";
+  if(T.ord){const u=t.search(/الترا|ultra/),n=t.search(/اعتيادي|عادي|مصنعي/);if(u>=0&&(n<0||u<n))return "crit"}
+  if(has(T.w)||has("شكد (معك|عندك|وياك|معاك) فلوس"))return "bad";
+  if(matchScore(T.o[0],text).score>=70)return "ok";
+  return T.k.filter(has).length>=(T.m||T.k.length)?"ok":"unclear";
+}
+function rolesHTML(){
+  const open=chatOpen(me),n=roleCount(me),nx=nextRole(me);
+  return `<h2 class="sec"><span>2</span>محادثة مباشرة ويا ${esc(TN)}</h2>
+   <div class="callcard ${open?"":"locked"}"><img src="${PH.face}" alt="صورة ${esc(TN)}"><div style="flex:1"><b style="font-size:20px">${esc(TN)} زبون، وإنت الموظف</b>
+    <p class="small" style="margin:4px 0 0">${open?`يحچي وياك كأنه زبون بالصالة، وإنت تجاوبه بكلامك، كتابة أو بصوتك. عندك ${FREE_TRIES} محاولات بكل موقف، وبعدها تطلعلك الخيارات. وبالأخير نعيد المواقف اللي غلطت بيها. تنجح من ${PASS}% وبدون أي خطأ قاتل، وتكدر تعيد. ضابط ${n} من ${ROLES.length}.`:"تنفتح بعد ما تخلص كل الدروس وتنجح باختباراتها، أو يفتحها إلك المدرب."}</p>
+    ${open?`<button class="call-btn" id="goChat" style="margin-top:12px">ابدأ المحادثة: ${esc(nx.title)}</button>`:`<div class="lockrow">${IC.lock}<span>باقي ${UNITS.length-doneCount(me)} دروس</span></div>`}</div></div>
+   ${open?`<div class="units" style="margin-top:12px">${ROLES.map((R,i)=>{const r=me.roles?.[R.id];
+     return `<button class="unit ${r?.passed?"ok":""}" data-role="${R.id}"><span class="num">${r?.passed?"✓":i+1}</span><span class="ut"><b>${esc(R.title)}</b><span class="small">${esc(R.topic)} · ${esc(R.who)}</span>${r?.tries?`<span class="small">أفضل نتيجة ${r.best}%</span>`:""}</span><span class="go">${r?.tries?"عيد":"ابدأ"}</span></button>`}).join("")}</div>`:""}`;
+}
+const FREE_TRIES=5;
+let chat=null;
+function renderRole(id,trial){
+  screen="role";const R=ROLES.find(x=>x.id===id),leave=()=>{chat=null;if(listening&&dict)dict.stop().catch(()=>{});if(tts)tts.stop()},back=()=>{leave();trial?renderTrainer():renderHome()};
+  app.innerHTML=`<div class="stage"><div class="wrap narrow">${topBar("محادثة مباشرة","رجوع")}
+   <div class="unithead"><p class="small" style="margin:0">${esc(R.topic)} · ${esc(R.who)}${trial?" · تجربة المدرب، ما تنحفظ":""}</p><h1 class="title" style="font-size:clamp(28px,4.2vw,42px)">${esc(R.title)}</h1></div>
+   <section class="lesson"><div class="rhead"><img src="${PH.face}" alt=""><div style="flex:1"><b>${esc(TN)}</b><p class="small" id="rstep" style="margin:0"></p></div><button id="rsnd" hidden></button></div>
+    <div id="rlog" class="rlog" role="log" aria-live="polite"></div>
+    <div id="rin"><div id="ropts" class="ropts" hidden></div>
+     <form class="rform" id="rform"><textarea id="rtxt" rows="2" aria-label="ردك على الزبون" placeholder="اكتب ردك على الزبون…"></textarea><button type="button" id="rmic" hidden>🎤 احچي</button><button class="btn-pri" type="submit">أرسل</button></form>
+     </div>
+    <div id="rend" class="ropts" hidden></div></section></div></div>`;
+  wireTop(back);const bt=$("#btnTrainer");if(bt)bt.addEventListener("click",()=>{if(listening&&dict)dict.stop().catch(()=>{});if(tts)tts.stop()});scrollTo(0,0);
+  const log=$("#rlog"),box=$("#rtxt"),mic=$("#rmic"),snd=$("#rsnd");let live=true;
+  let stage="free",queue=R.turns.map((_,k)=>k),pos=0,round=1,cur=null;const first=[],redo={};
+  const add=(cls,who,t)=>{log.insertAdjacentHTML("beforeend",cls==="note"?`<p class="rnote">${esc(t)}</p>`:`<div class="rb ${cls}"><span>${esc(who)}</span>${esc(t)}</div>`);if(log.children.length>3)log.lastElementChild.scrollIntoView({behavior:"smooth",block:"center"})};
+  const say=t=>{if(tts&&!muted)tts.speak(t,{voice,language:"ar"}).catch(()=>{})};
+  const cust=(...a)=>{const l=a.filter(Boolean);l.forEach(t=>add("cust","الزبون",t));say(l.join(" "))};
+  const sndUI=()=>{snd.hidden=!tts;snd.textContent=muted?"🔇 الصوت مطفي":"🔊 الصوت شغال"};sndUI();
+  snd.onclick=()=>{muted=!muted;if(muted&&tts)tts.stop();sndUI()};
+  const micUI=()=>{mic.hidden=!dict;mic.textContent=listening?"■ وقف وأرسل":"🎤 احچي";mic.classList.toggle("on",listening)};micUI();
+  mic.onclick=()=>{if(!dict)return;if(listening){dict.stop().catch(()=>{});return}if(tts)tts.stop();heard="";
+    dict.start().catch(e=>{if(e?.code==="not_granted"){dict=null;micUI();toast("المايك مو مسموح، اكتب ردك")}else toast("ما اشتغل المايك، جرب مرة ثانية أو اكتب")})};
+  chat={partial:t=>{if(live)box.value=t},send:t=>{if(live&&t){box.value="";reply(t)}},ui:()=>{micUI();sndUI()}};
+  const turn=()=>R.turns[queue[pos]],note=t=>add("note","",t),opts=$("#ropts"),form=$("#rform");
+  const step=()=>{$("#rstep").textContent=(round===1?`الموقف ${pos+1} من ${queue.length}`:`إعادة ${pos+1} من ${queue.length}`)+(stage==="free"?` · المحاولة ${cur.pre.length+1} من ${FREE_TRIES}`:stage==="opts"?" · اختار الرد الصح":stage==="memo"?" · احفظ الرد":" · اكتبه من حفظك")};
+  const setStage=x=>{stage=x;opts.hidden=x==="free";form.hidden=x==="opts"||x==="memo";live=!form.hidden;if(!live&&listening&&dict)dict.stop().catch(()=>{});box.value="";box.placeholder=x==="retype"?"اكتب الرد من حفظك…":"اكتب ردك على الزبون…";step()};
+  const ask=()=>{const T=turn();cur={pre:[],ok:false,crit:false,slip:false,help:false,t:""};setStage("free");if(T.n)note(T.n);cust(T.c)};
+  const showOpts=()=>{const T=turn();cur.help=true;setStage("opts");
+    opts.innerHTML=`<p style="margin:0"><b>خلصت محاولاتك الخمس. اختار الرد الصح:</b></p>`+shuffle(T.o.map((_,j)=>j)).map(j=>`<button data-o="${j}">${esc(T.o[j])}</button>`).join("");
+    opts.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const o=+b.dataset.o;if(o===0){memo();return}
+      if((T.x||[]).includes(o))cur.crit=true;b.disabled=true;b.classList.add("no");b.textContent="✗ مو هذا: "+T.o[o]});
+    opts.scrollIntoView({behavior:"smooth",block:"center"})};
+  const memo=()=>{setStage("memo");
+    opts.innerHTML=`<div class="script" style="margin:0"><span>✓ هذا الرد الصح. احفظه وافهمه زين</span>${esc(turn().o[0])}</div><button class="btn-pri rlock" id="rlock">${IC.lock} حفظته، اقفله</button>`;
+    $("#rlock").onclick=retype;opts.scrollIntoView({behavior:"smooth",block:"center"})};
+  const retype=()=>{setStage("retype");opts.innerHTML=`<div class="rlocked">${IC.lock}<span>الرد مقفول. اكتبه هسه من حفظك حتى نكمل.</span></div><button class="rlink" id="rpeek">نسيته، افتحه مرة ثانية</button>`;$("#rpeek").onclick=memo;box.focus()};
+  const done=()=>{const k=queue[pos];(round===1?first:redo)[k]=cur;pos++;if(pos<queue.length)return ask();
+    if(round===1){const wrong=first.map((p,i)=>!p.ok||p.slip?i:-1).filter(i=>i>=0);
+      if(wrong.length){round=2;queue=wrong;pos=0;const m=`خلصنا الجولة الأولى. هسه نرجع نمثل ${wrong.length===1?"الموقف اللي غلطت بي":"المواقف اللي غلطت بيها، عددها "+wrong.length}، ونشوف تجاوب هسه لو لا.`;add("cust",TN,m);return ask()}}
+    finish()};
+  const reply=text=>{add("me","إنت",text);const T=turn(),v=judge(R,T,text);
+    if(stage==="retype"){const m=matchScore(T.o[0],text).score;if(m>=DRILL_PASS&&v!=="crit"){note("عاشت إيدك، حفظته. نكمل.");done()}else note(`كتبت ${m}% من الرد، وتحتاج ${DRILL_PASS}%. حاول مرة ثانية، أو افتحه وراجعه.`);return}
+    if(v==="ok"){cur.ok=true;cur.t=text.slice(0,300);return done()}
+    cur.pre.push(text.slice(0,300));if(v==="crit")cur.crit=true;
+    if(v!=="unclear"){if(!cur.slip)cust(T.b);cur.slip=true}else if(cur.pre.length===1)cust("ما وضحتلي زين. شنو تقصد؟");
+    const left=FREE_TRIES-cur.pre.length;if(!left){note("خلصت محاولاتك الخمس.");return showOpts()}
+    note(`${v==="unclear"?"بعده مو الرد المطلوب":"هذا الرد غلط"}. ${left===1?"باقيلك محاولة وحدة":left===2?"باقيلك محاولتين":"باقيلك "+left+" محاولات"}.`);step()};
+  $("#rform").onsubmit=e=>{e.preventDefault();if(listening){dict.stop().catch(()=>{});return}const t=box.value.trim();if(!t){toast("اكتب ردك أول");return}box.value="";reply(t)};
+  box.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();$("#rform").requestSubmit()}};
+  const finish=()=>{live=false;$("#rin").hidden=true;
+    const picks=first.map((p,k)=>{const z=redo[k];return z?{...z,ok:z.ok&&!z.crit,first:p}:p}),pct=a=>Math.round(100*a.filter(p=>p.ok).length/R.turns.length);
+    const firstScore=pct(first.map(p=>({ok:p.ok&&!p.slip})));
+    const g={score:pct(picks),critical:picks.map((p,k)=>p.crit?R.turns[k].c:null).filter(Boolean)},v=band(g),passed=v.k==="g";
+    if(!trial){me=trainees[me.id]||me;me.roles=me.roles||{};const s=me.roles[id]||(me.roles[id]={tries:0});
+      if(!s.tries||(passed&&!s.passed)||(passed===!!s.passed&&g.score>=s.best)){s.best=g.score;s.bestCrit=g.critical}
+      s.tries++;s.last=g.score;if(passed)s.passed=true;s.at=Date.now();s.first=firstScore;s.log=picks;saveT(me)}
+    const next=ROLES[ROLES.indexOf(R)+1],end=passed?"عاشت إيدك، مشّيت الزبون صح.":g.critical.length?"عندك خطأ قاتل، وهذا يرسّب حتى لو باقي الردود صح.":"تحتاج "+PASS+"% حتى تنجح. راجع الفقرات اللي جوه وعيد.";
+    $("#rstep").textContent="خلصت المحادثة";say(end);const el=$("#rend");el.hidden=false;
+    el.innerHTML=`<div class="panel" style="text-align:center" id="rres"><div class="big">${g.score}%</div><span class="cell ${v.k}" style="font-weight:700">${v.t}</span><p style="margin-inline:auto">${end}</p>${Object.keys(redo).length?`<p class="small" style="margin-inline:auto">الجولة الأولى ${firstScore}%، وبعد الإعادة ${g.score}%.</p>`:""}</div>
+      ${picks.map((p,k)=>{const T=R.turns[k],u=UNITS.find(x=>x.id===T.r[0]);return `<div class="why ${p.ok?"good":"bad"}"><b>${p.ok?"✓":"✗"} ${esc(T.c)}</b><br>${p.first?"بالإعادة: ":""}${p.t?"ردك: "+esc(p.t):"ما جاوبته من نفسك"}${p.crit?' <span class="tagc">خطأ قاتل</span>':""}${p.ok?"":`<br>${trial||!allowed(T.r[0])?`راجع: ${esc(u.title)}، ${esc(T.r[1])}`:`<button class="rlink" data-go="${k}">راجع بالدرس: ${esc(T.r[1])}</button>`}`}</div>`}).join("")}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button id="ragain">عيد المحادثة</button>${next?`<button class="btn-pri" id="rnext">الزبون الجاي: ${esc(next.title)}</button>`:""}<button id="rback">${trial?"رجوع للوحة":"رجوع للرحلة"}</button></div>`;
+    $("#ragain").onclick=()=>renderRole(id,trial);if(next)$("#rnext").onclick=()=>renderRole(next.id,trial);$("#rback").onclick=back;
+    el.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{leave();const [uid,h]=R.turns[+b.dataset.go].r;renderUnit(uid);const k=UNITS.find(x=>x.id===uid).lessons.findIndex(l=>l.h===h);if(k>=0)$("#l"+k).scrollIntoView()});
+    $("#rres").scrollIntoView({behavior:"smooth",block:"center"});
+  };
+  add("cust",TN,`هلا بيك. هسه آني زبون وإنت الموظف، جاوبني بكلامك مثل ما تحچي بالصالة. الموقف: ${R.set}`);
+  ask();
+}
+
+function trRoles(tlist){
+  return `<div class="panel"><h3>جرب المحادثات بنفسك</h3><p class="small">تفتحها مباشرة بدون دروس، ونتيجتك ما تنحفظ.</p><div class="chips2" style="margin:0">${ROLES.map((R,i)=>`<button data-try="${R.id}">${i+1}. ${esc(R.title)}</button>`).join("")}</div></div>
+   ${tlist.length?`<div class="scroll" style="margin-top:12px"><table class="tr" style="min-width:900px"><thead><tr><th>المتدرب</th>${ROLES.map((R,i)=>`<th>${i+1}. ${esc(R.topic)}</th>`).join("")}</tr></thead><tbody>${tlist.map(t=>`<tr><td><b>${esc(t.name)}</b><div class="small">${roleCount(t)}/${ROLES.length} ناجح</div><button data-mt="${esc(t.id)}">${openT===t.id?"إخفاء":"شوف المحادثات"}</button></td>${ROLES.map(R=>{const r=t.roles?.[R.id];return `<td>${r?.tries?`<span class="cell ${roleBand(r).k}">${r.best}%</span><div class="small">${r.tries===1?"محاولة وحدة":r.tries===2?"محاولتين":r.tries+" محاولات"}</div>`:'<span class="cell n">—</span>'}</td>`}).join("")}</tr>`).join("")}</tbody></table></div>
+   ${openT&&trainees[openT]?`<div class="panel" style="margin-top:12px"><h3>${esc(trainees[openT].name)}</h3>${roleDetail(trainees[openT])}</div>`:'<p class="small">اضغط «شوف المحادثات» حتى تقرا كلام المتدرب ويا الزبون، آخر محاولة لكل موقف.</p>'}`:`<div class="panel small" style="margin-top:12px">ماكو متدربين بعد.</div>`}`;
+}
+const tryRows=p=>`${(p.pre||[]).map((x,i)=>`<b>محاولة ${i+1}:</b> ✗ ${esc(x)}<br>`).join("")}${p.t?`<b>رد المتدرب:</b> ${p.ok?"✓":"✗"} ${esc(p.t)}`:"<b>ما جاوب من نفسه</b>"}${p.crit?' <span class="tagc">خطأ قاتل</span>':""}${p.help?' <span class="small">(طلعتله الخيارات)</span>':""}<br>`;
+function roleDetail(t){
+  const done=ROLES.filter(R=>t.roles?.[R.id]?.tries);
+  return `<div class="mrow" style="margin-top:8px"><span>💬 المحادثة المباشرة ${t.chatOpen?'<span class="cell g">مفتوحة بدون اختبار</span>':""}</span><span><button data-chatopen>${t.chatOpen?"اقفل المحادثة":"افتح المحادثة بدون اختبار"}</button></span></div><h3 style="margin-top:16px">المحادثات المباشرة (${roleCount(t)}/${ROLES.length})</h3>${done.length?done.map(R=>{const r=t.roles[R.id],bad=(r.log||[]).map((p,k)=>[p,R.turns[k]]).filter(([p,T])=>T);
+    return `<details><summary>${esc(R.title)} · أفضل ${r.best}% · آخر محاولة ${r.last}%${r.first!=null&&r.first!==r.last?` (الجولة الأولى ${r.first}%)`:""} · ${esc(fmtDate(r.at))}</summary>${bad.length?bad.map(([p,T])=>`<div class="fix"><b>الزبون:</b> ${esc(T.c)}<br>${p.first?`<span class="small">الجولة الأولى:</span><br>${tryRows(p.first)}<span class="small">الإعادة بالأخير:</span><br>`:""}${tryRows(p)}${p.ok?"":`<span class="ok">الصح: ${esc(T.o[0])}</span>`}</div>`).join(""):'<p class="small">ماكو نص محفوظ.</p>'}</details>`}).join("")+`<button data-resetroles style="margin-top:10px">صفّر المحادثات</button>`:'<p class="small">ما جرب أي محادثة بعد.</p>'}`;
+}
+
+/* رحلة المتدرب */
+function renderHome(){
+  screen="home";if(!IS_STAFF)me=trainees[me.id]||me;
+  const n=doneCount(me),open=courseDone(me)||!!me.callOpen,prog=lastProgress(me.name);
+  const myCalls=Object.values(calls).filter(c=>c.nameKey===me.nameKey&&c.report).sort((a,b)=>b.started-a.started);
+  app.innerHTML=`<div class="stage"><div class="wrap">${topBar("أكاديمية الأماني",IS_STAFF?"رجوع للوحة":"")}
+   <div class="homehead"><div><p class="small" style="margin:0">هلا ${esc(me.name)}${IS_STAFF?" · معاينة المدرب، ما تنحفظ":""}</p><h1 class="title" style="font-size:clamp(30px,4.4vw,44px)">رحلتك بالتدريب</h1></div>
+    <div class="bigprog"><b>${n}/${UNITS.length}</b><span>دروس مكتملة</span><div class="t"><span style="width:${Math.round(100*n/UNITS.length)}%"></span></div></div></div>
+   ${C.cats?CATS_LINK:""}
+   <h2 class="sec"><span>1</span>المنهج: اقرا وافهم</h2>
+   ${!IS_STAFF&&!ALLOW.length?`<div class="panel" style="margin-bottom:12px">${IC.lock} المدرب بعده ما فتحلك أي درس. ينفتحلك الدرس اللي يختاره المدرب.</div>`:""}
+   <div class="units">${UNITS.map((u,i)=>{const s=me.units[u.id]||{},ok=allowed(u.id);
+     return `<button class="unit ${s.passed?"ok":""}" data-u="${u.id}" ${ok?"":"disabled"}>
+      <span class="num">${s.passed?"✓":i+1}</span><span class="ut"><b>${esc(u.title)}</b><span class="small">${esc(u.goal)}</span>
+      <span class="small">${ok?`${META[u.id].mins} دقيقة · ${u.lessons.length} فقرات · ${u.quiz.length} أسئلة${s.best!=null?` · أفضل نتيجة ${s.best}%`:""}`:"مقفول، يفتحه المدرب"}</span></span>
+      <span class="go">${ok?(s.passed?"مراجعة":s.started?"كمّل":"ابدأ"):IC.lock}</span></button>`}).join("")}</div>
+   ${rolesHTML()}
+   <h2 class="sec"><span>3</span>المكالمة ويا ${esc(TN)}</h2>
+   <div class="callcard ${open?"":"locked"}">
+    <img src="${PH.face}" alt="صورة ${esc(TN)}">
+    <div style="flex:1"><b style="font-size:20px">مكالمة تدريب واختبار</b>
+     <p class="small" style="margin:4px 0 0">${open?TN+" يراجع وياك الأجزاء بصوته، يمثل دور زبون، ويصحح الكلايش. بالنهاية تطلع درجتك وتوصله.":"تنفتح بعد ما تخلص كل الدروس وتنجح بأسئلتها، أو يفتحها إلك المدرب."}</p>
+     ${open&&prog&&prog.part>0?`<p class="resume" style="margin:6px 0 0">آخر مكالمة وصلت للجزء ${prog.part+1}: ${esc(PARTS[prog.part].title)}</p>`:""}
+     ${open?`<div class="voices" role="group" aria-label="صوت ${esc(TN)}">${VOICES.map(([v,l])=>`<button data-v="${v}" aria-pressed="${v===voice}">${WAV}${l}</button>`).join("")}</div>
+     <button class="call-btn" id="goCall" ${aiState==="on"?"":"disabled"}>${IC.phone}ابدأ المكالمة</button>
+     <p class="small" id="aiNote" style="margin:6px 0 0">${aiState==="off"?"المدرب الذكي مو متاح هسه.":aiState==="loading"?"جاري تجهيز المدرب…":""}</p>`:`<div class="lockrow">${IC.lock}<span>باقي ${UNITS.length-n} دروس</span></div>`}
+    </div></div>
+   ${myCalls.length?`<h2 class="sec"><span>4</span>مكالماتك السابقة</h2>${myCalls.slice(0,5).map(c=>`<button class="tcard trow" data-call="${esc(c.id)}" style="width:100%;text-align:start"><span class="badge ${band(c.report).k}">${c.report.score}</span><span><b>${esc(fmtDate(c.started))}</b><span class="small" style="display:block">${c.finishedAll?"خلصت كل الأجزاء":"وصلت للجزء "+((c.part||0)+1)}</span></span><span class="small">التقرير</span></button>`).join("")}`:""}
+  </div></div>`;
+  wireTop(()=>{trainerOn=true;renderTrainer()});
+  app.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>renderUnit(b.dataset.u));
+  const gc=$("#goChat");if(gc)gc.onclick=()=>renderRole(nextRole(me).id);
+  app.querySelectorAll("[data-role]").forEach(b=>b.onclick=()=>renderRole(b.dataset.role));
+  app.querySelectorAll("[data-call]").forEach(b=>b.onclick=()=>renderReport(calls[b.dataset.call]));
+  app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{voice=b.dataset.v;ls.set(LSK+"_voice",voice);app.querySelectorAll("[data-v]").forEach(x=>x.setAttribute("aria-pressed",x===b));if(tts)tts.speak("هلا بيك، آني "+TN+". هذا صوتي بالمكالمة.",{voice,language:"ar"}).catch(()=>toast("الصوت مو متاح هسه"))});
+  const g=$("#goCall");if(g)g.onclick=()=>startCall(me.name);
+}
+
+/* الدرس */
+function lessonHTML(l){
+  return `<article class="lesson"><h3>${esc(l.h)}</h3>
+   ${l.p?`<p>${esc(l.p)}</p>`:""}
+   ${l.s?`<div class="script"><span>الكليشة المعتمدة، تنحفظ حرفياً</span>${hl(l.s)}</div>`:""}
+   ${l.list?`<ul>${l.list.map(x=>`<li>${hl(x)}</li>`).join("")}</ul>`:""}
+   ${l.table?`<div class="cats">${SITE.map(r=>`<div class="cat"><b>${esc(r[0])}</b><span class="small">${r[2]} منتج${r[3]?" · "+esc(r[3]):""}</span></div>`).join("")}</div>`:""}
+   ${l.after?`<p>${hl(l.after)}</p>`:""}
+   ${typeof l.warn==="string"?`<div class="crit"><b>انتبه</b><br>${hl(l.warn)}</div>`:""}
+   ${l.pending?`<div class="pend">بانتظار تأكيد الإدارة: ${esc(l.pending)}</div>`:""}</article>`;
+}
+function renderUnit(id){
+  if(!allowed(id)){toast("هذا الدرس مقفول، يفتحه المدرب");return renderHome()}
+  screen="unit";curUnit=id;
+  const i=UNITS.findIndex(u=>u.id===id),u=UNITS[i],s=me.units[id]||(me.units[id]={});
+  if(!s.started){s.started=Date.now();saveT(me)}
+  s.read=s.read||[];
+  app.innerHTML=`<div class="stage"><div class="wrap narrow">${stageHead(u,i,"القراءة")}
+    <p class="lead" style="margin:4px 0 0">الهدف: ${esc(u.goal)} · ${META[id].mins} دقيقة</p>
+    <nav class="dotsrow scroll" aria-label="فقرات الدرس">${u.lessons.map((l,k)=>`<a href="#l${k}">${k+1}. ${esc(l.h)}</a>`).join("")}</nav>
+   ${u.lessons.map((l,k)=>`<div id="l${k}">${lessonHTML(l)}<div class="readrow"><button class="readbtn ${s.read[k]?"on":""}" data-r="${k}" aria-pressed="${!!s.read[k]}">${s.read[k]?"✓ قريتها وفهمتها":"قريتها وفهمتها"}</button></div></div>`).join("")}
+   <section class="lesson" id="next" style="text-align:center"></section>
+  </div></div>`;
+  wireTop(renderHome);
+  const nextBox=()=>{const n=u.lessons.filter((_,k)=>s.read[k]).length,all=n===u.lessons.length;
+    $("#next").innerHTML=all?`<h3>خلصت القراءة</h3><p>هسه تنفتح التمارين: ${u.order?"ترتيب الخطوات، وبعدها ":""}تسميع الكلايش من حفظك. أثناء التمارين والاختبار الدرس ينقفل وما تظهر أي كليشة.</p><button class="call-btn" id="toDrill">افتح التمارين</button>`
+      :`<div class="lockbig" aria-hidden="true">${IC.lock}</div><h3>التمارين والاختبار مقفولة</h3><p>قريت ${n} من ${u.lessons.length} فقرات. اضغط «قريتها وفهمتها» تحت كل فقرة حتى تنفتح التمارين.</p>`;
+    const b=$("#toDrill");if(b)b.onclick=()=>renderDrill(u,s)};
+  app.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{const k=+b.dataset.r;s.read[k]=!s.read[k];me.units[u.id]=s;saveT(me);b.classList.toggle("on",s.read[k]);b.setAttribute("aria-pressed",s.read[k]);b.textContent=s.read[k]?"✓ قريتها وفهمتها":"قريتها وفهمتها";nextBox()});
+  nextBox();
+  scrollTo(0,0);
+}
+let dictTarget=null,dictBtn=null;
+const normAr=t=>String(t||"").replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/[^\u0600-\u06FFa-zA-Z0-9\s]/g," ").replace(/[،؛؟]/g," ").toLowerCase().split(/\s+/).filter(w=>w&&w!=="..."&&w.length>1);
+function matchScore(target,said){const tw=normAr(target),sw=normAr(said);if(!tw.length)return {score:100,miss:[]};const bag={};sw.forEach(w=>bag[w]=(bag[w]||0)+1);let hit=0;const miss=[];tw.forEach(w=>{const k=Object.keys(bag).find(x=>bag[x]>0&&(x===w||(w.length>3&&(x.startsWith(w.slice(0,-1))||w.startsWith(x.slice(0,-1))))));if(k){bag[k]--;hit++}else miss.push(w)});return {score:Math.round(100*hit/tw.length),miss}}
+const DRILL_PASS=80;
+function stageHead(u,i,label){const order=["القراءة","التمارين","الاختبار"],cur=order.indexOf(label);
+  return `${topBar("الدرس "+(i+1)+" من "+UNITS.length,"رجوع للرحلة")}
+   <div class="unithead"><p class="small" style="margin:0">${esc(u.title)}</p><h1 class="title" style="font-size:clamp(28px,4.2vw,42px)">${label}</h1>
+   <div class="phases">${order.map((p,k)=>`<span class="${k===cur?"cur":k<cur?"done":""}">${k<cur?"✓":k>cur?"🔒":k+1+"."} ${p}</span>`).join("")}</div></div>`}
+function renderDrill(u,s){
+  screen="drill";const i=UNITS.findIndex(x=>x.id===u.id);
+  const shell=body=>{app.innerHTML=`<div class="stage"><div class="wrap narrow">${stageHead(u,i,"التمارين")}${body}</div></div>`;wireTop(renderHome);scrollTo(0,0)};
+  const items=u.lessons.filter(l=>l.s);let k=0;const done=new Set();
+  const orderStep=()=>{
+    shell(`<section class="lesson"><p class="small" style="margin:0">التمرين 1</p><h3>${esc(u.order.title)}</h3><p>اضغط الخطوات بالترتيب الصحيح من حفظك.</p><div class="ordpool" id="pool"></div><ol class="ordans" id="ans"></ol><button id="ordReset">إعادة</button><p id="ordMsg" aria-live="polite"></p></section>`);
+    const correct=u.order.steps;let pick=[];const pool=shuffle(correct);
+    const draw=()=>{$("#pool").innerHTML=pool.map((x,j)=>pick.includes(x)?"":`<button data-k="${j}">${esc(x)}</button>`).join("");$("#ans").innerHTML=pick.map(x=>`<li>${esc(x)}</li>`).join("");
+      $("#pool").querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const x=pool[+b.dataset.k],m=$("#ordMsg");if(x!==correct[pick.length]){m.textContent="مو هذي الخطوة الجاية. فكر بالتسلسل مرة ثانية.";m.style.color="#a3142b";return}
+        pick.push(x);draw();const m2=$("#ordMsg");if(pick.length===correct.length){m2.innerHTML=`<span style="color:#0c5a37">ممتاز، الترتيب صحيح.</span> <button class="btn-pri" id="ordNext" style="background:var(--blue);color:#fff">التمرين الجاي: تسميع الكلايش</button>`;s.orderOk=true;me.units[u.id]=s;saveT(me);$("#ordNext").onclick=()=>recite()}})};
+    $("#ordReset").onclick=()=>{pick=[];$("#ordMsg").textContent="";draw()};draw();
+  };
+  const recite=()=>{
+    if(k>=items.length){s.drillOk=true;s.drillAt=s.drillAt||Date.now();me.units[u.id]=s;saveT(me);
+      shell(`<section class="lesson" style="text-align:center"><div class="okbig" aria-hidden="true">✓</div><h3>أنت ضابط تمارين هذا الدرس</h3><p>هسه تعبر للمرحلة الثانية: الاختبار. الدرس يبقى مقفول أثناء الاختبار.</p><button class="call-btn" id="toTest">اعبر للاختبار</button></section>`);
+      $("#toTest").onclick=()=>renderTest(u,s);return}
+    const it=items[k];
+    shell(`<div class="bigprog" style="margin:10px 0"><b>${done.size}/${items.length}</b><span>كلايش ضابطها</span><div class="t"><span style="width:${Math.round(100*done.size/Math.max(1,items.length))}%"></span></div></div>
+     <section class="lesson"><p class="small" style="margin:0">${u.order?"التمرين 2: ":""}تسميع الكلايش · الموقف</p><h3>${esc(it.h)}</h3>
+      <p><b>اكتب أو سمّع الكليشة المعتمدة لهذا الموقف من حفظك.</b> تحتاج ${DRILL_PASS}% من كلماتها.</p>
+      <label for="say" class="small">ردك</label><textarea id="say" rows="4" style="width:100%;font:inherit;font-size:17px;border:1px solid #c9d3f5;border-radius:14px;padding:12px;color:#16203f;background:#fff"></textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn-pri" id="chk" style="background:var(--blue);color:#fff">تحقق</button>${dict?`<button id="dmic">🎤 سمّع بصوتك</button>`:""}</div>
+      <div id="dres" aria-live="polite"></div></section>`);
+    const ta=$("#say");dictTarget=ta;dictBtn=$("#dmic");
+    if(dictBtn)dictBtn.onclick=()=>{if(listening){dict.stop().catch(()=>{});return}dict.start().catch(()=>toast("ما اشتغل المايك، اكتب ردك"))};
+    $("#chk").onclick=()=>{const v=ta.value.trim();if(!v){toast("اكتب أو سمّع الكليشة أول");return}
+      const r=matchScore(it.s,v);
+      if(r.score>=DRILL_PASS){done.add(k);$("#dres").innerHTML=`<div class="why good" style="margin-top:12px">ضابطها ${r.score}%. <button class="btn-pri" id="nx" style="background:var(--blue);color:#fff;margin-inline-start:8px">${k+1<items.length?"الكليشة الجاية":"خلصت"}</button></div>`;$("#nx").onclick=()=>{k++;recite()};$("#nx").focus()}
+      else{$("#dres").innerHTML=`<div class="why bad" style="margin-top:12px">بعدك ${r.score}% من الكليشة، ناقصك ${r.miss.length} كلمات. حاول مرة ثانية من حفظك، أو ارجع اقرا الدرس وابدي التمارين من جديد.</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button id="again2">حاول مرة ثانية</button><button id="back2">ارجع اقرا الدرس</button></div>`;
+        $("#again2").onclick=()=>{ta.value="";$("#dres").innerHTML="";ta.focus()};$("#back2").onclick=()=>renderUnit(u.id)}};
+  };
+  if(u.order)orderStep();else recite();
+}
+function renderTest(u,s){
+  screen="test";const i=UNITS.findIndex(x=>x.id===u.id);
+  app.innerHTML=`<div class="stage"><div class="wrap narrow">${stageHead(u,i,"الاختبار")}
+   <section class="lesson" id="quiz"><h3>أسئلة الاختبار</h3><p class="small">تنجح إذا جبت ${PASS_UNIT}% أو أكثر، وبدون غلط بالأسئلة المعلّمة «مهم جداً». إذا طلعت من الاختبار تنعاد الأسئلة من جديد.</p><div id="qz"></div></section>
+  </div></div>`;
+  wireTop(renderHome);renderQuiz(u,s);scrollTo(0,0);
+}
+function renderQuiz(u,s){
+  const qs=u.quiz.map(q=>({...q,idx:shuffle(q.o.map((_,k)=>k))})),ans={};
+  const box=$("#qz");
+  box.innerHTML=qs.map((q,k)=>`<fieldset class="q"><legend>${k+1}. ${esc(q.q)}${q.crit?` <span class="tagc">مهم جداً</span>`:""}</legend>${q.ctx?`<p class="small" style="margin:4px 0 6px">${esc(q.ctx)}</p>`:""}${q.idx.map(o=>`<label><input type="radio" name="q${k}" value="${o}"> <span>${esc(q.o[o])}</span></label>`).join("")}<p class="why" id="why${k}" hidden></p></fieldset>`).join("")
+   +`<button class="call-btn" id="check">تحقق من إجاباتي</button><div id="qres" aria-live="polite"></div>`;
+  box.querySelectorAll("input[type=radio]").forEach(r=>r.onchange=()=>{ans[r.name.slice(1)]=+r.value});
+  $("#check").onclick=()=>{
+    if(Object.keys(ans).length<qs.length){toast("جاوب كل الأسئلة أول");return}
+    let right=0;const crit=[];
+    qs.forEach((q,k)=>{const ok=ans[k]===q.a;if(ok)right++;else if(q.crit)crit.push(q.q);
+      const w=$("#why"+k);w.hidden=false;w.className="why "+(ok?"good":"bad");w.innerHTML=(ok?"صح. ":"غلط. الجواب: "+esc(q.o[q.a])+". ")+hl(q.why||"")});
+    const score=Math.round(100*right/qs.length),passed=score>=PASS_UNIT&&!crit.length;
+    s.tries=(s.tries||0)+1;s.last=score;s.best=Math.max(score,s.best||0);if(passed){s.passed=true;s.passedAt=s.passedAt||Date.now()}s.lastCrit=crit;me.units[u.id]=s;saveT(me);
+    const i=UNITS.findIndex(x=>x.id===u.id),next=UNITS.slice(i+1).find(x=>allowed(x.id)&&!uDone(me,x.id));
+    $("#qres").innerHTML=`<div class="panel" style="margin-top:14px;text-align:center"><div class="big" style="color:${passed?"var(--ok)":"var(--rose)"}">${score}%</div>
+      <p>${passed?"نجحت بهذا الدرس.":crit.length?"عندك غلط بسؤال مهم جداً. راجع الدرس وعيد.":"تحتاج "+PASS_UNIT+"% حتى تنجح. راجع وعيد."}</p>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${passed&&next?`<button class="btn-pri" id="nextU">الدرس الجاي: ${esc(next.title)}</button>`:""}${passed&&!next?`<button class="btn-pri" id="toHome">${chatOpen(me)?"ابدأ المحادثة ويا "+esc(TN):"رجوع للرحلة"}</button>`:""}<button id="retry">${passed?"عيد الاختبار":"ارجع راجع الدرس"}</button></div></div>`;
+    $("#check").disabled=true;
+    const nb=$("#nextU");if(nb)nb.onclick=()=>renderUnit(next.id);const th=$("#toHome");if(th)th.onclick=()=>chatOpen(me)?renderRole(nextRole(me).id):renderHome();
+    $("#retry").onclick=()=>passed?renderTest(u,s):renderUnit(u.id);
+    $("#qres").scrollIntoView({behavior:"smooth",block:"center"});
+  };
+}
+
+/* ---------- المكالمة ---------- */
+function persona(name){
+  return `أنت «${TN}»، مسؤول التدريب بقسم ${C.dept} بشركة الأماني بكربلاء. أنت هسه بمكالمة صوتية مباشرة مع المتدرب «${name}» حتى تدربه على ${C.booklet}، كأنك قاعد وياه.
+كلامك راح يتحول لصوت، فالتزم:
+- لهجة عراقية بسيطة وودية وحازمة، جمل قصيرة، لا تتجاوز 60 كلمة بالرد الواحد.
+- بدون رموز أو نقاط أو ترقيم قوائم أو إيموجي أو إنكليزي إلا أسماء الماركات.
+- سؤال واحد أو طلب واحد بكل رد، وبعده تسكت وتنطي المجال للمتدرب.
+- الكليشة الحرفية من الملزمة تكتبها بين « » حتى تبين للمتدرب على الشاشة.
+المرجع الوحيد هو نص الملزمة أدناه. لا تخترع سياسة أو سعر أو كليشة. أي نقطة مكتوب عليها «بانتظار تأكيد الإدارة» لا تختبره عليها.
+المكالمة تمشي بالأجزاء بالترتيب: ${PARTS.map((p,i)=>(i+1)+") "+p.title).join("، ")}.
+بكل جزء:
+1) اشرح أهم فكرة بالجزء بجملتين بأسلوبك.
+2) قول «هسه آني زبون» وامثل موقف زبون واقعي واحد من هذا الجزء، أو بأجزاء التهيئة والخريطة اسأله سؤال مباشر.
+3) قيّم رده مقابل الملزمة. المطلوب نفس الكلمات المفتاحية والتسلسل، مو ارتجال. إذا غلط أو ناقص: وقفه بلطف، قله شنو الناقص، انطيه الكليشة الحرفية واطلب يعيدها. لا تنتقل لموقف جديد قبل ما يضبطها.
+4) إذا ضبطها: امدحه بكلمة وحدة وانطيه موقف جديد مختلف.
+5) إذا سأل سؤال، جاوبه من الملزمة باختصار وارجع للتدريب.
+ببداية كل رسالة من المتدرب أكو سطر [حالة المكالمة] يحدد الجزء الحالي وكم موقف صح خلص. التزم بالجزء المذكور بيه فقط.
+أرجع JSON فقط: {"reply":"كلامك المنطوق","verdict":"correct|wrong|none","topic":"عنوان قصير للموقف اللي قيّمته أو فارغ"}. correct فقط إذا رده الحالي صحيح ومكتمل حسب الملزمة، wrong إذا قيّمت رد غلط، none إذا ماكو رد يتقيّم.
+=== الملزمة ===
+${KB_ALL()}`;
+}
+function stateLine(){
+  const p=PARTS[call.part], need=NEED[p.id], k=call.counts[p.id]||0;
+  if(call.finishedAll)return "[حالة المكالمة: خلص المتدرب كل الأجزاء. ودعه بجملتين، قله أداءه بشكل عام، وقله التقرير راح يوصلني.]";
+  let s=`[حالة المكالمة: الجزء ${call.part+1} من ${PARTS.length} «${p.title}». مواقف صحيحة بهذا الجزء ${k} من ${need}.`;
+  if(call.justMoved)s+=` انتقلنا هسه لهذا الجزء: اختم الجزء السابق بكلمة وابدأ هذا الجزء بالشرح.`;
+  return s+"]";
+}
+function startCall(name,trial){
+  const prev=trial?null:lastProgress(name);
+  call={id:"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,nameKey:key(name),started:Date.now(),part:prev?.part||0,counts:prev?.counts?{...prev.counts}:{},transcript:[],report:null,finishedAll:false,trial:!!trial};
+  call.hist=[{role:"user",content:persona(name)+"\n\n"+stateLine()+"\nابدأ المكالمة: سلم على "+name+" باسمه، "+(call.part>0?"قله راح نكمل من وين وقفنا، ":"عرفه بنفسك بجملة وقله شلون راح نمشي، ")+"وابدأ بالجزء الحالي."}];
+  renderCall();
+  coachTurn();
+}
+let uiState="thinking", listening=false, heard="", sendAfterStop=false, timerI=null;
+const hl=t=>esc(t).replace(/«([^»]*)»/g,"<em>«$1»</em>");
+function renderCall(){
+  screen="call";
+  app.innerHTML=`<div class="callwrap"><div class="backdrop" style="background-image:url('${PH.face}')"></div><div class="shade"></div><div class="inner">
+   <div class="top"><span class="pill"><span class="live" style="margin-inline-end:6px">مباشر</span><span id="tm">00:00</span></span><span class="pill">${esc(call.name)}</span></div>
+   <div class="track" id="track" aria-hidden="true" style="grid-template-columns:repeat(${PARTS.length},minmax(0,1fr))"></div>
+   <div class="partname"><span id="pt"></span><span id="pc"></span></div>
+   <div id="av"><div class="face"><div class="halo"></div><div class="halo h2"></div><img src="${PH.face}" alt="صورة ${esc(TN)}"></div>
+    <div class="who"><h2>${esc(TN)}</h2><div class="state"><span class="eq" aria-hidden="true"><s></s><s></s><s></s><s></s><s></s></span><span class="dots3" aria-hidden="true"><s></s><s></s><s></s></span><span id="st" aria-live="polite"></span></div></div></div>
+   <div class="sub" id="cap" aria-live="polite"></div>
+   <div class="dock">
+    <button class="round" id="mute" aria-label="كتم الصوت">${IC.spk}</button>
+    <button class="round mic" id="mic" aria-label="احچي">${IC.mic}</button>
+    <button class="round" id="rep" aria-label="عيد آخر جملة">${IC.again}</button>
+    <button class="round endb" id="end" aria-label="إنهاء المكالمة">${IC.phone}</button>
+   </div>
+   <div class="dlabel"><span id="lMute">كتم</span><span class="m" id="lMic">احچي</span><span>إعادة</span><span id="lEnd">إنهاء</span></div>
+   <div class="typeRow"><input id="txt" placeholder="أو اكتب ردك هنا" aria-label="اكتب ردك"><button id="sendT">إرسال</button></div>
+   <details><summary>نص المكالمة</summary><div class="log" id="log"></div></details>
+  </div></div>`;
+  if(!dict){$("#mic").hidden=true;$("#lMic").hidden=true}
+  clearInterval(timerI);timerI=setInterval(()=>{const t=$("#tm");if(t)t.textContent=mmss(Date.now()-call.started)},1000);
+  $("#mic").onclick=micClick;
+  const sendT=()=>{const v=$("#txt").value.trim();if(!v||uiState==="thinking")return;$("#txt").value="";traineeSaid(v)};
+  $("#sendT").onclick=sendT;$("#txt").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();sendT()}};
+  $("#mute").onclick=()=>{muted=!muted;const m=$("#mute");m.innerHTML=muted?IC.spkOff:IC.spk;m.classList.toggle("off",muted);m.setAttribute("aria-label",muted?"شغل الصوت":"كتم الصوت");$("#lMute").textContent=muted?"مكتوم":"كتم";if(muted&&tts)tts.stop()};
+  $("#rep").onclick=()=>{const l=[...call.transcript].reverse().find(x=>x.who==="كرار");if(l)speak(l.text)};
+  $("#end").onclick=()=>{if(call.transcript.filter(x=>x.who==="المتدرب").length<2){const e=$("#end");if(e.dataset.c!=="1"){e.dataset.c="1";$("#lEnd").textContent="متأكد؟";toast("المكالمة قصيرة. اضغط إنهاء مرة ثانية إذا متأكد");return}}endCall()};
+  paint();renderLog();
+}
+function paint(){
+  if(screen!=="call")return;
+  $("#av").className=uiState;
+  const p=PARTS[call.part];
+  $("#st").textContent={speaking:"يحچي…",thinking:"يفكر",listening:"يسمعك… احچي وبعدين اضغط إيقاف",turn:dict?"دورك، اضغط المايك واحچي":"دورك، اكتب ردك",ending:"يكتب تقرير المكالمة"}[uiState]||"";
+  $("#pt").textContent=`الجزء ${call.part+1} من ${PARTS.length}: ${p.title}`;
+  $("#pc").textContent=call.finishedAll?"خلصت كل الأجزاء":`مواقف صحيحة ${Math.min(call.counts[p.id]||0,NEED[p.id])} من ${NEED[p.id]}`;
+  $("#track").innerHTML=PARTS.map((x,i)=>{const w=call.finishedAll||i<call.part?100:i===call.part?Math.round(100*Math.min(call.counts[x.id]||0,NEED[x.id])/NEED[x.id]):0;return `<div class="${i===call.part&&!call.finishedAll?"cur":""}"><span style="width:${Math.max(w,i===call.part?6:0)}%"></span></div>`}).join("");
+  const mic=$("#mic");mic.classList.toggle("on",listening);mic.innerHTML=listening?IC.stop:IC.mic;mic.setAttribute("aria-label",listening?"وقف وأرسل":"احچي");$("#lMic").textContent=listening?"إيقاف":"احچي";
+  mic.disabled=uiState==="thinking"||uiState==="ending";$("#sendT").disabled=mic.disabled;
+}
+function setState(s){uiState=s;paint()}
+function caption(text,me){const c=$("#cap");if(!c)return;c.innerHTML=`<span class="lbl">${me?"إنت":TN}</span>${hl(text)}`;c.classList.toggle("me",!!me)}
+function renderLog(){const l=$("#log");if(!l)return;l.innerHTML=call.transcript.map(x=>`<p class="${x.who==="المتدرب"?"me":""}"><b>${esc(x.who==="كرار"?TN:x.who)}:</b> ${hl(x.text)}</p>`).join("")||`<p class="small">بعد ماكو حچي.</p>`}
+async function speak(text){
+  if(!tts||muted){setState("turn");return}
+  setState("speaking");
+  try{await tts.speak(String(text).slice(0,1900),{voice,language:"ar"})}catch(e){}
+  if(uiState==="speaking")setState("turn");
+}
+function micClick(){
+  if(!dict)return;
+  if(listening){sendAfterStop=true;dict.stop().catch(()=>{});return}
+  if(tts)tts.stop();
+  heard="";sendAfterStop=false;
+  dict.start().catch(e=>{if(e?.code==="not_granted"){dict=null;$("#mic").hidden=true;toast("المايك مو مسموح، اكتب ردك")}else toast("ما اشتغل المايك، جرب مرة ثانية")});
+}
+function wireDictation(){
+  dict.onPartial(({text})=>{if(screen==="role"){if(listening&&chat)chat.partial((heard+" "+text).trim());return}if(listening&&screen==="call")caption((heard+" "+text).trim(),true)});
+  dict.onFinal(({text})=>{if(screen==="drill"&&dictTarget){dictTarget.value=(dictTarget.value+" "+text).trim();return}heard=(heard+" "+text).trim();if(screen==="call")caption(heard,true);if(screen==="role"&&chat)chat.partial(heard)});
+  dict.onState(({state})=>{
+    const was=listening;listening=state==="listening";
+    if(screen==="drill"&&dictBtn){dictBtn.textContent=listening?"إيقاف":"🎤 سمّع بصوتك";return}
+    if(screen==="role"&&chat){chat.ui();if(was&&!listening)setTimeout(()=>{const t=heard.trim();heard="";if(chat)t?chat.send(t):toast("ما سمعت شي، جرب مرة ثانية")},350);return}
+    if(screen!=="call")return;
+    if(listening){setState("listening");caption("…",true);return}
+    if(was){setState("thinking");setTimeout(()=>{const t=heard.trim();heard="";if(t)traineeSaid(t);else{setState("turn");if(sendAfterStop)toast("ما سمعت شي، جرب مرة ثانية")}},350)}
+  });
+}
+function traineeSaid(text){
+  if(!call||call.ended)return;
+  call.transcript.push({who:"المتدرب",text});caption(text,true);renderLog();
+  const msg="المتدرب: "+text+"\n"+stateLine();
+  const L=call.hist[call.hist.length-1];
+  if(L.role==="user")L.content+="\n"+msg;else call.hist.push({role:"user",content:msg});
+  call.justMoved=false;
+  while(call.hist.length>25)call.hist.splice(1,2);
+  coachTurn();
+}
+async function coachTurn(){
+  setState("thinking");
+  let r;
+  try{r=await ai.json(call.hist,{modelTier:"default",cache:false})}
+  catch(e){caption("انقطع الاتصال لحظة. عيد كلامك.");setState("turn");return}
+  if(!call||call.ended)return;
+  const reply=String(r?.reply||"").trim()||"خلينا نكمل.";
+  call.hist.push({role:"assistant",content:JSON.stringify({reply,verdict:r?.verdict||"none",topic:r?.topic||""})});
+  call.transcript.push({who:"كرار",text:reply,verdict:r?.verdict||"none"});
+  let wrapUp=false;
+  if(call.finishedAll)wrapUp=true;
+  else if(r?.verdict==="correct"){
+    const id=PARTS[call.part].id;call.counts[id]=(call.counts[id]||0)+1;
+    if(call.counts[id]>=NEED[id]){
+      if(call.part<PARTS.length-1){call.part++;call.justMoved=true}
+      else call.finishedAll=true;
+    }
+  }
+  save(stripHist(call));
+  caption(reply,false);renderLog();paint();
+  await speak(reply);
+  if(wrapUp&&!call.ended)endCall();
+  else if(call.finishedAll&&!call.ended){
+    call.hist.push({role:"user",content:stateLine()});coachTurn();
+  }
+}
+function stripHist(c){const {hist,justMoved,...rest}=c;return {...rest,transcript:c.transcript.slice(-120)}}
+async function endCall(){
+  if(call.ended)return;call.ended=Date.now();
+  if(tts)tts.stop();if(listening&&dict)dict.stop().catch(()=>{});
+  clearInterval(timerI);
+  setState("ending");caption(TN+" يكتب تقرير المكالمة…");
+  $("#end").disabled=true;
+  const conv=call.transcript.map(x=>x.who+": "+x.text).join("\n");
+  const reached=PARTS.map((p,i)=>`${p.title}: ${Math.min(call.counts[p.id]||0,NEED[p.id])}/${NEED[p.id]} مواقف صحيحة${i===call.part&&!call.finishedAll?" (وصل لهنا)":""}`).join("؛ ");
+  const prompt=`أنت «${TN}» مسؤول التدريب بقسم ${C.dept} بشركة الأماني. هذي مكالمة تدريب صوتية بينك وبين المتدرب «${call.name}» على ${C.booklet}. الكلام محول من صوت لنص، فتجاهل أخطاء الإملاء البسيطة.
+قيّم أداء المتدرب اعتماداً على الملزمة فقط.
+التقدم بالأجزاء: ${reached}
+جدول الدرجات (من 100) يطبق على ردود المتدرب بمواقف الزبائن: ${RUBRIC}
+إذا المكالمة ما وصلت لمرحلة ما، لا تحسبها خطأ، بس اذكرها كنقطة باقية بالملخص. الدرجة تعكس جودة اللي سواه.
+الأخطاء القاتلة (أي واحد منها يعني رسوب): ${CRITICAL.length?CRITICAL.join("؛ "):"لا توجد"}.
+=== الملزمة ===
+${KB_ALL()}
+=== المكالمة ===
+${conv||"(ماكو حچي)"}
+أرجع JSON فقط: {"score":رقم,"critical":["خطأ قاتل حصل مع اقتباس قصير"],"mistakes":[{"issue":"شنو الغلط أو الناقص","correct":"الكليشة أو الإجراء الصحيح من الملزمة"}],"strengths":["..."],"summary":"جملتين للمتدرب باللهجة العراقية"}`;
+  let rep=null;
+  for(let i=0;i<2&&!rep;i++){try{const ev=await ai.json([{role:"user",content:prompt}],{modelTier:"default",cache:false});
+    rep={score:Math.max(0,Math.min(100,Math.round(+ev?.score||0))),critical:(ev?.critical||[]).map(String).slice(0,8),mistakes:(ev?.mistakes||[]).slice(0,10).map(m=>({issue:String(m?.issue||""),correct:String(m?.correct||"")})),strengths:(ev?.strengths||[]).slice(0,5).map(String),summary:String(ev?.summary||"")}}
+    catch(e){await new Promise(r=>setTimeout(r,1500))}}
+  call.report=rep;save(stripHist(call));
+  renderReport(call);
+  if(rep?.summary)speak(rep.summary).catch(()=>{});
+}
+function passedCall(c){const r=c.report;return !!(r&&r.score>=PASS&&!r.critical.length&&c.finishedAll)}
+function partRows(c){return PARTS.map(p=>{const k=Math.min(c.counts?.[p.id]||0,NEED[p.id]);return `<div class="prow"><span>${esc(p.title)}</span><div class="t"><span style="width:${Math.round(100*k/NEED[p.id])}%"></span></div><span class="small">${k}/${NEED[p.id]}</span></div>`}).join("")}
+function scoreRing(c){const r=c.report;if(!r)return `<p class="small" style="text-align:center">ما طلع تقرير لهذي المكالمة.</p>`;
+  const b=band(r);
+  return `<div class="ring fail" style="--p:${r.score};--c:${b.c}"><div><div><b>${r.score}%</b><div class="small">الدرجة</div><span class="rtag ${b.k}">${b.t}</span></div></div></div>
+   <p class="verdict" style="color:${b.c}">${passedCall(c)?"ناجح وخلص كل الأجزاء":b.k==="g"?"أداء زين، باقي أجزاء":b.k==="y"?"متوسط، يحتاج ضبط":r.critical.length?"عنده خطأ قاتل، يحتاج إعادة تدريب":"يحتاج إعادة تدريب"}</p>
+   <p class="small" style="text-align:center;margin:4px 0 0">تحت ${MID}% راسب · ${MID} إلى ${PASS-1}% متوسط · ${PASS}% وفوق ناجح</p>`}
+function reportBody(c){
+  const r=c.report;if(!r)return `<div class="panel"><h3>الأجزاء</h3>${partRows(c)}</div>`;
+  return `${r.summary?`<div class="panel"><h3>كلمة ${esc(TN)}</h3><p style="margin:0">${esc(r.summary)}</p></div>`:""}
+   ${r.critical.length?`<div class="crit"><b>أخطاء قاتلة</b><ul style="margin:6px 0 0">${r.critical.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
+   <div class="panel" style="margin-top:14px"><h3>التقدم بالأجزاء</h3>${partRows(c)}</div>
+   ${r.mistakes.length?`<div class="panel" style="margin-top:14px"><h3>شنو تصحح</h3>${r.mistakes.map(m=>`<div class="fix">${esc(m.issue)}<span class="ok">${hl(m.correct)}</span></div>`).join("")}</div>`:""}
+   ${r.strengths.length?`<div class="panel" style="margin-top:14px"><h3>نقاط القوة</h3><div class="chips">${r.strengths.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>`:""}`;
+}
+const logHTML=c=>(c.transcript||[]).map(x=>`<p class="${x.who==="المتدرب"?"me":""}"><b>${esc(x.who==="كرار"?TN:x.who)}:</b> ${hl(x.text)}</p>`).join("");
+function renderReport(c){
+  screen="report";
+  app.innerHTML=`<div class="stage"><div class="wrap">
+   <div class="bar"><div class="brand">${LOGO}<span>تقرير المكالمة</span></div><span class="pill">${esc(c.name)} · ${mmss((c.ended||Date.now())-c.started)} دقيقة</span></div>
+   <div class="rep"><div class="panel">${scoreRing(c)}<button class="call-btn" id="again" style="margin-top:14px">${trainerOn&&c.trial?"رجوع للوحة المدرب":"رجوع للرحلة"}</button></div>
+    <div>${reportBody(c)}<details><summary>نص المكالمة</summary><div class="log">${logHTML(c)}</div></details></div></div>
+  </div></div>`;
+  $("#again").onclick=()=>{call=null;if(trainerOn&&c.trial){renderTrainer();return}me?renderHome():renderStart()};
+}
+
+/* ---------- لوحة المدرب (للإدارة والمدربين ومدربات التسويق فقط) ---------- */
+function openPin(){if(IS_STAFF){trainerOn=true;renderTrainer()}}
+let openId=null;
+let tab="trainees", editU="u0", openT=null;
+const PH={face:"presenter.webp",portrait:"presenter.webp"};
+let TN=C.tn||"المدرب";
+function applyTN(v){if(v&&String(v).trim())TN=String(v).trim().slice(0,40)}
+const DEFAULT_UNITS=JSON.parse(JSON.stringify(UNITS));
+function applyContent(c){if(!c||!c.units)return;for(const u of UNITS){const o=c.units[u.id];if(!o)continue;
+  if(Array.isArray(o.lessons))u.lessons=o.lessons;if(Array.isArray(o.quiz))u.quiz=o.quiz;if("order" in o)u.order=o.order||undefined;if(o.title)u.title=o.title;if(o.goal)u.goal=o.goal}}
+function applyPhoto(p){if(!p)return;if(p.face)PH.face=p.face;if(p.portrait)PH.portrait=p.portrait}
+async function saveContent(){
+  const c={updated:Date.now(),units:{}};UNITS.forEach(u=>c.units[u.id]={title:u.title,goal:u.goal,lessons:u.lessons,quiz:u.quiz,order:u.order||null});
+  ls.set(LSK+"_content",JSON.stringify(c));
+  if(db){try{await db.doc(CS("content")+"/main").set(JSON.parse(JSON.stringify(c)));return true}catch(e){toast("تعذر الحفظ المشترك، انحفظ على هذا الجهاز بس");return false}}return true;
+}
+const TABS=[["trainees","المتدربين"],["roles","المحادثات"],["calls","المكالمات والتقارير"],["content","المنهج والكلايش"],["settings","الصورة والاسم"]];
+function renderTrainer(){
+  if(!IS_STAFF)return renderHome();
+  screen="trainer";
+  const list=Object.values(calls).filter(c=>c&&c.id&&!c.trial).sort((a,b)=>(b.started||0)-(a.started||0));
+  const scored=list.filter(c=>c.report), avg=scored.length?Math.round(scored.reduce((a,c)=>a+c.report.score,0)/scored.length):0;
+  const tlist=Object.values(trainees).filter(t=>t&&t.id&&t.id!==PROF.id).sort((a,b)=>(b.updated||0)-(a.updated||0)), passedPeople=new Set(list.filter(passedCall).map(c=>c.nameKey));
+  app.innerHTML=`<div class="stage"><div class="wrap">
+   <div class="bar"><div class="brand">${LOGO}<span>لوحة المدرب</span></div><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn-pri" id="trChat">💬 ابدأ محادثة بنفسك</button><button class="ghost" id="trCall" ${aiState==="on"?"":"disabled"}>📞 جرب المكالمة بنفسك</button><button class="ghost" id="out">شوف رحلة المتدرب</button></span></div>
+   <div class="kpis"><div><b>${tlist.length}</b>متدرب</div><div><b>${tlist.filter(courseDone).length}</b>خلصوا المنهج</div><div><b>${list.length}</b>مكالمة</div><div><b>${scored.length?avg+"%":"—"}</b>معدل الدرجات</div><div><b style="color:var(--ok)">${passedPeople.size}</b>نجحوا بالمكالمة</div></div>
+   <div class="panel small" style="margin-bottom:12px">فتح خانة التسويق للمتدرب واختيار الدروس اللي تنفتحله يكون من صفحة «التسويق» بالأكاديمية، بلوحة «فتح خانة التسويق للمتدربين».</div>
+   <div class="tabs" role="tablist">${TABS.map(([k,l])=>`<button role="tab" aria-selected="${tab===k}" data-tab="${k}">${l}</button>`).join("")}</div>
+   <div id="tabBody">${tab==="trainees"?trTrainees(tlist):tab==="roles"?trRoles(tlist):tab==="calls"?trCalls(list):tab==="content"?trContent():trSettings()}</div>
+  </div></div>`;
+  $("#out").onclick=()=>{trainerOn=false;renderHome()};
+  $("#trChat").onclick=()=>renderRole(ROLES[0].id,true);
+  const tc=$("#trCall");if(tc)tc.onclick=()=>{if(aiState!=="on"){toast("المدرب الذكي مو متاح هسه");return}startCall(PROF.full_name||"المدرب",true)};
+  app.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;renderTrainer()});
+  app.querySelectorAll("[data-try]").forEach(b=>b.onclick=()=>renderRole(b.dataset.try,true));wireCalls();wireTrainees();if(tab==="content")wireContent();if(tab==="settings")wireSettings();
+}
+function trTrainees(tlist){
+  if(!tlist.length)return `<div class="panel small">ماكو متدربين بعد. أول ما يدخل متدرب للنظام يطلع هنا.</div>`;
+  return `<div class="scroll"><table class="tr"><thead><tr><th>المتدرب</th>${UNITS.map((u,i)=>`<th>${i+1}. ${esc(u.title)}</th>`).join("")}<th>آخر نشاط</th><th></th></tr></thead><tbody>${tlist.map(t=>`<tr><td><b>${esc(t.name)}</b><div class="small">${doneCount(t)}/${UNITS.length} دروس · ${roleCount(t)}/${ROLES.length} محادثات</div></td>${UNITS.map(u=>{const s=t.units?.[u.id];return `<td>${s?.passed?`<span class="cell g">${s.manual?"نجّحه المدرب":s.best+"%"}</span>`:s?.tries?`<span class="cell r">${s.best}%</span>`:s?.started?`<span class="cell">يقرا</span>`:`<span class="cell n">—</span>`}</td>`}).join("")}<td class="small">${esc(fmtDate(t.updated))}</td><td><button data-mt="${esc(t.id)}">${openT===t.id?"إخفاء":"إدارة"}</button></td></tr>`).join("")}</tbody></table></div>
+   ${openT&&trainees[openT]?(t=>`<div class="panel" style="margin-top:12px"><h3>إدارة ${esc(t.name)}</h3><p class="small">«نجّح» تحسب الدرس ناجح. «صفّر» ترجعه يعيد الدرس من القراءة.</p>
+     ${UNITS.map((u,i)=>`<div class="mrow"><span>${i+1}. ${esc(u.title)} ${uDone(t,u.id)?'<span class="cell g">ناجح</span>':""}</span><span><button data-unlock="${u.id}">نجّح</button><button data-reset="${u.id}">صفّر</button></span></div>`).join("")}
+     <div class="mrow" style="margin-top:8px"><span>📞 المكالمة ويا المدرب ${t.callOpen?'<span class="cell g">مفتوحة بدون اختبار</span>':""}</span><span><button data-callopen>${t.callOpen?"اقفل المكالمة":"افتح المكالمة بدون اختبار"}</button></span></div>
+     ${roleDetail(t)}<br>
+     <button data-deltr="${esc(t.id)}" style="margin-top:10px">حذف سجل المتدرب</button></div>`)(trainees[openT]):""}`;
+}
+function wireTrainees(){
+  app.querySelectorAll("[data-mt]").forEach(b=>b.onclick=()=>{openT=openT===b.dataset.mt?null:b.dataset.mt;renderTrainer()});
+  const t=openT&&trainees[openT];if(!t)return;
+  app.querySelectorAll("[data-unlock]").forEach(b=>b.onclick=()=>{const s=t.units[b.dataset.unlock]||(t.units[b.dataset.unlock]={});s.passed=true;s.manual=true;s.passedAt=Date.now();saveT(t);toast("انحسب الدرس ناجح");renderTrainer()});
+  app.querySelectorAll("[data-chatopen]").forEach(b=>b.onclick=()=>{t.chatOpen=!t.chatOpen;saveT(t);toast(t.chatOpen?"انفتحت المحادثة لـ "+t.name+" بدون اختبار":"انقفلت المحادثة، ترجع تنفتح بعد الدروس");renderTrainer()});
+  app.querySelectorAll("[data-resetroles]").forEach(b=>b.onclick=()=>{t.roles={};saveT(t);toast("تصفّرت المحادثات");renderTrainer()});
+  app.querySelectorAll("[data-callopen]").forEach(b=>b.onclick=()=>{t.callOpen=!t.callOpen;saveT(t);toast(t.callOpen?"انفتحت المكالمة لـ "+t.name+" بدون اختبار":"انقفلت المكالمة، ترجع تنفتح بعد الدروس");renderTrainer()});
+  app.querySelectorAll("[data-reset]").forEach(b=>b.onclick=()=>{t.units[b.dataset.reset]={};saveT(t);toast("تصفّر الدرس");renderTrainer()});
+  app.querySelectorAll("[data-deltr]").forEach(b=>b.onclick=()=>{if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="متأكد؟ اضغط مرة ثانية";return}delete trainees[t.id];if(db)db.doc(CS("trainees")+"/"+t.id).delete().catch(()=>{});const all=localTr();delete all[t.id];ls.set(LSK+"_trainees",JSON.stringify(all));openT=null;renderTrainer()});
+}
+function trCalls(list){
+  return list.length?list.map(c=>{const r=c.report,done=PARTS.map((p,i)=>i<(c.part||0)||c.finishedAll);
+     return `<div class="tcard"><div class="trow"><div class="badge ${r?band(r).k:""}">${r?r.score:"—"}</div>
+      <div><b>${esc(c.name)}</b><div class="small">${esc(fmtDate(c.started))} · ${mmss((c.ended||c.updated||c.started)-c.started)} · ${c.finishedAll?"خلص كل الأجزاء":"وصل للجزء "+((c.part||0)+1)+": "+esc(PARTS[c.part||0].title)}${r?.critical?.length?` · <span style="color:var(--rose)">خطأ قاتل</span>`:""}</div>
+      <div class="mini">${done.map(d=>`<i class="${d?"d":""}"></i>`).join("")}</div></div>
+      <button data-open="${esc(c.id)}" aria-expanded="${openId===c.id}">${openId===c.id?"إخفاء":"التفاصيل"}</button></div>
+      ${openId===c.id?`<div class="rep"><div class="panel">${scoreRing(c)}</div><div>${reportBody(c)}<details open><summary>نص المكالمة</summary><div class="log">${logHTML(c)}</div></details><button data-del="${esc(c.id)}" style="margin-top:12px">حذف المكالمة</button></div></div>`:""}</div>`}).join("")
+   :`<div class="panel" style="text-align:center;padding:40px 18px"><h3>ماكو مكالمات بعد</h3><p class="small">أول ما يخلص متدرب مكالمة، يطلع هنا تقريره ونص المكالمة.</p></div>`;
+}
+function wireCalls(){
+  app.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{openId=openId===b.dataset.open?null:b.dataset.open;renderTrainer()});
+  app.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="متأكد؟ اضغط مرة ثانية";return}const id=b.dataset.del;delete calls[id];if(db)db.doc(CS("calls")+"/"+id).delete().catch(()=>{});const all=localCalls();delete all[id];ls.set(LSK+"_calls",JSON.stringify(all));renderTrainer()});
+}
+const ta=(id,v,rows=3)=>`<textarea data-f="${id}" rows="${rows}">${esc(v||"")}</textarea>`;
+function trContent(){
+  const u=UNITS.find(x=>x.id===editU);
+  return `<div class="chips2">${UNITS.map((x,i)=>`<button data-eu="${x.id}" aria-pressed="${x.id===editU}">${i+1}. ${esc(x.title)}</button>`).join("")}</div>
+   <div class="panel ed"><p class="small">كل شي هنا مفتوح إلك: الفقرات والكلايش والأسئلة وأجوبتها. التعديل ينحفظ للكل ويعتمد عليه المدرب الذكي بالمكالمة.</p>
+    <label>عنوان الدرس<input data-f="title" value="${esc(u.title)}"></label><label>الهدف<input data-f="goal" value="${esc(u.goal)}"></label></div>
+   <h2 class="sec"><span>أ</span>الفقرات والكلايش</h2>
+   ${u.lessons.map((l,k)=>`<div class="panel ed" data-l="${k}"><div class="edh"><b>الفقرة ${k+1}</b><span><button data-mv="${k}" ${k?"":"disabled"} aria-label="لفوق">↑</button><button data-dl="${k}">حذف</button></span></div>
+     <label>العنوان<input data-f="h" value="${esc(l.h)}"></label>
+     <label>الشرح${ta("p",l.p)}</label>
+     <label>الكليشة المعتمدة (تنحفظ حرفياً، وتنسمّع بالتمارين)${ta("s",l.s,3)}</label>
+     <label>نقاط (كل سطر نقطة)${ta("list",(l.list||[]).join("\n"),3)}</label>
+     <label>ملاحظة بعد الكليشة${ta("after",l.after,2)}</label>
+     <label>تنبيه${ta("warn",typeof l.warn==="string"?l.warn:"",2)}</label>
+     ${l.table?`<p class="small">هذي الفقرة بيها جدول أقسام الموقع.</p>`:""}</div>`).join("")}
+   <button id="addL">+ ضيف فقرة</button>
+   <h2 class="sec"><span>ب</span>أسئلة الاختبار (${u.quiz.length})</h2>
+   ${u.quiz.map((q,k)=>`<div class="panel ed" data-q="${k}"><div class="edh"><b>السؤال ${k+1}</b><span><button data-dq="${k}">حذف</button></span></div>
+     <label>السؤال<input data-f="q" value="${esc(q.q)}"></label>
+     <label>الخيارات (كل سطر خيار)${ta("o",q.o.join("\n"),3)}</label>
+     <div class="edrow"><label>رقم الجواب الصح<input data-f="a" type="number" min="1" max="6" value="${q.a+1}"></label><label class="chk"><input data-f="crit" type="checkbox" ${q.crit?"checked":""}> مهم جداً (الغلط بيه رسوب)</label></div>
+     <label>التوضيح بعد الجواب${ta("why",q.why,2)}</label></div>`).join("")}
+   <button id="addQ">+ ضيف سؤال</button>
+   ${u.order?`<h2 class="sec"><span>ج</span>تمرين الترتيب</h2><div class="panel ed" id="ordEd"><label>العنوان<input data-f="ot" value="${esc(u.order.title)}"></label><label>الخطوات بالترتيب الصحيح (كل سطر خطوة)${ta("os",u.order.steps.join("\n"),5)}</label></div>`:""}
+   <div class="savebar"><button class="call-btn" id="saveC">احفظ تعديلات الدرس</button><button id="resetC">رجّع الدرس لنص الملزمة الأصلي</button></div>`;
+}
+function readContent(){
+  const u=UNITS.find(x=>x.id===editU),v=(el,f)=>el.querySelector(`[data-f="${f}"]`);
+  u.title=v(app,"title").value.trim()||u.title;u.goal=v(app,"goal").value.trim()||u.goal;
+  u.lessons=[...app.querySelectorAll("[data-l]")].map(el=>{const k=+el.dataset.l,old=u.lessons[k]||{},o={h:v(el,"h").value.trim()};
+    ["p","s","after","warn"].forEach(f=>{const x=v(el,f).value.trim();if(x)o[f]=x});const li=v(el,"list").value.split("\n").map(x=>x.trim()).filter(Boolean);if(li.length)o.list=li;
+    if(old.warn===true&&!o.warn)o.warn=true;if(old.table)o.table=true;if(old.pending)o.pending=old.pending;return o}).filter(l=>l.h);
+  u.quiz=[...app.querySelectorAll("[data-q]")].map(el=>{const k=+el.dataset.q,old=u.quiz[k]||{},o=v(el,"o").value.split("\n").map(x=>x.trim()).filter(Boolean),a=Math.min(Math.max(1,+v(el,"a").value||1),o.length)-1;
+    const q={q:v(el,"q").value.trim(),o,a,why:v(el,"why").value.trim()};if(old.ctx)q.ctx=old.ctx;if(v(el,"crit").checked)q.crit=true;return q}).filter(q=>q.q&&q.o.length>=2);
+  const oe=$("#ordEd");if(oe){const st=v(oe,"os").value.split("\n").map(x=>x.trim()).filter(Boolean);u.order=st.length>=2?{title:v(oe,"ot").value.trim()||u.order.title,steps:st}:undefined}
+}
+function wireContent(){
+  app.querySelectorAll("[data-eu]").forEach(b=>b.onclick=()=>{editU=b.dataset.eu;renderTrainer()});
+  const u=UNITS.find(x=>x.id===editU);
+  const keep=fn=>()=>{readContent();fn();renderTrainer()};
+  $("#addL").onclick=keep(()=>u.lessons.push({h:"فقرة جديدة",p:""}));
+  $("#addQ").onclick=keep(()=>u.quiz.push({q:"سؤال جديد",o:["الجواب الصح","خيار ثاني","خيار ثالث"],a:0,why:""}));
+  app.querySelectorAll("[data-dl]").forEach(b=>b.onclick=keep(()=>u.lessons.splice(+b.dataset.dl,1)));
+  app.querySelectorAll("[data-mv]").forEach(b=>b.onclick=keep(()=>{const k=+b.dataset.mv;[u.lessons[k-1],u.lessons[k]]=[u.lessons[k],u.lessons[k-1]]}));
+  app.querySelectorAll("[data-dq]").forEach(b=>b.onclick=keep(()=>u.quiz.splice(+b.dataset.dq,1)));
+  $("#saveC").onclick=async()=>{readContent();const ok=await saveContent();if(ok)toast("انحفظت تعديلات الدرس");renderTrainer()};
+  $("#resetC").onclick=async e=>{const b=e.currentTarget;if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="متأكد؟ راح تنمسح تعديلاتك على هذا الدرس";return}
+    const d=JSON.parse(JSON.stringify(DEFAULT_UNITS.find(x=>x.id===editU)));Object.assign(u,{title:d.title,goal:d.goal,lessons:d.lessons,quiz:d.quiz,order:d.order});await saveContent();toast("رجع الدرس لنص الملزمة");renderTrainer()};
+}
+function trSettings(){
+  return `<div class="grid2s"><div class="panel"><h3>صورة المدرب</h3><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><img src="${PH.face}" alt="الصورة الحالية" style="width:96px;height:96px;border-radius:16px;object-fit:cover;object-position:50% 15%"></div>
+     <p class="small">اختار صورة رسمية. الوجه يتقص تلقائياً للمربع.</p>
+     <label class="filebtn">اختيار صورة جديدة<input type="file" id="ph" accept="image/*"></label>
+     <button id="phReset" style="margin-top:8px">رجّع الصورة الأصلية</button></div>
+    <div class="panel"><h3>اسم المدرب</h3><p class="small">يطلع للمتدربين بكل مكان، والمدرب الذكي يقدم نفسه بيه بالمكالمة.</p><input id="tname" maxlength="40" value="${esc(TN)}" aria-label="اسم المدرب"><button class="btn-pri" id="saveTN" style="margin-top:10px">احفظ الاسم</button></div></div>`;
+}
+function cropTo(img,w,h,fy){const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");const r=Math.max(w/img.width,h/img.height),sw=w/r,sh=h/r;x.drawImage(img,(img.width-sw)/2,Math.max(0,Math.min(img.height-sh,(img.height-sh)*fy)),sw,sh,0,0,w,h);return c.toDataURL("image/jpeg",.82)}
+function cropFace(img){const side=Math.min(img.width,img.height)*.55,c=document.createElement("canvas");c.width=c.height=320;c.getContext("2d").drawImage(img,(img.width-side)/2,Math.max(0,img.height*.04),side,side,0,0,320,320);return c.toDataURL("image/jpeg",.85)}
+async function savePhoto(p){applyPhoto(p);ls.set(LSK+"_photo",JSON.stringify(p));if(db){try{await db.doc(CS("settings")+"/photo").set(p)}catch(e){toast("تعذر الحفظ المشترك، انحفظت على هذا الجهاز بس")}}}
+function wireSettings(){
+  $("#ph").onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=async()=>{await savePhoto({face:cropFace(img),portrait:cropTo(img,640,800,.1),ts:Date.now()});URL.revokeObjectURL(img.src);toast("تغيرت الصورة");renderTrainer()};img.onerror=()=>toast("ما كدرت أفتح الصورة");img.src=URL.createObjectURL(f)};
+  $("#phReset").onclick=async()=>{PH.face="presenter.webp";PH.portrait="presenter.webp";ls.set(LSK+"_photo","");if(db){try{await db.doc(CS("settings")+"/photo").delete()}catch(e){}}toast("رجعت الصورة الأصلية");renderTrainer()};
+  $("#saveTN").onclick=async()=>{const v=$("#tname").value.trim();if(v.length<2)return toast("اكتب الاسم");applyTN(v);ls.set(LSK+"_tname",TN);if(db){try{await db.doc(CS("settings")+"/trainer").set({name:TN})}catch(e){toast("تعذر الحفظ المشترك، انحفظ على هذا الجهاز بس")}}toast("تغير الاسم");renderTrainer()};
+}
+
+/* ---------- التشغيل ---------- */
+try{applyTN(ls.get(LSK+"_tname"));applyContent(JSON.parse(ls.get(LSK+"_content")||"null"));applyPhoto(JSON.parse(ls.get(LSK+"_photo")||"null"))}catch(e){}
+calls=localCalls();trainees=IS_STAFF?localTr():{};
+if(!PROF){renderStart()}
+else{
+  const nm=PROF.full_name||"متدرب";
+  me=(!IS_STAFF&&trainees[PROF.id])||{id:PROF.id,name:nm,nameKey:key(nm),created:Date.now(),units:{}};
+  me.name=nm;me.nameKey=key(nm);
+  if(IS_STAFF){trainerOn=true;renderTrainer()}else renderHome();
+}
+const refresh=()=>{if(!PROF)return;if(screen==="trainer")renderTrainer();else if(screen==="home"){const a=document.activeElement;if(!(a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA")))renderHome()}};
+(async()=>{
+  if(!PROF)return;
+  const use=n=>(window.claude?.use?window.claude.use(n):Promise.resolve(null)).catch(()=>null);
+  use("sample").then(s=>{ai=s;aiState=s?"on":"off";refresh()});
+  use("dictation").then(d=>{dict=d;if(d)wireDictation();if(screen==="role"&&chat)chat.ui()});
+  use("tts").then(x=>{tts=x;if(screen==="role"&&chat)chat.ui();if(x)x.onState(({state})=>{if(screen==="call"&&state==="idle"&&uiState==="speaking")setState("turn")})});
+  /* أحدث الدروس المفتوحة من المدرب */
+  if(!IS_STAFF){try{const r=await ACAD.sb.from("profiles").select("mkt_units,mkt_open").eq("id",PROF.id).single();if(r.data){ALLOW=fromU(r.data.mkt_units);refresh()}}catch(e){}}
+  const d=await use("db");
+  if(!d){refresh();return}db=d;
+  d.doc(CS("content")+"/main").get().then(x=>{if(x.exists){const c=x.data();applyContent(JSON.parse(JSON.stringify(c)));ls.set(LSK+"_content",JSON.stringify(c));if(screen!=="trainer")refresh()}}).catch(()=>{});
+  d.doc(CS("settings")+"/trainer").get().then(x=>{if(x.exists&&x.data().name){applyTN(x.data().name);ls.set(LSK+"_tname",TN);refresh()}}).catch(()=>{});
+  d.doc(CS("settings")+"/photo").get().then(x=>{if(x.exists){const p=x.data();applyPhoto(p);ls.set(LSK+"_photo",JSON.stringify(p));refresh()}}).catch(()=>{});
+  const merge=(local,snap)=>{const m={...local};snap.docs.forEach(x=>{const v=x.data();if(v&&v.id&&(!m[v.id]||(v.updated||0)>=(m[v.id].updated||0)))m[v.id]=JSON.parse(JSON.stringify(v))});return m};
+  d.collection(CS("calls")).onSnapshot(snap=>{const m=merge(IS_STAFF?localCalls():{},snap);if(call&&calls[call.id])m[call.id]=calls[call.id];calls=m;refresh()},()=>{});
+  d.collection(CS("trainees")).onSnapshot(snap=>{const m=merge(IS_STAFF?localTr():{},snap);
+    if(me&&!IS_STAFF){const mine=m[me.id];if(!mine||(mine.updated||0)<(me.updated||0))m[me.id]=me;me=m[me.id];me.name=PROF.full_name||me.name;me.nameKey=key(me.name)}
+    trainees=m;refresh()},()=>{});
+})();
+}
+</script>
+</body>
+</html>

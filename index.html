@@ -1795,25 +1795,29 @@ async function bankPerson(p, crit, aud) {
 }
 
 /* ================= 📣 خانة التسويق ================= */
-const MKT_URL = 'mkt-acc.html', MKT_TITLE = 'التسويق: قسم الإكسسوارات';
-const MKT_U = [['u0', 'التهيئة والقيم'], ['u1', 'خريطة المنتجات'], ['u2', 'قبل البيع'], ['u3', 'بعد البيع وقبل الفاتورة'], ['u4', 'الكلايش والاعتراضات'], ['u5', 'التسويق حسب الفئة']];
-const mktHero = () => '<div class="sysHero"><button class="sysT" id="mkGo" style="--c:#B4366B"><span class="sysI">📣</span><span><b>' + MKT_TITLE + '</b><small>الدروس الستة، التمارين، المحادثة ويا الزبون، والمكالمة ويا المدرب</small></span><span class="sysGo">فتح ←</span></button></div>';
+const MKT_SYS = [{"k":"acc","t":"التسويق: قسم الإكسسوارات","url":"mkt-acc.html","u":[["u0","التهيئة والقيم"],["u1","خريطة المنتجات"],["u2","قبل البيع"],["u3","بعد البيع وقبل الفاتورة"],["u4","الكلايش والاعتراضات"],["u5","التسويق حسب الفئة"]]},{"k":"dlv","t":"معايير تقييم البشاشة لقسم التوصيل","url":"mkt-dlv.html","u":[["u0","المعايير وتوزيع الدرجات"],["u1","المكالمة والاستقبال"],["u2","مراجعة الطلب وفحص المنتج"],["u3","التوديع والسياق المهني"]]},{"k":"pcg","t":"آليات تسويق قسم الحاسبات والألعاب","url":"mkt-pcg.html","u":[["u0","القواعد الذهبية ورحلة الزبون"],["u1","قسم الحاسبات"],["u2","قسم الألعاب"],["u3","ضمانات الحاسبات والألعاب"],["u4","الخدمات المشتركة"],["u5","مواقف ونصوص وما بعد البيع"]]},{"k":"cc","t":"ملزمة التسويق والبشاشة - قسم الكول سنتر","url":"mkt-cc.html","u":[["u0","أهمية التسويق والأساسيات"],["u1","أقسام الشركة وخدماتها"],["u2","الاستقبال والاستفسار عن الاحتياج"],["u3","ردود السعر ومصدر البضاعة"],["u4","تسويق الألعاب والحاسبات"],["u5","الحلول الأمنية والاكسسوارات"],["u6","تسويق الأجهزة الموبايل"],["u7","اللواصق والشاشات والحافظات والصيانة والأقساط"],["u8","البدائل والترويج والضمانات"],["u9","تثبيت الفاتورة والتوديع وآليات العمل"]]}];
+const MKT_C = ['#B4366B', '#1E6E8A', '#6D3FD0', '#C77A12'];
+const mkUK = (k, id) => k === 'acc' ? id : k + ':' + id;
+const mkHas = (units, k) => (units || []).some(x => k === 'acc' ? !String(x).includes(':') : String(x).startsWith(k + ':'));
+const mktHero = list => '<div class="sysHero">' + list.map((S, i) => '<button class="sysT" data-mks="' + S.k + '" style="--c:' + MKT_C[MKT_SYS.indexOf(S) % 4] + '"><span class="sysI">📣</span><span><b>' + esc(S.t) + '</b><small>الدروس، التمارين، المحادثة ويا الزبون، والمكالمة ويا المدرب</small></span><span class="sysGo">فتح ←</span></button>').join('') + '</div>';
+const mktWire = () => $$('[data-mks]').forEach(b => b.onclick = () => { const S = MKT_SYS.find(x => x.k === b.dataset.mks); openViewer(S.url, S.t); log('فتح نظام تسويق', S.t); });
 async function vMkt() {
-  C().innerHTML = mktHero();
-  $('#mkGo').onclick = () => { openViewer(MKT_URL, MKT_TITLE); log('فتح نظام التسويق', ''); };
+  C().innerHTML = mktHero(MKT_SYS); mktWire();
   if (!['admin', 'trainer', 'marketer'].includes(me.role)) return;
   const {data: tr} = await sb.from('profiles').select('id,full_name,department,mkt_open,mkt_units').eq('role', 'trainee').order('full_name');
-  C().insertAdjacentHTML('beforeend', '<div class="card simple"><h3 style="margin:0 0 4px">🔓 فتح التسويق للمتدربين</h3><p class="muted" style="margin:0 0 8px">الخانة مقفولة للمتدرب لحد ما تفتحها إله، وبعدها تختار أي درس ينفتحله.</p>'
+  C().insertAdjacentHTML('beforeend', '<div class="card simple"><h3 style="margin:0 0 4px">🔓 فتح التسويق للمتدربين</h3><p class="muted" style="margin:0 0 8px">الخانة مقفولة للمتدرب لحد ما تفتحها إله، وبعدها تختار من كل نظام الدروس اللي تنفتحله. المتدرب يشوف بس الأنظمة اللي فتحتله بيها دروس.</p>'
     + ((tr || []).length ? (tr || []).map(p => { const u = p.mkt_units || []; return '<div style="padding:10px 0;border-bottom:1px solid var(--line)"><label class="row sp" style="cursor:pointer"><span><b>' + esc(p.full_name) + '</b> <small class="muted">' + esc(p.department || '') + '</small></span><span class="inl"><small class="muted" id="mkS' + p.id + '">' + (p.mkt_open ? 'مفتوحة' : 'مقفولة') + '</small><input type="checkbox" data-mko="' + p.id + '"' + (p.mkt_open ? ' checked' : '') + ' style="width:22px;height:22px"></span></label>'
-      + '<div class="inl" id="mkU' + p.id + '" style="flex-wrap:wrap;gap:6px;margin-top:8px' + (p.mkt_open ? '' : ';display:none') + '">' + MKT_U.map(([id, t], i) => '<label class="chip" style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;cursor:pointer"><input type="checkbox" data-mku="' + p.id + '" value="' + id + '"' + (u.includes(id) ? ' checked' : '') + '> ' + (i + 1) + '. ' + t + '</label>').join('') + '</div></div>'; }).join('') : '<p class="muted">ماكو متدربين.</p>') + '<p class="msg" id="mkM"></p></div>');
+      + '<div id="mkU' + p.id + '" style="margin-top:8px' + (p.mkt_open ? '' : ';display:none') + '">' + MKT_SYS.map(S => '<details style="margin:6px 0"' + (mkHas(u, S.k) ? ' open' : '') + '><summary style="cursor:pointer;font-weight:600">' + esc(S.t) + ' <small class="muted">(' + S.u.filter(([id]) => u.includes(mkUK(S.k, id))).length + '/' + S.u.length + ')</small></summary><div class="inl" style="flex-wrap:wrap;gap:6px;margin-top:6px">' + S.u.map(([id, t], i) => '<label style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;cursor:pointer"><input type="checkbox" data-mku="' + p.id + '" value="' + mkUK(S.k, id) + '"' + (u.includes(mkUK(S.k, id)) ? ' checked' : '') + '> ' + (i + 1) + '. ' + esc(t) + '</label>').join('') + '</div></details>').join('') + '</div></div>'; }).join('') : '<p class="muted">ماكو متدربين.</p>') + '<p class="msg" id="mkM"></p></div>');
   $$('[data-mko]').forEach(b => b.onchange = async () => { const r = await sb.from('profiles').update({mkt_open: b.checked}).eq('id', b.dataset.mko); if (r.error) { b.checked = !b.checked; return msg($('#mkM'), err(r.error)); } $('#mkS' + b.dataset.mko).textContent = b.checked ? 'مفتوحة' : 'مقفولة'; $('#mkU' + b.dataset.mko).style.display = b.checked ? '' : 'none'; log(b.checked ? 'فتح التسويق' : 'قفل التسويق', (tr.find(x => x.id === b.dataset.mko) || {}).full_name || ''); });
   $$('[data-mku]').forEach(b => b.onchange = async () => { const id = b.dataset.mku, vals = $$('[data-mku="' + id + '"]').filter(x => x.checked).map(x => x.value); const r = await sb.from('profiles').update({mkt_units: vals}).eq('id', id); if (r.error) { b.checked = !b.checked; return msg($('#mkM'), err(r.error)); } note('انحفظ ✓'); log('دروس التسويق', ((tr.find(x => x.id === id) || {}).full_name || '') + ': ' + vals.length); });
 }
 async function vTMkt() {
   const {data: pr} = await sb.from('profiles').select('mkt_open,mkt_units').eq('id', me.id).single(); if (pr) { me.mkt_open = pr.mkt_open; me.mkt_units = pr.mkt_units || []; }
-  if (!me.mkt_open) { C().innerHTML = '<div class="card" style="text-align:center;padding:40px 20px"><div style="font-size:54px">🔒</div><h2>خانة التسويق مقفولة</h2><p class="muted">تنفتح إلك من توصل لمرحلة التسويق، والمدرب يفتحها.</p></div>'; return; }
-  C().innerHTML = mktHero();
-  $('#mkGo').onclick = () => { openViewer(MKT_URL, MKT_TITLE); log('فتح نظام التسويق', ''); };
+  const lockC = t => '<div class="card" style="text-align:center;padding:40px 20px"><div style="font-size:54px">🔒</div><h2>خانة التسويق مقفولة</h2><p class="muted">' + t + '</p></div>';
+  if (!me.mkt_open) { C().innerHTML = lockC('تنفتح إلك من توصل لمرحلة التسويق، والمدرب يفتحها.'); return; }
+  const list = MKT_SYS.filter(S => mkHas(me.mkt_units, S.k));
+  if (!list.length) { C().innerHTML = lockC('المدرب بعده ما فتحلك أي درس.'); return; }
+  C().innerHTML = mktHero(list); mktWire();
 }
 
 /* ================= المتدرب ================= */
@@ -3407,7 +3411,7 @@ sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { me = null; show('pu
   const showBtns = on => document.querySelectorAll('.inst').forEach(b => b.hidden = !on);
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
   /* تحديث تلقائي: إذا نزلت نسخة جديدة، الصفحة تتحدث وحدها من يرجع المستخدم للتطبيق */
-  const BUILD = '2026-12-25e';
+  const BUILD = '2026-12-25f';
   const chkUpd = async () => { try { if (!/^https?:/.test(location.protocol) || document.getElementById('hall') && !document.getElementById('hall').hidden) return; const t = await (await fetch(location.pathname + '?u=' + Date.now(), {cache: 'no-store'})).text(); const m = t.match(/const BUILD = '([^']+)'/); if (m && m[1] !== BUILD) location.reload(); } catch (e) {} };
   setTimeout(chkUpd, 3000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') chkUpd(); }); setInterval(chkUpd, 5 * 60000);
   if (!standalone && ios) showBtns(true);

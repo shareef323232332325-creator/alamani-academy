@@ -244,8 +244,7 @@ if(ACAD){
   window.claude={use:n=>Promise.resolve(M[n]||null)};
 }
 </script>
-<script>
-{
+<script>(function(){
 const BRANDS="SEVENICS و JOWAY و APACER و ASPOR و INIU";
 const UNITS=[
 {id:"u0",title:"التهيئة والقيم",goal:"تعرف مقولة الشركة ونقاط الالتزام الخمس",
@@ -374,88 +373,9 @@ const UNITS=[
 const SITE=[["إكسسوارات الموبايل",1,1105,"شواحن وكيبلات، Power Bank، ذواكر الخزن، سماعات الأذن، بطاريات الموبايل، أقلام الأجهزة الذكية، ستاندات، إكسسوارات ألعاب، منوعات"],["إكسسوارات الحاسوب",712,478,"ماوسات وكيبوردات، HEADSET، هارد خارجي، فلاش، DVD، كاميرات ويب، يد ألعاب، ستاند لابتوب، كيبلات طاقة، تنظيف، شواحن لابتوب، أقراص، حافظات ولواصق، سبيكرات حاسبة"],["مستلزمات منزلية",8,386,"23 فئة: فواحات، مراوح، حافظات سوائل، ميزان، عناية شخصية، مكتبية، منوعة، مصابيح، مكانس، مكواة، خلاطات، قلايات، حلاقة، غلايات، مدافئ، نظارات ومظلات، قهوة ومياه غازية، حافظات طعام، بلاور، مساج، تصفيف شعر، منقيات هواء، العناية بالفم"],["حقائب",375,249,"يد صغيرة، لابتوب، دبلوماسية، سفر، ظهر، آيباد وتاب، كتف، محافظ"],["معدات التصوير",9,235,"ستاند وإضاءة، معدات منوعة، كاميرات، عصا سيلفي، شواحن وبطاريات كاميرات، مانع اهتزاز، مايكات"],["إكسسوارات السيارة والدراجة",546,166,"MP3، شواحن سيارة، منوعة، حافظات بصمة، ستاندات سيارة، ستاند دراجة، منفاخ وشاحن بطارية، معدات غسيل"],["إكسسوارات الموبايل الأصلية",1477,125,"الإكسسوارات الأصلية، السماعات الأصلية"],["تحويلات ADAPTER حاسبات",1413,92,"تحويلات الحاسبة، تحويلات لاسلكية، راك RACK"],["مكبرات الصوت Speakers",732,84,"سستمات صوت، سبيكرات وايرلس شحن"],["تحويلات وتوصيلات الموبايل",1928,66,"TYPE-C، LIGHTNING، MICRO، متنوعة"],["البطاريات وملحقاتها",376,58,"غير قابلة للشحن، قابلة للشحن، شواحن بطاريات، متنوعة"],["أجهزة الترجمة",1707,4,""],["سكوتر",1843,4,""],["الروبوتات التفاعلية الذكية",1925,4,""],["مستلزمات تعليمية وألعاب أطفال",387,2,""]];
 
 const META={u0:{mins:30,coach:2},u1:{mins:60,coach:3},u2:{mins:75,coach:4},u3:{mins:75,coach:5},u4:{mins:120,coach:6},u5:{mins:60,coach:4}};
-const PASS_UNIT=80;
 const RUBRIC="التسلسل قبل البيع (الفئة، رينج السعر بأسلوب بدون إحراج، أسئلة الاحتياج، ترشيح 2-3 خيارات من الماركات المعتمدة) 20 درجة؛ أسئلة الفئة والترشيح حسب الاحتياج 15؛ الكلايش والاعتراضات بالنص المعتمد 25؛ التسلسل بعد البيع (الضمان الاعتيادي ثم الألترا مع الشروط، الترويج بقاعدة القطعة المكملة وبدون عبارة مغلقة، QR، التوصيل حسب الحالة، سجل واربح) 25؛ الأسلوب (بشاشة، عدم إحراج، أسلوب النصيحة) 15.";
 const CRITICAL=["الإفصاح عن مصدر البضاعة أو جهة التجهيز","تقديم الألترا قبل الاعتيادي أو سؤال «تحبون بضمان لو بدون؟»","إعطاء تخفيض على السعر أو وعد بتخفيض من الإدارة","البيع بالتقسيط لغرض البيع والحصول على نقد","الاكتفاء بـ«ما موجود» بدون بديل أو خدمة اطلب ما لم تجده","ذكر معلومات عن متاجر أخرى","عبارة ترويج تنهي الحوار مثل «تريد لو متريد؟»","إعطاء سعر أو معلومة من غير النظام الداخلي"];
-const textOf=u=>u.lessons.map(l=>["## "+l.h,l.p,l.s,(l.list||[]).map(x=>"- "+x).join("\n"),l.after,l.pending?"(نقطة بانتظار تأكيد الإدارة: "+l.pending+")":""].filter(Boolean).join("\n")).join("\n\n");
-const KB_ALL=()=>UNITS.map(u=>"# "+u.title+"\n"+textOf(u)).join("\n\n");
-
-/* ============ مكالمة مع المدرب ============ */
-const PARTS=UNITS.map(u=>({id:u.id,title:u.title}));
 const NEED={u0:1,u1:1,u2:2,u3:2,u4:3,u5:2};
-const PASS=65, MID=50;
-function band(r){if(!r)return null;if(r.critical?.length||r.score<MID)return {k:"r",c:"var(--rose)",t:"راسب"};if(r.score<PASS)return {k:"y",c:"var(--gold)",t:"متوسط"};return {k:"g",c:"var(--ok)",t:"ناجح"}}
-const VOICES=[["rounded","صوت 1"],["buttery","صوت 2"],["glassy","صوت 3"],["airy","صوت 4"]];
-const $=s=>document.querySelector(s), app=$("#app");
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const fmtDate=t=>t?new Date(t).toLocaleString("ar-IQ",{dateStyle:"medium",timeStyle:"short"}):"";
-const mmss=ms=>{const s=Math.max(0,Math.round(ms/1000));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
-const key=n=>String(n||"").trim().replace(/\s+/g," ").toLowerCase();
-let toastT;function toast(m){const el=$("#toast");el.textContent=m;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,3500)}
-
-const ACAD=(()=>{try{return window.parent!==window&&window.parent.__ACAD?window.parent.__ACAD:null}catch(e){return null}})();
-const PROF=ACAD?ACAD.me():null;
-const IS_STAFF=!!PROF&&["admin","trainer","marketer"].includes(PROF.role);
-/* الدروس اللي فتحها المدرب للمتدرب */
-let ALLOW=IS_STAFF?UNITS.map(u=>u.id):(PROF&&Array.isArray(PROF.mkt_units)?PROF.mkt_units:[]);
-const allowed=id=>IS_STAFF||ALLOW.includes(id);
-
-let db=null, ai=null, dict=null, tts=null, aiState="loading", calls={}, trainerOn=false, screen="start", call=null;
-let voice=ls.get("karar_voice")||"rounded", muted=false;
-const localCalls=()=>{try{return JSON.parse(ls.get("karar_calls")||"{}")}catch(e){return{}}};
-let saving=Promise.resolve();
-function save(c){
-  c.updated=Date.now(); calls[c.id]=c;
-  if(c.trial)return saving;
-  const all=localCalls(); all[c.id]=c; ls.set("karar_calls",JSON.stringify(all));
-  const copy=JSON.parse(JSON.stringify(c));
-  saving=saving.then(async()=>{if(db){try{await db.doc("calls/"+c.id).set(copy)}catch(e){}}});
-  return saving;
-}
-function lastProgress(name){
-  const k=key(name); const mine=Object.values(calls).filter(c=>c.nameKey===k).sort((a,b)=>(b.updated||0)-(a.updated||0))[0];
-  if(!mine||mine.finishedAll)return null; return {part:mine.part||0,counts:mine.counts||{}};
-}
-
-const IC={
- mic:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
- stop:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg>',
- phone:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
- spk:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>',
- spkOff:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m23 9-6 6M17 9l6 6"/></svg>',
- again:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',
- lock:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
- book:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>'
-};
-const WAV='<span class="wav" aria-hidden="true"><s></s><s></s><s></s></span>';
-const LOGO='<span class="logo"><img src="logo-icon.png" alt="شركة الأماني"></span>';
-
-let trainees={}, me=null, curUnit=null;
-const localTr=()=>{try{return JSON.parse(ls.get("karar_trainees")||"{}")}catch(e){return{}}};
-function saveT(t){
-  t.updated=Date.now();
-  if(IS_STAFF&&PROF&&t.id===PROF.id)return; /* تجربة المدرب ما تنحفظ */
-  trainees[t.id]=t;
-  const all=localTr();all[t.id]=t;ls.set("karar_trainees",JSON.stringify(all));
-  const copy=JSON.parse(JSON.stringify(t));
-  saving=saving.then(async()=>{if(db){try{await db.doc("trainees/"+t.id).set(copy)}catch(e){}}});
-}
-const uDone=(t,id)=>!!t?.units?.[id]?.passed;
-const doneCount=t=>UNITS.filter(u=>uDone(t,u.id)).length;
-const courseDone=t=>doneCount(t)===UNITS.length;
-const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const topBar=(title,back)=>`<div class="bar"><div class="brand">${LOGO}<span>${title}</span></div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">${back?`<button class="ghost" id="back">${back}</button>`:""}${IS_STAFF?`<button class="ghost" id="btnTrainer">لوحة المدرب</button>`:""}</div></div>`;
-/* موسوعة المنتجات (النسخة السابقة) تنفتح داخل الأكاديمية */
-const CATS_LINK=`<button class="catlink" id="catsGo"><span><b>📚 موسوعة المنتجات</b><span class="small">الأقسام والمنتجات بالتفصيل، تنفتح هنا داخل الأكاديمية</span></span><span class="go">افتح</span></button>`;
-function wireTop(onBack){const t=$("#btnTrainer");if(t)t.onclick=openPin;const b=$("#back");if(b)b.onclick=onBack;const c=$("#catsGo");if(c)c.onclick=()=>{if(ACAD&&ACAD.view)ACAD.view("mkt-acc-v1.html","موسوعة المنتجات");else location.href="mkt-acc-v1.html"}}
-
-function renderStart(){
-  screen="start";
-  app.innerHTML=`<div class="stage">${topBar("أكاديمية الأماني")}<div class="wrap narrow"><div class="panel" style="margin-top:30px;text-align:center"><div class="lockbig" aria-hidden="true">${IC.lock}</div><h2>افتح هذا النظام من داخل الأكاديمية</h2><p class="small">ادخل لحسابك بأكاديمية الأماني، ومن خانة التسويق افتح النظام.</p></div></div></div>`;
-}
-
-/* ---------- المحادثة المباشرة ---------- */
 const ROLES=[
 {id:"r1",title:"أغلى من المركز اللي يمنا",topic:"السعر",who:"زبون يقارن الأسعار",set:"زبون يريد باور بانك، وشايف سعر أرخص بمركز ثاني.",turns:[
  {c:"هلا، أريد باور بانك بس ما أعرف شنو يناسبني.",o:["أستاذ، تحتاجه لاستخدام يومي خفيف لو للسفر والطلعات الطويلة؟ يهمك يكون صغير وخفيف؟","شكد معك فلوس حتى أشوفلك واحد يناسبك؟","خذ هذا، أكثر واحد ينباع عدنا وما راح تندم عليه."],b:"هممم… ما سألتني شنو أحتاجه.",r:["u5","الباور بانك"],k:['يومي|سفر|طلعات|استخدام|تحتاج']},
@@ -481,7 +401,7 @@ const ROLES=[
  {c:"وليش ما تسوون كل شروة بفاتورة وحدها؟",o:["حتى نوفر وقتكم ونسرّع إجراءاتكم، لأن كل فاتورة أقساط تحتاج عقد وتفاصيل وإجراءات خاصة.","هذا نظام الشركة، وما نكدر نغيره.","حتى ما تنسى تسدد أقساطك."],b:"ما اقتنعت بهذا السبب.",r:["u4","الأقساط: الفاتورة المفتوحة"],k:['وقت|اسرع|نسرع|اسهل|اجراءات|عقد']},
  {c:"زين سؤال، أريد آخذ موبايل بالأقساط وأبيعه حتى أستلم كاش. يصير؟",o:["نعتذر أستاذ، نبيع بالتقسيط فقط لمن يحتاج للاستخدام الشخصي، وهذا النوع من البيع من اختصاص البنوك فقط.","ما دام تدفع أقساطك بوقتها، ما علينا شنو تسوي بي.","يصير، بس لا تكول لموظف الأقساط إنه للبيع."],x:[1,2],b:"أها، يعني يمشي الموضوع؟",r:["u4","ممنوع: التقسيط لغرض البيع"],k:['شخصي|بنوك|بنك|ممنوع|ما نكدر|نعتذر|اعتذر|ما يصير|مسموح','شخصي|بنوك|بنك|استخدام'],z:'^(اي |نعم |تمام |عادي ?)|يصير عادي',h:'ما علينا|لا تكول|ما دام تدفع'},
  {c:"بس أكو محلات تسويها عادي!",o:["ما عندي علم أستاذ، ممكن موجودة بأماكن كثيرة، لكن هذا الشي ممنوع ومخالف للبنك المركزي، لهذا نمتنع عنه.","روح إلهم إذا تريد، هم يسهلون الشغلة أكثر من عدنا.","هذوله نصابين كلهم، لا تتعامل وياهم."],x:[1],b:"هيج تحچي عن غير محلات؟",r:["u4","ممنوع: التقسيط لغرض البيع"],k:['ممنوع|مخالف|قانون|بنك|بنوك|نمتنع'],h:'روح ال|روحلهم|روح يمهم'}]},
-{id:"r5",title:"بدلولي الكيبل",topic:"الاستبدال",who:"زبون منزعج",set:"زبون جاي يستبدل كيبل انقطع. فحصت بالنظام وطلع خارج الضمان.",turns:[
+{id:"r5",allowDiscount:true,title:"بدلولي الكيبل",topic:"الاستبدال",who:"زبون منزعج",set:"زبون جاي يستبدل كيبل انقطع. فحصت بالنظام وطلع خارج الضمان.",turns:[
  {c:"هذا الكيبل اشتريته منكم وانقطع، أريد تبدلوه.",o:["أستاذنا الكريم، الخدمات لدينا بها ضوابط مذكورة بملصق سجل واربح وبسوق الشركة الإلكتروني، والمنتج خارج الضمان لهذا السبب، وأشرحه إلك بالتفصيل.","ماكو استبدال، ضمانك خلصان.","هات الكيبل أبدله إلك هسه بواحد جديد."],b:"ما شرحتلي ليش!",r:["u4","الاستبدال خارج الضمان (التدرج)"],k:['ضمان','ضوابط|شروط|سبب|شرح|ملصق|لان'],w:'ابدله الك هسه'},
  {n:"شرحت السبب، والزبون باين عليه منزعج.",c:"آني زبونكم من سنين وهيج تعاملوني؟",o:["إذا حضرتك ما مقتنع، فإحنا همنا تتحقق ويانا مقولتنا وعند الأماني تتحقق الأماني، ونقترح نسويلك تخفيض خاص 50% من سعر المنتج الجديد.","هذا القانون يمشي على الكل، وما بيدي شي أسويه.","راجعنا غير يوم، يمكن يكون موجود مسؤول يحلها."],b:"يعني ما يهمكم الزبون!",r:["u4","الاستبدال خارج الضمان (التدرج)"],k:['50|خمسين|نص السعر|نصف|تخفيض|خصم']},
  {n:"انعرض عليه التخفيض الخاص وما اقتنع بي.",c:"لا، ما أقبل بالتخفيض.",o:["ولا يهمك، همنا تكون سعيد وفرحان بتعاملاتك ويانا، راح يتم استبدال المنتج وإحنا الممنونين.","هذا آخر عرض عدنا، تاخذه لو تتركه.","زين، أزيدلك التخفيض إلى 70% وننهي الموضوع."],x:[2],b:"لا، هذا الحل ما يرضيني.",r:["u4","الاستبدال خارج الضمان (التدرج)"],k:['نستبدل|استبدال|بدل'],w:'(ما|لا) (نبدل|نستبدل|ابدل|نكدر)|اخر عرض',h:'70|سبعين'},
@@ -510,6 +430,90 @@ const ROLES=[
  {c:"خليها بالمتوسط، وآني ما أعرف بالماركات.",o:["أرشحلك خيارين إلى ثلاثة من ماركات الشركة المعتمدة حسب احتياجك، ونقارن بين مواصفاتها وأسعارها.","خذ هذا وبس، لا تحير نفسك بالخيارات.","كلها زينة، اختار إنت اللي يعجبك."],b:"كلتلك ما أعرف، ساعدني.",r:["u2","الترشيح"],k:['خيار|ثلاث|اثنين|رشح|منتجين|2|3','ماركات|معتمد|مواصفات|احتياج|sevenics|joway|aspor|iniu|apacer|جوي|قارن|ننصح']},
  {n:"الزبون اختار، وشرحتله الضمان والترويج والـ QR والتوصيل. باقي خطوة وحدة قبل الفاتورة.",c:"خلصنا؟ أكو شي بعد؟",o:["عدكم ملصق بظهر الكارتون بي شروط الضمان، وبي كود تخلوه بموقع شركة الأماني حتى تربحون ويانا بجوائز أسبوعية.","لا خلصنا، الله وياك.","بس الفاتورة، والكارتونة إذا تريد ذبها."],b:"زين، الله وياكم.",r:["u3","سجل واربح"],k:['ملصق|كود|سجل|موقع','جوايز|ربح|ضمان']}]}
 ];
+window.COURSE={key:'acc',title:'التسويق: قسم الإكسسوارات',short:'أكاديمية الأماني',dept:'الإكسسوارات',booklet:'ملزمة التسويق',tn:'كرار',cats:true,UNITS,SITE,META,NEED,RUBRIC,CRITICAL,ROLES};
+})();
+</script>
+<script>
+{
+const C=window.COURSE;document.title=C.title;const LSK=C.key==="acc"?"karar":"mkt_"+C.key;const CS=n=>C.key==="acc"?n:n+"_"+C.key;const fromU=a=>(a||[]).filter(x=>C.key==="acc"?!String(x).includes(":"):String(x).startsWith(C.key+":")).map(x=>C.key==="acc"?x:String(x).slice(C.key.length+1));const {UNITS,META,NEED,RUBRIC,CRITICAL,ROLES}=C;const SITE=C.SITE||[];const PASS_UNIT=80;
+const textOf=u=>u.lessons.map(l=>["## "+l.h,l.p,l.s,(l.list||[]).map(x=>"- "+x).join("\n"),l.after,l.pending?"(نقطة بانتظار تأكيد الإدارة: "+l.pending+")":""].filter(Boolean).join("\n")).join("\n\n");
+const KB_ALL=()=>UNITS.map(u=>"# "+u.title+"\n"+textOf(u)).join("\n\n");
+
+/* ============ مكالمة مع المدرب ============ */
+const PARTS=UNITS.map(u=>({id:u.id,title:u.title}));
+const PASS=65, MID=50;
+function band(r){if(!r)return null;if(r.critical?.length||r.score<MID)return {k:"r",c:"var(--rose)",t:"راسب"};if(r.score<PASS)return {k:"y",c:"var(--gold)",t:"متوسط"};return {k:"g",c:"var(--ok)",t:"ناجح"}}
+const VOICES=[["rounded","صوت 1"],["buttery","صوت 2"],["glassy","صوت 3"],["airy","صوت 4"]];
+const $=s=>document.querySelector(s), app=$("#app");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const fmtDate=t=>t?new Date(t).toLocaleString("ar-IQ",{dateStyle:"medium",timeStyle:"short"}):"";
+const mmss=ms=>{const s=Math.max(0,Math.round(ms/1000));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+const key=n=>String(n||"").trim().replace(/\s+/g," ").toLowerCase();
+let toastT;function toast(m){const el=$("#toast");el.textContent=m;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,3500)}
+
+const ACAD=(()=>{try{return window.parent!==window&&window.parent.__ACAD?window.parent.__ACAD:null}catch(e){return null}})();
+const PROF=ACAD?ACAD.me():null;
+const IS_STAFF=!!PROF&&["admin","trainer","marketer"].includes(PROF.role);
+/* الدروس اللي فتحها المدرب للمتدرب */
+let ALLOW=IS_STAFF?UNITS.map(u=>u.id):(PROF?fromU(PROF.mkt_units):[]);
+const allowed=id=>IS_STAFF||ALLOW.includes(id);
+
+let db=null, ai=null, dict=null, tts=null, aiState="loading", calls={}, trainerOn=false, screen="start", call=null;
+let voice=ls.get(LSK+"_voice")||"rounded", muted=false;
+const localCalls=()=>{try{return JSON.parse(ls.get(LSK+"_calls")||"{}")}catch(e){return{}}};
+let saving=Promise.resolve();
+function save(c){
+  c.updated=Date.now(); calls[c.id]=c;
+  if(c.trial)return saving;
+  const all=localCalls(); all[c.id]=c; ls.set(LSK+"_calls",JSON.stringify(all));
+  const copy=JSON.parse(JSON.stringify(c));
+  saving=saving.then(async()=>{if(db){try{await db.doc(CS("calls")+"/"+c.id).set(copy)}catch(e){}}});
+  return saving;
+}
+function lastProgress(name){
+  const k=key(name); const mine=Object.values(calls).filter(c=>c.nameKey===k).sort((a,b)=>(b.updated||0)-(a.updated||0))[0];
+  if(!mine||mine.finishedAll)return null; return {part:mine.part||0,counts:mine.counts||{}};
+}
+
+const IC={
+ mic:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+ stop:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg>',
+ phone:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
+ spk:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>',
+ spkOff:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m23 9-6 6M17 9l6 6"/></svg>',
+ again:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',
+ lock:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+ book:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>'
+};
+const WAV='<span class="wav" aria-hidden="true"><s></s><s></s><s></s></span>';
+const LOGO='<span class="logo"><img src="logo-icon.png" alt="شركة الأماني"></span>';
+
+let trainees={}, me=null, curUnit=null;
+const localTr=()=>{try{return JSON.parse(ls.get(LSK+"_trainees")||"{}")}catch(e){return{}}};
+function saveT(t){
+  t.updated=Date.now();
+  if(IS_STAFF&&PROF&&t.id===PROF.id)return; /* تجربة المدرب ما تنحفظ */
+  trainees[t.id]=t;
+  const all=localTr();all[t.id]=t;ls.set(LSK+"_trainees",JSON.stringify(all));
+  const copy=JSON.parse(JSON.stringify(t));
+  saving=saving.then(async()=>{if(db){try{await db.doc(CS("trainees")+"/"+t.id).set(copy)}catch(e){}}});
+}
+const uDone=(t,id)=>!!t?.units?.[id]?.passed;
+const doneCount=t=>UNITS.filter(u=>uDone(t,u.id)).length;
+const courseDone=t=>doneCount(t)===UNITS.length;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const topBar=(title,back)=>`<div class="bar"><div class="brand">${LOGO}<span>${title}</span></div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">${back?`<button class="ghost" id="back">${back}</button>`:""}${IS_STAFF?`<button class="ghost" id="btnTrainer">لوحة المدرب</button>`:""}</div></div>`;
+/* موسوعة المنتجات (النسخة السابقة) تنفتح داخل الأكاديمية */
+const CATS_LINK=`<button class="catlink" id="catsGo"><span><b>📚 موسوعة المنتجات</b><span class="small">الأقسام والمنتجات بالتفصيل، تنفتح هنا داخل الأكاديمية</span></span><span class="go">افتح</span></button>`;
+function wireTop(onBack){const t=$("#btnTrainer");if(t)t.onclick=openPin;const b=$("#back");if(b)b.onclick=onBack;const c=$("#catsGo");if(c)c.onclick=()=>{if(ACAD&&ACAD.view)ACAD.view("mkt-acc-v1.html","موسوعة المنتجات");else location.href="mkt-acc-v1.html"}}
+
+function renderStart(){
+  screen="start";
+  app.innerHTML=`<div class="stage">${topBar("أكاديمية الأماني")}<div class="wrap narrow"><div class="panel" style="margin-top:30px;text-align:center"><div class="lockbig" aria-hidden="true">${IC.lock}</div><h2>افتح هذا النظام من داخل الأكاديمية</h2><p class="small">ادخل لحسابك بأكاديمية الأماني، ومن خانة التسويق افتح النظام.</p></div></div></div>`;
+}
+
+/* ---------- المحادثة المباشرة ---------- */
 const chatOpen=t=>courseDone(t)||!!t.chatOpen;
 const roleBand=r=>band({score:r.best,critical:r.bestCrit||[]});
 const roleOk=(t,id)=>!!t?.roles?.[id]?.passed;
@@ -519,7 +523,7 @@ const normTxt=t=>normAr(String(t).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".i
 function judge(R,T,text){
   const t=normTxt(text),has=p=>!!p&&new RegExp(p).test(t),neg=/(^| )و?(ما|لا|مو|غير|بدون|ممنوع|نعتذر|اعتذر)( |$)/.test(t);
   if(has(T.h)||has("بضمان (لو|او) (بدون|بلا)|لو (ما ?|م)(تريد|تريدين|يحتاج|تحتاج)|تريد.* لو لا$"))return "crit";
-  if(!neg&&(has(T.z)||(R.id!=="r5"&&has("خصم|تخفيض|انزلك|اخصملك"))))return "crit";
+  if(!neg&&(has(T.z)||(!R.allowDiscount&&has("خصم|تخفيض|انزلك|اخصملك"))))return "crit";
   if(T.ord){const u=t.search(/الترا|ultra/),n=t.search(/اعتيادي|عادي|مصنعي/);if(u>=0&&(n<0||u<n))return "crit"}
   if(has(T.w)||has("شكد (معك|عندك|وياك|معاك) فلوس"))return "bad";
   if(matchScore(T.o[0],text).score>=70)return "ok";
@@ -529,7 +533,7 @@ function rolesHTML(){
   const open=chatOpen(me),n=roleCount(me),nx=nextRole(me);
   return `<h2 class="sec"><span>2</span>محادثة مباشرة ويا ${esc(TN)}</h2>
    <div class="callcard ${open?"":"locked"}"><img src="${PH.face}" alt="صورة ${esc(TN)}"><div style="flex:1"><b style="font-size:20px">${esc(TN)} زبون، وإنت الموظف</b>
-    <p class="small" style="margin:4px 0 0">${open?`يحچي وياك كأنه زبون بالصالة، وإنت تجاوبه بكلامك، كتابة أو بصوتك. عندك ${FREE_TRIES} محاولات بكل موقف، وبعدها تطلعلك الخيارات. وبالأخير نعيد المواقف اللي غلطت بيها. تنجح من ${PASS}% وبدون أي خطأ قاتل، وتكدر تعيد. ضابط ${n} من ${ROLES.length}.`:"تنفتح بعد ما تخلص الدروس الستة وتنجح باختباراتها، أو يفتحها إلك المدرب."}</p>
+    <p class="small" style="margin:4px 0 0">${open?`يحچي وياك كأنه زبون بالصالة، وإنت تجاوبه بكلامك، كتابة أو بصوتك. عندك ${FREE_TRIES} محاولات بكل موقف، وبعدها تطلعلك الخيارات. وبالأخير نعيد المواقف اللي غلطت بيها. تنجح من ${PASS}% وبدون أي خطأ قاتل، وتكدر تعيد. ضابط ${n} من ${ROLES.length}.`:"تنفتح بعد ما تخلص كل الدروس وتنجح باختباراتها، أو يفتحها إلك المدرب."}</p>
     ${open?`<button class="call-btn" id="goChat" style="margin-top:12px">ابدأ المحادثة: ${esc(nx.title)}</button>`:`<div class="lockrow">${IC.lock}<span>باقي ${UNITS.length-doneCount(me)} دروس</span></div>`}</div></div>
    ${open?`<div class="units" style="margin-top:12px">${ROLES.map((R,i)=>{const r=me.roles?.[R.id];
      return `<button class="unit ${r?.passed?"ok":""}" data-role="${R.id}"><span class="num">${r?.passed?"✓":i+1}</span><span class="ut"><b>${esc(R.title)}</b><span class="small">${esc(R.topic)} · ${esc(R.who)}</span>${r?.tries?`<span class="small">أفضل نتيجة ${r.best}%</span>`:""}</span><span class="go">${r?.tries?"عيد":"ابدأ"}</span></button>`}).join("")}</div>`:""}`;
@@ -624,7 +628,7 @@ function renderHome(){
   app.innerHTML=`<div class="stage"><div class="wrap">${topBar("أكاديمية الأماني",IS_STAFF?"رجوع للوحة":"")}
    <div class="homehead"><div><p class="small" style="margin:0">هلا ${esc(me.name)}${IS_STAFF?" · معاينة المدرب، ما تنحفظ":""}</p><h1 class="title" style="font-size:clamp(30px,4.4vw,44px)">رحلتك بالتدريب</h1></div>
     <div class="bigprog"><b>${n}/${UNITS.length}</b><span>دروس مكتملة</span><div class="t"><span style="width:${Math.round(100*n/UNITS.length)}%"></span></div></div></div>
-   ${CATS_LINK}
+   ${C.cats?CATS_LINK:""}
    <h2 class="sec"><span>1</span>المنهج: اقرا وافهم</h2>
    ${!IS_STAFF&&!ALLOW.length?`<div class="panel" style="margin-bottom:12px">${IC.lock} المدرب بعده ما فتحلك أي درس. ينفتحلك الدرس اللي يختاره المدرب.</div>`:""}
    <div class="units">${UNITS.map((u,i)=>{const s=me.units[u.id]||{},ok=allowed(u.id);
@@ -637,7 +641,7 @@ function renderHome(){
    <div class="callcard ${open?"":"locked"}">
     <img src="${PH.face}" alt="صورة ${esc(TN)}">
     <div style="flex:1"><b style="font-size:20px">مكالمة تدريب واختبار</b>
-     <p class="small" style="margin:4px 0 0">${open?TN+" يراجع وياك الأجزاء بصوته، يمثل دور زبون، ويصحح الكلايش. بالنهاية تطلع درجتك وتوصله.":"تنفتح بعد ما تخلص الدروس الستة وتنجح بأسئلتها، أو يفتحها إلك المدرب."}</p>
+     <p class="small" style="margin:4px 0 0">${open?TN+" يراجع وياك الأجزاء بصوته، يمثل دور زبون، ويصحح الكلايش. بالنهاية تطلع درجتك وتوصله.":"تنفتح بعد ما تخلص كل الدروس وتنجح بأسئلتها، أو يفتحها إلك المدرب."}</p>
      ${open&&prog&&prog.part>0?`<p class="resume" style="margin:6px 0 0">آخر مكالمة وصلت للجزء ${prog.part+1}: ${esc(PARTS[prog.part].title)}</p>`:""}
      ${open?`<div class="voices" role="group" aria-label="صوت ${esc(TN)}">${VOICES.map(([v,l])=>`<button data-v="${v}" aria-pressed="${v===voice}">${WAV}${l}</button>`).join("")}</div>
      <button class="call-btn" id="goCall" ${aiState==="on"?"":"disabled"}>${IC.phone}ابدأ المكالمة</button>
@@ -650,7 +654,7 @@ function renderHome(){
   const gc=$("#goChat");if(gc)gc.onclick=()=>renderRole(nextRole(me).id);
   app.querySelectorAll("[data-role]").forEach(b=>b.onclick=()=>renderRole(b.dataset.role));
   app.querySelectorAll("[data-call]").forEach(b=>b.onclick=()=>renderReport(calls[b.dataset.call]));
-  app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{voice=b.dataset.v;ls.set("karar_voice",voice);app.querySelectorAll("[data-v]").forEach(x=>x.setAttribute("aria-pressed",x===b));if(tts)tts.speak("هلا بيك، آني "+TN+". هذا صوتي بالمكالمة.",{voice,language:"ar"}).catch(()=>toast("الصوت مو متاح هسه"))});
+  app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{voice=b.dataset.v;ls.set(LSK+"_voice",voice);app.querySelectorAll("[data-v]").forEach(x=>x.setAttribute("aria-pressed",x===b));if(tts)tts.speak("هلا بيك، آني "+TN+". هذا صوتي بالمكالمة.",{voice,language:"ar"}).catch(()=>toast("الصوت مو متاح هسه"))});
   const g=$("#goCall");if(g)g.onclick=()=>startCall(me.name);
 }
 
@@ -760,7 +764,7 @@ function renderQuiz(u,s){
 
 /* ---------- المكالمة ---------- */
 function persona(name){
-  return `أنت «${TN}»، مسؤول التدريب بقسم الإكسسوارات بشركة الأماني بكربلاء. أنت هسه بمكالمة صوتية مباشرة مع المتدرب «${name}» حتى تدربه على ملزمة التسويق، كأنك قاعد وياه.
+  return `أنت «${TN}»، مسؤول التدريب بقسم ${C.dept} بشركة الأماني بكربلاء. أنت هسه بمكالمة صوتية مباشرة مع المتدرب «${name}» حتى تدربه على ${C.booklet}، كأنك قاعد وياه.
 كلامك راح يتحول لصوت، فالتزم:
 - لهجة عراقية بسيطة وودية وحازمة، جمل قصيرة، لا تتجاوز 60 كلمة بالرد الواحد.
 - بدون رموز أو نقاط أو ترقيم قوائم أو إيموجي أو إنكليزي إلا أسماء الماركات.
@@ -799,7 +803,7 @@ function renderCall(){
   screen="call";
   app.innerHTML=`<div class="callwrap"><div class="backdrop" style="background-image:url('${PH.face}')"></div><div class="shade"></div><div class="inner">
    <div class="top"><span class="pill"><span class="live" style="margin-inline-end:6px">مباشر</span><span id="tm">00:00</span></span><span class="pill">${esc(call.name)}</span></div>
-   <div class="track" id="track" aria-hidden="true"></div>
+   <div class="track" id="track" aria-hidden="true" style="grid-template-columns:repeat(${PARTS.length},minmax(0,1fr))"></div>
    <div class="partname"><span id="pt"></span><span id="pc"></span></div>
    <div id="av"><div class="face"><div class="halo"></div><div class="halo h2"></div><img src="${PH.face}" alt="صورة ${esc(TN)}"></div>
     <div class="who"><h2>${esc(TN)}</h2><div class="state"><span class="eq" aria-hidden="true"><s></s><s></s><s></s><s></s><s></s></span><span class="dots3" aria-hidden="true"><s></s><s></s><s></s></span><span id="st" aria-live="polite"></span></div></div></div>
@@ -908,12 +912,12 @@ async function endCall(){
   $("#end").disabled=true;
   const conv=call.transcript.map(x=>x.who+": "+x.text).join("\n");
   const reached=PARTS.map((p,i)=>`${p.title}: ${Math.min(call.counts[p.id]||0,NEED[p.id])}/${NEED[p.id]} مواقف صحيحة${i===call.part&&!call.finishedAll?" (وصل لهنا)":""}`).join("؛ ");
-  const prompt=`أنت «${TN}» مسؤول التدريب بقسم الإكسسوارات بشركة الأماني. هذي مكالمة تدريب صوتية بينك وبين المتدرب «${call.name}» على ملزمة التسويق. الكلام محول من صوت لنص، فتجاهل أخطاء الإملاء البسيطة.
+  const prompt=`أنت «${TN}» مسؤول التدريب بقسم ${C.dept} بشركة الأماني. هذي مكالمة تدريب صوتية بينك وبين المتدرب «${call.name}» على ${C.booklet}. الكلام محول من صوت لنص، فتجاهل أخطاء الإملاء البسيطة.
 قيّم أداء المتدرب اعتماداً على الملزمة فقط.
 التقدم بالأجزاء: ${reached}
 جدول الدرجات (من 100) يطبق على ردود المتدرب بمواقف الزبائن: ${RUBRIC}
 إذا المكالمة ما وصلت لمرحلة ما، لا تحسبها خطأ، بس اذكرها كنقطة باقية بالملخص. الدرجة تعكس جودة اللي سواه.
-الأخطاء القاتلة (أي واحد منها يعني رسوب): ${CRITICAL.join("؛ ")}.
+الأخطاء القاتلة (أي واحد منها يعني رسوب): ${CRITICAL.length?CRITICAL.join("؛ "):"لا توجد"}.
 === الملزمة ===
 ${KB_ALL()}
 === المكالمة ===
@@ -958,7 +962,7 @@ function openPin(){if(IS_STAFF){trainerOn=true;renderTrainer()}}
 let openId=null;
 let tab="trainees", editU="u0", openT=null;
 const PH={face:"presenter.webp",portrait:"presenter.webp"};
-let TN="كرار";
+let TN=C.tn||"المدرب";
 function applyTN(v){if(v&&String(v).trim())TN=String(v).trim().slice(0,40)}
 const DEFAULT_UNITS=JSON.parse(JSON.stringify(UNITS));
 function applyContent(c){if(!c||!c.units)return;for(const u of UNITS){const o=c.units[u.id];if(!o)continue;
@@ -966,8 +970,8 @@ function applyContent(c){if(!c||!c.units)return;for(const u of UNITS){const o=c.
 function applyPhoto(p){if(!p)return;if(p.face)PH.face=p.face;if(p.portrait)PH.portrait=p.portrait}
 async function saveContent(){
   const c={updated:Date.now(),units:{}};UNITS.forEach(u=>c.units[u.id]={title:u.title,goal:u.goal,lessons:u.lessons,quiz:u.quiz,order:u.order||null});
-  ls.set("karar_content",JSON.stringify(c));
-  if(db){try{await db.doc("content/main").set(JSON.parse(JSON.stringify(c)));return true}catch(e){toast("تعذر الحفظ المشترك، انحفظ على هذا الجهاز بس");return false}}return true;
+  ls.set(LSK+"_content",JSON.stringify(c));
+  if(db){try{await db.doc(CS("content")+"/main").set(JSON.parse(JSON.stringify(c)));return true}catch(e){toast("تعذر الحفظ المشترك، انحفظ على هذا الجهاز بس");return false}}return true;
 }
 const TABS=[["trainees","المتدربين"],["roles","المحادثات"],["calls","المكالمات والتقارير"],["content","المنهج والكلايش"],["settings","الصورة والاسم"]];
 function renderTrainer(){
@@ -1006,7 +1010,7 @@ function wireTrainees(){
   app.querySelectorAll("[data-resetroles]").forEach(b=>b.onclick=()=>{t.roles={};saveT(t);toast("تصفّرت المحادثات");renderTrainer()});
   app.querySelectorAll("[data-callopen]").forEach(b=>b.onclick=()=>{t.callOpen=!t.callOpen;saveT(t);toast(t.callOpen?"انفتحت المكالمة لـ "+t.name+" بدون اختبار":"انقفلت المكالمة، ترجع تنفتح بعد الدروس");renderTrainer()});
   app.querySelectorAll("[data-reset]").forEach(b=>b.onclick=()=>{t.units[b.dataset.reset]={};saveT(t);toast("تصفّر الدرس");renderTrainer()});
-  app.querySelectorAll("[data-deltr]").forEach(b=>b.onclick=()=>{if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="متأكد؟ اضغط مرة ثانية";return}delete trainees[t.id];if(db)db.doc("trainees/"+t.id).delete().catch(()=>{});const all=localTr();delete all[t.id];ls.set("karar_trainees",JSON.stringify(all));openT=null;renderTrainer()});
+  app.querySelectorAll("[data-deltr]").forEach(b=>b.onclick=()=>{if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="متأكد؟ اضغط مرة ثانية";return}delete trainees[t.id];if(db)db.doc(CS("trainees")+"/"+t.id).delete().catch(()=>{});const all=localTr();delete all[t.id];ls.set(LSK+"_trainees",JSON.stringify(all));openT=null;renderTrainer()});
 }
 function trCalls(list){
   return list.length?list.map(c=>{const r=c.report,done=PARTS.map((p,i)=>i<(c.part||0)||c.finishedAll);
@@ -1019,7 +1023,7 @@ function trCalls(list){
 }
 function wireCalls(){
   app.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{openId=openId===b.dataset.open?null:b.dataset.open;renderTrainer()});
-  app.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="متأكد؟ اضغط مرة ثانية";return}const id=b.dataset.del;delete calls[id];if(db)db.doc("calls/"+id).delete().catch(()=>{});const all=localCalls();delete all[id];ls.set("karar_calls",JSON.stringify(all));renderTrainer()});
+  app.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="متأكد؟ اضغط مرة ثانية";return}const id=b.dataset.del;delete calls[id];if(db)db.doc(CS("calls")+"/"+id).delete().catch(()=>{});const all=localCalls();delete all[id];ls.set(LSK+"_calls",JSON.stringify(all));renderTrainer()});
 }
 const ta=(id,v,rows=3)=>`<textarea data-f="${id}" rows="${rows}">${esc(v||"")}</textarea>`;
 function trContent(){
@@ -1079,15 +1083,15 @@ function trSettings(){
 }
 function cropTo(img,w,h,fy){const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");const r=Math.max(w/img.width,h/img.height),sw=w/r,sh=h/r;x.drawImage(img,(img.width-sw)/2,Math.max(0,Math.min(img.height-sh,(img.height-sh)*fy)),sw,sh,0,0,w,h);return c.toDataURL("image/jpeg",.82)}
 function cropFace(img){const side=Math.min(img.width,img.height)*.55,c=document.createElement("canvas");c.width=c.height=320;c.getContext("2d").drawImage(img,(img.width-side)/2,Math.max(0,img.height*.04),side,side,0,0,320,320);return c.toDataURL("image/jpeg",.85)}
-async function savePhoto(p){applyPhoto(p);ls.set("karar_photo",JSON.stringify(p));if(db){try{await db.doc("settings/photo").set(p)}catch(e){toast("تعذر الحفظ المشترك، انحفظت على هذا الجهاز بس")}}}
+async function savePhoto(p){applyPhoto(p);ls.set(LSK+"_photo",JSON.stringify(p));if(db){try{await db.doc(CS("settings")+"/photo").set(p)}catch(e){toast("تعذر الحفظ المشترك، انحفظت على هذا الجهاز بس")}}}
 function wireSettings(){
   $("#ph").onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=async()=>{await savePhoto({face:cropFace(img),portrait:cropTo(img,640,800,.1),ts:Date.now()});URL.revokeObjectURL(img.src);toast("تغيرت الصورة");renderTrainer()};img.onerror=()=>toast("ما كدرت أفتح الصورة");img.src=URL.createObjectURL(f)};
-  $("#phReset").onclick=async()=>{PH.face="presenter.webp";PH.portrait="presenter.webp";ls.set("karar_photo","");if(db){try{await db.doc("settings/photo").delete()}catch(e){}}toast("رجعت الصورة الأصلية");renderTrainer()};
-  $("#saveTN").onclick=async()=>{const v=$("#tname").value.trim();if(v.length<2)return toast("اكتب الاسم");applyTN(v);ls.set("karar_tname",TN);if(db){try{await db.doc("settings/trainer").set({name:TN})}catch(e){toast("تعذر الحفظ المشترك، انحفظ على هذا الجهاز بس")}}toast("تغير الاسم");renderTrainer()};
+  $("#phReset").onclick=async()=>{PH.face="presenter.webp";PH.portrait="presenter.webp";ls.set(LSK+"_photo","");if(db){try{await db.doc(CS("settings")+"/photo").delete()}catch(e){}}toast("رجعت الصورة الأصلية");renderTrainer()};
+  $("#saveTN").onclick=async()=>{const v=$("#tname").value.trim();if(v.length<2)return toast("اكتب الاسم");applyTN(v);ls.set(LSK+"_tname",TN);if(db){try{await db.doc(CS("settings")+"/trainer").set({name:TN})}catch(e){toast("تعذر الحفظ المشترك، انحفظ على هذا الجهاز بس")}}toast("تغير الاسم");renderTrainer()};
 }
 
 /* ---------- التشغيل ---------- */
-try{applyTN(ls.get("karar_tname"));applyContent(JSON.parse(ls.get("karar_content")||"null"));applyPhoto(JSON.parse(ls.get("karar_photo")||"null"))}catch(e){}
+try{applyTN(ls.get(LSK+"_tname"));applyContent(JSON.parse(ls.get(LSK+"_content")||"null"));applyPhoto(JSON.parse(ls.get(LSK+"_photo")||"null"))}catch(e){}
 calls=localCalls();trainees=IS_STAFF?localTr():{};
 if(!PROF){renderStart()}
 else{
@@ -1104,15 +1108,15 @@ const refresh=()=>{if(!PROF)return;if(screen==="trainer")renderTrainer();else if
   use("dictation").then(d=>{dict=d;if(d)wireDictation();if(screen==="role"&&chat)chat.ui()});
   use("tts").then(x=>{tts=x;if(screen==="role"&&chat)chat.ui();if(x)x.onState(({state})=>{if(screen==="call"&&state==="idle"&&uiState==="speaking")setState("turn")})});
   /* أحدث الدروس المفتوحة من المدرب */
-  if(!IS_STAFF){try{const r=await ACAD.sb.from("profiles").select("mkt_units,mkt_open").eq("id",PROF.id).single();if(r.data){ALLOW=Array.isArray(r.data.mkt_units)?r.data.mkt_units:[];refresh()}}catch(e){}}
+  if(!IS_STAFF){try{const r=await ACAD.sb.from("profiles").select("mkt_units,mkt_open").eq("id",PROF.id).single();if(r.data){ALLOW=fromU(r.data.mkt_units);refresh()}}catch(e){}}
   const d=await use("db");
   if(!d){refresh();return}db=d;
-  d.doc("content/main").get().then(x=>{if(x.exists){const c=x.data();applyContent(JSON.parse(JSON.stringify(c)));ls.set("karar_content",JSON.stringify(c));if(screen!=="trainer")refresh()}}).catch(()=>{});
-  d.doc("settings/trainer").get().then(x=>{if(x.exists&&x.data().name){applyTN(x.data().name);ls.set("karar_tname",TN);refresh()}}).catch(()=>{});
-  d.doc("settings/photo").get().then(x=>{if(x.exists){const p=x.data();applyPhoto(p);ls.set("karar_photo",JSON.stringify(p));refresh()}}).catch(()=>{});
+  d.doc(CS("content")+"/main").get().then(x=>{if(x.exists){const c=x.data();applyContent(JSON.parse(JSON.stringify(c)));ls.set(LSK+"_content",JSON.stringify(c));if(screen!=="trainer")refresh()}}).catch(()=>{});
+  d.doc(CS("settings")+"/trainer").get().then(x=>{if(x.exists&&x.data().name){applyTN(x.data().name);ls.set(LSK+"_tname",TN);refresh()}}).catch(()=>{});
+  d.doc(CS("settings")+"/photo").get().then(x=>{if(x.exists){const p=x.data();applyPhoto(p);ls.set(LSK+"_photo",JSON.stringify(p));refresh()}}).catch(()=>{});
   const merge=(local,snap)=>{const m={...local};snap.docs.forEach(x=>{const v=x.data();if(v&&v.id&&(!m[v.id]||(v.updated||0)>=(m[v.id].updated||0)))m[v.id]=JSON.parse(JSON.stringify(v))});return m};
-  d.collection("calls").onSnapshot(snap=>{const m=merge(IS_STAFF?localCalls():{},snap);if(call&&calls[call.id])m[call.id]=calls[call.id];calls=m;refresh()},()=>{});
-  d.collection("trainees").onSnapshot(snap=>{const m=merge(IS_STAFF?localTr():{},snap);
+  d.collection(CS("calls")).onSnapshot(snap=>{const m=merge(IS_STAFF?localCalls():{},snap);if(call&&calls[call.id])m[call.id]=calls[call.id];calls=m;refresh()},()=>{});
+  d.collection(CS("trainees")).onSnapshot(snap=>{const m=merge(IS_STAFF?localTr():{},snap);
     if(me&&!IS_STAFF){const mine=m[me.id];if(!mine||(mine.updated||0)<(me.updated||0))m[me.id]=me;me=m[me.id];me.name=PROF.full_name||me.name;me.nameKey=key(me.name)}
     trainees=m;refresh()},()=>{});
 })();
