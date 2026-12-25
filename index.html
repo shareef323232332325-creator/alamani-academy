@@ -2858,14 +2858,20 @@ const SYS_PAGES = {21: 'tahil-21.html'};
 window.__ACAD = {sb, me: () => me, ai: (a, p, ms) => ai(a, p, ms), view: (u, t) => openViewer(u, t)};
 const SS = {};
 const hsh = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
+/* صوت المحاضر حسب القسم: المحاضرات التأهيلية بصوت علي خالد، والباقي بصوت المحاضر الأساسي */
+const ALI_VID = 'MwnKPthitEPHvhJycouI'; let CUR_VID = '';
+const lvSec = id => { const l = (LIB.items || []).find(x => x.id === +id); return l && l.section; };
+const lvVid = l => l && l.section === 'qual' ? ALI_VID : '';
+const lvDir = id => lvSec(id) === 'qual' ? 'v5a' : 'v4';
 async function ssAudioUrl(lecId, chunk) {
-  const key = 'decks/' + lecId + '/v4/' + hsh(chunk) + '.wav';
+  CUR_VID = lvSec(lecId) === 'qual' ? ALI_VID : '';
+  const key = 'decks/' + lecId + '/' + lvDir(lecId) + '/' + hsh(chunk) + '.wav';
   if (SS.have && SS.have.has(key)) { const {data} = await sb.storage.from('files').createSignedUrl(key, 3600); if (data && data.signedUrl) return data.signedUrl; }
   const u = await hTts(chunk); if (!u) return null;
   if (TTSRC.get(u) === 'eleven') try { const b = await (await fetch(u)).blob(); const r = await sb.storage.from('files').upload(key, b, {upsert: true, contentType: 'audio/wav'}); if (!r.error && SS.have) SS.have.add(key); } catch (e) {}
   return u;
 }
-async function ssLoadHave(lecId) { SS.have = new Set(); try { const {data} = await sb.storage.from('files').list('decks/' + lecId + '/v4', {limit: 1000}); (data || []).forEach(x => SS.have.add('decks/' + lecId + '/v4/' + x.name)); } catch (e) {} }
+async function ssLoadHave(lecId) { SS.have = new Set(); try { const {data} = await sb.storage.from('files').list('decks/' + lecId + '/' + lvDir(lecId), {limit: 1000}); (data || []).forEach(x => SS.have.add('decks/' + lecId + '/' + lvDir(lecId) + '/' + x.name)); } catch (e) {} }
 async function ssSay(t) {
   const my = (SS.n = (SS.n || 0) + 1), ch = ttsChunks(t), tot = t.length || 1; let off = 0;
   H.capS = capSplit(t); H.capK = -1; capSet(0); prsTalk(true, false);
@@ -2882,6 +2888,7 @@ async function ssSay(t) {
 }
 function ssStop() { SS.n = (SS.n || 0) + 1; const a = H.au; if (a) { H.au = null; try { a.pause(); } catch (e) {} a.onended && a.onended(); } }
 async function ssOpen(l) {
+  CUR_VID = lvVid(l);
   const D = await deckGet(l.id).catch(() => null);
   if (!D || !D.script) { note('هالمحاضرة بعدها ما متجهزة للمقدّم'); return; }
   try { H.ac = H.ac || new (window.AudioContext || window.webkitAudioContext)(); H.ac.resume(); } catch (e) {}
@@ -2937,7 +2944,7 @@ async function ssRecord(l, say) {
   const D = await deckGet(l.id); if (!D || !D.script) throw new Error('جهّز المحاضرة أول');
   await ssLoadHave(l.id); SS.lec = l; SS.on = true;
   const all = [WELCOME, SLOGAN, WELCOME1 + ' ' + stripGreet(D.script.intro || ''), stripGreet(D.script.intro || '')].concat(D.script.parts.map(stripGreet)).filter(Boolean).flatMap(ttsChunks); let ok = 0, miss = 0;
-  for (const [k, c] of all.entries()) { say('أسجّل صوت الشرح... ' + (k + 1) + ' / ' + all.length); const key = 'decks/' + l.id + '/v4/' + hsh(c) + '.wav'; if (SS.have.has(key)) { ok++; continue; } const u = await ssAudioUrl(l.id, c); if (u && SS.have.has(key)) ok++; else { miss++; await sleep(2500); } }
+  for (const [k, c] of all.entries()) { say('أسجّل صوت الشرح... ' + (k + 1) + ' / ' + all.length); const key = 'decks/' + l.id + '/' + lvDir(l.id) + '/' + hsh(c) + '.wav'; if (SS.have.has(key)) { ok++; continue; } const u = await ssAudioUrl(l.id, c); if (u && SS.have.has(key)) ok++; else { miss++; await sleep(2500); } }
   SS.on = false; return {ok, miss, all: all.length};
 }
 
@@ -3012,8 +3019,9 @@ async function avPlay(url) {
 }
 function avHush() { if (AV.on && AV.ws && AV.ws.readyState === 1 && AV.cur) { try { AV.ws.send(JSON.stringify({type: 'agent.interrupt'})); } catch (e) {} const f = AV.wait[AV.cur]; if (f) { delete AV.wait[AV.cur]; f(); } AV.cur = null; } }
 function hTts(t) {
-  if (!TTSC.has(t)) TTSC.set(t, Promise.race([ai('tts', {text: t, voice: H.vc || 'Charon'}, 45000).then(r => { if (!r || !r.audio) return null; const u = pcmWav(r.audio, r.rate || 24000); TTSRC.set(u, r.src || 'g'); return u; }).catch(() => null), sleep(45000).then(() => null)]));
-  return TTSC.get(t);
+  const vid = CUR_VID, ck = vid + '|' + t;
+  if (!TTSC.has(ck)) TTSC.set(ck, Promise.race([ai('tts', vid ? {text: t, voice: H.vc || 'Charon', vid} : {text: t, voice: H.vc || 'Charon'}, 45000).then(r => { if (!r || !r.audio) return null; const u = pcmWav(r.audio, r.rate || 24000); TTSRC.set(u, r.src || 'g'); return u; }).catch(() => null), sleep(45000).then(() => null)]));
+  return TTSC.get(ck);
 }
 function ttsChunks(t) { const ps = String(t || '').replace(/\s+/g, ' ').split(/(?<=[.!؟?])\s+/), out = []; let c = ''; ps.forEach(p => { if ((c + ' ' + p).trim().length > 240 && c) { out.push(c.trim()); c = p; } else c = (c + ' ' + p).trim(); }); if (c) out.push(c); const fin = []; out.forEach(x => { while (x.length > 320) { const k = x.lastIndexOf('،', 300) > 120 ? x.lastIndexOf('،', 300) + 1 : 300; fin.push(x.slice(0, k).trim()); x = x.slice(k).trim(); } if (x) fin.push(x); }); return fin; }
 function hPrefetch(list) { (list || []).filter(Boolean).slice(0, 8).forEach(t => hTts(ttsChunks(t)[0])); }
@@ -3162,6 +3170,7 @@ function hUnlock() { const v = $('#hV'); if (v && v.paused) { const r = v.play()
 async function startHall(lectureId, existing, lead0) {
   stopLive();
   const {data: lec} = await sb.from('lectures').select('*').eq('id', lectureId).single();
+  CUR_VID = lvVid(lec);
   const {data: qs} = await sb.from('lecture_questions').select('*').eq('lecture_id', lectureId).order('at_seconds');
   let sess = existing;
   if (!sess) { const r = await sb.from('sessions').insert({lecture_id: lectureId, state: {status: 'ready', lead: lead0 || 'ai'}}).select().single(); if (r.error) return alertMsg(err(r.error)); sess = r.data; notify('trainees', 'الجلسة التفاعلية بدت', (lec && lec.title || '') + '. افتح التطبيق وادخل الجلسة.', './#join'); log('بدء جلسة تفاعلية', lec.title); }
@@ -3431,7 +3440,7 @@ sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { me = null; show('pu
   const showBtns = on => document.querySelectorAll('.inst').forEach(b => b.hidden = !on);
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
   /* تحديث تلقائي: إذا نزلت نسخة جديدة، الصفحة تتحدث وحدها من يرجع المستخدم للتطبيق */
-  const BUILD = '2026-12-25g';
+  const BUILD = '2026-12-25h';
   const chkUpd = async () => { try { if (!/^https?:/.test(location.protocol) || document.getElementById('hall') && !document.getElementById('hall').hidden) return; const t = await (await fetch(location.pathname + '?u=' + Date.now(), {cache: 'no-store'})).text(); const m = t.match(/const BUILD = '([^']+)'/); if (m && m[1] !== BUILD) location.reload(); } catch (e) {} };
   setTimeout(chkUpd, 3000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') chkUpd(); }); setInterval(chkUpd, 5 * 60000);
   if (!standalone && ios) showBtns(true);

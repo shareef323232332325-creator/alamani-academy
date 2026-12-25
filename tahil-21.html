@@ -1273,16 +1273,16 @@ const HAVE = new Set(), MEM = new Map(); let ttsDown = false;
 async function initVoice() {
   if (!sb) return;
   try { const r = await sb.storage.from('files').download('decks/' + LEC_ID + '/deck.json'); if (r.data) { const d = JSON.parse(await r.data.text()); if (d.script && d.script.parts) NARR = d.script; } } catch (e) {}
-  try { const {data} = await sb.storage.from('files').list('decks/' + LEC_ID + '/v4', {limit: 1000}); (data || []).forEach(x => HAVE.add(x.name)); } catch (e) {}
+  try { const {data} = await sb.storage.from('files').list('decks/' + LEC_ID + '/v5a', {limit: 1000}); (data || []).forEach(x => HAVE.add(x.name)); } catch (e) {}
 }
 async function audioFor(chunk) {
   if (MEM.has(chunk)) return MEM.get(chunk);
   const p = (async () => {
-    const name = hsh(chunk) + '.wav', key = 'decks/' + LEC_ID + '/v4/' + name;
+    const name = hsh(chunk) + '.wav', key = 'decks/' + LEC_ID + '/v5a/' + name;
     if (sb && HAVE.has(name)) { try { const {data} = await sb.storage.from('files').createSignedUrl(key, 3600); if (data && data.signedUrl) return data.signedUrl; } catch (e) {} }
     if (!sb || ttsDown) return null;
     try {
-      const {data, error} = await Promise.race([sb.functions.invoke('ai', {body: {action: 'tts', text: chunk, voice: 'Charon'}}), sleep(45000).then(() => ({error: 1}))]);
+      const {data, error} = await Promise.race([sb.functions.invoke('ai', {body: {action: 'tts', text: chunk, voice: 'Charon', vid: 'MwnKPthitEPHvhJycouI'}}), sleep(45000).then(() => ({error: 1}))]);
       if (error || !data || !data.audio) { ttsDown = true; setVoiceBadge(); return null; }
       const b = pcmWav(data.audio, data.rate || 24000);
       if (data.src === 'eleven') sb.storage.from('files').upload(key, b, {upsert: true, contentType: 'audio/wav'}).then(r => { if (!r.error) HAVE.add(name); }).catch(() => {});
