@@ -203,7 +203,7 @@ Deno.serve(async (req) => {
     if (b.action === "tts") {
       const key = Deno.env.get("GEMINI_API_KEY"); const text = cut(b.text, 1500).trim();
       let part: any = null, why = "";
-      const ek = Deno.env.get("ELEVENLABS_API_KEY"), ev = (["pNInz6obpgDQGcFmaJgB","ErXwobaYiN019PkySvjV","TxGEqnHWrfWFTfGW9XjX","EXAVITQu4vr4xnSDCEJ8","MwnKPthitEPHvhJycouI"].includes(String(b.vid || "")) ? String(b.vid) : (Deno.env.get("ELEVENLABS_VOICE_PRO") || "ZKILTIxkJ3MsXrUlEFek"));
+      const ek = Deno.env.get("ELEVENLABS_API_KEY"), ev = (["pNInz6obpgDQGcFmaJgB","ErXwobaYiN019PkySvjV","TxGEqnHWrfWFTfGW9XjX","EXAVITQu4vr4xnSDCEJ8","MwnKPthitEPHvhJycouI","YrIKcQpKdh3tu1twGlTD"].includes(String(b.vid || "")) ? String(b.vid) : (Deno.env.get("ELEVENLABS_VOICE_PRO") || "ZKILTIxkJ3MsXrUlEFek"));
       if (ek && ev && text) {
         try {
           const r = await fetch("https://api.elevenlabs.io/v1/text-to-speech/" + ev.trim() + "?output_format=pcm_24000", {

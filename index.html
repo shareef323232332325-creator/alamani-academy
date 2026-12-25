@@ -2859,12 +2859,14 @@ window.__ACAD = {sb, me: () => me, ai: (a, p, ms) => ai(a, p, ms), view: (u, t) 
 const SS = {};
 const hsh = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
 /* صوت المحاضر حسب القسم: المحاضرات التأهيلية بصوت علي خالد، والباقي بصوت المحاضر الأساسي */
-const ALI_VID = 'MwnKPthitEPHvhJycouI'; let CUR_VID = '';
+/* التأهيلية: علي خالد · التدريب الديني العملي: صوت مدير الأكاديمية · الباقي: كرار ميثم */
+const ALI_VID = 'MwnKPthitEPHvhJycouI', KARAR_VID = 'YrIKcQpKdh3tu1twGlTD'; let CUR_VID = '';
 const lvSec = id => { const l = (LIB.items || []).find(x => x.id === +id); return l && l.section; };
-const lvVid = l => l && l.section === 'qual' ? ALI_VID : '';
-const lvDir = id => lvSec(id) === 'qual' ? 'v5a' : 'v4';
+const secVid = s => s === 'qual' ? ALI_VID : s === 'rel' ? '' : KARAR_VID;
+const lvVid = l => secVid(l && l.section);
+const lvDir = id => { const s = lvSec(id); return s === 'qual' ? 'v5a' : s === 'rel' ? 'v4' : 'v6k'; };
 async function ssAudioUrl(lecId, chunk) {
-  CUR_VID = lvSec(lecId) === 'qual' ? ALI_VID : '';
+  CUR_VID = secVid(lvSec(lecId));
   const key = 'decks/' + lecId + '/' + lvDir(lecId) + '/' + hsh(chunk) + '.wav';
   if (SS.have && SS.have.has(key)) { const {data} = await sb.storage.from('files').createSignedUrl(key, 3600); if (data && data.signedUrl) return data.signedUrl; }
   const u = await hTts(chunk); if (!u) return null;
@@ -3456,7 +3458,7 @@ sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { me = null; show('pu
   const showBtns = on => document.querySelectorAll('.inst').forEach(b => b.hidden = !on);
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
   /* تحديث تلقائي: إذا نزلت نسخة جديدة، الصفحة تتحدث وحدها من يرجع المستخدم للتطبيق */
-  const BUILD = '2026-12-25i';
+  const BUILD = '2026-12-25j';
   const chkUpd = async () => { try { if (!/^https?:/.test(location.protocol) || document.getElementById('hall') && !document.getElementById('hall').hidden) return; const t = await (await fetch(location.pathname + '?u=' + Date.now(), {cache: 'no-store'})).text(); const m = t.match(/const BUILD = '([^']+)'/); if (m && m[1] !== BUILD) location.reload(); } catch (e) {} };
   setTimeout(chkUpd, 3000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') chkUpd(); }); setInterval(chkUpd, 5 * 60000);
   if (!standalone && ios) showBtns(true);
