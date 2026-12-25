@@ -230,6 +230,24 @@ Deno.serve(async (req) => {
       return json({ audio: part.inlineData.data, rate, why });
     }
 
+    if (b.action === "avatar") {
+      const k = (Deno.env.get("LIVEAVATAR_API_KEY") || "").trim();
+      if (!k) return json({ error: "مفتاح الأفاتار مو محطوط" }, 400);
+      const A = "https://api.liveavatar.com/v1", H = { "X-API-KEY": k, "Content-Type": "application/json" };
+      if (b.op === "stop") { await fetch(A + "/sessions/stop", { method: "POST", headers: H, body: JSON.stringify({ session_id: String(b.session_id || ""), reason: "USER_CLOSED" }) }).catch(() => null); return json({ ok: true }); }
+      if (b.op === "avatars") { const r = await fetch(A + "/avatars/public", { headers: H }); return json({ status: r.status, data: await r.json().catch(() => null) }); }
+      const sandbox = b.sandbox !== false;
+      const avatar_id = sandbox ? "dd73ea75-1218-4ef3-92ce-606d5f7fbc0a" : String(b.avatar_id || Deno.env.get("LIVEAVATAR_AVATAR_ID") || "");
+      if (!avatar_id) return json({ error: "ما محدد أفاتار" }, 400);
+      const t = await fetch(A + "/sessions/token", { method: "POST", headers: H, body: JSON.stringify({ mode: "LITE", avatar_id, is_sandbox: sandbox, video_settings: { quality: "high", encoding: "VP8" } }) });
+      const tj: any = await t.json().catch(() => ({}));
+      if (!t.ok || !tj?.data?.session_token) return json({ error: "token " + t.status + " " + JSON.stringify(tj).slice(0, 300) }, 400);
+      const s = await fetch(A + "/sessions/start", { method: "POST", headers: { Authorization: "Bearer " + tj.data.session_token, "Content-Type": "application/json" } });
+      const sj: any = await s.json().catch(() => ({}));
+      if (!s.ok || !sj?.data?.livekit_url) return json({ error: "start " + s.status + " " + JSON.stringify(sj).slice(0, 300) }, 400);
+      return json({ ...sj.data, sandbox });
+    }
+
     if (b.action === "hall_msg") {
       const id = +b.lecture_id;
       const lec = (await rest("lectures?select=title,summary&id=eq." + id))[0] || {};
