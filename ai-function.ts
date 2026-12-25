@@ -203,7 +203,7 @@ Deno.serve(async (req) => {
     if (b.action === "tts") {
       const key = Deno.env.get("GEMINI_API_KEY"); const text = cut(b.text, 1500).trim();
       let part: any = null, why = "";
-      const ek = Deno.env.get("ELEVENLABS_API_KEY"), ev = Deno.env.get("ELEVENLABS_VOICE_PRO") || "ZKILTIxkJ3MsXrUlEFek";
+      const ek = Deno.env.get("ELEVENLABS_API_KEY"), ev = (["pNInz6obpgDQGcFmaJgB","ErXwobaYiN019PkySvjV","TxGEqnHWrfWFTfGW9XjX","EXAVITQu4vr4xnSDCEJ8"].includes(String(b.vid || "")) ? String(b.vid) : (Deno.env.get("ELEVENLABS_VOICE_PRO") || "ZKILTIxkJ3MsXrUlEFek"));
       if (ek && ev && text) {
         try {
           const r = await fetch("https://api.elevenlabs.io/v1/text-to-speech/" + ev.trim() + "?output_format=pcm_24000", {
@@ -517,6 +517,14 @@ Deno.serve(async (req) => {
       else task = `اكتب كلامك وأنت تشرح الجزء رقم ${i + 1} من ${n}.${i > 0 ? ` ابدأ بجملة انتقال سلسة من الجزء السابق «${cut(b.prev, 120)}».` : " هذا أول جزء بعد الافتتاحية، ادخل بالموضوع مباشرة."}${i === n - 1 ? " وهذا آخر جزء: اختمه بخلاصة مركزة للمحاضرة كلها." : ""} لا ترحّب من جديد. الطول من 150 لـ240 كلمة.\nمحتوى هذا الجزء:\n${cut(b.text, 2500)}`;
       const t = await gen(base + style + "\n\n" + task, false, [], 45000, 3000);
       return json({ text: t.replace(/[*#_`>]/g, "").trim() });
+    }
+
+    if (b.action === "mkt_json") {
+      const msgs = Array.isArray(b.messages) ? b.messages.slice(-30) : [];
+      const txt = msgs.map((m: any) => (m?.role === "assistant" ? "[ردك السابق]\n" : "[رسالة]\n") + cut(String(m?.content || ""), 60000)).join("\n\n");
+      const t = await gen(txt + "\n\nأرجع JSON فقط بدون أي كلام قبله أو بعده.", true, [], 60000, 3000);
+      try { const m = t.match(/[\[{][\s\S]*[\]}]/); return json({ data: JSON.parse(m ? m[0] : t) }); }
+      catch { throw new Error("المساعد رجّع رد مو مفهوم، جرّب مرة ثانية"); }
     }
 
     if (b.action === "free") {
