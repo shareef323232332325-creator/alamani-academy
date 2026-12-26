@@ -2899,8 +2899,9 @@ async function ssOpen(l) {
   try { H.ac = H.ac || new (window.AudioContext || window.webkitAudioContext)(); H.ac.resume(); } catch (e) {}
   Object.assign(SS, {on: true, lec: l, D, st: 0, pts: 0, max: 0, paused: false, qc: {}});
   const S = D.script; SS.stations = [{t: 'الافتتاحية', slide: 0, say: WELCOME1 + ' ' + stripGreet(S.intro || '')}].concat(D.slides.map((s, i) => ({t: clean(s.title || '').replace(/ـ/g, '').slice(0, 60) || ('المحور ' + (i + 1)), slide: i, say: stripGreet(S.parts[i] || ''), text: s.text})).filter(x => x.say));
-  document.body.insertAdjacentHTML('beforeend', '<div id="ssW" class="ssw" role="dialog" aria-label="ادرسها ويا المحاضر"><div class="stg3" id="ssS"></div><div class="ssBar"><div class="ssP"><b id="ssT"></b><span id="ssPr"></span></div><div class="ssC"><button class="btn sm" id="ssPa">⏸ إيقاف</button><button class="btn sm" id="ssRe">⟲ إعادة</button><button class="btn sm gold" id="ssNx" disabled>التالي ←</button><button class="btn sm" id="ssX">✕ خروج</button></div></div></div>');
+  document.body.insertAdjacentHTML('beforeend', '<div id="ssW" class="ssw" role="dialog" aria-label="ادرسها ويا المحاضر"><div class="stg3" id="ssS"></div><div class="ssBar"><div class="ssP"><b id="ssT"></b><span id="ssPr"></span></div><div class="ssC"><button class="btn sm" id="ssSp" aria-label="سرعة الكلام">⏩ ' + TTS_RATE + '×</button><button class="btn sm" id="ssPa">⏸ إيقاف</button><button class="btn sm" id="ssRe">⟲ إعادة</button><button class="btn sm gold" id="ssNx" disabled>التالي ←</button><button class="btn sm" id="ssX">✕ خروج</button></div></div></div>');
   const p = $('#prs'); SS.prsHome = p ? p.parentNode : null;
+  $('#ssSp').onclick = () => { const L = [1, 1.2, 1.4, 1.6]; TTS_RATE = L[(L.indexOf(TTS_RATE) + 1) % L.length] || 1.2; try { localStorage.setItem('ttsRate', TTS_RATE); } catch (e) {} $('#ssSp').textContent = '⏩ ' + TTS_RATE + '×'; if (H.au) H.au.playbackRate = TTS_RATE; };
   $('#ssX').onclick = ssClose; $('#ssPa').onclick = () => { SS.paused = !SS.paused; $('#ssPa').textContent = SS.paused ? '▶ كمّل' : '⏸ إيقاف'; if (H.au) SS.paused ? H.au.pause() : H.au.play().catch(() => {}); };
   $('#ssRe').onclick = () => ssStation(SS.st); $('#ssNx').onclick = () => ssStation(SS.st + 1);
   await ssLoadHave(l.id); log('دراسة ذاتية ويا المحاضر', l.title); ssStation(0);
@@ -3052,9 +3053,10 @@ function hAudio(url) {
   if (AV.on) return avPlay(url).then(ok => ok || hAudio0(url));
   return hAudio0(url);
 }
+let TTS_RATE = (() => { try { return +localStorage.getItem('ttsRate') || 1.2; } catch (e) { return 1.2; } })();
 function hAudio0(url) {
   return new Promise(res => {
-    const a = new Audio(url); H.au = a; let fin = false; const f = () => { if (fin) return; fin = true; cancelAnimationFrame(H.raf); if (H.au === a) H.au = null; res(true); };
+    const a = new Audio(url); H.au = a; try { a.preservesPitch = true; a.playbackRate = TTS_RATE; } catch (e) {} let fin = false; const f = () => { if (fin) return; fin = true; cancelAnimationFrame(H.raf); if (H.au === a) H.au = null; res(true); };
     a.onended = f; a.onerror = f;
     try { H.ac = H.ac || new (window.AudioContext || window.webkitAudioContext)(); H.ac.resume(); const an = H.ac.createAnalyser(); an.fftSize = 512; H.ac.createMediaElementSource(a).connect(an); an.connect(H.ac.destination);
       const buf = new Uint8Array(an.fftSize), p = $('#prs');
@@ -3462,7 +3464,7 @@ sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { me = null; show('pu
   const showBtns = on => document.querySelectorAll('.inst').forEach(b => b.hidden = !on);
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
   /* تحديث تلقائي: إذا نزلت نسخة جديدة، الصفحة تتحدث وحدها من يرجع المستخدم للتطبيق */
-  const BUILD = '2026-12-26b';
+  const BUILD = '2026-12-26c';
   const chkUpd = async () => { try { if (!/^https?:/.test(location.protocol) || document.getElementById('hall') && !document.getElementById('hall').hidden) return; const t = await (await fetch(location.pathname + '?u=' + Date.now(), {cache: 'no-store'})).text(); const m = t.match(/const BUILD = '([^']+)'/); if (m && m[1] !== BUILD) location.reload(); } catch (e) {} };
   setTimeout(chkUpd, 3000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') chkUpd(); }); setInterval(chkUpd, 5 * 60000);
   if (!standalone && ios) showBtns(true);
