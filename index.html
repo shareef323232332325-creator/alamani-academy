@@ -3054,14 +3054,29 @@ function hAudio(url) {
   return hAudio0(url);
 }
 let TTS_RATE = (() => { try { return +localStorage.getItem('ttsRate') || 1.2; } catch (e) { return 1.2; } })();
+const SILENT_WAV = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
+let TAU = null, TAUsrc = null, TAUan = null;
+function audEl() { if (!TAU) { TAU = new Audio(); TAU.preload = "auto"; TAU.setAttribute("playsinline", ""); } return TAU; }
+function audUnlock() {
+  const a = audEl();
+  try { H.ac = H.ac || new (window.AudioContext || window.webkitAudioContext)(); if (H.ac.state !== 'running') H.ac.resume(); } catch (e) {}
+  if (!H.au && a.paused) { try { a.muted = true; a.src = SILENT_WAV; const r = a.play(); if (r && r.then) r.then(() => { if (a.src === SILENT_WAV) a.pause(); a.muted = false; }).catch(() => { a.muted = false; }); else a.muted = false; } catch (e) { a.muted = false; } }
+}
+document.addEventListener('pointerdown', audUnlock, true); document.addEventListener('keydown', audUnlock, true);
 function hAudio0(url) {
   return new Promise(res => {
-    const a = new Audio(url); H.au = a; try { a.preservesPitch = true; a.playbackRate = TTS_RATE; } catch (e) {} let fin = false; const f = () => { if (fin) return; fin = true; cancelAnimationFrame(H.raf); if (H.au === a) H.au = null; res(true); };
-    a.onended = f; a.onerror = f;
-    try { H.ac = H.ac || new (window.AudioContext || window.webkitAudioContext)(); H.ac.resume(); const an = H.ac.createAnalyser(); an.fftSize = 512; H.ac.createMediaElementSource(a).connect(an); an.connect(H.ac.destination);
-      const buf = new Uint8Array(an.fftSize), p = $('#prs');
-      const tick = () => { an.getByteTimeDomainData(buf); let sum = 0; for (let i = 0; i < buf.length; i++) { const v = (buf[i] - 128) / 128; sum += v * v; } const m = Math.min(1, .16 + Math.sqrt(sum / buf.length) * 5); if (p) p.style.setProperty('--m', m.toFixed(2)); if (a.duration) (H.capF || capSet)(a.currentTime / a.duration); H.raf = requestAnimationFrame(tick); }; tick();
-    } catch (e) { prsTalk(true, true); }
+    const a = audEl(); try { a.onended = a.onerror = null; a.pause(); } catch (e) {}
+    H.au = a; a.muted = false; a.volume = 1; let fin = false;
+    const f = () => { if (fin) return; fin = true; a.onended = a.onerror = null; cancelAnimationFrame(H.raf); if (H.au === a) H.au = null; res(true); };
+    a.onended = f; a.onerror = f; a.src = url;
+    try { a.preservesPitch = true; a.webkitPreservesPitch = true; a.playbackRate = TTS_RATE; a.defaultPlaybackRate = TTS_RATE; } catch (e) {}
+    const p = $('#prs');
+    try {
+      if (!TAUsrc && H.ac && H.ac.state === 'running') { TAUsrc = H.ac.createMediaElementSource(a); TAUan = H.ac.createAnalyser(); TAUan.fftSize = 512; TAUsrc.connect(TAUan); TAUan.connect(H.ac.destination); }
+      if (TAUsrc && H.ac.state !== 'running') H.ac.resume();
+    } catch (e) {}
+    if (TAUan) { const buf = new Uint8Array(TAUan.fftSize); const tick = () => { TAUan.getByteTimeDomainData(buf); let sum = 0; for (let i = 0; i < buf.length; i++) { const v = (buf[i] - 128) / 128; sum += v * v; } const m = Math.min(1, .16 + Math.sqrt(sum / buf.length) * 5); if (p) p.style.setProperty('--m', m.toFixed(2)); if (a.duration) (H.capF || capSet)(a.currentTime / a.duration); H.raf = requestAnimationFrame(tick); }; tick(); }
+    else { prsTalk(true, true); const tick = () => { if (a.duration) (H.capF || capSet)(a.currentTime / a.duration); H.raf = requestAnimationFrame(tick); }; tick(); }
     const r = a.play(); if (r && r.catch) r.catch(() => { hTapSound && hTapSound(a); f(); });
   });
 }
@@ -3464,7 +3479,7 @@ sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { me = null; show('pu
   const showBtns = on => document.querySelectorAll('.inst').forEach(b => b.hidden = !on);
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
   /* تحديث تلقائي: إذا نزلت نسخة جديدة، الصفحة تتحدث وحدها من يرجع المستخدم للتطبيق */
-  const BUILD = '2026-12-26c';
+  const BUILD = '2026-12-26d';
   const chkUpd = async () => { try { if (!/^https?:/.test(location.protocol) || document.getElementById('hall') && !document.getElementById('hall').hidden) return; const t = await (await fetch(location.pathname + '?u=' + Date.now(), {cache: 'no-store'})).text(); const m = t.match(/const BUILD = '([^']+)'/); if (m && m[1] !== BUILD) location.reload(); } catch (e) {} };
   setTimeout(chkUpd, 3000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') chkUpd(); }); setInterval(chkUpd, 5 * 60000);
   if (!standalone && ios) showBtns(true);
