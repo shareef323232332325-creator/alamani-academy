@@ -2271,7 +2271,7 @@ async function vWatch(it) {
     + '<div style="margin-top:12px"><div class="row sp"><b>نسبة المشاهدة</b><b id="pct">0%</b></div><div class="bar"><i id="bar"></i></div><p class="muted" style="margin:6px 0 0">ما تگدر تقدّم الفيديو لگدام. الدرس يكتمل من تشوف 90% منه على الأقل.</p></div>'
     + '<p class="msg" id="wMsg" role="status"></p><button class="btn grn" id="done" disabled>إنهاء الدرس</button></div>';
   $('#back').onclick = () => go('track');
-  if (lec && lec.id && SYS_PAGES[lec.id]) { $('#back').closest('.card').insertAdjacentHTML('afterbegin', '<button class="sysT" id="ssGo" style="--c:#13306B;margin-bottom:12px"><span class="sysI">🎧</span><span><b>ادرسها ويا المدرب</b><small>المدرب يشرحها محطة محطة، وبعد كل محطة سؤال، وبالأخير امتحان وشهادة</small></span><span class="sysGo">ابدأ ←</span></button>'); $('#ssGo').onclick = () => { openViewer(SYS_PAGES[lec.id], lec.title); log('فتح تدريب ذاتي', lec.title); }; } else if (lec && lec.id) deckGet(lec.id).then(D => { if (D && D.script && $('#back')) { $('#back').closest('.card').insertAdjacentHTML('afterbegin', '<button class="sysT" id="ssGo" style="--c:#13306B;margin-bottom:12px"><span class="sysI">🎧</span><span><b>ادرسها ويا المحاضر</b><small>المحاضر يشرحها بصوت محطة محطة، وبعد كل محطة سؤال</small></span><span class="sysGo">ابدأ ←</span></button>'); $('#ssGo').onclick = () => ssOpen(lec); } }).catch(() => {});
+  if (lec && lec.id && SYS_PAGES[lec.id]) { $('#back').closest('.card').insertAdjacentHTML('afterbegin', '<button class="sysT" id="ssGo" style="--c:#13306B;margin-bottom:12px"><span class="sysI">🎧</span><span><b>ادرسها ويا المدرب</b><small>المدرب يشرحها محطة محطة، وبعد كل محطة سؤال، وبالأخير امتحان وشهادة</small></span><span class="sysGo">ابدأ ←</span></button>'); $('#ssGo').onclick = () => { openViewer(SYS_PAGES[lec.id], lec.title); log('فتح تدريب ذاتي', lec.title); }; } else if (lec && lec.id) deckGet(lec.id).then(D => { if (D && D.script && $('#back') && !url) { const box = $('#back').closest('.card'); const pl = box.querySelector('.card.muted'); if (pl) pl.outerHTML = '<button class="sysT" id="ssGo" style="--c:#4B5A1E;width:100%"><span class="sysI">🎧</span><span><b>شغّل الدرس بالصوت</b><small>المحاضر يشرح الدرس شريحة شريحة بالصوت، وبعد كل محطة سؤال. يكتمل الدرس من توصل للنهاية</small></span><span class="sysGo">ابدأ ←</span></button>'; const pm = box.querySelector('#pct'); if (pm) pm.closest('div[style]').hidden = true; $('#ssGo').onclick = () => { SS.onEnd = async () => { const {error} = await sb.rpc('complete_video', {p_item: it.id, p_pct: 100}); if (!error) { $('#done').disabled = false; note('اكتمل الدرس ✓ اضغط «إنهاء الدرس»'); } }; ssOpen(lec); }; $('#done').onclick = () => { CELEB = 'خلصت «' + it.title + '»'; ssClose(); go('track'); }; return; } if (D && D.script && $('#back')) { $('#back').closest('.card').insertAdjacentHTML('afterbegin', '<button class="sysT" id="ssGo" style="--c:#13306B;margin-bottom:12px"><span class="sysI">🎧</span><span><b>ادرسها ويا المحاضر</b><small>المحاضر يشرحها بصوت محطة محطة، وبعد كل محطة سؤال</small></span><span class="sysGo">ابدأ ←</span></button>'); $('#ssGo').onclick = () => ssOpen(lec); } }).catch(() => {});
   let max = 0, dur = 0;
   const upd = () => { const p = dur ? Math.min(100, Math.round(100 * max / dur)) : 0; $('#pct').textContent = p + '%'; $('#bar').style.width = p + '%'; $('#done').disabled = p < 90; return p; };
   if (url && id) { await loadYT(); const pl = new YT.Player('yt', {videoId: id, playerVars: {rel: 0, playsinline: 1}}); timer = setInterval(() => { if (!pl.getCurrentTime) return; const t = pl.getCurrentTime(); dur = pl.getDuration() || dur; if (t > max + 3) pl.seekTo(max, true); else if (t > max) max = t; if (pl.getPlayerState && pl.getPlayerState() === 0) max = dur; upd(); }, 1000); }
@@ -2902,7 +2902,7 @@ async function ssOpen(l) {
   $('#ssRe').onclick = () => ssStation(SS.st); $('#ssNx').onclick = () => ssStation(SS.st + 1);
   await ssLoadHave(l.id); log('دراسة ذاتية ويا المحاضر', l.title); ssStation(0);
 }
-function ssClose() { SS.on = false; ssStop(); const p = $('#prs'), w = $('#ssW'); if (p && SS.prsHome && w && w.contains(p)) SS.prsHome.appendChild(p); if (w) w.remove(); }
+function ssClose() { SS.on = false; SS.onEnd = null; ssStop(); const p = $('#prs'), w = $('#ssW'); if (p && SS.prsHome && w && w.contains(p)) SS.prsHome.appendChild(p); if (w) w.remove(); }
 function ssScene(inner, cap) {
   const N = SS.stations.length, st = SS.stations[Math.min(SS.st, N - 1)];
   $('#ssS').innerHTML = '<div class="s3wall"></div><div class="s3beam a"></div><div class="s3beam b"></div><div class="s3steps">' + SS.stations.map((x, i) => '<span class="' + (i === SS.st ? 'on' : i < SS.st ? 'dn' : '') + '" title="' + esc(x.t) + '">' + (i === 0 ? 'الافتتاحية' : i) + '</span>').join('') + '<span class="' + (SS.st >= N ? 'on' : '') + '">🏁</span></div>'
@@ -2937,6 +2937,7 @@ function ssQuiz(i, q, tries) {
 }
 async function ssEnd() {
   const pct = SS.max ? Math.round(100 * SS.pts / SS.max) : 100;
+  if (SS.onEnd) { const f = SS.onEnd; SS.onEnd = null; try { f(); } catch (e) {} }
   ssScene('<div class="s3card"><small>' + esc(SS.lec.title) + '</small><h2>' + (pct >= 70 ? '🎉 أكملت المحاضرة' : 'أكملت المحاضرة') + '</h2><p>نقاطك <b>' + SS.pts + '</b> من ' + SS.max + ' · الفهم ' + pct + '%</p><p>' + (pct >= 70 ? 'ممتاز، تگدر تنتقل للدرس الجاي.' : 'ننصحك تعيد المحطات اللي غلطت بيها.') + '</p><button class="btn gold" id="ssAg">⟲ أعيدها من البداية</button></div>', true);
   $('#ssAg').onclick = () => { SS.pts = 0; SS.max = 0; ssStation(0); };
   log('أكمل الدراسة الذاتية ويا المحاضر', SS.lec.title + ' · ' + SS.pts + '/' + SS.max);
@@ -3458,7 +3459,7 @@ sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { me = null; show('pu
   const showBtns = on => document.querySelectorAll('.inst').forEach(b => b.hidden = !on);
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
   /* تحديث تلقائي: إذا نزلت نسخة جديدة، الصفحة تتحدث وحدها من يرجع المستخدم للتطبيق */
-  const BUILD = '2026-12-25j';
+  const BUILD = '2026-12-26a';
   const chkUpd = async () => { try { if (!/^https?:/.test(location.protocol) || document.getElementById('hall') && !document.getElementById('hall').hidden) return; const t = await (await fetch(location.pathname + '?u=' + Date.now(), {cache: 'no-store'})).text(); const m = t.match(/const BUILD = '([^']+)'/); if (m && m[1] !== BUILD) location.reload(); } catch (e) {} };
   setTimeout(chkUpd, 3000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') chkUpd(); }); setInterval(chkUpd, 5 * 60000);
   if (!standalone && ios) showBtns(true);
