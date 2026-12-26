@@ -706,7 +706,7 @@ async function aiMgr(tr, force) {
   const out = $('#aiMgrOut'), act = $('#aiMgrAct'); if (!out) return;
   $('#aiMgrR').onclick = () => aiMgr(tr, true);
   let ready = [], last = null;
-  try { const {data} = await sb.storage.from('files').list('decks', {limit: 1000}); const ids = new Set((data || []).map(x => +x.name)); await libLoad(); ready = LIB.items.filter(l => ids.has(l.id)); } catch (e) {}
+  try { const {data} = await sb.storage.from('files').list('decks', {limit: 1000}); const ids = new Set((data || []).map(x => +x.name)); await libLoad(); ready = LIB.items.filter(l => ids.has(l.id) || STATIC_DECKS.has(l.id)); } catch (e) {}
   try { const {data} = await sb.from('sessions').select('state,ended_at').order('id', {ascending: false}).limit(10); const x = (data || []).find(y => y.ended_at && y.state && y.state.report); last = x && x.state.report; } catch (e) {}
   act.innerHTML = '<button class="btn gold sm" id="amLive">▶ شغّل محاضرة بالقاعة</button>' + (last ? '<button class="btn sm" id="amRep">📊 آخر تقرير' + (last.avg !== null ? ' · ' + last.avg + '%' : '') + '</button>' : '') + '<button class="btn sm" id="amLib">🎓 المحاضرات الجاهزة (' + ready.length + ')</button>';
   $('#amLive').onclick = () => go('live'); $('#amLib').onclick = () => go('lib');
@@ -920,8 +920,9 @@ function resolveLec(it, prof) {
   const dep = it.section === 'spec' ? depOf(prof && prof.department) : null;
   return LIB.items.find(l => l.section === it.section && l.sort === it.slot && (it.section !== 'spec' || (dep && l.department_id === dep.id))) || null;
 }
-const has = l => ({v: !!(l.video_path || l.video_url), f: !!(l.file_path || l.file_url), k: !!l.link_url, t: (l.summary || '').trim().length >= 20});
-const hasTags = l => { const h = has(l); return (h.v ? '<span class="tag v">🎬 فيديو</span>' : '') + (h.f ? '<span class="tag w">📄 ملف</span>' : '') + (h.k ? '<span class="tag a">🔗 رابط</span>' : '') + (h.t ? '<span class="tag r">📝 شرح</span>' : '') || '<span class="tag a">فارغ</span>'; };
+const STATIC_DECKS = new Set([15, 16, 17, 18, 19]);
+const has = l => ({d: STATIC_DECKS.has(l.id), v: !!(l.video_path || l.video_url), f: !!(l.file_path || l.file_url), k: !!l.link_url, t: (l.summary || '').trim().length >= 20});
+const hasTags = l => { const h = has(l); return (h.v ? '<span class="tag v">🎬 فيديو</span>' : '') + (h.f ? '<span class="tag w">📄 ملف</span>' : '') + (h.k ? '<span class="tag a">🔗 رابط</span>' : '') + (h.t ? '<span class="tag r">📝 شرح</span>' : '') + (h.d ? '<span class="tag r">🎧 شرح بالصوت</span>' : '') || '<span class="tag a">فارغ</span>'; };
 async function upFile(bucket, f, prefix) {
   if (f.size > 50 * 1024 * 1024) throw {message: 'حجم الملف ' + Math.round(f.size / 1048576) + ' ميگا. الحد 50 ميگا.'};
   const path = prefix + '-' + Date.now() + '.' + ((f.name.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g, ''));
@@ -948,7 +949,7 @@ const driveView = u => { const m = String(u || '').match(/drive\.google\.com\/fi
 
 async function vLib(sec, depId) {
   loading(); await libLoad(true);
-  const ready = l => !!(l.video_path || l.video_url || l.file_path || l.file_url || l.link_url);
+  const ready = l => !!(STATIC_DECKS.has(l.id) || l.video_path || l.video_url || l.file_path || l.file_url || l.link_url);
   if (!sec) {
     const cnt = s => LIB.items.filter(l => l.section === s).length;
     C().innerHTML = '<div class="card simple"><h2 style="margin:0 0 4px">📚 المكتبة</h2><p class="muted" style="margin:0">اختار القسم.</p></div>'
@@ -1034,6 +1035,7 @@ async function vItem(id) {
   const view = isSys(l) ? sysEmbed(l) : vS ? '<div class="player">' + (vS.yt ? '<iframe src="https://www.youtube.com/embed/' + vS.yt + '?rel=0&playsinline=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>' : '<video controls playsinline preload="metadata" src="' + esc(vS.url) + '"></video>') + '</div>'
     : fS ? docEmbed(fS, l.title)
     : l.link_url ? '<button class="bigfile" data-view="' + esc(l.link_url) + '" data-vt="' + esc(l.title) + '">🔗<b>افتح الرابط</b></button>'
+    : STATIC_DECKS.has(l.id) ? '<div id="dkPrev" class="empty" style="cursor:default">🎧<b>درس جاهز بالشرح الصوتي</b><span>الشرائح والنص جاهزين، والمحاضر يشرحه بالصوت</span><button class="btn gold" id="dkTry" style="margin-top:10px;font-size:16px;padding:10px 18px">▶️ شغّله وشوفه مثل المتدرب</button></div>'
     : '<div class="empty">📭<b>بعده فارغ</b><span>اضغط واحد من الأزرار الجوة</span></div>';
   C().innerHTML = '<div class="card simple"><button class="btn sm" id="itBack">→ رجوع</button>'
     + '<h2 class="ititle">' + esc(l.title) + '</h2><p class="muted" style="margin:0 0 12px">' + S.n + (dep ? ' · ' + esc(dep) : '') + '</p>'
@@ -1055,6 +1057,7 @@ async function vItem(id) {
     + '<details style="margin-top:12px"><summary class="btn sm">+ سؤال بإيدك</summary><div class="grid"><div><label for="qT">الوقت (دقيقة:ثانية)</label><input id="qT" dir="ltr" value="1:00"></div><div><label for="qC">الجواب الصحيح</label><select id="qC">' + [0, 1, 2, 3].map(k => '<option value="' + k + '">الخيار ' + (k + 1) + '</option>').join('') + '</select></div></div><label for="qQ">السؤال</label><input id="qQ"><div class="grid">' + [0, 1, 2, 3].map(k => '<div><label for="qo' + k + '">الخيار ' + (k + 1) + '</label><input id="qo' + k + '"></div>').join('') + '</div><label for="qE">الشرح بعد الجواب</label><input id="qE"><p class="msg" id="qMsg" role="status"></p><button class="btn pri" id="addQ">أضف السؤال</button></details></details>';
   const m = $('#iMsg'), save = async (row, what) => { const r = await sb.from('lectures').update(row).eq('id', id); if (r.error) throw r.error; log(what, l.title); note('انحفظ ✓'); vItem(id); };
   $('#itBack').onclick = () => vLib(l.section, l.department_id);
+  if ($('#dkTry')) { $('#dkTry').onclick = () => ssOpen(l); deckGet(l.id).then(D => { const b = $('#dkPrev'); if (b && D && D.slides) b.insertAdjacentHTML('beforeend', '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin-top:12px;width:100%">' + D.slides.map(x => x.url ? '<img src="' + esc(x.url) + '" alt="" loading="lazy" style="width:100%;border-radius:6px">' : '').join('') + '</div>'); }).catch(() => {}); }
   if (me && me.role !== 'trainee') prsCard(l).catch(() => {});
   $$('[data-vis]').forEach(b => b.onclick = async () => { try { await save({staff_only: b.dataset.vis === '1'}, b.dataset.vis === '1' ? 'محاضرة للمدرب بس' : 'محاضرة يشوفها المتدرب'); } catch (x) { msg(m, err(x)); } });
   if ($('#iFull')) $('#iFull').onclick = () => { const e = document.querySelector('.card.simple iframe, .card.simple video'); if (e && e.requestFullscreen) e.requestFullscreen().catch(() => {}); };
@@ -1432,7 +1435,7 @@ async function openReport() {
   const tr = D.people.filter(p => p.role === 'trainee'), appr = tr.filter(p => p.status === 'معتمد');
   const newM = tr.filter(p => (p.created_at || '') >= m0).length, doneM = D.items.filter(x => (x.done_at || '') >= m0).length;
   const st = [0, 0, 0, 0, 0, 0]; tr.forEach(p => { const it = itemsOf(p.id); st[p.status === 'معتمد' ? 5 : (it.length ? curStage(it) - 1 : 0)]++; });
-  const ready = LIB.items.filter(l => l.video_path || l.video_url || l.file_path || l.file_url || l.link_url).length;
+  const ready = LIB.items.filter(l => STATIC_DECKS.has(l.id) || l.video_path || l.video_url || l.file_path || l.file_url || l.link_url).length;
   const rows = tr.map(p => { const it = itemsOf(p.id), dn = it.filter(x => x.status === 'done').length, f = it.filter(x => x.status === 'failed').length; return '<tr><td>' + esc(p.full_name) + '</td><td>' + esc(p.department || '—') + '</td><td>' + (p.status === 'معتمد' ? 'معتمد' : STG[(it.length ? curStage(it) : 1) - 1] || '—') + '</td><td>' + (it.length ? Math.round(100 * dn / it.length) + '%' : '—') + '</td><td>' + (f || '—') + '</td></tr>'; }).join('');
   const box = (n, l) => '<div class="b"><b>' + n + '</b><span>' + l + '</span></div>';
   openPrint(PRINT_HEAD('التقرير الشهري ' + month) + '<style>@page{size:A4;margin:14mm}.h{display:flex;align-items:center;gap:12px;border-bottom:3px solid #1E2275;padding-bottom:10px}.h img{width:52px;height:52px;border-radius:12px}.k{color:#A3560A;font:700 12pt Alexandria}.g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}.b{background:#F1F2FA;border-radius:12px;padding:12px;text-align:center}.b b{display:block;font:800 22pt Alexandria;color:#1E2275}.b span{font-size:10pt}table{width:100%;border-collapse:collapse;font-size:10.5pt}th{background:#1E2275;color:#fff;text-align:right;padding:6px}td{padding:6px;border-bottom:1px solid #E3E1EF}h2{font-size:13pt;margin:16px 0 8px;color:#1E2275}</style></head><body style="padding:0 2mm"><button class="np" onclick="print()">طباعة / حفظ PDF</button><div class="h"><img src="' + LOGO_URL() + '" alt="شعار شركة الأماني"><div><p class="k" style="margin:0">أكاديمية شركة الأماني للتجارة العامة</p><h1 style="font-size:18pt">التقرير الشهري · ' + month + '</h1></div></div>'
@@ -3459,7 +3462,7 @@ sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { me = null; show('pu
   const showBtns = on => document.querySelectorAll('.inst').forEach(b => b.hidden = !on);
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
   /* تحديث تلقائي: إذا نزلت نسخة جديدة، الصفحة تتحدث وحدها من يرجع المستخدم للتطبيق */
-  const BUILD = '2026-12-26a';
+  const BUILD = '2026-12-26b';
   const chkUpd = async () => { try { if (!/^https?:/.test(location.protocol) || document.getElementById('hall') && !document.getElementById('hall').hidden) return; const t = await (await fetch(location.pathname + '?u=' + Date.now(), {cache: 'no-store'})).text(); const m = t.match(/const BUILD = '([^']+)'/); if (m && m[1] !== BUILD) location.reload(); } catch (e) {} };
   setTimeout(chkUpd, 3000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') chkUpd(); }); setInterval(chkUpd, 5 * 60000);
   if (!standalone && ios) showBtns(true);
