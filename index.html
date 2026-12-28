@@ -343,6 +343,40 @@ fieldset.q input{width:20px;min-height:20px;height:20px}
 #tnav button{background:rgba(255,255,255,.08);border:0;color:#DCE5F7;padding:8px 16px;border-radius:10px;font-weight:700;min-height:44px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
 #tnav button[aria-current=page]{background:var(--gold);color:var(--deep)}
 .trainer .side{display:none}.trainer #tnav{display:flex}.trainer .topbar{background:var(--deep)}.trainer .tlabel{display:block}
+/* ===== 🎨 شكل الأماني (ألوان هوية الشركة: النيلي #2E3192 والبرتقالي #F7941D) ===== */
+html.th-amani{--bg:#F4F5FB;--ink:#1B1D4E;--mute:#5F6385;--line:#E4E6F3;--soft:#F2F3FB;--navy:#2E3192;--deep:#1C1E66;--blue:#393DAB;--gold:#F7941D;--goldbg:#FFF3E3;--purple:#5B5FD6;--ok:#16875A;--green:#1D6B55}
+html.th-amani body{background:radial-gradient(1100px 520px at 100% -8%,#E7E8FB 0,rgba(231,232,251,0) 60%),var(--bg)}
+html.th-amani .side{background:linear-gradient(185deg,#1C1E66 0%,#2E3192 58%,#393DAB 100%);border:0;box-shadow:-8px 0 28px rgba(28,30,102,.16)}
+html.th-amani .side .logo{color:#fff;border-bottom-color:rgba(255,255,255,.14)}html.th-amani .side .logo small{color:#FFB25B}
+html.th-amani .side .logo img{box-shadow:0 0 0 2px rgba(255,255,255,.35),0 6px 16px rgba(0,0,0,.25)}
+html.th-amani .mi{color:#DADCFB;position:relative;transition:background .15s,color .15s}html.th-amani .mi:hover{background:rgba(255,255,255,.1);color:#fff}
+html.th-amani .mi[aria-current=page]{background:#fff;color:#2E3192;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+html.th-amani .mi[aria-current=page]::before{content:'';position:absolute;inset-inline-start:-14px;top:9px;bottom:9px;width:5px;border-radius:5px;background:#F7941D}
+html.th-amani .topbar{background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);border-bottom:1px solid var(--line);box-shadow:0 6px 20px rgba(28,30,102,.05);position:sticky;top:0;z-index:20}
+html.th-amani .search input{background:var(--soft);border-color:var(--line);color:var(--ink)}html.th-amani .search input::placeholder{color:#8A8DB0}html.th-amani .search svg{stroke:#8A8DB0}
+html.th-amani .bell{color:#2E3192}html.th-amani .topbar .nm small{color:var(--mute)!important}html.th-amani .topbar .nm b{color:var(--deep)}
+html.th-amani .av{background:linear-gradient(135deg,#F7941D,#FFB25B);color:#fff;box-shadow:0 4px 12px rgba(247,148,29,.35)}
+html.th-amani .av.big,html.th-amani .av.sm{background:#ECEDFB;color:#2E3192;box-shadow:none}
+html.th-amani .trainer .topbar{background:linear-gradient(120deg,#1C1E66,#2E3192);color:#fff}html.th-amani .trainer .topbar .nm b{color:#fff}html.th-amani #tnav button[aria-current=page]{background:#F7941D;color:#fff}
+html.th-amani .card{border-color:#E7E8F5;border-radius:20px;box-shadow:0 1px 2px rgba(28,30,102,.04),0 10px 28px rgba(28,30,102,.06)}
+html.th-amani h1,html.th-amani h2,html.th-amani h3{color:var(--deep);letter-spacing:-.2px}
+html.th-amani .btn{border-radius:12px;transition:transform .12s,box-shadow .15s,background .15s}html.th-amani .btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 18px rgba(28,30,102,.12)}
+html.th-amani .btn.pri{background:linear-gradient(135deg,#2E3192,#393DAB);border-color:#2E3192;color:#fff}
+html.th-amani .btn.gold{background:linear-gradient(135deg,#F7941D,#FFA53A);border-color:#F28A10;color:#fff}
+html.th-amani .btn.ghost{border-color:#D5D7F0;color:#2E3192}
+html.th-amani input:focus,html.th-amani select:focus,html.th-amani textarea:focus{outline:none;border-color:#393DAB;box-shadow:0 0 0 3px rgba(57,61,171,.15);background:#fff}
+html.th-amani .kpi{background:#fff!important;border:1px solid var(--line);box-shadow:0 8px 22px rgba(28,30,102,.06);border-top:5px solid #2E3192}html.th-amani .kpi.b{border-top-color:#16875A}html.th-amani .kpi.c{border-top-color:#F7941D}html.th-amani .kpi.d{border-top-color:#5B5FD6}html.th-amani .kpi b{color:var(--deep)}
+html.th-amani .banner{background:linear-gradient(120deg,#EEEFFD,#E3E5FA);border-color:#DCDEF6}
+html.th-amani .nowc{background:linear-gradient(135deg,#1C1E66,#393DAB)}html.th-amani .nowc .k{color:#FFB25B}
+html.th-amani .tabs button[aria-selected=true]{color:#2E3192;border-bottom-color:#F7941D}
+html.th-amani .li{border-color:#E7E8F5;transition:box-shadow .15s,transform .12s}html.th-amani .li:hover{box-shadow:0 8px 20px rgba(28,30,102,.08);transform:translateY(-1px)}html.th-amani .li .t b{color:var(--deep)}
+html.th-amani .empty{background:linear-gradient(160deg,#F5F6FD,#EEEFFB)}
+html.th-amani table th{background:#F2F3FB;color:var(--deep)}
+html.th-amani .pub-top{background:#1C1E66}html.th-amani .hero{background:linear-gradient(160deg,#1C1E66 0%,#2E3192 60%,#393DAB 100%)}
+html.th-amani .login-side{background:linear-gradient(160deg,#1C1E66,#2E3192 70%,#393DAB)}html.th-amani .logo small{color:#FFB25B}
+html.th-amani .tph{background:linear-gradient(120deg,#1C1E66,#2E3192 65%,#393DAB)}html.th-amani .tph .who .av{background:#F7941D;color:#fff}html.th-amani #tp{background:#F4F5FB}
+.thm{position:relative}.thm>summary{list-style:none;cursor:pointer;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;font-size:20px}.thm>summary::-webkit-details-marker{display:none}
+.thm .thp{position:absolute;top:50px;left:0;z-index:30;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.18);padding:12px;width:270px;display:flex;flex-direction:column;gap:8px}.thm .thp b{font-size:15px}.thm .thp small{color:var(--mute);line-height:1.5}
 .tlabel{display:none;font-weight:800;font-size:18px}.tlabel small{display:block;color:#F0C46A;font-size:12px}
 .cam{background:#0B1F4B;border-radius:16px;aspect-ratio:16/9;position:relative;display:flex;align-items:center;justify-content:center;color:#DCE5F7;text-align:center;overflow:hidden;padding:16px}
 .cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cam .tag{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.5);border-radius:8px;padding:3px 10px;font-size:13px;font-weight:700;z-index:1}
@@ -381,7 +415,7 @@ fieldset.q input{width:20px;min-height:20px;height:20px}
       <header class="topbar">
         <div class="tlabel">لوحة المدرب<small>أكاديمية الأماني</small></div>
         <div class="search" id="searchBox"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#AFC0E3" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" placeholder="ابحث عن متدرب ..." aria-label="بحث"><div class="sres" id="sres" hidden></div></div>
-        <div class="user"><button class="btn sm gold pushb" hidden>🔔 فعّل الإشعارات</button><button class="bell" id="bell" aria-label="الإشعارات"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg><span id="bellN" hidden></span></button>
+        <div class="user"><details class="thm" id="thm" hidden><summary aria-label="شكل النظام" title="شكل النظام">🎨</summary><div class="thp"><b>شكل النظام</b><small>جرّب الشكل الجديد بألوان شركة الأماني. التجربة تبين عندك بس لحد ما تعتمدها للكل.</small><button class="btn sm pri" id="thNew">✨ الشكل الجديد</button><button class="btn sm" id="thOld">↩ رجّعني للسابق</button><hr style="border:0;border-top:1px solid var(--line);width:100%;margin:2px 0"><button class="btn sm gold" id="thAll">✓ اعتمد الشكل اللي شايفه لكل المستخدمين</button><small id="thSt"></small></div></details><button class="btn sm gold pushb" hidden>🔔 فعّل الإشعارات</button><button class="bell" id="bell" aria-label="الإشعارات"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg><span id="bellN" hidden></span></button>
           <div class="nm" style="text-align:left"><small style="color:#AFC0E3">أهلاً وسهلاً</small><br><b id="meName"></b></div><span class="av" id="meAv"></span></div>
         <nav id="tnav" aria-label="قوائم المدرب"></nav>
       </header>
@@ -650,8 +684,25 @@ async function boot() {
   if (error || !data) { show('login'); msg($('#lgMsg'), 'ما لگينا ملفك. ' + (error ? err(error) : '')); return; }
   me = data; if (me.role === 'trainee') { show('tp'); renderTP(); return; } show('app'); renderShell();
 }
+
+/* ===== 🎨 تبديل شكل النظام ===== */
+const thApply = on => { document.documentElement.classList.toggle('th-amani', !!on); };
+try { thApply(localStorage.getItem('uiTheme') === 'amani'); } catch (e) {}
+let TH_ALL = null;
+async function thLoad() {
+  try { const {data} = await sb.from('mkt_kv').select('data').eq('path', 'settings_ui/theme'); TH_ALL = (data && data[0] && data[0].data && data[0].data.theme) || 'old'; } catch (e) { TH_ALL = TH_ALL || 'old'; }
+  let mine = null; try { mine = localStorage.getItem('uiThemeMine'); } catch (e) {}
+  const t = me && me.role === 'admin' ? (mine || 'amani') : TH_ALL;
+  thApply(t === 'amani'); try { localStorage.setItem('uiTheme', t); } catch (e) {}
+  const box = $('#thm'); if (!box) return; box.hidden = !(me && me.role === 'admin');
+  const st = () => { $('#thSt').textContent = 'المعتمد للكل هسه: ' + (TH_ALL === 'amani' ? 'الشكل الجديد' : 'الشكل السابق') + ' · إنت شايف: ' + (document.documentElement.classList.contains('th-amani') ? 'الجديد' : 'السابق'); };
+  const mineSet = v => { try { localStorage.setItem('uiThemeMine', v); localStorage.setItem('uiTheme', v); } catch (e) {} thApply(v === 'amani'); st(); };
+  $('#thNew').onclick = () => mineSet('amani'); $('#thOld').onclick = () => mineSet('old');
+  $('#thAll').onclick = async () => { const v = document.documentElement.classList.contains('th-amani') ? 'amani' : 'old'; const r = await sb.from('mkt_kv').upsert({path: 'settings_ui/theme', coll: 'settings_ui', data: {theme: v, by: me.full_name, at: new Date().toISOString()}}); if (r.error) return $('#thSt').textContent = 'ما انحفظ: ' + err(r.error); TH_ALL = v; log('شكل النظام', v === 'amani' ? 'اعتماد الشكل الجديد للكل' : 'إرجاع الشكل السابق للكل'); note(v === 'amani' ? 'صار الشكل الجديد للكل ✓' : 'رجع الشكل السابق للكل ✓'); st(); };
+  st();
+}
 function renderShell() {
-  pushUI();
+  pushUI(); thLoad();
   const role = me.role;
   $('#meName').textContent = me.full_name; $('#meAv').textContent = initials(me.full_name);
   $('#searchBox').style.display = ['trainee', 'supervisor', 'marketer'].includes(me.role) ? 'none' : '';
@@ -2506,7 +2557,7 @@ async function vBadges() {
     + '<div class="card"><h2>نتائجي</h2><div class="scroll"><table><thead><tr><th>العنصر</th><th>النتيجة</th></tr></thead><tbody>' + (graded.map(i => '<tr><td>' + esc(i.title) + '</td><td><b>' + esc(i.grade) + '</b></td></tr>').join('') || '<tr><td colspan="2" class="muted">ماكو نتائج بعد.</td></tr>') + '</tbody></table></div>'
     + '<h3 style="margin-top:16px">محاولات الاختبارات</h3><div class="scroll"><table><thead><tr><th>الاختبار</th><th>الدرجة</th><th>النتيجة</th><th>التاريخ</th></tr></thead><tbody>' + ((att || []).map(a => '<tr><td>' + esc(a.tests && a.tests.title) + '</td><td>' + a.score + '</td><td><span class="pill ' + (a.passed ? 'p-ok' : 'p-bad') + '">' + (a.passed ? 'ناجح' : 'راسب') + '</span></td><td>' + new Date(a.created_at).toLocaleDateString('ar-IQ') + '</td></tr>').join('') || '<tr><td colspan="4" class="muted">—</td></tr>') + '</tbody></table></div></div>';
 }
-function renderTP() {
+function renderTP() { thLoad();
   TP.sel = null; CELEB = null; pushUI();
   const NI = {track: 'track', sim: 'people', badges: 'star', tlive: 'live', tmkt: 'mega'}; $$('#tpN [data-p]').forEach(b => { if (!b.querySelector('svg')) b.insertAdjacentHTML('afterbegin', ic(NI[b.dataset.p], 'currentColor', 20)); });
   $('#tpName').textContent = me.full_name; $('#tpAv').textContent = initials(me.full_name); $('#tpDep').textContent = me.department ? 'قسم ' + me.department : 'متدرب';
@@ -3747,7 +3798,7 @@ sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { me = null; show('pu
   const showBtns = on => document.querySelectorAll('.inst').forEach(b => b.hidden = !on);
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
   /* تحديث تلقائي: إذا نزلت نسخة جديدة، الصفحة تتحدث وحدها من يرجع المستخدم للتطبيق */
-  const BUILD = '2026-12-28b';
+  const BUILD = '2026-12-28c';
   const chkUpd = async () => { try { if (!/^https?:/.test(location.protocol) || document.getElementById('hall') && !document.getElementById('hall').hidden) return; const t = await (await fetch(location.pathname + '?u=' + Date.now(), {cache: 'no-store'})).text(); const m = t.match(/const BUILD = '([^']+)'/); if (m && m[1] !== BUILD) location.reload(); } catch (e) {} };
   setTimeout(chkUpd, 3000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') chkUpd(); }); setInterval(chkUpd, 5 * 60000);
   if (!standalone && ios) showBtns(true);
