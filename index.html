@@ -351,6 +351,25 @@ fieldset.q input{width:20px;min-height:20px;height:20px}
 .tcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
 @media (max-width:900px){.shell{flex-direction:column}.side{width:auto;height:auto;position:static;flex-direction:row;overflow-x:auto;padding:8px;border:0;border-bottom:1px solid var(--line)}.side .logo{display:none}.mi{width:auto;white-space:nowrap;flex:none}.side>nav{display:flex!important;gap:4px}.user .nm{display:none}}
 @media print{.side,.topbar,.no-print{display:none!important}.content{padding:0}}
+.brep{background:#F7F4FD;border-radius:22px;padding:14px;margin-bottom:16px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.brH{display:flex;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(120deg,#3B1C8C,#7C4DDB);color:#fff;border-radius:16px;padding:14px 20px;margin-bottom:12px}.brH h2{margin:0;color:#fff;font-size:24px}.brH small{opacity:.9}.brLogo{font-weight:800;font-size:18px;text-align:left}.brLogo small{display:block;font-weight:600;font-size:12px;opacity:.85}
+.brG{display:grid;grid-template-columns:220px 1fr;gap:12px}.brMain{display:flex;flex-direction:column;gap:12px;min-width:0}
+.brRow3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.brRow4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.brBox{background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 2px 10px rgba(59,28,140,.07);min-width:0}.brBox h4{margin:0 0 8px;color:#2B1660;font-size:16px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.brSide{display:flex;flex-direction:column;gap:12px}.brSrc{display:grid;grid-template-columns:1fr auto;gap:0 6px;padding:8px 10px;border-radius:12px;background:#F4F1FB;margin-top:6px;color:#888}.brSrc.on{color:#2B1660}.brSrc small{grid-column:1;font-size:12px}.brSrc span{grid-row:1/3;grid-column:2;align-self:center;color:#7C4DDB;font-size:18px}
+.brPerson{display:flex;align-items:center;gap:12px}.brAv{width:78px;height:78px;border-radius:18px;background:linear-gradient(135deg,#7C4DDB,#3B1C8C);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;flex:none}.brPerson h3{margin:0 0 6px;font-size:24px;color:#2B1660}.brFp{background:#F4F1FB;border-radius:10px;padding:6px 10px;font-weight:700}
+.brDon{--p:0;width:130px;height:130px;margin:4px auto;border-radius:50%;background:conic-gradient(#6D3FD0 calc(var(--p)*1%),#E6DEF8 0);display:flex;align-items:center;justify-content:center}.brDon span{width:96px;height:96px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:28px;font-weight:800;color:#2B1660}.brDon small{font-size:13px;font-weight:700}
+.brPer{align-self:flex-start;background:#fff;border:2px solid #CDB8F5;border-radius:12px;padding:6px 12px;font-weight:700;color:#2B1660;font-size:14px}
+.brDl{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;margin:0}.brDl dt{font-weight:800;color:#2B1660}.brDl dd{margin:0}
+.brBar{display:grid;grid-template-columns:minmax(110px,1fr) 1.3fr auto auto;gap:6px;align-items:center;margin:7px 0;font-size:14px}.brBar i{height:10px;background:#EEE8FA;border-radius:8px;overflow:hidden}.brBar i b{display:block;height:100%;background:linear-gradient(90deg,#B79AF0,#6D3FD0);border-radius:8px}.brBar em{font-style:normal;font-weight:800;color:#2B1660}
+.brSum{line-height:1.9;margin:0}.brL{list-style:none;margin:0;padding:0}.brL li{display:flex;gap:8px;padding:5px 0;border-bottom:1px dashed #EEE8FA;line-height:1.6}
+.brNote{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed #EEE8FA;line-height:1.6}.brChip{background:#7C4DDB;color:#fff;border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700;white-space:nowrap}
+.brTag{display:inline-block;border-radius:8px;padding:1px 7px;font-size:11px;font-weight:800;background:#EEE;color:#555}.brTag.bdoc{background:#DDF3E6;color:#16653A}.brTag.bai{background:#FFF0D6;color:#8A5A00}
+.brWave{display:flex;gap:2px;align-items:center;height:28px}.brWave i{width:3px;background:#7C4DDB;border-radius:2px;opacity:.5}.brWave.on i{animation:brw .8s infinite alternate}.brWave.on i:nth-child(2n){animation-delay:.2s}.brWave.on i:nth-child(3n){animation-delay:.4s}@keyframes brw{to{transform:scaleY(.4);opacity:1}}
+.brRisk{display:flex;gap:4px;align-items:center}.brRisk i{width:28px;height:12px;border-radius:4px}.brRisk b{margin-inline-start:10px;font-size:20px}
+.brQ{background:#F4F1FB;border-radius:12px;padding:8px 12px;margin:6px 0}.brA{background:#fff;border:1px solid #E6DEF8;border-radius:12px;padding:8px 12px;margin:0 0 8px;line-height:1.8}
+@media (max-width:1100px){.brG{grid-template-columns:1fr}.brRow4{grid-template-columns:repeat(2,1fr)}}@media (max-width:760px){.brRow3,.brRow4{grid-template-columns:1fr}}
+@media print{.brep{padding:0;background:#fff}.brG{grid-template-columns:180px 1fr}.brRow3{grid-template-columns:repeat(3,1fr)}.brRow4{grid-template-columns:repeat(4,1fr)}.brBox{box-shadow:none;border:1px solid #E6DEF8;break-inside:avoid}}
 </style>
 <div id="app" hidden>
   <div class="shell">
@@ -410,7 +429,7 @@ fieldset.q input{width:20px;min-height:20px;height:20px}
 .orb{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F0C46A,#D9A441 45%,#8A6418);box-shadow:0 0 0 14px rgba(217,164,65,.14),0 0 0 30px rgba(217,164,65,.07);display:flex;align-items:center;justify-content:center;flex:none}
 .talking .orb,.orb.on{animation:pulse 1.4s infinite ease-in-out}@keyframes pulse{50%{box-shadow:0 0 0 22px rgba(217,164,65,.2),0 0 0 46px rgba(217,164,65,.08)}}
 .cap{background:rgba(0,0,0,.35);border-radius:14px;padding:12px 18px;font-size:clamp(17px,1.6vw,22px);line-height:1.7;max-width:900px}
-.hctl{display:flex;flex-wrap:wrap;gap:8px}.hctl button{background:rgba(255,255,255,.08);color:#DCE5F7;border:1px solid #2A4A8C;border-radius:10px;min-height:40px;padding:0 12px;font-weight:700;cursor:pointer}
+.hctl{display:flex;flex-wrap:wrap;gap:8px}.hfloat{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:9990;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;align-items:center;background:rgba(6,16,42,.88);border:1px solid #2A4A8C;border-radius:16px;padding:8px 10px;max-width:96vw;box-shadow:0 8px 30px rgba(0,0,0,.4);transition:opacity .35s}.hfloat.idle{opacity:0;pointer-events:none}.hfloat button{background:rgba(255,255,255,.08);color:#DCE5F7;border:1px solid #2A4A8C;border-radius:10px;min-height:40px;padding:0 12px;font-weight:700;cursor:pointer;font-family:inherit}.hfloat button:hover{background:rgba(255,255,255,.18)}.hfloat .hsep{width:100%;height:0}.hfloat .hx{border-color:#8A2B2B;color:#FFB4B4}.hrate{min-width:52px;text-align:center;font-weight:800;color:#F0C46A}#hall .s3cap{font-size:calc(var(--capS,1) * 1em)}#hall.nocap .s3cap{display:none!important}.hctl button{background:rgba(255,255,255,.08);color:#DCE5F7;border:1px solid #2A4A8C;border-radius:10px;min-height:40px;padding:0 12px;font-weight:700;cursor:pointer}
 </style>
 <div id="hall" class="hall" hidden>
   <div class="hh">
@@ -424,10 +443,12 @@ fieldset.q input{width:20px;min-height:20px;height:20px}
       <div class="ai" id="aiBox"><div class="row sp"><div class="who"><span class="bub"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D9A441" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12h2M8 8v8M12 5v14M16 8v8M20 12h0"/></svg></span><div><b style="font-size:18px">المحاضر</b><br><span id="aiSt" style="font-size:14px;font-weight:700;color:#1E8E5A">بالانتظار</span></div></div><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div><p id="aiLine">أهلاً بيكم بأكاديمية الأماني.</p></div>
       <div class="dk" id="hQs"><b>أسئلة المتدربين</b></div>
       <div class="dk qrw"><div id="qrBox" aria-hidden="true"></div><div><b style="font-size:16px">امسح للانضمام</b><br><span style="color:#AFC0E3;font-size:14px;line-height:1.6">افتح الكاميرا وامسح الرمز، وسجّل دخولك. تدخل للجلسة مباشرة.</span></div></div>
+      
       <div class="hctl"><button id="hCam">تشغيل كاميرا القاعة</button><button id="hBc">📱 بث للموبايلات</button><button id="hVoice">الصوت: يشتغل</button><button id="hFull">ملء الشاشة</button><button id="hExit">⏹ إنهاء المحاضرة والخروج</button></div>
       <video id="camV" hidden muted playsinline></video><canvas id="camC" width="320" height="180" hidden></canvas>
     </aside>
   </div>
+  <div id="hFloat" class="hfloat" role="toolbar" aria-label="التحكم بالعرض"><button id="hPz">⏸ إيقاف مؤقت</button><button id="hNx">⏭ التالي</button><button id="hSlow" aria-label="أبطأ">🐢 أبطأ</button><span id="hRate" class="hrate">1.2×</span><button id="hFast" aria-label="أسرع">🐇 أسرع</button><button id="hVdn" aria-label="خفّض الصوت">🔉 أوطأ</button><span id="hVol" class="hrate">100%</span><button id="hVup" aria-label="علّي الصوت">🔊 أعلى</button><button id="hCapM" aria-label="صغّر الخط">أ−</button><button id="hCapP" aria-label="كبّر الخط">أ+</button><button id="hCapT">💬 إخفاء الكتابة</button><span class="hsep" aria-hidden="true"></span></div>
   <div id="hTv" class="htv" hidden><video playsinline autoplay></video><span>المدرب</span></div>
 </div>
 
@@ -617,7 +638,7 @@ $('#lgPass').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); doL
 
 const MENUS = {
   admin: [['dash', 'الرئيسية', 'home'], ['tday', 'مهام اليوم', 'check'], ['people', 'المتدربون', 'people'], ['lib', 'المكتبة', 'book'], ['path', 'المسار', 'route'], ['live', 'القاعة التفاعلية', 'live'], ['found', 'فترة التأسيس', 'seed'], ['bank', 'بنك المعلومات', 'db'], ['mkt', 'التسويق', 'mega'], ['cards', 'بطاقة التميّز', 'medal'], ['simsa', 'مواقف التدريب', 'msg'], ['tai', 'مارد الأماني', 'ai'], ['perms', 'الصلاحيات', 'shield']],
-  trainer: [['tday', 'مهام اليوم', 'check'], ['tmine', 'متدربيني', 'people'], ['lib', 'المكتبة', 'book'], ['live', 'القاعة التفاعلية', 'live'], ['found', 'فترة التأسيس', 'seed'], ['bank', 'بنك المعلومات', 'db'], ['mkt', 'التسويق', 'mega'], ['cards', 'بطاقة التميّز', 'medal'], ['simsa', 'مواقف التدريب', 'msg'], ['tai', 'مارد الأماني', 'ai']],
+  trainer: [['tday', 'مهام اليوم', 'check'], ['tmine', 'متدربيني', 'people'], ['lib', 'المكتبة', 'book'], ['live', 'القاعة التفاعلية', 'live'], ['bank', 'بنك المعلومات', 'db'], ['found', 'فترة التأسيس', 'seed'], ['bank', 'بنك المعلومات', 'db'], ['mkt', 'التسويق', 'mega'], ['cards', 'بطاقة التميّز', 'medal'], ['simsa', 'مواقف التدريب', 'msg'], ['tai', 'مارد الأماني', 'ai']],
   supervisor: [['bank', 'بنك المعلومات', 'db']],
   marketer: [['bank', 'بنك المعلومات', 'db'], ['mkt', 'التسويق', 'mega']],
   trainee: [['track', 'مساري', 'track'], ['tlive', 'الجلسة المباشرة', 'live'], ['results', 'نتائجي', 'star'], ['profile', 'ملفي', 'user']]
@@ -650,7 +671,7 @@ function go(p, arg) {
   if (typeof sayStop === 'function') sayStop();
   clearInterval(timer); stopLive(); page = p;
   $$('#menu [data-p], #tnav [data-p], #tpN [data-p]').forEach(b => b.setAttribute('aria-current', b.dataset.p === p ? 'page' : 'false')); window.scrollTo(0, 0);
-  ({tday: vTDay, tmine: vTMine, tai: vTAI, dash: vDash, people: vPeople, person: vPerson, live: vLive, lectures: vLectures, tests: vTests, perms: vPerms, track: vTrack, form: vForm, formtpl: vFormTpl, lib: vLib, path: vPath, sim: vSim, badges: vBadges, tlive: vTLive, results: vResults, profile: vProfile, found: vFound, cards: vCards, simsa: vSimA, bank: vBank, mkt: vMkt, tmkt: vTMkt})[p](arg);
+  ({tday: vTDay, tmine: vTMine, tai: vTAI, dash: vDash, people: vPeople, person: vPerson, live: vLive, lectures: vLectures, tests: vTests, perms: vPerms, track: vTrack, form: vForm, formtpl: vFormTpl, lib: vLib, path: vPath, sim: vSim, badges: vBadges, tlive: vTLive, results: vResults, profile: vProfile, found: vFound, cards: vCards, simsa: vSimA, bank: vBank, bankrep: vBankRep, mkt: vMkt, tmkt: vTMkt})[p](arg);
 }
 
 /* ---------- تحميل بيانات الكادر ---------- */
@@ -1731,7 +1752,7 @@ async function addTrainerCode() {
 }
 
 /* ================= 🗂️ بنك المعلومات ================= */
-const RESTR = {supervisor: ['bank'], marketer: ['bank', 'mkt']};
+const RESTR = {supervisor: ['bank', 'bankrep'], marketer: ['bank', 'bankrep', 'mkt']};
 const todayISO = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 async function vBank(pid) {
   loading(); await libLoad();
@@ -1741,20 +1762,22 @@ async function vBank(pid) {
   if (pid) { const p = people.find(x => x.id === +pid); if (p) return bankPerson(p, crit); }
   const deps = LIB.deps.map(d => d.name), depOpts = sel => '<option value="">كل الأقسام</option>' + deps.map(n => '<option' + (n === sel ? ' selected' : '') + '>' + esc(n) + '</option>').join('');
   C().innerHTML = '<div class="card simple"><div class="row sp"><h2 style="margin:0">🗂️ بنك المعلومات</h2><span class="pill">' + people.length + ' موظف</span></div><p class="muted" style="margin:6px 0 0">معلومات ومتابعة كل الموجودين بالشركة. اختار الموظف وسجّل الرصد الميداني.</p></div>'
-    + '<div class="card simple"><div class="inl" style="flex-wrap:wrap;gap:8px"><input id="bkQ" placeholder="🔎 دوّر بالاسم" style="max-width:240px"><select id="bkD" style="max-width:240px">' + depOpts('') + '</select><button class="btn gold" id="bkAddB">+ موظف جديد</button>' + (staff ? '<button class="btn" id="bkCritB">⚙ بنود الرصد</button>' : '') + (me.role === 'admin' ? '<button class="btn" id="bkImp">↻ أضف موظفي النظام</button>' : '') + '</div>'
-    + '<div id="bkAdd" hidden style="margin-top:10px;border-top:1px solid var(--line);padding-top:10px"><div class="grid"><div><label for="bkN">الاسم الكامل</label><input id="bkN"></div><div><label for="bkDp">القسم</label><select id="bkDp"><option value="">—</option>' + deps.map(n => '<option>' + esc(n) + '</option>').join('') + '</select></div><div><label for="bkJ">العنوان الوظيفي</label><input id="bkJ"></div><div><label for="bkP">رقم الهاتف</label><input id="bkP" dir="ltr" inputmode="tel"></div></div><button class="btn grn" id="bkSave" style="margin-top:8px">💾 احفظ</button></div>'
-    + '<div id="bkCrit" hidden style="margin-top:10px;border-top:1px solid var(--line);padding-top:10px"></div><p class="msg" id="bkMsg"></p></div>'
+    + (bCanAI() ? '<div class="card simple" style="background:linear-gradient(135deg,#F3EEFF,#fff);border:2px solid #CDB8F5"><h3 style="margin:0 0 4px">🧠 استعلام ذكي عن موظف</h3><p class="muted" style="margin:0 0 8px">اكتب الاسم أو رقم البصمة، والذكاء يجمع كل بياناته من كل المصادر ويطلع تقرير كامل.</p><div class="inl"><input id="bqQ" placeholder="الاسم أو رقم البصمة" list="bqL"><datalist id="bqL">' + people.map(p => '<option value="' + esc(p.full_name) + '">' + esc(p.fingerprint || '') + '</option>').join('') + '</datalist><button class="btn pri" id="bqGo">📊 اطلع التقرير</button></div><div id="bqR"></div></div>' : '')
+    + '<div class="card simple"><div class="inl" style="flex-wrap:wrap;gap:8px"><input id="bkQ" placeholder="🔎 دوّر بالاسم أو البصمة" style="max-width:240px"><select id="bkD" style="max-width:240px">' + depOpts('') + '</select><button class="btn gold" id="bkAddB">+ موظف جديد</button><button class="btn" id="bkXl">📥 استيراد إكسل</button>' + (me.role === 'admin' ? '<button class="btn" id="bkPerm">🔐 صلاحيات التقرير</button>' : '') + (staff ? '<button class="btn" id="bkCritB">⚙ بنود الرصد</button>' : '') + (me.role === 'admin' ? '<button class="btn" id="bkImp">↻ أضف موظفي النظام</button>' : '') + '</div>'
+    + '<div id="bkAdd" hidden style="margin-top:10px;border-top:1px solid var(--line);padding-top:10px"><div class="grid"><div><label for="bkN">الاسم الكامل</label><input id="bkN"></div><div><label for="bkF">رقم البصمة</label><input id="bkF" dir="ltr" inputmode="numeric"></div><div><label for="bkH">تاريخ المباشرة</label><input type="date" id="bkH"></div><div><label for="bkDp">القسم</label><select id="bkDp"><option value="">—</option>' + deps.map(n => '<option>' + esc(n) + '</option>').join('') + '</select></div><div><label for="bkJ">العنوان الوظيفي</label><input id="bkJ"></div><div><label for="bkP">رقم الهاتف</label><input id="bkP" dir="ltr" inputmode="tel"></div></div><button class="btn grn" id="bkSave" style="margin-top:8px">💾 احفظ</button></div>'
+    + '<div id="bkCrit" hidden style="margin-top:10px;border-top:1px solid var(--line);padding-top:10px"></div><div id="bkXb" hidden style="margin-top:10px;border-top:1px solid var(--line);padding-top:10px"></div><div id="bkPb" hidden style="margin-top:10px;border-top:1px solid var(--line);padding-top:10px"></div><p class="msg" id="bkMsg"></p></div>'
     + '<div class="card simple"><div class="libl" id="bkL"></div></div>';
   const draw = () => {
-    const q = normA($('#bkQ').value), d = $('#bkD').value, L = people.filter(p => (!q || normA(p.full_name).includes(q)) && (!d || p.department === d));
-    $('#bkL').innerHTML = L.length ? L.map(p => '<button class="li" data-bk="' + p.id + '"><span class="num" style="background:#13306B">' + esc(initials(p.full_name)) + '</span><span class="t"><b>' + esc(p.full_name) + '</b><small class="muted">' + esc([p.department, p.job].filter(Boolean).join(' · ') || '—') + '</small></span></button>').join('') : '<p class="muted" style="margin:6px">ماكو أسماء. اضغط «+ موظف جديد».</p>';
+    const q = normA($('#bkQ').value), d = $('#bkD').value, L = people.filter(p => (!q || normA(p.full_name).includes(q) || bFp(p.fingerprint).includes(bFp($('#bkQ').value))) && (!d || p.department === d));
+    $('#bkL').innerHTML = L.length ? L.map(p => '<button class="li" data-bk="' + p.id + '"><span class="num" style="background:#13306B">' + esc(initials(p.full_name)) + '</span><span class="t"><b>' + esc(p.full_name) + '</b><small class="muted">' + esc([p.fingerprint ? '🔢 ' + p.fingerprint : '', p.department, p.job].filter(Boolean).join(' · ') || '—') + '</small></span></button>').join('') : '<p class="muted" style="margin:6px">ماكو أسماء. اضغط «+ موظف جديد».</p>';
     $$('[data-bk]').forEach(b => b.onclick = () => go('bank', b.dataset.bk));
   };
   draw(); $('#bkQ').oninput = draw; $('#bkD').onchange = draw;
   $('#bkAddB').onclick = () => { $('#bkAdd').hidden = !$('#bkAdd').hidden; $('#bkN').focus(); };
   $('#bkSave').onclick = async () => {
     const n = $('#bkN').value.trim(); if (n.length < 3) return $('#bkN').focus();
-    const r = await sb.from('bank_people').insert({full_name: n, department: $('#bkDp').value, job: $('#bkJ').value.trim(), phone: $('#bkP').value.trim(), notes: '', active: true}).select().single();
+    const fp = bFp($('#bkF').value); if (fp && people.some(p => bFp(p.fingerprint) === fp)) return msg($('#bkMsg'), 'رقم البصمة هذا موجود لموظف ثاني.');
+    const r = await sb.from('bank_people').insert({full_name: n, fingerprint: fp || null, hire_date: $('#bkH').value || null, department: $('#bkDp').value, job: $('#bkJ').value.trim(), phone: $('#bkP').value.trim(), notes: '', active: true}).select().single();
     if (r.error) return msg($('#bkMsg'), err(r.error)); log('بنك المعلومات: إضافة', n); go('bank', r.data.id);
   };
   if ($('#bkImp')) $('#bkImp').onclick = async () => {
@@ -1764,6 +1787,13 @@ async function vBank(pid) {
     const r = await sb.from('bank_people').insert(add); if (r.error) return msg($('#bkMsg'), err(r.error)); note('انضاف ' + add.length + ' موظف ✓'); vBank();
   };
   if ($('#bkCritB')) $('#bkCritB').onclick = () => { const b = $('#bkCrit'); b.hidden = !b.hidden; if (!b.hidden) bankCritUI(b); };
+  $('#bkXl').onclick = () => { const b = $('#bkXb'); b.hidden = !b.hidden; if (!b.hidden) bankImportUI(b, people, draw); };
+  if ($('#bkPerm')) $('#bkPerm').onclick = () => { const b = $('#bkPb'); b.hidden = !b.hidden; if (!b.hidden) bankPermUI(b); };
+  if ($('#bqGo')) {
+    const find = () => { const v = $('#bqQ').value.trim(), f = bFp(v), n = normA(v); if (!v) return []; return people.filter(p => (f && bFp(p.fingerprint) === f) || normA(p.full_name) === n || (n.length > 2 && normA(p.full_name).includes(n))); };
+    $('#bqGo').onclick = () => { const L = find(); if (L.length === 1) return go('bankrep', L[0].id); $('#bqR').innerHTML = L.length ? '<div class="libl" style="margin-top:8px">' + L.map(p => '<button class="li" data-bq="' + p.id + '"><span class="t"><b>' + esc(p.full_name) + '</b><small class="muted">' + esc(p.fingerprint || '') + '</small></span></button>').join('') + '</div>' : '<p class="msg err">ما لگيت موظف بهالاسم أو الرقم.</p>'; $$('[data-bq]').forEach(b => b.onclick = () => go('bankrep', b.dataset.bq)); };
+    $('#bqQ').onkeydown = e => { if (e.key === 'Enter') $('#bqGo').click(); };
+  }
 }
 const BAUD = {sup: {n: 'قائمة مهام مشرف الصالة', d: 'متابعة جميع الموظفين والموظفات مع إعطاء الأولوية لمتابعة الموظفين.', c: '#1E6E8A'}, mkt: {n: 'قائمة مهام موظفات التسويق', d: 'الرصد الميداني لجميع الموظفين مع إعطاء الأولوية لمتابعة الموظفات.', c: '#B4366B'}};
 const myAud = () => me.role === 'supervisor' ? ['sup'] : me.role === 'marketer' ? ['mkt'] : ['sup', 'mkt'];
@@ -1782,18 +1812,18 @@ async function bankPerson(p, crit, aud) {
   const L = crit.filter(c => (c.audience || 'all') === aud), G = [...new Set(L.map(c => c.grp || ''))], B = BAUD[aud], st = {}; L.forEach(c => st[c.id] = false);
   const vis = E.filter(e => { const c = cAll.find(x => x.id === e.criterion_id); return !c || auds.includes(c.audience); });
   C().innerHTML = '<div class="card simple"><div class="row sp"><button class="btn sm" id="bkBack">→ بنك المعلومات</button><span class="muted">' + esc(todayISO()) + '</span></div>'
-    + '<div class="row" style="gap:12px;margin-top:8px"><span class="av" style="width:52px;height:52px;font-size:18px">' + esc(initials(p.full_name)) + '</span><div><h2 style="margin:0">' + esc(p.full_name) + '</h2><span class="muted">' + esc([p.department, p.job, p.phone].filter(Boolean).join(' · ') || '—') + '</span></div><button class="btn sm" id="bkEdB" style="margin-inline-start:auto">✎ تعديل المعلومات</button></div>'
-    + '<div id="bkEd" hidden style="margin-top:10px"><div class="grid"><div><label for="eN">الاسم</label><input id="eN" value="' + esc(p.full_name) + '"></div><div><label for="eD">القسم</label><select id="eD"><option value="">—</option>' + LIB.deps.map(d => '<option' + (d.name === p.department ? ' selected' : '') + '>' + esc(d.name) + '</option>').join('') + '</select></div><div><label for="eJ">العنوان الوظيفي</label><input id="eJ" value="' + esc(p.job) + '"></div><div><label for="eP">الهاتف</label><input id="eP" dir="ltr" value="' + esc(p.phone) + '"></div></div><label for="eT">ملاحظات عامة</label><textarea id="eT" rows="2">' + esc(p.notes) + '</textarea><button class="btn grn" id="eSave" style="margin-top:6px">💾 احفظ</button></div></div>'
+    + '<div class="row" style="gap:12px;margin-top:8px"><span class="av" style="width:52px;height:52px;font-size:18px">' + esc(initials(p.full_name)) + '</span><div><h2 style="margin:0">' + esc(p.full_name) + '</h2><span class="muted">' + esc([p.fingerprint ? 'رقم البصمة ' + p.fingerprint : '', p.department, p.job, p.hire_date ? 'باشر ' + p.hire_date : '', p.phone].filter(Boolean).join(' · ') || '—') + '</span></div><div class="inl" style="margin-inline-start:auto;gap:6px">' + (bCanAI() ? '<button class="btn pri sm" id="bkRep">📊 التقرير الذكي</button>' : '') + '<button class="btn sm" id="bkEdB">✎ تعديل المعلومات</button></div></div>'
+    + '<div id="bkEd" hidden style="margin-top:10px"><div class="grid"><div><label for="eN">الاسم</label><input id="eN" value="' + esc(p.full_name) + '"></div><div><label for="eD">القسم</label><select id="eD"><option value="">—</option>' + LIB.deps.map(d => '<option' + (d.name === p.department ? ' selected' : '') + '>' + esc(d.name) + '</option>').join('') + '</select></div><div><label for="eJ">العنوان الوظيفي</label><input id="eJ" value="' + esc(p.job) + '"></div><div><label for="eF">رقم البصمة</label><input id="eF" dir="ltr" value="' + esc(p.fingerprint || '') + '"></div><div><label for="eH">تاريخ المباشرة</label><input type="date" id="eH" value="' + esc(p.hire_date || '') + '"></div><div><label for="eP">الهاتف</label><input id="eP" dir="ltr" value="' + esc(p.phone) + '"></div></div><label for="eT">ملاحظات عامة</label><textarea id="eT" rows="2">' + esc(p.notes) + '</textarea><button class="btn grn" id="eSave" style="margin-top:6px">💾 احفظ</button></div></div>'
     + (auds.length > 1 ? '<div class="row" style="gap:8px;margin:0 0 10px">' + auds.map(a => '<button class="btn' + (a === aud ? ' pri' : '') + '" data-aud="' + a + '">' + BAUD[a].n + '</button>').join('') + '</div>' : '')
     + '<div class="card simple" style="padding:0;overflow:hidden"><div style="background:' + B.c + ';color:#fff;padding:16px 20px"><h3 style="margin:0;color:#fff">' + B.n + '</h3><small style="opacity:.9">' + B.d + '</small></div><div style="padding:14px 18px"><p class="pill" style="display:inline-block;margin:0 0 8px">✓ يؤشَّر المربع عند إنجاز المهمة وتوثيق نتائجها، وليس باعتباره درجة تقييم</p>'
     + (L.length ? [0].map(() => L.slice().sort((x, y) => x.sort - y.sort || x.id - y.id).map((c, k) => { const l = last(c.id); return '<div class="bkR"><label class="bkC"><input type="checkbox" data-chk="' + c.id + '"><span><b class="bkNum" style="color:' + B.c + '">' + (k + 1) + '.</b> ' + esc(c.name) + '</span></label><input class="bkN" data-note="' + c.id + '" placeholder="ملاحظة (اختياري)"><small class="muted bkL">' + (l ? (l.ok ? '✓ ' : '• ') + esc(l.by_name) + ' (' + esc(l.by_role) + ') · ' + dt(l.created_at) : '') + '</small></div>'; }).join('')).join('')
       + '<button class="btn gold" id="bkGo" style="margin-top:12px;min-width:200px">💾 احفظ الرصد</button>' : '<p class="muted">ماكو بنود بهالقائمة بعد.</p>') + '<p class="msg" id="bkM"></p></div></div>'
-    + '<div class="card simple"><h3 style="margin:0 0 8px">🗓️ السجل</h3>' + (error ? '<p class="msg err">' + esc(err(error)) + '</p>' : vis.length ? '<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>التاريخ</th><th>البند</th><th>الحالة</th><th>الملاحظة</th><th>سجّلها</th><th></th></tr></thead><tbody>'
+    + '<div id="bkRec"></div><div class="card simple"><h3 style="margin:0 0 8px">🗓️ سجل الرصد الميداني</h3>' + (error ? '<p class="msg err">' + esc(err(error)) + '</p>' : vis.length ? '<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>التاريخ</th><th>البند</th><th>الحالة</th><th>الملاحظة</th><th>سجّلها</th><th></th></tr></thead><tbody>'
       + vis.map(e => '<tr><td style="white-space:nowrap">' + esc(e.day) + '</td><td>' + esc(cn(e.criterion_id)) + '</td><td>' + (e.ok ? '<span class="pill p-ok">✓ تم</span>' : '—') + '</td><td>' + esc(e.note || '') + '</td><td>' + esc(e.by_name) + '<br><small class="muted">' + esc(e.by_role) + '</small></td><td>' + (e.by_id === me.id || me.role === 'admin' ? '<button class="btn sm" data-edel="' + e.id + '" aria-label="حذف">🗑</button>' : '') + '</td></tr>').join('') + '</tbody></table></div>' : '<p class="muted">ماكو تسجيلات بعد.</p>') + '</div>';
-  $('#bkBack').onclick = () => go('bank');
+  $('#bkBack').onclick = () => go('bank'); if ($('#bkRep')) $('#bkRep').onclick = () => go('bankrep', p.id); bankRecUI($('#bkRec'), p).catch(() => {});
   $$('[data-aud]').forEach(b => b.onclick = () => bankPerson(p, crit, b.dataset.aud));
   $('#bkEdB').onclick = () => { $('#bkEd').hidden = !$('#bkEd').hidden; };
-  $('#eSave').onclick = async () => { const r = await sb.from('bank_people').update({full_name: $('#eN').value.trim() || p.full_name, department: $('#eD').value, job: $('#eJ').value.trim(), phone: $('#eP').value.trim(), notes: $('#eT').value.trim()}).eq('id', p.id); if (r.error) return msg($('#bkM'), err(r.error)); note('انحفظت ✓'); go('bank', p.id); };
+  $('#eSave').onclick = async () => { const r = await sb.from('bank_people').update({full_name: $('#eN').value.trim() || p.full_name, fingerprint: bFp($('#eF').value) || null, hire_date: $('#eH').value || null, department: $('#eD').value, job: $('#eJ').value.trim(), phone: $('#eP').value.trim(), notes: $('#eT').value.trim()}).eq('id', p.id); if (r.error && /duplicate|unique/i.test(r.error.message || '')) return msg($('#bkM'), 'رقم البصمة هذا موجود لموظف ثاني.'); if (r.error) return msg($('#bkM'), err(r.error)); note('انحفظت ✓'); go('bank', p.id); };
   if ($('#bkGo')) $('#bkGo').onclick = async () => {
     const rows = L.map(c => ({person_id: p.id, criterion_id: c.id, ok: $('[data-chk="' + c.id + '"]').checked, note: $('[data-note="' + c.id + '"]').value.trim(), day: todayISO(), by_id: me.id, by_name: me.full_name, by_role: ROLE[me.role] || ''})).filter(r => r.ok || r.note);
     if (!rows.length) return msg($('#bkM'), 'ما أشّرت شي. أشّر المهمة اللي أنجزتها أو اكتب ملاحظة.');
@@ -1801,6 +1831,228 @@ async function bankPerson(p, crit, aud) {
     log('بنك المعلومات: رصد', p.full_name + ' · ' + rows.length + ' بند'); note('انحفظ الرصد ✓'); bankPerson(p, crit, aud);
   };
   $$('[data-edel]').forEach(b => b.onclick = async () => { const r = await sb.from('bank_entries').delete().eq('id', +b.dataset.edel); if (r.error) return msg($('#bkM'), err(r.error)); bankPerson(p, crit, aud); });
+}
+
+/* ================= 🧠 بنك المعلومات الذكي ================= */
+const BIND = [['perf', 'الأداء والمبيعات', '📈'], ['cust', 'التعامل مع الزبائن', '🤝'], ['disc', 'الانضباط والالتزام', '📅'], ['team', 'روح الفريق', '👥'], ['init', 'المبادرة والتطوير', '💡']];
+const BSRC = {sup: 'مشرف الصالة', mkt: 'قسم التسويق', trn: 'المدرب التأهيلي', admin: 'الإدارة', excel: 'ملفات خارجية (Excel)', field: 'الرصد الميداني'};
+const BSRC_C = {sup: '#3E63C8', mkt: '#B4366B', trn: '#1E8E5A', admin: '#6D3FD0', excel: '#1D7A45', field: '#64748B'};
+const bSrcOf = r => ({supervisor: 'sup', marketer: 'mkt', trainer: 'trn', admin: 'admin'})[r] || 'admin';
+const bCanAI = () => !!me && (me.role === 'admin' || !!me.bank_ai);
+const XLSX_URL = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+async function bHash(t) { try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].slice(0, 16).map(x => x.toString(16).padStart(2, '0')).join(''); } catch (e) { let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return 'h' + (h >>> 0).toString(16) + t.length; } }
+const bFp = v => String(v == null ? '' : v).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\.0+$/, '').trim();
+function bDay(v) {
+  const s = String(v || '').trim(); if (!s) return null;
+  const a = s.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  let m = a.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/); if (m) return m[1] + '-' + m[2].padStart(2, '0') + '-' + m[3].padStart(2, '0');
+  m = a.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})/); if (m) return m[3] + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0');
+  m = a.match(/^(\d{4})[-/.](\d{1,2})$/); if (m) return m[1] + '-' + m[2].padStart(2, '0') + '-01';
+  return null;
+}
+const bServ = d => { if (!d) return ''; const a = new Date(d), b = new Date(); let mo = (b.getFullYear() - a.getFullYear()) * 12 + b.getMonth() - a.getMonth(); if (b.getDate() < a.getDate()) mo--; if (mo < 0) return ''; const y = Math.floor(mo / 12), m = mo % 12; return [y ? y + (y > 10 || y < 3 ? ' سنوات' : ' سنوات') : '', m ? m + ' أشهر' : ''].filter(Boolean).join(' و ') || 'أقل من شهر'; };
+
+/* صلاحيات التقرير الذكي: الإدارة تنطي الصلاحية لأي حساب */
+async function bankPermUI(box) {
+  const {data} = await sb.from('profiles').select('id,full_name,role,bank_ai').neq('role', 'trainee').order('full_name');
+  const L = (data || []).filter(p => p.role !== 'admin');
+  box.innerHTML = '<b>🔐 منو يشوف التقرير الذكي ويستعلم؟</b><p class="muted" style="margin:4px 0 8px">الإدارة تشوفه دائماً. أشّر على الحساب اللي تريد تنطيه الصلاحية. الباقين يدخلون بيانات بس.</p>'
+    + (L.length ? L.map(p => '<label class="bkC" style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" data-bai="' + p.id + '"' + (p.bank_ai ? ' checked' : '') + '><span><b>' + esc(p.full_name) + '</b> <small class="muted">' + esc(ROLE[p.role] || '') + '</small></span></label>').join('') : '<p class="muted">ماكو حسابات كادر بعد. ضيفهم من «المتدربون» ← إضافة مدرب أو مشرف.</p>') + '<p class="msg" id="baiM"></p>';
+  $$('[data-bai]').forEach(c => c.onchange = async () => { const r = await sb.from('profiles').update({bank_ai: c.checked}).eq('id', c.dataset.bai); if (r.error) { c.checked = !c.checked; return msg($('#baiM'), err(r.error)); } msg($('#baiM'), 'انحفظت الصلاحية ✓', true); log('بنك المعلومات: صلاحية التقرير', (L.find(p => p.id === c.dataset.bai) || {}).full_name + ' = ' + (c.checked ? 'نعم' : 'لا')); });
+}
+
+/* استيراد ملفات الإكسل: يقبل أي أعمدة، ويربط كل صف برقم البصمة */
+async function bankImportUI(box, people, done) {
+  box.innerHTML = '<b>📥 استيراد ملف إكسل</b><p class="muted" style="margin:4px 0 8px">ارفع أي ملف إكسل بيه عمود لرقم البصمة. كل صف ينحفظ على الموظف مالته ويًا تاريخه ومصدره، والصفوف المكررة ما تنضاف مرتين.</p><input type="file" id="xiF" accept=".xlsx,.xls,.csv"><div id="xiB"></div><p class="msg" id="xiM"></p>';
+  $('#xiF').onchange = async () => {
+    const f = $('#xiF').files[0]; if (!f) return; const m = $('#xiM'); msg(m, 'دا أقرا الملف...', true);
+    try { await loadJs(XLSX_URL); } catch (e) { return msg(m, 'ما گدرت أحمّل أداة قراءة الإكسل. تأكد من الإنترنت وجرّب مرة ثانية.'); }
+    let wb; try { wb = XLSX.read(await f.arrayBuffer(), {type: 'array', cellDates: true}); } catch (e) { return msg(m, 'الملف ما انقرا. تأكد إنه ملف إكسل صحيح.'); }
+    const sheets = wb.SheetNames; let sh = sheets[0];
+    const parse = () => {
+      const rows = XLSX.utils.sheet_to_json(wb.Sheets[sh], {header: 1, raw: false, defval: '', dateNF: 'yyyy-mm-dd'});
+      const hi = rows.findIndex(r => r.filter(x => String(x).trim()).length >= 2); if (hi < 0) return {H: [], R: []};
+      const H = rows[hi].map((h, i) => String(h).trim() || ('عمود ' + (i + 1)));
+      const R = rows.slice(hi + 1).filter(r => r.some(x => String(x).trim()));
+      return {H, R};
+    };
+    const draw = () => {
+      const {H, R} = parse(); if (!H.length) { $('#xiB').innerHTML = '<p class="msg err">الورقة فارغة.</p>'; return; }
+      const guess = rx => Math.max(0, H.findIndex(h => rx.test(h)));
+      const gFp = H.findIndex(h => /بصم|finger|الرقم الوظيفي|كود|رقم الموظف|\bid\b/i.test(h)), gN = H.findIndex(h => /اسم|name/i.test(h)), gD = H.findIndex(h => /تاريخ|date|الشهر|month/i.test(h));
+      const opts = (sel, none) => (none ? '<option value="-1">— ماكو —</option>' : '') + H.map((h, i) => '<option value="' + i + '"' + (i === sel ? ' selected' : '') + '>' + esc(h) + '</option>').join('');
+      $('#xiB').innerHTML = '<div class="grid" style="margin-top:10px">'
+        + (sheets.length > 1 ? '<div><label for="xiS">الورقة</label><select id="xiS">' + sheets.map(s => '<option' + (s === sh ? ' selected' : '') + '>' + esc(s) + '</option>').join('') + '</select></div>' : '')
+        + '<div><label for="xiFp">عمود رقم البصمة</label><select id="xiFp">' + opts(gFp < 0 ? guess(/./) : gFp) + '</select></div>'
+        + '<div><label for="xiN">عمود الاسم</label><select id="xiN">' + opts(gN, true) + '</select></div>'
+        + '<div><label for="xiD">عمود التاريخ</label><select id="xiD">' + opts(gD, true) + '</select></div>'
+        + '<div><label for="xiL">اسم المصدر</label><input id="xiL" value="' + esc(f.name.replace(/\.[^.]+$/, '')) + '"></div>'
+        + '<div><label for="xiDd">تاريخ البيانات (إذا ماكو عمود تاريخ)</label><input type="date" id="xiDd" value="' + todayISO() + '"></div></div>'
+        + '<div id="xiP" style="margin-top:8px"></div><button class="btn gold" id="xiGo" style="margin-top:8px">📥 استورد</button>';
+      const prev = () => {
+        const fi = +$('#xiFp').value, ni = +$('#xiN').value, byFp = new Map(people.filter(p => p.fingerprint).map(p => [bFp(p.fingerprint), p]));
+        const ok = R.filter(r => bFp(r[fi])), have = ok.filter(r => byFp.has(bFp(r[fi]))).length, fps = new Set(ok.map(r => bFp(r[fi])));
+        const newP = [...fps].filter(x => !byFp.has(x)).length;
+        $('#xiP').innerHTML = '<div class="pill" style="display:inline-block">' + R.length + ' صف · ' + ok.length + ' بيها رقم بصمة · ' + fps.size + ' موظف (' + newP + ' جديد' + (newP && ni < 0 ? '، يحتاج عمود الاسم حتى ينضافون' : '') + ')</div>'
+          + '<div style="overflow-x:auto;margin-top:8px"><table class="tbl"><thead><tr>' + H.map(h => '<th>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' + R.slice(0, 4).map(r => '<tr>' + H.map((h, i) => '<td>' + esc(r[i] || '') + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+      };
+      prev(); ['xiFp', 'xiN'].forEach(id => $('#' + id).onchange = prev);
+      if ($('#xiS')) $('#xiS').onchange = () => { sh = $('#xiS').value; draw(); };
+      $('#xiGo').onclick = async () => {
+        const fi = +$('#xiFp').value, ni = +$('#xiN').value, di = +$('#xiD').value, lab = $('#xiL').value.trim() || f.name, dd = $('#xiDd').value || todayISO();
+        const byFp = new Map(people.filter(p => p.fingerprint).map(p => [bFp(p.fingerprint), p]));
+        const ok = R.filter(r => bFp(r[fi])); if (!ok.length) return msg(m, 'ماكو صفوف بيها رقم بصمة بالعمود اللي اخترته.');
+        $('#xiGo').disabled = true; msg(m, 'دا أستورد...', true);
+        const miss = [...new Map(ok.filter(r => !byFp.has(bFp(r[fi])) && ni >= 0 && String(r[ni]).trim()).map(r => [bFp(r[fi]), {full_name: String(r[ni]).trim(), fingerprint: bFp(r[fi]), department: '', job: '', phone: '', notes: '', active: true}])).values()];
+        if (miss.length) { const r = await sb.from('bank_people').insert(miss).select(); if (r.error) { $('#xiGo').disabled = false; return msg(m, err(r.error)); } (r.data || []).forEach(p => { byFp.set(bFp(p.fingerprint), p); people.push(p); }); }
+        const rows = []; let skip = 0;
+        for (const r of ok) {
+          const fp = bFp(r[fi]), p = byFp.get(fp); if (!p) { skip++; continue; }
+          const data = {}; H.forEach((h, i) => { if (i !== fi && String(r[i]).trim()) data[h] = String(r[i]).trim(); });
+          const day = (di >= 0 && bDay(r[di])) || dd;
+          rows.push({person_id: p.id, fingerprint: fp, source: 'excel', source_label: lab, kind: 'excel', data, value: Object.entries(data).map(([k, v]) => k + ': ' + v).join(' · ').slice(0, 2000), day, file_name: f.name, row_hash: await bHash(fp + '|' + JSON.stringify(data)), by_id: me.id, by_name: me.full_name, by_role: ROLE[me.role] || ''});
+        }
+        let added = 0;
+        for (let i = 0; i < rows.length; i += 200) { const r = await sb.from('bank_records').upsert(rows.slice(i, i + 200), {onConflict: 'row_hash', ignoreDuplicates: true}).select('id'); if (r.error) { $('#xiGo').disabled = false; return msg(m, err(r.error)); } added += (r.data || []).length; }
+        log('بنك المعلومات: استيراد إكسل', f.name + ' · ' + added + ' صف');
+        msg(m, 'تم ✓ انضاف ' + added + ' صف جديد' + (rows.length - added ? '، و' + (rows.length - added) + ' مكرر ما انضاف' : '') + (miss.length ? '، و' + miss.length + ' موظف جديد' : '') + (skip ? '، و' + skip + ' صف رقمه مو موجود بالبنك (اختار عمود الاسم حتى ينضاف)' : '') + '.', true);
+        $('#xiGo').disabled = false; done && done();
+      };
+    };
+    draw(); msg(m, '');
+  };
+}
+
+/* تقييم سريع + ملاحظة موثّقة من صفحة الموظف */
+async function bankRecUI(box, p) {
+  const src = bSrcOf(me.role);
+  const {data: R0} = await sb.from('bank_records').select('*').eq('person_id', p.id).order('day', {ascending: false}).order('id', {ascending: false}).limit(300); const R = R0 || [];
+  box.innerHTML = '<div class="card simple"><div class="row sp"><h3 style="margin:0">⭐ تقييم سريع وملاحظة موثّقة</h3><span class="pill">المصدر: ' + esc(BSRC[src]) + '</span></div><p class="muted" style="margin:4px 0 10px">اختار درجة من 1 إلى 5 للمحاور اللي لاحظتها اليوم (مو لازم كلها)، واكتب الملاحظة مثل ما شفتها.</p>'
+    + BIND.map(([k, n, ic]) => '<div class="row sp" style="flex-wrap:wrap;gap:6px;padding:6px 0;border-bottom:1px solid var(--line)"><b>' + ic + ' ' + n + '</b><span class="inl" role="radiogroup" aria-label="' + n + '">' + [1, 2, 3, 4, 5].map(v => '<button class="btn sm" data-sc="' + k + '" data-v="' + v + '" aria-pressed="false" style="min-width:40px">' + v + '</button>').join('') + '</span></div>').join('')
+    + '<label for="brN" style="margin-top:10px;display:block">ملاحظة موثّقة (شنو صار بالضبط)</label><textarea id="brN" rows="2" placeholder="مثال: تعامل بهدوء ويًا زبون معترض على السعر وقنعه بالضمان"></textarea>'
+    + '<div class="inl" style="margin-top:8px;flex-wrap:wrap"><input type="date" id="brD" value="' + todayISO() + '" style="max-width:180px" aria-label="التاريخ"><button class="btn gold" id="brGo">💾 احفظ</button></div><p class="msg" id="brM"></p></div>'
+    + '<div class="card simple"><h3 style="margin:0 0 8px">🗃️ أرشيف البيانات الواردة' + (bCanAI() ? '' : ' <small class="muted">(اللي سجلتها إنت)</small>') + '</h3>'
+    + (R.length ? '<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>التاريخ</th><th>المصدر</th><th>النوع</th><th>المحتوى</th><th>سجّلها</th><th></th></tr></thead><tbody>' + R.map(r => '<tr><td style="white-space:nowrap">' + esc(r.day) + '</td><td><span class="pill" style="background:' + (BSRC_C[r.source] || '#64748B') + ';color:#fff">' + esc(r.source === 'excel' ? 'Excel: ' + (r.source_label || r.file_name) : BSRC[r.source] || r.source) + '</span></td><td>' + (r.kind === 'score' ? 'درجة' : r.kind === 'excel' ? 'بيانات' : 'ملاحظة موثّقة') + '</td><td>' + (r.kind === 'score' ? esc(r.field) + ': <b>' + r.score + '/5</b>' : esc(r.value).slice(0, 400)) + '</td><td>' + esc(r.by_name) + '</td><td>' + (r.by_id === me.id || me.role === 'admin' ? '<button class="btn sm" data-rdel="' + r.id + '" aria-label="حذف">🗑</button>' : '') + '</td></tr>').join('') + '</tbody></table></div>' : '<p class="muted">ماكو بيانات بعد.</p>') + '</div>';
+  const pick = {};
+  [...box.querySelectorAll('[data-sc]')].forEach(b => b.onclick = () => { const k = b.dataset.sc, v = +b.dataset.v; pick[k] = pick[k] === v ? 0 : v; [...box.querySelectorAll('[data-sc="' + k + '"]')].forEach(x => { const on = +x.dataset.v === pick[k]; x.classList.toggle('gold', on); x.setAttribute('aria-pressed', on); }); });
+  $('#brGo').onclick = async () => {
+    const day = $('#brD').value || todayISO(), base = {person_id: p.id, fingerprint: p.fingerprint || '', source: src, source_label: BSRC[src], day, by_id: me.id, by_name: me.full_name, by_role: ROLE[me.role] || ''};
+    const rows = BIND.filter(([k]) => pick[k]).map(([k, n]) => Object.assign({kind: 'score', field: n, score: pick[k], value: n + ': ' + pick[k] + '/5'}, base));
+    const t = $('#brN').value.trim(); if (t) rows.push(Object.assign({kind: 'note', field: 'ملاحظة', value: t}, base));
+    if (!rows.length) return msg($('#brM'), 'اختار درجة أو اكتب ملاحظة.');
+    $('#brGo').disabled = true; const r = await sb.from('bank_records').insert(rows); $('#brGo').disabled = false;
+    if (r.error) return msg($('#brM'), err(r.error)); log('بنك المعلومات: تقييم', p.full_name + ' · ' + rows.length); note('انحفظ ✓'); bankRecUI(box, p);
+  };
+  [...box.querySelectorAll('[data-rdel]')].forEach(b => b.onclick = async () => { const r = await sb.from('bank_records').delete().eq('id', +b.dataset.rdel); if (r.error) return msg($('#brM'), err(r.error)); bankRecUI(box, p); });
+}
+
+/* ---------- التقرير الذكي ---------- */
+async function bankData(p) {
+  const [e, c, r] = await Promise.all([sb.from('bank_entries').select('*').eq('person_id', p.id).order('day').limit(1000), sb.from('bank_criteria').select('id,name,audience'), sb.from('bank_records').select('*').eq('person_id', p.id).order('day').limit(2000)]);
+  const crit = new Map((c.data || []).map(x => [x.id, x])), E = e.data || [], R = r.data || [];
+  const lines = [];
+  E.forEach(x => { const cr = crit.get(x.criterion_id) || {}; lines.push({d: x.day, src: cr.audience === 'mkt' ? 'mkt' : 'sup', t: '[' + x.day + '] [المصدر: ' + (x.by_role || '') + ' ' + (x.by_name || '') + '] [موثّق] رصد ميداني: ' + (cr.name || 'بند') + (x.ok ? ' ✓ تم' : '') + (x.note ? ' — ' + x.note : '')}); });
+  R.forEach(x => { const s = x.source === 'excel' ? 'Excel «' + (x.source_label || x.file_name) + '»' : (BSRC[x.source] || x.source) + ' ' + (x.by_name || ''); lines.push({d: x.day, src: x.source, t: '[' + x.day + '] [المصدر: ' + s + '] ' + (x.kind === 'score' ? '[درجة موثّقة] ' + x.field + ': ' + x.score + '/5' : x.kind === 'note' ? '[ملاحظة موثّقة] ' + x.value : '[بيانات] ' + x.value)}); });
+  lines.sort((a, b) => String(a.d).localeCompare(String(b.d)));
+  const src = {}; E.forEach(x => { const k = (crit.get(x.criterion_id) || {}).audience === 'mkt' ? 'mkt' : 'sup'; src[k] = (src[k] || 0) + 1; }); R.forEach(x => { src[x.source] = (src[x.source] || 0) + 1; });
+  const ind = {}; BIND.forEach(([k, n]) => { const s = R.filter(x => x.kind === 'score' && x.field === n); if (s.length) ind[n] = Math.round(s.reduce((a, x) => a + +x.score, 0) / s.length * 20); });
+  const mon = {}; R.filter(x => x.kind === 'score').forEach(x => { const m = String(x.day).slice(0, 7); (mon[m] = mon[m] || []).push(+x.score); });
+  const trend = Object.keys(mon).sort().slice(-6).map(m => ({m, v: Math.round(mon[m].reduce((a, b) => a + b, 0) / mon[m].length * 20)}));
+  const days = lines.map(l => l.d).filter(Boolean).sort();
+  return {lines, src, ind, trend, from: days[0] || '', to: days[days.length - 1] || '', n: lines.length};
+}
+function bankCtx(p, D) {
+  let t = D.lines.map(l => l.t).join('\n'); if (t.length > 60000) t = '…(بيانات أقدم مختصرة)\n' + t.slice(-60000);
+  return 'الموظف: ' + p.full_name + ' | رقم البصمة: ' + (p.fingerprint || '—') + ' | القسم: ' + (p.department || '—') + ' | المسمى: ' + (p.job || '—') + ' | تاريخ المباشرة: ' + (p.hire_date || '—') + (p.notes ? ' | ملاحظات عامة: ' + p.notes : '')
+    + '\nالمحاور المعتمدة: ' + BIND.map(x => x[1]).join('، ')
+    + '\nمتوسط الدرجات الموثّقة لكل محور (من 100): ' + (Object.keys(D.ind).length ? Object.entries(D.ind).map(([k, v]) => k + ' ' + v).join('، ') : 'ماكو درجات مدخلة')
+    + '\nالاتجاه الشهري الموثّق: ' + (D.trend.length ? D.trend.map(x => x.m + '=' + x.v).join('، ') : 'ماكو') + '\n\nالبيانات الواردة (الأقدم أولاً):\n' + (t || 'ماكو بيانات');
+}
+async function bankGen(p, D) {
+  const prompt = 'أنت محلل موارد بشرية في شركة الأماني للتجارة العامة. حلّل بيانات الموظف التالية تحليلاً تكاملياً من كل المصادر الحالية والتاريخية، واكتب تقريراً بالعربية الفصحى المبسطة.\n'
+    + 'قواعد صارمة: لا تخترع وقائع غير موجودة بالبيانات. ميّز بين الموثّق (منقول من البيانات) والاستنتاج التحليلي (رأيك المبني عليها). إذا البيانات قليلة قل ذلك بوضوح ولا تبالغ. النسب من 0 إلى 100.\n\n'
+    + bankCtx(p, D) + '\n\nأرجع JSON بهذا الشكل بالضبط:\n'
+    + '{"overall":86,"overall_label":"ممتاز|جيد جداً|جيد|مقبول|ضعيف","summary":"خلاصة ذكية 3-4 جمل","indicators":[{"name":"اسم المحور من المحاور المعتمدة","value":88,"basis":"doc|ai"}],"trend":[{"m":"2026-08","v":78}],"strengths":["..."],"improvements":["..."],"notes":[{"src":"اسم المصدر","text":"أبرز ملاحظة منه","basis":"doc"}],"changes":"التغيرات اللي طرأت عليه بمرور الوقت بجملتين","recommendations":["..."],"risk":{"level":"منخفض|متوسط|مرتفع","why":"سبب قصير"},"confidence":"عالية|متوسطة|منخفضة","voice":"ملخص صوتي 120-180 كلمة يُقرأ للمدير، يبدأ باسم الموظف"}';
+  const r = await ai('mkt_json', {messages: [{role: 'user', content: prompt}]}, 90000); const R = (r && r.data) || {};
+  const ind = BIND.map(([k, n, ic]) => { if (D.ind[n] != null) return {name: n, value: D.ind[n], basis: 'doc', ic}; const x = (R.indicators || []).find(y => normA(y.name) === normA(n)) || {}; return {name: n, value: Math.max(0, Math.min(100, +x.value || 0)), basis: 'ai', ic}; });
+  const trend = D.trend.length >= 2 ? D.trend.map(x => Object.assign({doc: true}, x)) : (Array.isArray(R.trend) ? R.trend.slice(-6).map(x => ({m: String(x.m || ''), v: Math.max(0, Math.min(100, +x.v || 0))})) : []);
+  const docAvg = Object.values(D.ind); const overall = docAvg.length >= 3 ? Math.round(docAvg.reduce((a, b) => a + b, 0) / docAvg.length) : Math.max(0, Math.min(100, +R.overall || 0));
+  return {at: new Date().toISOString(), overall, overall_basis: docAvg.length >= 3 ? 'doc' : 'ai', overall_label: R.overall_label || '', summary: R.summary || '', indicators: ind, trend, strengths: R.strengths || [], improvements: R.improvements || [], notes: R.notes || [], changes: R.changes || '', recommendations: R.recommendations || [], risk: R.risk || {}, confidence: R.confidence || '', voice: R.voice || R.summary || '', src: D.src, n: D.n, from: D.from, to: D.to};
+}
+const bMon = m => { const [y, mo] = String(m).split('-'); const N = ['كانون الثاني', 'شباط', 'آذار', 'نيسان', 'أيار', 'حزيران', 'تموز', 'آب', 'أيلول', 'تشرين الأول', 'تشرين الثاني', 'كانون الأول']; return N[(+mo || 1) - 1] || m; };
+function bankRepHTML(p, T) {
+  const tag = b => b === 'doc' ? '<span class="brTag bdoc">موثّق</span>' : '<span class="brTag bai">استنتاج تحليلي</span>';
+  const li = (a, ic) => (a || []).length ? '<ul class="brL">' + a.map(x => '<li><span aria-hidden="true">' + ic + '</span>' + esc(x) + '</li>').join('') + '</ul>' : '<p class="muted">ماكو بيانات كافية.</p>';
+  const pct = Math.max(0, Math.min(100, T.overall || 0)), tr = T.trend || [];
+  const W = 320, Hh = 110, xs = i => tr.length > 1 ? 24 + i * (W - 48) / (tr.length - 1) : W / 2, ys = v => Hh - 22 - (v / 100) * (Hh - 44);
+  const svg = tr.length ? '<svg viewBox="0 0 ' + W + ' ' + Hh + '" width="100%" role="img" aria-label="اتجاه الأداء"><polyline fill="none" stroke="#7C4DDB" stroke-width="3" points="' + tr.map((x, i) => xs(i) + ',' + ys(x.v)).join(' ') + '"/>' + tr.map((x, i) => '<circle cx="' + xs(i) + '" cy="' + ys(x.v) + '" r="5" fill="#7C4DDB"/><text x="' + xs(i) + '" y="' + (ys(x.v) - 10) + '" text-anchor="middle" font-size="13" font-weight="800" fill="#2B1660">' + x.v + '%</text><text x="' + xs(i) + '" y="' + (Hh - 4) + '" text-anchor="middle" font-size="11" fill="#555">' + esc(bMon(x.m)) + '</text>').join('') + '</svg>' : '<p class="muted">ماكو بيانات شهرية بعد.</p>';
+  const rl = (T.risk && T.risk.level) || '—', rk = rl === 'مرتفع' ? 3 : rl === 'متوسط' ? 2 : 1, rc = rk === 3 ? '#C0392B' : rk === 2 ? '#D68910' : '#1E8E5A';
+  const S = T.src || {};
+  return '<div class="brep" id="brep">'
+    + '<div class="brH"><div><h2>بنك المعلومات الذكي</h2><small>تقرير شامل عن الموظف — مدعوم بالذكاء الاصطناعي</small></div><div class="brLogo">أكاديمية الأماني<small>Al-Amani Academy</small></div></div>'
+    + '<div class="brG">'
+    + '<aside class="brSide"><div class="brBox"><h4>🗂️ مصادر البيانات</h4>' + ['mkt', 'sup', 'trn', 'admin', 'excel'].map(k => '<div class="brSrc' + (S[k] ? ' on' : '') + '"><b>' + BSRC[k] + '</b><small>' + (S[k] ? S[k] + ' سجل' : 'ماكو') + '</small><span aria-hidden="true">' + (S[k] ? '✔' : '○') + '</span></div>').join('') + '</div>'
+    + '<div class="brBox"><h4>ℹ️ دليل القراءة</h4><p style="margin:4px 0">' + tag('doc') + ' منقول من البيانات المدخلة كما هي.</p><p style="margin:4px 0">' + tag('ai') + ' رأي الذكاء المبني على البيانات، يحتاج تأكيد.</p><p class="muted" style="margin:6px 0 0">ثقة التحليل: <b>' + esc(T.confidence || '—') + '</b> · ' + (T.n || 0) + ' سجل</p></div></aside>'
+    + '<div class="brMain">'
+    + '<div class="brRow3"><div class="brBox brPerson"><span class="brAv">' + esc(initials(p.full_name)) + '</span><div><h3>' + esc(p.full_name) + '</h3><div class="brFp">رقم البصمة : <b dir="ltr">' + esc(p.fingerprint || '—') + '</b></div></div></div>'
+    + '<div class="brBox"><h4>التقييم العام ' + tag(T.overall_basis) + '</h4><div class="brDon" style="--p:' + pct + '"><span>' + pct + '%<small>' + esc(T.overall_label || '') + '</small></span></div></div>'
+    + '<div class="brBox"><h4>📈 اتجاه الأداء العام ' + tag(tr[0] && tr[0].doc ? 'doc' : 'ai') + '</h4>' + svg + '</div></div>'
+    + '<div class="brPer">فترة التحليل: ' + esc(T.from ? bMon(T.from.slice(0, 7)) + ' ' + T.from.slice(0, 4) : '—') + ' – ' + esc(T.to ? bMon(T.to.slice(0, 7)) + ' ' + T.to.slice(0, 4) : '—') + ' · أُعدّ ' + esc(new Date(T.at).toLocaleDateString('ar-IQ')) + '</div>'
+    + '<div class="brRow3"><div class="brBox"><h4>👤 المعلومات الأساسية</h4><dl class="brDl"><dt>القسم</dt><dd>' + esc(p.department || '—') + '</dd><dt>المسمى الوظيفي</dt><dd>' + esc(p.job || '—') + '</dd><dt>تاريخ المباشرة</dt><dd>' + esc(p.hire_date || '—') + '</dd><dt>مدة الخدمة</dt><dd>' + esc(bServ(p.hire_date) || '—') + '</dd></dl></div>'
+    + '<div class="brBox"><h4>📊 أبرز المؤشرات</h4>' + T.indicators.map(x => '<div class="brBar"><span>' + x.ic + ' ' + esc(x.name) + '</span><i><b style="width:' + x.value + '%"></b></i><em>' + x.value + '%</em>' + (x.basis === 'doc' ? '<span class="brTag bdoc" title="من درجات مدخلة">م</span>' : '<span class="brTag bai" title="استنتاج">س</span>') + '</div>').join('') + '</div>'
+    + '<div class="brBox"><h4>✨ الخلاصة الذكية ' + tag('ai') + '</h4><p class="brSum">' + esc(T.summary || '—') + '</p>' + (T.changes ? '<p class="brSum" style="border-top:1px dashed #D9CCF5;padding-top:6px"><b>التغيّر بمرور الوقت:</b> ' + esc(T.changes) + '</p>' : '') + '</div></div>'
+    + '<div class="brRow3"><div class="brBox"><h4>💬 أبرز الملاحظات الواردة ' + tag('doc') + '</h4>' + ((T.notes || []).length ? T.notes.map(n => '<div class="brNote"><span class="brChip">' + esc(n.src || '') + '</span><span>' + esc(n.text || '') + '</span></div>').join('') : '<p class="muted">ماكو ملاحظات.</p>') + '</div>'
+    + '<div class="brBox"><h4>🎯 جوانب التحسين ' + tag('ai') + '</h4>' + li(T.improvements, '🟠') + '</div>'
+    + '<div class="brBox"><h4>🏆 نقاط القوة ' + tag('ai') + '</h4>' + li(T.strengths, '✅') + '</div></div>'
+    + '<div class="brRow4"><div class="brBox"><h4>📄 التقرير الكتابي</h4><p class="muted">حمّل التقرير الكامل بصيغة PDF</p><button class="btn pri no-print" id="brPdf">⬇ تنزيل التقرير</button></div>'
+    + '<div class="brBox"><h4>🎙️ التقرير الصوتي</h4><p class="muted">استمع إلى ملخص التقرير بصوت آلي</p><div class="row no-print" style="gap:8px;align-items:center"><button class="btn gold" id="brPlay">▶ استمع</button><div class="brWave" id="brWave" aria-hidden="true">' + Array.from({length: 22}, (_, i) => '<i style="height:' + (6 + (i * 37 % 22)) + 'px"></i>').join('') + '</div><small id="brT"></small></div></div>'
+    + '<div class="brBox"><h4>🛡️ مؤشر المخاطر ' + tag('ai') + '</h4><div class="brRisk">' + [1, 2, 3].map(i => '<i style="background:' + (i <= rk ? rc : '#DDD') + '"></i>').join('') + '<b style="color:' + rc + '">' + esc(rl) + '</b></div><p class="muted" style="margin:6px 0 0">' + esc((T.risk && T.risk.why) || '') + '</p></div>'
+    + '<div class="brBox"><h4>☑️ التوصيات المقترحة ' + tag('ai') + '</h4>' + li(T.recommendations, '☑️') + '</div></div>'
+    + '</div></div></div>';
+}
+async function vBankRep(pid) {
+  loading();
+  if (!bCanAI()) { C().innerHTML = '<div class="card"><p class="msg err">التقرير الذكي للمخوّلين بس. اطلب الصلاحية من الإدارة.</p></div>'; return; }
+  const {data: p} = await sb.from('bank_people').select('*').eq('id', +pid).single(); if (!p) { C().innerHTML = '<div class="card"><p class="msg err">الموظف مو موجود.</p></div>'; return; }
+  const {data: H0} = await sb.from('bank_reports').select('*').eq('person_id', p.id).order('created_at', {ascending: false}).limit(10); const hist = H0 || [];
+  let D = null, T = hist[0] && hist[0].report;
+  const shell = body => { C().innerHTML = '<div class="card simple no-print"><div class="row sp" style="flex-wrap:wrap;gap:8px"><button class="btn sm" id="brBack">→ ' + esc(p.full_name) + '</button><div class="inl" style="gap:6px;flex-wrap:wrap">' + (hist.length > 1 ? '<select id="brHist" aria-label="تقارير سابقة">' + hist.map((h, i) => '<option value="' + i + '">' + (i ? 'تقرير ' : 'آخر تقرير ') + esc(new Date(h.created_at).toLocaleString('ar-IQ', {day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit'})) + '</option>').join('') + '</select>' : '') + '<button class="btn gold" id="brNew">🔄 حلّل من جديد بآخر البيانات</button></div></div><p class="msg" id="brM"></p></div>' + body
+    + (T ? '<div class="card simple no-print"><h3 style="margin:0 0 6px">❓ اسأل الذكاء عن ' + esc(p.full_name.split(' ')[0]) + '</h3><p class="muted" style="margin:0 0 8px">الجواب من بياناته المحفوظة بس، ويوضّح إذا موثّق لو استنتاج.</p><div id="brQA"></div><div class="inl"><input id="brQ" placeholder="مثلاً: شلون تطوّر انضباطه آخر شهرين؟"><button class="btn pri" id="brAsk">اسأل</button></div></div>' : '');
+    $('#brBack').onclick = () => go('bank', p.id); $('#brNew').onclick = run;
+    if ($('#brHist')) $('#brHist').onchange = () => { T = hist[+$('#brHist').value].report; shell(bankRepHTML(p, T)); wire(); };
+  };
+  const wire = () => {
+    if (!T) return;
+    $('#brPdf').onclick = () => { document.title = 'تقرير ' + p.full_name; window.print(); setTimeout(() => { document.title = 'أكاديمية شركة الأماني'; }, 1500); };
+    let on = false; $('#brPlay').onclick = async () => {
+      if (on) { on = false; hHush(); $('#brPlay').textContent = '▶ استمع'; $('#brWave').classList.remove('on'); return; }
+      on = true; $('#brPlay').textContent = '⏹ إيقاف'; $('#brWave').classList.add('on'); CUR_VID = KARAR_VID;
+      const ch = ttsChunks(T.voice || T.summary || ''); for (let i = 0; i < ch.length && on; i++) { $('#brT').textContent = (i + 1) + '/' + ch.length; const u = await hTts(ch[i]); if (!on) break; if (u) await hAudio0(u); }
+      on = false; if ($('#brPlay')) { $('#brPlay').textContent = '▶ استمع'; $('#brWave').classList.remove('on'); $('#brT').textContent = ''; }
+    };
+    $('#brAsk').onclick = async () => {
+      const q = $('#brQ').value.trim(); if (!q) return $('#brQ').focus(); $('#brAsk').disabled = true;
+      $('#brQA').insertAdjacentHTML('beforeend', '<div class="brQ"><b>س:</b> ' + esc(q) + '</div><div class="brA" id="brAw">... دا يفكر</div>');
+      try {
+        D = D || await bankData(p);
+        const r = await ai('mkt_json', {messages: [{role: 'user', content: 'أنت محلل موارد بشرية بشركة الأماني. جاوب سؤال المدير عن الموظف من البيانات التالية فقط، بالعربية الفصحى المبسطة وباختصار. إذا الجواب مو موجود بالبيانات قل ذلك صراحة.\n\n' + bankCtx(p, D) + '\n\nخلاصة آخر تقرير: ' + (T.summary || '') + '\n\nالسؤال: ' + q + '\n\nأرجع JSON: {"answer":"...","basis":"doc|ai|none","sources":["المصدر والتاريخ"]}'}]}, 60000);
+        const a = (r && r.data) || {}; $('#brAw').outerHTML = '<div class="brA">' + esc(a.answer || 'ما وصلني جواب.') + '<div style="margin-top:4px">' + (a.basis === 'doc' ? '<span class="brTag bdoc">موثّق</span>' : a.basis === 'none' ? '<span class="brTag">ماكو بيانات</span>' : '<span class="brTag bai">استنتاج تحليلي</span>') + ((a.sources || []).length ? ' <small class="muted">المصادر: ' + esc(a.sources.join('، ')) + '</small>' : '') + '</div></div>';
+      } catch (e) { $('#brAw').outerHTML = '<div class="brA"><span class="msg err">' + esc(e.message || 'صار خطأ') + '</span></div>'; }
+      $('#brAsk').disabled = false; $('#brQ').value = '';
+    };
+    $('#brQ').onkeydown = e => { if (e.key === 'Enter') $('#brAsk').click(); };
+  };
+  const run = async () => {
+    const b = $('#brNew'); if (b) b.disabled = true; msg($('#brM'), 'دا أجمع كل بياناته من المصادر وأحللها... (دقيقة تقريباً)', true);
+    try {
+      D = await bankData(p); if (!D.n) { msg($('#brM'), 'ماكو بيانات على هالموظف بعد. ضيف رصد أو تقييم أو استورد ملف إكسل.'); if (b) b.disabled = false; return; }
+      T = await bankGen(p, D);
+      const r = await sb.from('bank_reports').insert({person_id: p.id, report: T, by_id: me.id, by_name: me.full_name}).select().single(); if (!r.error) hist.unshift(r.data);
+      log('بنك المعلومات: تقرير ذكي', p.full_name); shell(bankRepHTML(p, T)); wire(); note('التقرير جاهز ✓');
+    } catch (e) { msg($('#brM'), 'ما كمل التحليل: ' + (e.message || e)); if (b) b.disabled = false; }
+  };
+  shell(T ? bankRepHTML(p, T) : '<div class="card"><div class="empty">🧠<b>ماكو تقرير بعد</b><span>اضغط «حلّل» حتى يجمع الذكاء كل بياناته ويطلع التقرير.</span></div></div>'); wire();
+  if (!T) run();
 }
 
 /* ================= 📣 خانة التسويق ================= */
@@ -3054,6 +3306,7 @@ function hAudio(url) {
   return hAudio0(url);
 }
 let TTS_RATE = (() => { try { return +localStorage.getItem('ttsRate') || 1.2; } catch (e) { return 1.2; } })();
+let AUD_VOL = (() => { try { return +localStorage.getItem('ttsVol') || 1; } catch (e) { return 1; } })();
 const SILENT_WAV = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
 let TAU = null, TAUsrc = null, TAUan = null;
 function audEl() { if (!TAU) { TAU = new Audio(); TAU.crossOrigin = "anonymous"; TAU.preload = "auto"; TAU.setAttribute("playsinline", ""); } return TAU; }
@@ -3066,7 +3319,7 @@ document.addEventListener('pointerdown', audUnlock, true); document.addEventList
 function hAudio0(url) {
   return new Promise(res => {
     const a = audEl(); try { a.onended = a.onerror = null; a.pause(); } catch (e) {}
-    H.au = a; a.muted = false; a.volume = 1; let fin = false;
+    H.au = a; a.muted = false; a.volume = AUD_VOL; let fin = false;
     const f = () => { if (fin) return; fin = true; a.onended = a.onerror = null; cancelAnimationFrame(H.raf); if (H.au === a) H.au = null; res(true); };
     a.onended = f; a.onerror = f; a.src = url;
     try { a.preservesPitch = true; a.webkitPreservesPitch = true; a.playbackRate = TTS_RATE; a.defaultPlaybackRate = TTS_RATE; } catch (e) {}
@@ -3164,6 +3417,21 @@ const say = t => { sayP(t); };
 async function waitRun() { while (['paused', 'message', 'stage', 'trainer'].includes(H.st)) await sleep(400); }
 let pushT = null;
 function pushState() { clearTimeout(pushT); pushT = setTimeout(() => { if (!H.sess) return; const q = H.qs[H.qi]; sb.from('sessions').update({state: {status: H.st, qid: q && ['question', 'results'].includes(H.st) ? q.id : null, qi: H.qi, ends_at: H.ends, ai: (H.ai || '').slice(0, 400), present: [...H.present.keys()], nq: H.qs.length, mode: H.mode, lead: H.lead || 'ai', stage: H.st === 'stage' && H.stage ? H.stage.id : null, slide: H.deck && ['point', 'intro'].includes(H.st) && H.deck.slides[H.pi] ? (H.deck.slides[H.pi].url || '') : null, stitle: H.deck && ['point', 'intro'].includes(H.st) && H.deck.slides[H.pi] ? clean(H.deck.slides[H.pi].title || '').slice(0, 120) : null, sn: H.deck && H.pi >= 0 ? (H.pi + 1) + ' / ' + H.deck.slides.length : null}}).eq('id', H.sess.id).then(() => {}); }, 250); }
+const HRATES = [0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.8];
+function hCtlShow() { const r = $('#hRate'), v = $('#hVol'); if (r) r.textContent = TTS_RATE + '×'; if (v) v.textContent = Math.round(AUD_VOL * 100) + '%'; const z = $('#hPz'); if (z) z.textContent = H.st === 'paused' ? '▶ كمّل' : '⏸ إيقاف مؤقت'; }
+function hRateSet(d) { const i = HRATES.indexOf(TTS_RATE), k = Math.max(0, Math.min(HRATES.length - 1, (i < 0 ? 4 : i) + d)); TTS_RATE = HRATES[k]; try { localStorage.setItem('ttsRate', TTS_RATE); } catch (e) {} if (TAU) TAU.playbackRate = TTS_RATE; const ss = $('#ssSp'); if (ss) ss.textContent = '⏩ ' + TTS_RATE + '×'; hCtlShow(); }
+function hVolSet(d) { AUD_VOL = Math.max(0.1, Math.min(1, Math.round((AUD_VOL + d) * 10) / 10)); try { localStorage.setItem('ttsVol', AUD_VOL); } catch (e) {} if (TAU) TAU.volume = AUD_VOL; hCtlShow(); }
+let CAPZ = 1; function hCapSz(d) { CAPZ = Math.max(0.7, Math.min(1.8, Math.round((CAPZ + d) * 10) / 10)); $('#hall').style.setProperty('--capS', CAPZ); try { localStorage.setItem('hallCapS', CAPZ); } catch (e) {} }
+$('#hPz').onclick = () => { hCmd({cmd: H.st === 'paused' ? 'resume' : 'pause'}).then(() => { hRender && hRender(); pushState && pushState(); hCtlShow(); }); setTimeout(hCtlShow, 50); };
+$('#hNx').onclick = () => { if (H.st === 'paused') return; if (H.mode === 'video') hCmd({cmd: 'next'}); else hHush(); };
+$('#hSlow').onclick = () => hRateSet(-1); $('#hFast').onclick = () => hRateSet(1);
+$('#hVdn').onclick = () => hVolSet(-0.1); $('#hVup').onclick = () => hVolSet(0.1);
+$('#hCapM').onclick = () => hCapSz(-0.1); $('#hCapP').onclick = () => hCapSz(0.1);
+$('#hCapT').onclick = () => { const h = $('#hall').classList.toggle('nocap'); $('#hCapT').textContent = h ? '💬 إظهار الكتابة' : '💬 إخفاء الكتابة'; };
+try { CAPZ = +localStorage.getItem('hallCapS') || 1; $('#hall').style.setProperty('--capS', CAPZ); } catch (e) {}
+setTimeout(hCtlShow, 0);
+{ const F = $('#hFloat'), oc = $('#hall .hside .hctl'); if (oc) { [...oc.children].forEach(b => F.appendChild(b)); oc.remove(); } const x = $('#hExit'); if (x) x.classList.add('hx'); }
+{ let t = 0; const F = $('#hFloat'), wake = () => { F.classList.remove('idle'); clearTimeout(t); t = setTimeout(() => { if (!F.matches(':hover') && !F.contains(document.activeElement)) F.classList.add('idle'); }, 4000); }; ['mousemove', 'touchstart', 'keydown'].forEach(e => $('#hall').addEventListener(e, wake, {passive: true})); F.addEventListener('focusin', wake); wake(); }
 $('#hVoice').onclick = () => { H.voice = !H.voice; if (!H.voice) hHush(); $('#hVoice').textContent = 'الصوت: ' + (H.voice ? 'يشتغل' : 'مطفي'); };
 $('#hFull').onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : $('#hall').requestFullscreen(); } catch (e) {} };
 /* بث مباشر من شاشة القاعة لموبايلات المتدربين: صورة المدرب وصوته، أو كاميرا القاعة */
@@ -3373,7 +3641,7 @@ function hTl() {
 function hSide() {
   $('#hQs').innerHTML = '<b>أسئلة المتدربين</b>' + (H.asks.slice(0, 3).map(a => '<div style="background:#0B1F4B;border-radius:12px;padding:10px 12px;margin-top:8px;line-height:1.6"><b style="color:#F0C46A">' + esc(a.name) + ':</b> ' + esc(a.text) + '<br><small style="color:#BFE6D6">' + (a.answer ? 'المحاضر: ' + esc(a.answer) : a.reply ? 'المدرب: ' + esc(a.reply) : 'حُوّل للمدرب') + '</small></div>').join('') || '<p style="margin:6px 0 0;color:#AFC0E3">ماكو أسئلة بعد.</p>');
 }
-function hRender() {
+function hRender() { try { hCtlShow(); } catch (e) {}
   const q = H.qs[H.qi], ov = $('#hOv'), pres = H.present.size;
   $('#hState').innerHTML = (['ready', 'ended'].includes(H.st) ? '' : '<span class="live"><i></i>مباشر</span>') + '<span style="color:#AFC0E3;font-size:15px">الحضور <b style="color:#fff">' + pres + ' / ' + Object.keys(H.names).length + '</b></span>';
   $('#aiSt').textContent = {trainer: 'المدرب يتحدث', stage: 'معروض', ready: 'بالانتظار', intro: 'يتكلم الآن', playing: 'يتابع الفيديو', point: 'يتكلم الآن', question: 'طرح سؤال', results: 'يعلّق', paused: 'متوقف', message: 'المدرب يتحدث', wrap: 'يختم', ended: 'انتهت'}[H.st] || '';
@@ -3479,7 +3747,7 @@ sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { me = null; show('pu
   const showBtns = on => document.querySelectorAll('.inst').forEach(b => b.hidden = !on);
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
   /* تحديث تلقائي: إذا نزلت نسخة جديدة، الصفحة تتحدث وحدها من يرجع المستخدم للتطبيق */
-  const BUILD = '2026-12-26e';
+  const BUILD = '2026-12-28a';
   const chkUpd = async () => { try { if (!/^https?:/.test(location.protocol) || document.getElementById('hall') && !document.getElementById('hall').hidden) return; const t = await (await fetch(location.pathname + '?u=' + Date.now(), {cache: 'no-store'})).text(); const m = t.match(/const BUILD = '([^']+)'/); if (m && m[1] !== BUILD) location.reload(); } catch (e) {} };
   setTimeout(chkUpd, 3000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') chkUpd(); }); setInterval(chkUpd, 5 * 60000);
   if (!standalone && ios) showBtns(true);
