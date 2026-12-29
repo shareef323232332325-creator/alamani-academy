@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>فئات المنتجات</title>
+<style>
+:root{--blue:#2E3192;--or:#F7941D;--ink:#eef1ff;--mute:#b7bde6;--line:#ffffff26}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:linear-gradient(160deg,#1b1f5e,#0a1230);color:var(--ink);min-height:100vh}
+.wrap{max-width:1100px;margin:auto;padding:18px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bar img{height:40px;background:#fff;border-radius:10px;padding:4px 8px}
+button{font:inherit;min-height:44px;padding:8px 16px;border-radius:14px;border:1px solid var(--line);background:#ffffff14;color:var(--ink);cursor:pointer}
+h1{font-size:28px;margin:18px 0 4px}.small{color:var(--mute);font-size:14px}
+input{width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#fff;color:#16203f;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.c{background:#ffffff12;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.c img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff}
+.c .b{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}.c b{font-size:18px}
+.c .cnt{color:var(--or);font-weight:700;font-size:14px}
+.c a{margin-top:auto;display:block;text-align:center;padding:10px;border-radius:12px;background:var(--or);color:#1d1200;font-weight:700;text-decoration:none}
+mark{background:#F7941D55;color:inherit;border-radius:4px}
+.none{padding:30px;text-align:center}
+</style></head><body><div class="wrap">
+<div class="bar"><img src="img/logo.png" alt="شركة الأماني"><button id="back">رجوع للتدريب</button></div>
+<h1>فئات المنتجات</h1><p class="small">16 قسم بموقع الأماني. اكتب اسم أي منتج حتى تعرف بيا قسم موجود.</p>
+<input id="q" type="search" placeholder="ابحث: مثلاً سماعة، شاحن سيارة، ماوس..." aria-label="بحث عن منتج">
+<div class="grid" id="g"></div><div class="none small" id="none" hidden>ما لكيت قسم بهالاسم. جرّب كلمة ثانية.</div>
+</div><script>
+const SITE=[["إكسسوارات الموبايل", 1, 1105, "شواحن وكيبلات، Power Bank، ذواكر الخزن، سماعات الأذن، بطاريات الموبايل، أقلام الأجهزة الذكية، ستاندات، إكسسوارات ألعاب، منوعات"], ["إكسسوارات الحاسوب", 712, 478, "ماوسات وكيبوردات، HEADSET، هارد خارجي، فلاش، DVD، كاميرات ويب، يد ألعاب، ستاند لابتوب، كيبلات طاقة، تنظيف، شواحن لابتوب، أقراص، حافظات ولواصق، سبيكرات حاسبة"], ["مستلزمات منزلية", 8, 386, "23 فئة: فواحات، مراوح، حافظات سوائل، ميزان، عناية شخصية، مكتبية، منوعة، مصابيح، مكانس، مكواة، خلاطات، قلايات، حلاقة، غلايات، مدافئ، نظارات ومظلات، قهوة ومياه غازية، حافظات طعام، بلاور، مساج، تصفيف شعر، منقيات هواء، العناية بالفم"], ["حقائب", 375, 249, "يد صغيرة، لابتوب، دبلوماسية، سفر، ظهر، آيباد وتاب، كتف، محافظ"], ["معدات التصوير", 9, 235, "ستاند وإضاءة، معدات منوعة، كاميرات، عصا سيلفي، شواحن وبطاريات كاميرات، مانع اهتزاز، مايكات"], ["إكسسوارات السيارة والدراجة", 546, 166, "MP3، شواحن سيارة، منوعة، حافظات بصمة، ستاندات سيارة، ستاند دراجة، منفاخ وشاحن بطارية، معدات غسيل"], ["إكسسوارات الموبايل الأصلية", 1477, 125, "الإكسسوارات الأصلية، السماعات الأصلية"], ["تحويلات ADAPTER حاسبات", 1413, 92, "تحويلات الحاسبة، تحويلات لاسلكية، راك RACK"], ["مكبرات الصوت Speakers", 732, 84, "سستمات صوت، سبيكرات وايرلس شحن"], ["تحويلات وتوصيلات الموبايل", 1928, 66, "TYPE-C، LIGHTNING، MICRO، متنوعة"], ["البطاريات وملحقاتها", 376, 58, "غير قابلة للشحن، قابلة للشحن، شواحن بطاريات، متنوعة"], ["أجهزة الترجمة", 1707, 4, ""], ["سكوتر", 1843, 4, ""], ["الروبوتات التفاعلية الذكية", 1925, 4, ""], ["مستلزمات تعليمية وألعاب أطفال", 387, 2, ""]];
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>String(s||"").toLowerCase().replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
+function draw(){const q=norm(document.getElementById("q").value.trim());let n=0;
+ document.getElementById("g").innerHTML=SITE.filter(r=>!q||norm(r[0]+" "+(r[3]||"")).includes(q)).map(r=>{n++;
+  let sub=esc(r[3]||"");if(q){sub=(r[3]||"").split(/،\s*/).map(x=>norm(x).includes(q)?"<mark>"+esc(x)+"</mark>":esc(x)).join("، ")}
+  return `<div class="c"><img src="img/cat${r[1]}.jpg" alt="" loading="lazy"><div class="b"><b>${esc(r[0])}</b><span class="cnt">${r[2]} منتج</span><span class="small">${sub}</span><a href="https://alamani.iq/accessories/list_view/${r[1]}" target="_blank" rel="noopener">افتح القسم بالموقع</a></div></div>`}).join("");
+ document.getElementById("none").hidden=n>0}
+document.getElementById("q").oninput=draw;
+document.getElementById("back").onclick=()=>{if(history.length>1)history.back();else location.href="mkt-acc.html"};
+draw();
+</script></body></html>
