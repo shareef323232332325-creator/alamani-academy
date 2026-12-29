@@ -3181,12 +3181,17 @@ const lvSec = id => { const l = (LIB.items || []).find(x => x.id === +id); retur
 const secVid = s => s === 'qual' ? ALI_VID : s === 'rel' ? '' : KARAR_VID;
 const lvVid = l => secVid(l && l.section);
 const lvDir = id => { const s = lvSec(id); return s === 'qual' ? 'v5a' : s === 'rel' ? 'v4' : 'v6k'; };
-async function ssAudioUrl(lecId, chunk) {
+function ssAudioUrl(lecId, chunk) {
+  SS.pc = SS.pc || new Map(); const ck = lecId + '|' + chunk;
+  if (!SS.pc.has(ck)) SS.pc.set(ck, ssAudioUrl0(lecId, chunk).then(u => { if (!u) SS.pc.delete(ck); return u; }));
+  return SS.pc.get(ck);
+}
+async function ssAudioUrl0(lecId, chunk) {
   CUR_VID = secVid(lvSec(lecId));
   const key = 'decks/' + lecId + '/' + lvDir(lecId) + '/' + hsh(chunk) + '.wav';
-  if (SS.have && SS.have.has(key)) { const {data} = await sb.storage.from('files').createSignedUrl(key, 3600); if (data && data.signedUrl) return data.signedUrl; }
+  if (SS.have && SS.have.has(key)) { try { const {data} = await sb.storage.from('files').download(key); if (data) return URL.createObjectURL(data); } catch (e) {} }
   const u = await hTts(chunk); if (!u) return null;
-  if (TTSRC.get(u) === 'eleven') try { const b = await (await fetch(u)).blob(); const r = await sb.storage.from('files').upload(key, b, {upsert: true, contentType: 'audio/wav'}); if (!r.error && SS.have) SS.have.add(key); } catch (e) {}
+  if (TTSRC.get(u) === 'eleven' && SS.have && !SS.have.has(key)) { SS.have.add(key); fetch(u).then(r => r.blob()).then(b => sb.storage.from('files').upload(key, b, {upsert: true, contentType: 'audio/wav'})).catch(() => {}); }
   return u;
 }
 async function ssLoadHave(lecId) { SS.have = new Set(); try { const {data} = await sb.storage.from('files').list('decks/' + lecId + '/' + lvDir(lecId), {limit: 1000}); (data || []).forEach(x => SS.have.add('decks/' + lecId + '/' + lvDir(lecId) + '/' + x.name)); } catch (e) {} }
@@ -3196,7 +3201,7 @@ async function ssSay(t) {
   for (let k = 0; k < ch.length; k++) {
     if (SS.n !== my || !SS.on) return;
     const url = await ssAudioUrl(SS.lec.id, ch[k]); if (SS.n !== my || !SS.on) return;
-    if (k + 1 < ch.length) ssAudioUrl(SS.lec.id, ch[k + 1]);
+    for (let j = 1; j <= 2 && k + j < ch.length; j++) ssAudioUrl(SS.lec.id, ch[k + j]);
     if (url) { const o = off; H.capF = f => capSet((o + f * ch[k].length) / tot); prsTalk(true, false); await hAudio(url); H.capF = null; }
     else { prsTalk(true, true); const ms = Math.max(1500, ch[k].length * 70), t0 = Date.now(), o = off; while (Date.now() - t0 < ms && SS.n === my && SS.on) { capSet((o + ch[k].length * (Date.now() - t0) / ms) / tot); await sleep(300); } }
     off += ch[k].length + 1;
@@ -3210,13 +3215,13 @@ async function ssOpen(l) {
   const D = await deckGet(l.id).catch(() => null);
   if (!D || !D.script) { note('هالمحاضرة بعدها ما متجهزة للمقدّم'); return; }
   try { H.ac = H.ac || new (window.AudioContext || window.webkitAudioContext)(); H.ac.resume(); } catch (e) {}
-  Object.assign(SS, {on: true, lec: l, D, st: 0, pts: 0, max: 0, paused: false, qc: {}});
+  Object.assign(SS, {on: true, lec: l, D, st: 0, pts: 0, max: 0, paused: false, qc: {}, qs: null, qk: 0});
   const S = D.script; SS.stations = [{t: 'الافتتاحية', slide: 0, say: WELCOME1 + ' ' + stripGreet(S.intro || '')}].concat(D.slides.map((s, i) => ({t: clean(s.title || '').replace(/ـ/g, '').slice(0, 60) || ('المحور ' + (i + 1)), slide: i, say: stripGreet(S.parts[i] || ''), text: s.text})).filter(x => x.say));
   document.body.insertAdjacentHTML('beforeend', '<div id="ssW" class="ssw" role="dialog" aria-label="ادرسها ويا المحاضر"><div class="stg3" id="ssS"></div><div class="ssBar"><div class="ssP"><b id="ssT"></b><span id="ssPr"></span></div><div class="ssC"><button class="btn sm" id="ssSp" aria-label="سرعة الكلام">⏩ ' + TTS_RATE + '×</button><button class="btn sm" id="ssPa">⏸ إيقاف</button><button class="btn sm" id="ssRe">⟲ إعادة</button><button class="btn sm gold" id="ssNx" disabled>التالي ←</button><button class="btn sm" id="ssX">✕ خروج</button></div></div></div>');
   const p = $('#prs'); SS.prsHome = p ? p.parentNode : null;
-  $('#ssSp').onclick = () => { const L = [1, 1.2, 1.4, 1.6]; TTS_RATE = L[(L.indexOf(TTS_RATE) + 1) % L.length] || 1.2; try { localStorage.setItem('ttsRate', TTS_RATE); } catch (e) {} $('#ssSp').textContent = '⏩ ' + TTS_RATE + '×'; if (H.au) H.au.playbackRate = TTS_RATE; };
+  $('#ssSp').onclick = () => { const L = [1, 1.15, 1.3, 1.5, 1.75]; TTS_RATE = L[(L.indexOf(TTS_RATE) + 1) % L.length] || 1.3; try { localStorage.setItem('ttsRate', TTS_RATE); } catch (e) {} $('#ssSp').textContent = '⏩ ' + TTS_RATE + '×'; if (H.au) H.au.playbackRate = TTS_RATE; };
   $('#ssX').onclick = ssClose; $('#ssPa').onclick = () => { SS.paused = !SS.paused; $('#ssPa').textContent = SS.paused ? '▶ كمّل' : '⏸ إيقاف'; if (H.au) SS.paused ? H.au.pause() : H.au.play().catch(() => {}); };
-  $('#ssRe').onclick = () => ssStation(SS.st); $('#ssNx').onclick = () => ssStation(SS.st + 1);
+  $('#ssRe').onclick = () => { if (SS.st < SS.stations.length) ssStation(SS.st); else ssQuizAll(0); }; $('#ssNx').onclick = () => { if (SS.st < SS.stations.length) ssStation(SS.st + 1); };
   await ssLoadHave(l.id); log('دراسة ذاتية ويا المحاضر', l.title); ssStation(0);
 }
 function ssClose() { SS.on = false; SS.onEnd = null; ssStop(); const p = $('#prs'), w = $('#ssW'); if (p && SS.prsHome && w && w.contains(p)) SS.prsHome.appendChild(p); if (w) w.remove(); }
@@ -3229,34 +3234,38 @@ function ssScene(inner, cap) {
   $('#ssT').textContent = SS.st < N ? (SS.st === 0 ? 'الافتتاحية' : 'المحطة ' + SS.st + ' من ' + (N - 1) + ' · ' + st.t) : 'النهاية';
   $('#ssPr').textContent = '🏆 ' + SS.pts + ' نقطة';
 }
+function ssPre(i) { const st = SS.stations[i]; if (st) ttsChunks(st.say).slice(0, 2).forEach(c => ssAudioUrl(SS.lec.id, c)); }
 async function ssStation(i) {
-  ssStop(); const N = SS.stations.length; SS.st = i; $('#ssNx').disabled = true; SS.paused = false; $('#ssPa').textContent = '⏸ إيقاف';
-  if (i >= N) return ssEnd();
+  ssStop(); const N = SS.stations.length; SS.st = i; $('#ssNx').disabled = false; SS.paused = false; $('#ssPa').textContent = '⏸ إيقاف';
+  if (i >= N) return ssQuizAll(0);
   const st = SS.stations[i], sl = SS.D.slides[st.slide] || SS.D.slides[0];
   const hl = H.lec; H.lec = SS.lec; let sh; try { sh = s3slide(sl, st.slide, SS.D.slides.length); } finally { H.lec = hl; }
-  ssScene(sh, true);
-  if (i > 0 && !SS.qc[i]) SS.qc[i] = ai('gen_questions', {summary: st.say + '\n' + (st.text || ''), n: 1}, 60000).then(r => (r.questions || [])[0]).catch(() => null);
-  if (i + 1 < N && !SS.qc[i + 1]) { const nx = SS.stations[i + 1]; SS.qc[i + 1] = ai('gen_questions', {summary: nx.say + '\n' + (nx.text || ''), n: 1}, 60000).then(r => (r.questions || [])[0]).catch(() => null); }
+  ssScene(sh, true); ssPre(i + 1);
+  if (!SS.qs) { const sum = SS.stations.slice(1).map(x => x.t + ': ' + x.say).join('\n').slice(0, 9000); SS.qs = ai('gen_questions', {summary: sum, n: Math.min(5, Math.max(3, N - 1))}, 90000).then(r => (r.questions || []).filter(q => q && q.options && q.options.length)).catch(() => []); }
   await ssSay(st.say); if (!SS.on || SS.st !== i) return;
-  if (i === 0) { $('#ssNx').disabled = false; $('#ssNx').focus(); return; }
-  const q = await SS.qc[i]; if (!SS.on || SS.st !== i) return;
-  if (!q) { $('#ssNx').disabled = false; return; }
-  ssQuiz(i, q, 0);
+  await sleep(500); if (!SS.on || SS.st !== i) return;
+  ssStation(i + 1);
+}
+async function ssQuizAll(k) {
+  SS.st = SS.stations.length; ssScene('<div class="s3card"><h2>✋ أسئلة المحاضرة</h2><p>انتهى الشرح. هسه أسئلة سريعة حتى نتأكد من فهمك.</p></div>', false);
+  $('#ssNx').disabled = true; const qs = await (SS.qs || Promise.resolve([])); if (!SS.on) return;
+  if (k >= qs.length) return ssEnd();
+  SS.qk = k; ssQuiz(k + 1, qs[k], 0);
 }
 function ssQuiz(i, q, tries) {
   ssScene('<div class="s3q"><div class="row sp"><span class="pill" style="background:#D9A441;color:#0B1F4B">✋ تأكد من فهمك</span><span>' + (tries ? 'محاولة ثانية' : '+10 نقاط') + '</span></div><h3>' + esc(q.question) + '</h3><div class="s3opts">' + q.options.map((o, k) => '<button class="s3opt" data-o="' + k + '" style="cursor:pointer;font:inherit;color:#fff;text-align:right"><b>' + L4[k] + '</b><span>' + esc(o) + '</span></button>').join('') + '</div></div>', false);
   SS.max += tries ? 0 : 10;
   $$('#ssS [data-o]').forEach(b => b.onclick = async () => {
     const k = +b.dataset.o, ok = k === q.correct; const fin = ok || tries; $$('#ssS [data-o]').forEach(x => { x.disabled = true; const j = +x.dataset.o; x.classList.add(fin && j === q.correct ? 'ok' : j === k ? 'bad' : 'dim'); });
-    if (ok) { prsPose('welcome'); SS.pts += tries ? 5 : 10; $('#ssPr').textContent = '🏆 ' + SS.pts + ' نقطة'; $('.s3cap').hidden = false; await ssSay(['أحسنت، إجابتك صحيحة.', 'ممتاز، هذه هي الإجابة الصحيحة.', 'بارك الله فيك، إجابة صحيحة.'][i % 3] + ' ' + (q.explanation || '')); if (SS.on && SS.st === i) { $('#ssNx').disabled = false; $('#ssNx').focus(); } }
-    else { prsPose('sad'); $('.s3cap').hidden = false; await ssSay('هذه ليست الإجابة الصحيحة. دعنا نوضّحها: ' + (tries ? 'الجواب الصحيح هو ' + q.options[q.correct] + '. ' + (q.explanation || '') : 'راجع ما شرحناه في هذه المحطة، وحاول مرة أخرى.')); if (!SS.on || SS.st !== i) return; if (!tries) ssQuiz(i, q, 1); else $('#ssNx').disabled = false; }
+    if (ok) { prsPose('welcome'); SS.pts += tries ? 5 : 10; $('#ssPr').textContent = '🏆 ' + SS.pts + ' نقطة'; $('.s3cap').hidden = false; await ssSay(['أحسنت، إجابتك صحيحة.', 'ممتاز، هذه هي الإجابة الصحيحة.', 'بارك الله فيك، إجابة صحيحة.'][i % 3] + ' ' + (q.explanation || '')); if (SS.on) ssQuizAll(SS.qk + 1); }
+    else { prsPose('sad'); $('.s3cap').hidden = false; await ssSay('هذه ليست الإجابة الصحيحة. دعنا نوضّحها: ' + (tries ? 'الجواب الصحيح هو ' + q.options[q.correct] + '. ' + (q.explanation || '') : 'راجع ما شرحناه في هذه المحطة، وحاول مرة أخرى.')); if (!SS.on) return; if (!tries) ssQuiz(i, q, 1); else ssQuizAll(SS.qk + 1); }
   });
 }
 async function ssEnd() {
   const pct = SS.max ? Math.round(100 * SS.pts / SS.max) : 100;
   if (SS.onEnd) { const f = SS.onEnd; SS.onEnd = null; try { f(); } catch (e) {} }
   ssScene('<div class="s3card"><small>' + esc(SS.lec.title) + '</small><h2>' + (pct >= 70 ? '🎉 أكملت المحاضرة' : 'أكملت المحاضرة') + '</h2><p>نقاطك <b>' + SS.pts + '</b> من ' + SS.max + ' · الفهم ' + pct + '%</p><p>' + (pct >= 70 ? 'ممتاز، تگدر تنتقل للدرس الجاي.' : 'ننصحك تعيد المحطات اللي غلطت بيها.') + '</p><button class="btn gold" id="ssAg">⟲ أعيدها من البداية</button></div>', true);
-  $('#ssAg').onclick = () => { SS.pts = 0; SS.max = 0; ssStation(0); };
+  $('#ssAg').onclick = () => { SS.pts = 0; SS.max = 0; SS.qs = null; ssStation(0); };
   log('أكمل الدراسة الذاتية ويا المحاضر', SS.lec.title + ' · ' + SS.pts + '/' + SS.max);
   await ssSay((pct >= 70 ? 'مبروك، أكملت المحاضرة بنجاح. نتيجتك ممتازة، وراح تنحفظ بملفك.' : 'أكملت المحاضرة. ننصحك تراجع المحطات اللي غلطت بيها حتى تترسّخ عندك.') + ' ' + SLOGAN1);
 }
@@ -3366,7 +3375,7 @@ function hAudio(url) {
   if (AV.on) return avPlay(url).then(ok => ok || hAudio0(url));
   return hAudio0(url);
 }
-let TTS_RATE = (() => { try { return +localStorage.getItem('ttsRate') || 1.2; } catch (e) { return 1.2; } })();
+let TTS_RATE = (() => { try { return +localStorage.getItem('ttsRate') || 1.3; } catch (e) { return 1.3; } })();
 let AUD_VOL = (() => { try { return +localStorage.getItem('ttsVol') || 1; } catch (e) { return 1; } })();
 const SILENT_WAV = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
 let TAU = null, TAUsrc = null, TAUan = null;
@@ -3651,7 +3660,7 @@ async function hEnd(tot) {
   if (H.qs.length) sessReport().then(() => { if (H.st === 'ended') hRender(); }).catch(() => {});
 }
 window.hCmd = (...a) => hCmd(...a);
-window.__T = {vExplain: (...a) => vExplain(...a), vRead: (...a) => vRead(...a), lib: () => LIB, hq: p => hAskQ(p), asRole: (r, o) => { Object.assign(me, {role: r}, o || {}); if (r === 'trainee') { show('tp'); renderTP(); } else { show('app'); renderShell(); } }, go: (p, a) => go(p, a), hs: () => [H.st, H.pi, H.msgTo || '', H.sayN, !!H.au, H.run, (H.aq || []).length, !!H.busy, !!H.gp, H.lead, H.ai || '']};
+window.__T = {ss: (l, o) => { if (o) { if (o.audio) hAudio0 = o.audio; if (o.tts) hTts = o.tts; if (o.ai) ai = o.ai; } return ssOpen(l); }, ssSt: () => [SS.st, SS.stations && SS.stations.length], vExplain: (...a) => vExplain(...a), vRead: (...a) => vRead(...a), lib: () => LIB, hq: p => hAskQ(p), asRole: (r, o) => { Object.assign(me, {role: r}, o || {}); if (r === 'trainee') { show('tp'); renderTP(); } else { show('app'); renderShell(); } }, go: (p, a) => go(p, a), hs: () => [H.st, H.pi, H.msgTo || '', H.sayN, !!H.au, H.run, (H.aq || []).length, !!H.busy, !!H.gp, H.lead, H.ai || '']};
 async function hCmd(p) {
   if (p.cmd === 'mode') {
     if (p.mode !== 'trainer' && !H.begun && H.run && ['ready', 'stage', 'trainer', 'paused', 'message'].includes(H.st)) { H.lead = p.mode; $('#hS').textContent = p.mode === 'ai' ? 'جلسة يديرها المحاضر' : 'المدرب والمساعد سوية'; hTv(); H.st = 'ready'; H.stage = null; hRender(); pushState(); hBegin(); return; }
@@ -3831,7 +3840,7 @@ sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { me = null; show('pu
   const showBtns = on => document.querySelectorAll('.inst').forEach(b => b.hidden = !on);
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
   /* تحديث تلقائي: إذا نزلت نسخة جديدة، الصفحة تتحدث وحدها من يرجع المستخدم للتطبيق */
-  const BUILD = '2026-12-29a';
+  const BUILD = '2026-12-29b';
   const chkUpd = async () => { try { if (!/^https?:/.test(location.protocol) || document.getElementById('hall') && !document.getElementById('hall').hidden) return; const t = await (await fetch(location.pathname + '?u=' + Date.now(), {cache: 'no-store'})).text(); const m = t.match(/const BUILD = '([^']+)'/); if (m && m[1] !== BUILD) location.reload(); } catch (e) {} };
   setTimeout(chkUpd, 3000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') chkUpd(); }); setInterval(chkUpd, 5 * 60000);
   if (!standalone && ios) showBtns(true);
