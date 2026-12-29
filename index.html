@@ -68,6 +68,7 @@ iframe.doc.sys{height:80vh}@media(max-width:520px){.bigbtns{grid-template-column
 .opc{border:2px solid #D9A441}.opday{padding:10px 0;border-top:1px dashed var(--line)}.opday .pchs{margin-top:6px}
 .sed .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:700px){.sed .g2{grid-template-columns:1fr}}.sest{margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#FAFBFE}.seo{display:grid;grid-template-columns:120px 1fr 1fr;gap:6px;margin-top:6px}@media(max-width:700px){.seo{grid-template-columns:1fr}}.r.off{opacity:.55}
 #inView{position:fixed;inset:0;z-index:9000;background:#0B0E3A;display:flex;flex-direction:column}#inView .ivbar{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#13306B;color:#fff}#inView .ivbar b{flex:1;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#inView iframe{flex:1;width:100%;border:0;background:#fff}button.bigfile{font:inherit;cursor:pointer;width:100%}
+.delOv{position:fixed;inset:0;background:#0009;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px}.delBx{background:#fff;color:#14203f;border-radius:16px;padding:20px;max-width:440px;width:100%;box-shadow:0 20px 60px #0006}.delBx h3{margin:0 0 8px;color:#B3261E}.delBx input{width:100%;margin:6px 0}
 </style>
 </head>
 <body>
@@ -798,6 +799,19 @@ async function aiMgr(tr, force) {
 }
 
 /* ================= المتدربون ================= */
+/* 🗑 حذف شخص: الإدارة تحذف الكل، والمدرب يحذف المتدربين */
+const canDel = p => !!p && p.id !== me.id && (me.role === 'admin' || (me.role === 'trainer' && p.role === 'trainee'));
+function delAsk(p, after) {
+  if (!canDel(p)) return; const o = document.createElement('div'); o.className = 'delOv';
+  o.innerHTML = '<div class="delBx" role="dialog" aria-modal="true" aria-labelledby="delH"><h3 id="delH">🗑 حذف ' + esc(p.full_name) + '</h3><p>راح ينحذف <b>' + esc(p.full_name) + '</b> (' + esc(ROLE[p.role] || p.role) + ') نهائياً، ويا حسابه ورمز دخوله وكل تقدمه ودرجاته. <b>ما يرجع بعد الحذف.</b></p><label for="delC">حتى تأكد، اكتب كلمة: حذف</label><input id="delC" autocomplete="off"><p class="msg" id="delM" role="status"></p><div class="row" style="justify-content:flex-end"><button class="btn" id="delN">إلغاء</button><button class="btn" id="delY" style="background:#B3261E;color:#fff" disabled>احذف نهائياً</button></div></div>';
+  document.body.appendChild(o); const c = o.querySelector('#delC'), y = o.querySelector('#delY'); c.focus();
+  c.oninput = () => { y.disabled = c.value.trim() !== 'حذف'; };
+  o.querySelector('#delN').onclick = () => o.remove(); o.onclick = e => { if (e.target === o) o.remove(); };
+  y.onclick = async () => { y.disabled = true; msg(o.querySelector('#delM'), 'لحظة...', true);
+    const r = await sb.rpc('delete_person', {p: p.id});
+    if (r.error) { y.disabled = false; return msg(o.querySelector('#delM'), /function|schema cache/i.test(r.error.message || '') ? 'الحذف بعده ما متفعّل بقاعدة البيانات' : err(r.error)); }
+    o.remove(); note('انحذف ' + p.full_name); await loadAll(); after && after(); };
+}
 async function vPeople() {
   loading(); await loadAll();
   const tr = D.people.filter(p => p.role === 'trainee');
@@ -808,11 +822,12 @@ async function vPeople() {
     + '<div><label for="aStart">تاريخ بدء التدريب</label><input id="aStart" type="date" value="' + todayStr() + '"></div></div>'
     + '<p class="msg" id="aMsg" role="status"></p><button type="button" class="btn pri" id="addBtn">إضافة وإصدار رمز دخول</button><span class="muted" style="margin-inline-start:8px">المتدرب يدخل باسمه والرمز اللي كتبته.</span></div>'
     + '<div class="scroll" style="margin-top:14px"><table><thead><tr><th>المتدرب</th><th>القسم</th><th>المرحلة</th><th>اليوم</th><th>الحالة</th><th></th></tr></thead><tbody>'
-    + (tr.map(p => { const it = itemsOf(p.id), ps = postsOf(p.id); return '<tr><td><div class="row" style="flex-wrap:nowrap"><span class="av sm">' + esc(initials(p.full_name)) + '</span><b>' + esc(p.full_name) + '</b></div></td><td>' + esc(p.department || '—') + '</td><td>' + (it.length ? STG[Math.min(curStage(it), 6) - 1] : '—') + '</td><td>' + (it.length ? curDay(p.start_date, it, ps) + ' من ' + lastDay(it) : '—') + '</td><td><span class="pill ' + (p.status === 'معتمد' ? 'p-ok' : 'p-blue') + '">' + esc(p.status) + '</span></td><td><button class="btn sm" data-open="' + p.id + '">فتح الملف</button></td></tr>'; }).join('') || '<tr><td colspan="6" class="muted">ماكو متدربين. اضغط «متدرب جديد».</td></tr>')
+    + (tr.map(p => { const it = itemsOf(p.id), ps = postsOf(p.id); return '<tr><td><div class="row" style="flex-wrap:nowrap"><span class="av sm">' + esc(initials(p.full_name)) + '</span><b>' + esc(p.full_name) + '</b></div></td><td>' + esc(p.department || '—') + '</td><td>' + (it.length ? STG[Math.min(curStage(it), 6) - 1] : '—') + '</td><td>' + (it.length ? curDay(p.start_date, it, ps) + ' من ' + lastDay(it) : '—') + '</td><td><span class="pill ' + (p.status === 'معتمد' ? 'p-ok' : 'p-blue') + '">' + esc(p.status) + '</span></td><td>' + (canDel(p) ? '<button class="btn sm" data-del="' + p.id + '" aria-label="حذف ' + esc(p.full_name) + '" style="color:#B3261E">🗑</button> ' : '') + '<button class="btn sm" data-open="' + p.id + '">فتح الملف</button></td></tr>'; }).join('') || '<tr><td colspan="6" class="muted">ماكو متدربين. اضغط «متدرب جديد».</td></tr>')
     + '</tbody></table></div></div>';
   $('#addT').onclick = () => { $('#addBox').hidden = !$('#addBox').hidden; };
   $('#addBtn').onclick = addTrainee;
   $$('[data-open]').forEach(b => b.onclick = () => go('person', b.dataset.open));
+  $$('[data-del]').forEach(b => b.onclick = () => delAsk(D.people.find(x => x.id === b.dataset.del), vPeople));
 }
 async function addTrainee() {
   const m = $('#aMsg'), name = $('#aName').value.trim(), phone = digits($('#aPhone').value), start = $('#aStart').value;
@@ -839,12 +854,13 @@ async function vPerson(id) {
   const p = D.people.find(x => x.id === D.sel); if (!p) return go('people');
   const items = itemsOf(p.id), posts = postsOf(p.id);
   C().innerHTML = '<div class="card"><div class="row sp no-print" style="font-size:14px"><span class="muted"><button class="btn sm" id="back">رجوع</button> الرئيسية › المتدربون › تفاصيل متدرب</span>'
-    + '<div class="row"><button class="btn sm ghost" id="edit">تعديل</button><button class="btn sm ghost" id="pdf">تصدير PDF</button><button class="btn sm ghost" id="prt">طباعة</button>' + (p.status === 'معتمد' ? '<button class="btn sm gold" id="cert">🎓 الشهادة</button>' : '') + '</div></div>'
+    + '<div class="row">' + (canDel(p) ? '<button class="btn sm" id="delP" style="color:#B3261E;border-color:#B3261E">🗑 حذف</button>' : '') + '<button class="btn sm ghost" id="edit">تعديل</button><button class="btn sm ghost" id="pdf">تصدير PDF</button><button class="btn sm ghost" id="prt">طباعة</button>' + (p.status === 'معتمد' ? '<button class="btn sm gold" id="cert">🎓 الشهادة</button>' : '') + '</div></div>'
     + '<div class="row" style="gap:20px;margin-top:10px"><span class="av big">' + esc(initials(p.full_name)) + '</span><div><h2 style="margin:0;font-size:24px">' + esc(p.full_name) + '</h2><p class="muted" style="margin:2px 0 8px">' + ROLE[p.role] + (p.department ? ' · ' + esc(p.department) : '') + '</p><span class="pill ' + (p.status === 'معتمد' ? 'p-ok' : 'p-blue') + '">● ' + esc(p.status) + '</span></div></div>'
     + '<div class="tabs" role="tablist">' + [['info', 'المعلومات العامة'], ['track', 'المسار التدريبي'], ['form', 'استمارة المسار'], ['tests', 'الاختبارات'], ['log', 'سجل التعديلات']].map(t => '<button role="tab" data-tab="' + t[0] + '" aria-selected="' + (D.tab === t[0]) + '">' + t[1] + '</button>').join('') + '</div><div id="tabC"></div></div>';
   $('#back').onclick = () => go(me.role === 'trainer' || viewAs === 'trainer' ? 'tmine' : 'people'); $('#prt').onclick = () => window.print(); $('#pdf').onclick = () => window.print();
   $('#edit').onclick = () => { D.tab = 'info'; vPerson(); setTimeout(() => editInfo(p), 0); };
   if ($('#cert')) $('#cert').onclick = () => openCert(p);
+  if ($('#delP')) $('#delP').onclick = () => delAsk(p, () => go(me.role === 'trainer' || viewAs === 'trainer' ? 'tmine' : 'people'));
   $$('[data-tab]').forEach(b => b.onclick = () => { D.tab = b.dataset.tab; vPerson(); });
   const T = $('#tabC');
   if (D.tab === 'info') {
@@ -1773,11 +1789,12 @@ async function vPerms() {
   const staff = D.people.filter(p => p.role !== 'trainee');
   C().innerHTML = '<div class="card"><h2>' + ic('shield', '#13306B') + ' ' + (me.role === 'admin' ? 'الصلاحيات وسجل التدقيق' : 'سجل العمليات') + '</h2>'
     + '<div class="cols"><div class="card" style="box-shadow:none"><div class="row"><span class="pill p-ok">✓</span><b>مستوى الوصول: ' + ROLE[me.role] + '</b></div><ul class="muted" style="margin:10px 0 0;padding-inline-start:18px"><li>عرض ملفات كل المتدربين ومساراتهم</li><li>اعتماد العناصر، والتأجيل، وإعادة الاختبار</li><li>إدارة الفيديوهات والاختبارات والجلسات التفاعلية</li>' + (me.role === 'admin' ? '<li>تغيير صلاحيات المستخدمين</li>' : '') + '</ul></div>'
-    + '<div class="card" style="box-shadow:none"><b>الكادر</b>' + staff.map(p => '<div class="row sp" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>' + esc(p.full_name) + '</span><span class="pill p-gold">' + ROLE[p.role] + '</span></div>').join('') + '<p class="muted" style="margin:8px 0 0">حتى تضيف مدرب: ضيفه كمتدرب، وبعدين من ملفه غيّر صلاحيته.</p></div></div>'
+    + '<div class="card" style="box-shadow:none"><b>الكادر</b>' + staff.map(p => '<div class="row sp" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>' + esc(p.full_name) + '</span><span class="row" style="gap:6px"><span class="pill p-gold">' + ROLE[p.role] + '</span>' + (canDel(p) ? '<button class="btn sm" data-sdel="' + p.id + '" aria-label="حذف ' + esc(p.full_name) + '" style="color:#B3261E">🗑</button>' : '') + '</span></div>').join('') + '<p class="muted" style="margin:8px 0 0">حتى تضيف مدرب: ضيفه كمتدرب، وبعدين من ملفه غيّر صلاحيته.</p></div></div>'
     + (me.role === 'admin' ? '<div class="card" style="box-shadow:none;margin-top:16px;border:2px solid #E8C77E"><div class="row sp"><h3 style="margin:0 0 6px">إضافة مدرب أو مشرف أو مدربة تسويق برمز دخول</h3></div><p class="muted" style="margin:0 0 8px">المدرب يدخل من «بوابة المدربين» باسمه والرمز، بدون رقم موبايل وكلمة سر.</p><div class="grid"><div><label for="tnN">اسم المدرب</label><input id="tnN"></div><div><label for="tnD">القسم</label><input id="tnD" placeholder="مثلاً: المبيعات"></div><div><label for="tnR">الصلاحية</label><select id="tnR"><option value="trainer">مدرب</option><option value="admin">مدرب + إدارة الأكاديمية (كل الصلاحيات)</option><option value="supervisor">مشرف الصالة (بنك المعلومات بس)</option><option value="marketer">مدربة تسويق (بنك المعلومات + التسويق)</option></select></div>' + codeField('tnC') + '</div><button class="btn gold" id="tnGo" style="margin-top:10px">أصدر رمز دخول</button><div id="tnOut" style="margin-top:10px"></div>'
       + (codes.length ? '<h4 style="margin:16px 0 6px">رموز المدربين</h4>' + codes.map(c => '<div class="row sp" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>' + esc((D.people.find(p => p.id === c.user_id) || {}).full_name || '') + '</span><code dir="ltr" style="font-size:18px;letter-spacing:2px;font-weight:800">' + esc(c.code) + '</code></div>').join('') : '') + '</div>' : '')
     + '<h3 style="margin:18px 0 8px">سجل التدقيق الأخير</h3>' + auditTable(data) + '</div>';
   if ($('#tnGo')) $('#tnGo').onclick = addTrainerCode;
+  $$('[data-sdel]').forEach(b => b.onclick = () => delAsk(D.people.find(x => x.id === b.dataset.sdel), vPerms));
 }
 const codeField = id => '<div><label for="' + id + '">رمز الدخول (أرقام، إنت تكتبه)</label><div class="inl"><input id="' + id + '" dir="ltr" inputmode="numeric" maxlength="10" placeholder="مثلاً: 4827" style="letter-spacing:4px;font-weight:800;font-size:18px"><button type="button" class="btn sm" data-gen="' + id + '">اقترح رمز</button></div><small class="muted">أرقام بس، من 4 إلى 10 أرقام.</small></div>';
 function readCode(id, m) { const raw = $('#' + id).value.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\s/g, ''); if (!/^\d*$/.test(raw)) { msg(m, 'الرمز لازم يكون أرقام بس'); $('#' + id).focus(); return null; } if (raw.length < 4 || raw.length > 10) { msg(m, 'الرمز لازم يكون من 4 إلى 10 أرقام'); $('#' + id).focus(); return null; } return raw; }
@@ -3840,7 +3857,7 @@ sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { me = null; show('pu
   const showBtns = on => document.querySelectorAll('.inst').forEach(b => b.hidden = !on);
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
   /* تحديث تلقائي: إذا نزلت نسخة جديدة، الصفحة تتحدث وحدها من يرجع المستخدم للتطبيق */
-  const BUILD = '2026-12-29b';
+  const BUILD = '2026-12-29c';
   const chkUpd = async () => { try { if (!/^https?:/.test(location.protocol) || document.getElementById('hall') && !document.getElementById('hall').hidden) return; const t = await (await fetch(location.pathname + '?u=' + Date.now(), {cache: 'no-store'})).text(); const m = t.match(/const BUILD = '([^']+)'/); if (m && m[1] !== BUILD) location.reload(); } catch (e) {} };
   setTimeout(chkUpd, 3000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') chkUpd(); }); setInterval(chkUpd, 5 * 60000);
   if (!standalone && ios) showBtns(true);
