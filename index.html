@@ -268,7 +268,7 @@ iframe.doc{width:100%;height:70vh;border:1px solid var(--line);border-radius:12p
 </style>
 <div id="tp" hidden>
   <header class="tph"><img src="logo-icon.png" width="44" height="44" alt="شعار شركة الأماني" style="border-radius:12px"><div class="ttl"><b>أكاديمية شركة الأماني</b><small>بوابة المتدرب</small></div>
-    <div class="who"><span class="av" id="tpAv"></span><div><b id="tpName"></b><small id="tpDep"></small></div></div><button class="out pushb" hidden>🔔 فعّل الإشعارات</button><button class="out inst" hidden>⬇ ثبّت التطبيق</button><button class="out" id="tpOut">خروج</button></header>
+    <div class="who"><span class="av" id="tpAv"></span><div><b id="tpName"></b><small id="tpDep"></small></div></div><button class="out" id="tpQr" aria-label="امسح باركود القاعة">📷 باركود القاعة</button><button class="out pushb" hidden>🔔 فعّل الإشعارات</button><button class="out inst" hidden>⬇ ثبّت التطبيق</button><button class="out" id="tpOut">خروج</button></header>
   <nav class="tpn" id="tpN" aria-label="أقسام بوابة المتدرب">
     <button data-p="track">رحلتي</button><button data-p="sim">تدرّب</button><button data-p="badges">إنجازاتي</button><button data-p="tlive">الجلسة</button><button data-p="tmkt">التسويق</button>
   </nav>
@@ -679,7 +679,7 @@ const MENUS = {
 };
 async function boot() {
   const {data: {session}} = await sb.auth.getSession();
-  if (!session) { me = null; show(['#trainer', '#trainee', '#login', '#join'].includes(location.hash) ? 'tlogin' : 'pub'); return; }
+  if (!session) { me = null; show(['#trainer', '#trainee', '#login', '#join'].includes(location.hash) || location.hash.startsWith('#join=') ? 'tlogin' : 'pub'); return; }
   const {data, error} = await sb.from('profiles').select('*').eq('id', session.user.id).single();
   if (error || !data) { show('login'); msg($('#lgMsg'), 'ما لگينا ملفك. ' + (error ? err(error) : '')); return; }
   me = data; if (me.role === 'trainee') { show('tp'); renderTP(); return; } show('app'); renderShell();
@@ -712,8 +712,8 @@ function renderShell() {
   $$('#menu [data-p], #tnav [data-p]').forEach(b => b.onclick = () => go(b.dataset.p));
   if ($('#out2')) $('#out2').onclick = async () => { await sb.auth.signOut(); me = null; show('pub'); };
   $('#out').onclick = async () => { await sb.auth.signOut(); me = null; show('pub'); };
-  go(location.hash === '#join' && role === 'trainee' ? 'tlive' : MENUS[role][0][0]);
-  if (location.hash === '#join') history.replaceState(null, '', location.pathname);
+  go(location.hash.startsWith('#join') && role === 'trainee' ? 'tlive' : MENUS[role][0][0]);
+  if (location.hash.startsWith('#join')) history.replaceState(null, '', location.pathname);
 }
 const C = () => (me && me.role === 'trainee' ? $('#tpC') : $('#C'));
 const loading = () => { C().innerHTML = '<div class="card muted">جاري التحميل...</div>'; };
@@ -2557,14 +2557,14 @@ async function vBadges() {
     + '<div class="card"><h2>نتائجي</h2><div class="scroll"><table><thead><tr><th>العنصر</th><th>النتيجة</th></tr></thead><tbody>' + (graded.map(i => '<tr><td>' + esc(i.title) + '</td><td><b>' + esc(i.grade) + '</b></td></tr>').join('') || '<tr><td colspan="2" class="muted">ماكو نتائج بعد.</td></tr>') + '</tbody></table></div>'
     + '<h3 style="margin-top:16px">محاولات الاختبارات</h3><div class="scroll"><table><thead><tr><th>الاختبار</th><th>الدرجة</th><th>النتيجة</th><th>التاريخ</th></tr></thead><tbody>' + ((att || []).map(a => '<tr><td>' + esc(a.tests && a.tests.title) + '</td><td>' + a.score + '</td><td><span class="pill ' + (a.passed ? 'p-ok' : 'p-bad') + '">' + (a.passed ? 'ناجح' : 'راسب') + '</span></td><td>' + new Date(a.created_at).toLocaleDateString('ar-IQ') + '</td></tr>').join('') || '<tr><td colspan="4" class="muted">—</td></tr>') + '</tbody></table></div></div>';
 }
-function renderTP() { thLoad();
+function renderTP() { thLoad(); if ($('#tpQr')) $('#tpQr').onclick = qrScan;
   TP.sel = null; CELEB = null; pushUI();
   const NI = {track: 'track', sim: 'people', badges: 'star', tlive: 'live', tmkt: 'mega'}; $$('#tpN [data-p]').forEach(b => { if (!b.querySelector('svg')) b.insertAdjacentHTML('afterbegin', ic(NI[b.dataset.p], 'currentColor', 20)); });
   $('#tpName').textContent = me.full_name; $('#tpAv').textContent = initials(me.full_name); $('#tpDep').textContent = me.department ? 'قسم ' + me.department : 'متدرب';
   $$('#tpN [data-p]').forEach(b => b.onclick = () => go(b.dataset.p));
   $('#tpOut').onclick = async () => { await sb.auth.signOut(); me = null; show('pub'); };
-  go(location.hash === '#join' ? 'tlive' : 'track');
-  if (location.hash === '#join') history.replaceState(null, '', location.pathname);
+  go(location.hash.startsWith('#join') ? 'tlive' : 'track');
+  if (location.hash.startsWith('#join')) history.replaceState(null, '', location.pathname);
 }
 
 let ytReady = null;
@@ -2633,7 +2633,7 @@ async function vProfile() { _vProfile0(); const cs = await cardsOf(me.id).catch(
 /* ================= الجلسة التفاعلية ================= */
 let LV = {ch: [], t: null};
 function stopLive() { try { LV.pc && LV.pc.close(); } catch (e) {} LV.pc = null; try { LV.vpc && LV.vpc.close(); } catch (e) {} LV.vpc = null; if (LV.media) { LV.media.getTracks().forEach(t => t.stop()); LV.media = null; } LV.ch.forEach(c => { try { sb.removeChannel(c); } catch (e) {} }); LV.ch = []; clearInterval(LV.t); clearInterval(LV.pj); }
-async function activeSession() { const since = new Date(Date.now() - 8 * 3600e3).toISOString(); const {data} = await sb.from('sessions').select('*').is('ended_at', null).gte('started_at', since).order('started_at', {ascending: false}).limit(1); return data && data[0]; }
+async function activeSession() { const since = new Date(Date.now() - 8 * 3600e3).toISOString(); const {data} = await sb.from('sessions').select('*').is('ended_at', null).gte('started_at', since).order('started_at', {ascending: false}).limit(10); const L = data || []; if (me && me.role === 'trainee') return L.find(x => { const a = (x.state || {}).att; return !a || !a.length || a.includes(me.id); }); return L[0]; }
 const SITE = location.origin + location.pathname;
 const STATUS = {trainer: 'المدرب يدير بصوته وصورته', stage: 'معروض على الشاشة', ready: 'بانتظار البدء', intro: 'المحاضر يفتتح الجلسة', playing: 'الفيديو يشتغل', point: 'المحاضر يشرح', question: 'سؤال مطروح', results: 'المحاضر يعلّق على النتائج', paused: 'متوقف مؤقتاً', message: 'رسالتك على الشاشة', wrap: 'المحاضر يختم الجلسة', ended: 'انتهت'};
 const sq = c => '<i style="display:inline-block;width:20px;height:20px;border-radius:6px;box-sizing:border-box;' + ({y: 'background:#1E8E5A', n: 'background:#E07B39', x: 'border:2px solid #9AA6BF', w: 'background:#E3E8F2'}[c]) + '"></i>';
@@ -2702,6 +2702,7 @@ async function vLive() {
       + '<div class="card"><h2 style="margin:0 0 10px">٢. منو يدير المحاضرة؟</h2><div class="hmodes" role="group" aria-label="منو يدير">'
       + [['trainer', '👤', 'أني أدير', 'إنت تشرح وتعرض الشرائح، والذكاء ساكت. الأسئلة توصلك.'], ['shared', '🤝', 'أني والذكاء سوية', 'المحاضر الذكي يشرح، وإنت تتدخل بأي وقت، وأسئلة المتدربين توصلك.'], ['ai', '🤖', 'الذكاء وحده', 'المحاضر الذكي يشرح من البداية للنهاية ويجاوب المتدربين.']].map(m => '<button data-lead="' + m[0] + '" aria-pressed="false"><span class="hmi">' + m[1] + '</span><b>' + m[2] + '</b><small>' + m[3] + '</small></button>').join('') + '</div></div>'
       + '<div class="card"><details id="allL"><summary style="cursor:pointer"><h2 style="margin:0;display:inline">كل المحاضرات</h2> <small class="muted">(اضغط حتى تنفتح)</small></summary><div class="row sp" style="align-items:center;margin-top:8px"><span></span><input id="lecQ" placeholder="🔍 دوّر بالاسم..." aria-label="بحث" style="max-width:260px"></div><select id="lecSel" size="8" style="height:auto;margin-top:8px">' + SECK.map(k => { const its = all.filter(l => l.section === k); return its.length ? '<optgroup label="' + SEC[k].n + '">' + its.map(l => '<option value="' + l.id + '">' + esc(l.title) + ' · ' + kindOf(l) + (nq(l.id) ? ' · ' + nq(l.id) + ' أسئلة' : '') + '</option>').join('') + '</optgroup>' : ''; }).join('') + '</select></details></div>'
+      + '<div class="card"><details id="attD"><summary style="cursor:pointer"><h2 style="margin:0;display:inline">٣. منو يحضر؟</h2> <small class="muted" id="attS">كل المتدربين</small></summary><p class="muted" style="margin:6px 0;font-size:13.5px">اختار الأسماء اللي هالمحاضرة إلهم اليوم. بس هم يشوفون الجلسة بموبايلاتهم، وبس هم تنحسبلهم المحاضرة من تخلص. إذا ما أشّرت أحد، الجلسة للكل.</p><div class="inl" style="gap:6px;flex-wrap:wrap;margin-bottom:6px"><input id="attQ" placeholder="🔍 دوّر بالاسم" style="max-width:220px"><button class="btn sm" id="attAll">أشّر الكل</button><button class="btn sm" id="attNone">شيل التأشير</button></div><div id="attL" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px"></div></details></div>'
       + '<div class="hgo" id="hgo"><div><small>المحاضرة المختارة</small><b id="lpSel">ما اخترت بعد</b><small id="lpMode"></small></div><button class="btn gold" id="startH" disabled>' + ic('live', '#0B1F4B') + 'ابدأ المحاضرة</button></div><p class="msg" id="stM" role="status"></p>'
       + '<details class="card hmore"><summary>⚙️ خيارات أكثر (شاشة بجهاز ثاني، محاضرة جديدة)</summary>'
       + '<h3>شاشة القاعة بجهاز ثاني</h3><p class="muted" style="margin:0 0 8px;font-size:13.5px">افتح الموقع على حاسبة البروجكتر بنفس حسابك، وروح لـ «القاعة التفاعلية» واضغط «افتح شاشة القاعة». وإنت تتحكم من موبايلك من هالصفحة.</p><button class="btn" id="startR">ابدأ، وشاشة القاعة بجهاز ثاني</button>'
@@ -2730,8 +2731,13 @@ async function vLive() {
       const r = await sb.from('lectures').insert({title: t.slice(0, 150), kind: 'individual', day: 1, section: sec, sort: n, summary: $('#nwN').value.trim()}).select().single(); if (r.error) return msg($('#nwM'), err(r.error));
       log('محاضرة جديدة من القاعة', t); await libLoad(true); await vLive(); const b2 = $('[data-lp="' + r.data.id + '"]'); if (b2) b2.click(); };
     const pick = () => { const id = +sel.value; if (!id) { msg($('#stM'), 'اختار محاضرة أول'); return 0; } return id; };
-    $('#startH').onclick = () => { const id = pick(); if (id) startHall(id, null, lead); };
-    $('#startR').onclick = async () => { const id = pick(); if (!id) return; const r = await sb.from('sessions').insert({lecture_id: id, state: {status: 'ready', lead}}).select().single(); if (r.error) return msg($('#stM'), err(r.error)); try { sessionStorage.setItem('liveCtl', String(r.data.id)); } catch (e) {} const t = (all.find(l => l.id === id) || {}).title || ''; log('بدء جلسة تفاعلية', t); notify('trainees', 'الجلسة التفاعلية بدت', t + '. افتح التطبيق وادخل الجلسة.', './#join'); go('live'); };
+    const att = new Set(); let TRS = [];
+    const attDraw = () => { const q = normA(($('#attQ') || {}).value || ''); $('#attL').innerHTML = TRS.filter(p => !q || normA(p.full_name).includes(q)).map(p => '<label style="display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px 10px;cursor:pointer"><input type="checkbox" data-att="' + p.id + '"' + (att.has(p.id) ? ' checked' : '') + ' style="width:20px;height:20px;min-height:0"><span><b>' + esc(p.full_name) + '</b>' + (p.department ? '<small class="muted" style="display:block">' + esc(p.department) + '</small>' : '') + '</span></label>').join('') || '<p class="muted">ماكو متدربين.</p>'; $$('[data-att]').forEach(c => c.onchange = () => { c.checked ? att.add(c.dataset.att) : att.delete(c.dataset.att); attSum(); }); };
+    const attSum = () => { $('#attS').textContent = att.size ? att.size + ' متدرب مختار' : 'كل المتدربين'; const m = $('#lpMode'); if (m) m.dataset.att = att.size; };
+    sb.from('profiles').select('id,full_name,department,role').eq('role', 'trainee').order('full_name').then(({data}) => { TRS = data || []; attDraw(); });
+    $('#attQ').oninput = attDraw; $('#attAll').onclick = () => { TRS.forEach(p => att.add(p.id)); attDraw(); attSum(); }; $('#attNone').onclick = () => { att.clear(); attDraw(); attSum(); };
+    $('#startH').onclick = () => { const id = pick(); if (id) startHall(id, null, lead, [...att]); };
+    $('#startR').onclick = async () => { const id = pick(); if (!id) return; const r = await sb.from('sessions').insert({lecture_id: id, state: {status: 'ready', lead, att: [...att]}}).select().single(); if (r.error) return msg($('#stM'), err(r.error)); try { sessionStorage.setItem('liveCtl', String(r.data.id)); } catch (e) {} const t = (all.find(l => l.id === id) || {}).title || ''; log('بدء جلسة تفاعلية', t); notify('trainees', 'الجلسة التفاعلية بدت', t + '. افتح التطبيق وادخل الجلسة.', './#join'); go('live'); };
     return;
   }
   const lec = (lecs || []).find(l => l.id === sess.lecture_id) || {};
@@ -2963,8 +2969,12 @@ async function trnCfg(force) {
 }
 async function trnSave() { const r = await sb.storage.from('files').upload('trainers/config.json', new Blob([JSON.stringify(TRN.cfg)], {type: 'application/json'}), {upsert: true}); if (r.error) throw r.error; }
 async function trnUrl(path) { if (!path) return 'presenter.webp'; if (!TRN.urls[path]) { const r = await sb.storage.from('files').createSignedUrl(path, 86400); TRN.urls[path] = (r.data && r.data.signedUrl) || ''; } return TRN.urls[path] || 'presenter.webp'; }
+/* الصورة الافتراضية: شكل عام بدون صورة شخص (انشالت صورة أ. كرار بطلب الإدارة) */
+const TRN_BLANK = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 420"><rect width="320" height="420" fill="none"/><circle cx="160" cy="120" r="62" fill="#C9CCE8"/><path d="M40 420c0-92 54-170 120-170s120 78 120 170z" fill="#2E3192"/><path d="M138 262l22 48 22-48z" fill="#fff"/></svg>');
+const TRN_DEF = {qual: 'أ. علي خالد', rel: 'المحاضر'};
 async function trnFor(l) {
   const c = await trnCfg(), own = l && c.lec[l.id], sec = l && c.sec[l.section], t = own || sec || null;
+  if (!t) return {name: (l && TRN_DEF[l.section]) || 'المحاضر', url: TRN_BLANK, from: 'def'};
   return {name: (t && t.name) || 'المحاضر', url: await trnUrl(t && t.img), from: own ? 'lec' : sec ? 'sec' : 'def'};
 }
 async function trnApply() {
@@ -3360,7 +3370,7 @@ let TTS_RATE = (() => { try { return +localStorage.getItem('ttsRate') || 1.2; } 
 let AUD_VOL = (() => { try { return +localStorage.getItem('ttsVol') || 1; } catch (e) { return 1; } })();
 const SILENT_WAV = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
 let TAU = null, TAUsrc = null, TAUan = null;
-function audEl() { if (!TAU) { TAU = new Audio(); TAU.crossOrigin = "anonymous"; TAU.preload = "auto"; TAU.setAttribute("playsinline", ""); } return TAU; }
+function audEl() { if (!TAU) { TAU = new Audio(); TAU.preload = "auto"; TAU.setAttribute("playsinline", ""); } return TAU; }
 function audUnlock() {
   const a = audEl();
   try { H.ac = H.ac || new (window.AudioContext || window.webkitAudioContext)(); if (H.ac.state !== 'running') H.ac.resume(); } catch (e) {}
@@ -3375,12 +3385,8 @@ function hAudio0(url) {
     a.onended = f; a.onerror = f; a.src = url;
     try { a.preservesPitch = true; a.webkitPreservesPitch = true; a.playbackRate = TTS_RATE; a.defaultPlaybackRate = TTS_RATE; } catch (e) {}
     const p = $('#prs');
-    try {
-      if (!TAUsrc && H.ac && H.ac.state === 'running') { TAUsrc = H.ac.createMediaElementSource(a); TAUan = H.ac.createAnalyser(); TAUan.fftSize = 512; TAUsrc.connect(TAUan); TAUan.connect(H.ac.destination); }
-      if (TAUsrc && H.ac.state !== 'running') H.ac.resume();
-    } catch (e) {}
-    if (TAUan) { const buf = new Uint8Array(TAUan.fftSize); const tick = () => { TAUan.getByteTimeDomainData(buf); let sum = 0; for (let i = 0; i < buf.length; i++) { const v = (buf[i] - 128) / 128; sum += v * v; } const m = Math.min(1, .16 + Math.sqrt(sum / buf.length) * 5); if (p) p.style.setProperty('--m', m.toFixed(2)); if (a.duration) (H.capF || capSet)(a.currentTime / a.duration); H.raf = requestAnimationFrame(tick); }; tick(); }
-    else { prsTalk(true, true); const tick = () => { if (a.duration) (H.capF || capSet)(a.currentTime / a.duration); H.raf = requestAnimationFrame(tick); }; tick(); }
+    /* تشغيل مباشر بدون تمرير الصوت على AudioContext: هيج يشتغل بكل الأجهزة، حتى الآيفون على وضع الصامت */
+    prsTalk(true, true); const tick = () => { if (a.duration) (H.capF || capSet)(a.currentTime / a.duration); H.raf = requestAnimationFrame(tick); }; tick();
     const r = a.play(); if (r && r.catch) r.catch(() => { hTapSound && hTapSound(a); f(); });
   });
 }
@@ -3467,7 +3473,7 @@ function sayP(t, fromK = 0) {
 const say = t => { sayP(t); };
 async function waitRun() { while (['paused', 'message', 'stage', 'trainer'].includes(H.st)) await sleep(400); }
 let pushT = null;
-function pushState() { clearTimeout(pushT); pushT = setTimeout(() => { if (!H.sess) return; const q = H.qs[H.qi]; sb.from('sessions').update({state: {status: H.st, qid: q && ['question', 'results'].includes(H.st) ? q.id : null, qi: H.qi, ends_at: H.ends, ai: (H.ai || '').slice(0, 400), present: [...H.present.keys()], nq: H.qs.length, mode: H.mode, lead: H.lead || 'ai', stage: H.st === 'stage' && H.stage ? H.stage.id : null, slide: H.deck && ['point', 'intro'].includes(H.st) && H.deck.slides[H.pi] ? (H.deck.slides[H.pi].url || '') : null, stitle: H.deck && ['point', 'intro'].includes(H.st) && H.deck.slides[H.pi] ? clean(H.deck.slides[H.pi].title || '').slice(0, 120) : null, sn: H.deck && H.pi >= 0 ? (H.pi + 1) + ' / ' + H.deck.slides.length : null}}).eq('id', H.sess.id).then(() => {}); }, 250); }
+function pushState() { clearTimeout(pushT); pushT = setTimeout(() => { if (!H.sess) return; const q = H.qs[H.qi]; sb.from('sessions').update({state: {att: H.att || [], qopen: H.st !== 'question' || H.qOpen !== false, status: H.st, qid: q && ['question', 'results'].includes(H.st) ? q.id : null, qi: H.qi, ends_at: H.ends, ai: (H.ai || '').slice(0, 400), present: [...H.present.keys()], nq: H.qs.length, mode: H.mode, lead: H.lead || 'ai', stage: H.st === 'stage' && H.stage ? H.stage.id : null, slide: H.deck && ['point', 'intro'].includes(H.st) && H.deck.slides[H.pi] ? (H.deck.slides[H.pi].url || '') : null, stitle: H.deck && ['point', 'intro'].includes(H.st) && H.deck.slides[H.pi] ? clean(H.deck.slides[H.pi].title || '').slice(0, 120) : null, sn: H.deck && H.pi >= 0 ? (H.pi + 1) + ' / ' + H.deck.slides.length : null}}).eq('id', H.sess.id).then(() => {}); }, 250); }
 const HRATES = [0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.8];
 function hCtlShow() { const r = $('#hRate'), v = $('#hVol'); if (r) r.textContent = TTS_RATE + '×'; if (v) v.textContent = Math.round(AUD_VOL * 100) + '%'; const z = $('#hPz'); if (z) z.textContent = H.st === 'paused' ? '▶ كمّل' : '⏸ إيقاف مؤقت'; }
 function hRateSet(d) { const i = HRATES.indexOf(TTS_RATE), k = Math.max(0, Math.min(HRATES.length - 1, (i < 0 ? 4 : i) + d)); TTS_RATE = HRATES[k]; try { localStorage.setItem('ttsRate', TTS_RATE); } catch (e) {} if (TAU) TAU.playbackRate = TTS_RATE; const ss = $('#ssSp'); if (ss) ss.textContent = '⏩ ' + TTS_RATE + '×'; hCtlShow(); }
@@ -3525,18 +3531,18 @@ const P = fn => { try { H.P && H.P[fn](); } catch (e) {} };
 function hTapPlay(v) { const box = $('#hPlayer'); if (!box || $('#hTap')) return; box.insertAdjacentHTML('beforeend', '<button id="hTap" class="tapplay">▶<b>اضغط هنا حتى يشتغل الفيديو</b></button>'); $('#hTap').onclick = () => { $('#hTap').remove(); v.muted = false; v.play().catch(() => { v.muted = true; v.play(); }); }; }
 function hUnlock() { const v = $('#hV'); if (v && v.paused) { const r = v.play(); if (r && r.then) r.then(() => { if (H.st !== 'playing') v.pause(); }).catch(() => {}); } try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {} }
 
-async function startHall(lectureId, existing, lead0) {
+async function startHall(lectureId, existing, lead0, att0) {
   stopLive();
   const {data: lec} = await sb.from('lectures').select('*').eq('id', lectureId).single();
   CUR_VID = lvVid(lec);
   const {data: qs} = await sb.from('lecture_questions').select('*').eq('lecture_id', lectureId).order('at_seconds');
   let sess = existing;
-  if (!sess) { const r = await sb.from('sessions').insert({lecture_id: lectureId, state: {status: 'ready', lead: lead0 || 'ai'}}).select().single(); if (r.error) return alertMsg(err(r.error)); sess = r.data; notify('trainees', 'الجلسة التفاعلية بدت', (lec && lec.title || '') + '. افتح التطبيق وادخل الجلسة.', './#join'); log('بدء جلسة تفاعلية', lec.title); }
-  Object.assign(H, {lead: 'ai', tvOn: false, sess, lec, qs: qs || [], qi: -1, st: 'ready', A: {}, ends: 0, asks: [], P: null, present: new Map(), run: true, dead: false, tq: null, gp: null, points: [], ai: '', mode: 'talk', begun: false, greeted: new Set(), late: [], aq: [], busy: false, nv: localStorage.getItem('hallNV') !== '0'});
+  if (!sess) { const r = await sb.from('sessions').insert({lecture_id: lectureId, state: {status: 'ready', lead: lead0 || 'ai', att: att0 || []}}).select().single(); if (r.error) return alertMsg(err(r.error)); sess = r.data; notify('trainees', 'الجلسة التفاعلية بدت', (lec && lec.title || '') + '. افتح التطبيق وادخل الجلسة.', './#join'); log('بدء جلسة تفاعلية', lec.title); }
+  Object.assign(H, {att: att0 || ((sess.state || {}).att) || [], lead: 'ai', tvOn: false, sess, lec, qs: qs || [], qi: -1, st: 'ready', A: {}, ends: 0, asks: [], P: null, present: new Map(), run: true, dead: false, tq: null, gp: null, points: [], ai: '', mode: 'talk', begun: false, greeted: new Set(), late: [], aq: [], busy: false, nv: localStorage.getItem('hallNV') !== '0'});
   ((await sb.from('session_answers').select('*').eq('session_id', sess.id)).data || []).forEach(a => { (H.A[a.question_id] = H.A[a.question_id] || {})[a.trainee_id] = a.choice; });
   H.names = Object.fromEntries(((await sb.from('profiles').select('id,full_name,role')).data || []).filter(p => p.role === 'trainee').map(p => [p.id, p.full_name]));
   show('hall'); $('#hT').innerHTML = esc(lec.title) + '<small>' + ((SEC[lec.section] || {}).n || '') + '</small>'; $('#hS').textContent = 'جلسة تفاعلية يديرها المحاضر';
-  $('#qrBox').innerHTML = ''; try { new QRCode($('#qrBox'), {text: SITE + '#join', width: 96, height: 96, colorDark: '#0B1F4B'}); } catch (e) { $('#qrBox').closest('.qrw').hidden = true; }
+  $('#qrBox').innerHTML = ''; try { new QRCode($('#qrBox'), {text: SITE + '#join=' + sess.id, width: 96, height: 96, colorDark: '#0B1F4B'}); } catch (e) { $('#qrBox').closest('.qrw').hidden = true; }
   $('#hPlayer').innerHTML = '<div id="hYT"></div>';
   const ctrl = sb.channel('hall-' + sess.id)
     .on('broadcast', {event: 'cmd'}, ({payload}) => hCmd(payload))
@@ -3546,7 +3552,7 @@ async function startHall(lectureId, existing, lead0) {
     .on('broadcast', {event: 'rtc'}, ({payload}) => hRtcMsg(payload))
     .on('broadcast', {event: 'v'}, ({payload}) => bMsg(payload))
     .subscribe(st => { if (st === 'SUBSCRIBED') ctrl.send({type: 'broadcast', event: 'rtc', payload: {to: 'trainer', type: 'renego'}}); });
-  const db = sb.channel('hall-db-' + sess.id).on('postgres_changes', {event: 'INSERT', schema: 'public', table: 'session_answers', filter: 'session_id=eq.' + sess.id}, ({new: a}) => { (H.A[a.question_id] = H.A[a.question_id] || {})[a.trainee_id] = a.choice; if (!H.present.has(a.trainee_id)) H.present.set(a.trainee_id, H.names[a.trainee_id] || ''); if (H.st === 'question') { const n = $('#ansN'); if (n) n.textContent = Object.keys(H.A[a.question_id]).length; if (H.present.size && [...H.present.keys()].every(u => (H.A[a.question_id] || {})[u] !== undefined)) H.ends = Math.min(H.ends, Date.now() + 1500); } }).subscribe();
+  const db = sb.channel('hall-db-' + sess.id).on('postgres_changes', {event: 'INSERT', schema: 'public', table: 'session_answers', filter: 'session_id=eq.' + sess.id}, ({new: a}) => { (H.A[a.question_id] = H.A[a.question_id] || {})[a.trainee_id] = a.choice; if (!H.present.has(a.trainee_id)) H.present.set(a.trainee_id, H.names[a.trainee_id] || ''); if (H.st === 'question') { const n = $('#ansN'); if (n) n.textContent = Object.keys(H.A[a.question_id]).length; if (H.qOpen && H.present.size && [...H.present.keys()].every(u => (H.A[a.question_id] || {})[u] !== undefined)) H.ends = Math.min(H.ends, Date.now() + 1500); } }).subscribe();
   H.ch = [ctrl, db]; H.ctrl = ctrl;
   /* إذا الذكاء يدير والمحاضرة بيها محتوى مكتوب: المحاضر يشرحها بنفسه بدل تشغيل الفيديو */
   H.deck = null; if (isExam(lec)) { H.deck = {exam: true, slides: [{title: lec.title, text: ''}]}; H.mode = 'talk'; } else try { H.deck = await deckGet(lec.id); } catch (e) {}
@@ -3614,10 +3620,10 @@ function hAskWait(i) { return new Promise(res => { H.onDone = res; hAsk(i); }); 
 function hTick() {
   if (!H.run) return;
   if (H.st === 'playing' && H.P) { const t = H.P.time(); const n = H.qs.findIndex((q, i) => i > H.qi && t >= q.at_seconds); if (n > -1) hAsk(n); hTl(); }
-  else if (H.st === 'question') { if (Date.now() >= H.ends) hResults(); else { const c = $('#cd'); if (c) c.textContent = fmt((H.ends - Date.now()) / 1000); } }
+  else if (H.st === 'question') { if (H.qOpen === false) { const c = $('#cd'); if (c) c.textContent = '🔒 بعد ما أكمل السؤال'; } else if (Date.now() >= H.ends) hResults(); else { const c = $('#cd'); if (c) c.textContent = fmt((H.ends - Date.now()) / 1000); } }
   else if (H.st === 'results' && H.hold && Date.now() >= H.hold) { H.hold = 0; hAfter(); }
 }
-async function hAsk(i) { const ex = H.deck && H.deck.exam, sec = ex ? examSecs(H.lec) : 35; H.qi = i; H.st = 'question'; H.ends = Date.now() + (ex ? 600000 : sec * 1000); P('pause'); hRender(); pushState(); try { navigator.vibrate && navigator.vibrate(0); } catch (e) {} const q = H.qs[i]; await sayP('سؤال ' + (i + 1) + ': ' + q.question + (ex ? ' ' + q.options.map((o, k) => L4[k] + ': ' + o).join('. ') + '.' : '')); if (ex && H.st === 'question' && H.qi === i) { H.ends = Date.now() + sec * 1000; hRender(); pushState(); } }
+async function hAsk(i) { const ex = H.deck && H.deck.exam, sec = ex ? examSecs(H.lec) : 35; H.qi = i; H.st = 'question'; H.qOpen = false; H.ends = Date.now() + 600000; P('pause'); hRender(); pushState(); try { navigator.vibrate && navigator.vibrate(0); } catch (e) {} const q = H.qs[i]; await sayP('سؤال ' + (i + 1) + ': ' + q.question + ' ' + q.options.map((o, k) => L4[k] + ': ' + o).join('. ') + '.'); if (H.st === 'question' && H.qi === i) { H.qOpen = true; H.ends = Date.now() + sec * 1000; hRender(); pushState(); } }
 async function hResults() {
   const q = H.qs[H.qi], a = H.A[q.id] || {}, n = Object.keys(a).length, c = Object.values(a).filter(v => v === q.correct).length, rate = n ? c / n : 0;
   H.st = 'results'; H.hold = 0; hRender(); pushState();
@@ -3640,7 +3646,7 @@ async function hWrap() {
 async function hEnd(tot) {
   if (H.st === 'ended') return; H.st = 'ended'; H.run = false; hRender(); pushState();
   await sb.from('sessions').update({ended_at: new Date().toISOString()}).eq('id', H.sess.id);
-  tot = tot || {}; for (const [t, sc] of Object.entries(tot)) await sb.from('trainee_items').update({status: 'done', grade: sc + '/' + H.qs.length + ' أسئلة', done_by: me.id, done_at: new Date().toISOString()}).eq('trainee_id', t).eq('lecture_id', H.lec.id).neq('status', 'done');
+  tot = tot || {}; for (const t of (H.att || [])) if (!(t in tot)) await sb.from('trainee_items').update({status: 'done', grade: 'حضر الجلسة', done_by: me.id, done_at: new Date().toISOString()}).eq('trainee_id', t).eq('lecture_id', H.lec.id).neq('status', 'done'); for (const [t, sc] of Object.entries(tot)) await sb.from('trainee_items').update({status: 'done', grade: sc + '/' + H.qs.length + ' أسئلة', done_by: me.id, done_at: new Date().toISOString()}).eq('trainee_id', t).eq('lecture_id', H.lec.id).neq('status', 'done');
   log('إنهاء جلسة تفاعلية', H.lec.title + ' · شارك ' + Object.keys(tot).length);
   if (H.qs.length) sessReport().then(() => { if (H.st === 'ended') hRender(); }).catch(() => {});
 }
@@ -3717,10 +3723,37 @@ function hRender() { try { hCtlShow(); } catch (e) {}
 }
 
 /* ---------- المتدرب: الجلسة المباشرة (موبايل) ---------- */
+/* ===== 📷 ماسح باركود القاعة داخل النظام ===== */
+async function qrScan() {
+  const box = document.createElement('div'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'امسح باركود القاعة');
+  box.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(6,12,40,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;color:#fff;text-align:center';
+  box.innerHTML = '<b style="font-size:20px">📷 وجّه الكاميرا على باركود شاشة القاعة</b><div style="position:relative;width:min(86vw,380px);aspect-ratio:1;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 0 0 4px #F7941D"><video playsinline muted style="width:100%;height:100%;object-fit:cover"></video><div style="position:absolute;inset:18%;border:3px dashed rgba(255,255,255,.8);border-radius:14px"></div></div><p id="qrMsg" style="margin:0;color:#DDE3FA">يقرأ الباركود وحده، وتدخل الجلسة مباشرة.</p><button class="btn" id="qrX" style="background:#fff;color:#1C1E66">إلغاء</button>';
+  document.body.appendChild(box);
+  const v = box.querySelector('video'); let stream = null, done = false, det = null;
+  const close = () => { done = true; try { stream && stream.getTracks().forEach(t => t.stop()); } catch (e) {} box.remove(); };
+  box.querySelector('#qrX').onclick = close;
+  try { stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: 'environment'}, audio: false}); } catch (e) { box.querySelector('#qrMsg').textContent = 'ما گدرت أفتح الكاميرا. اسمح للتطبيق يستخدم الكاميرا وجرّب مرة ثانية.'; return; }
+  v.srcObject = stream; await v.play().catch(() => {});
+  try { if ('BarcodeDetector' in window) det = new BarcodeDetector({formats: ['qr_code']}); } catch (e) { det = null; }
+  if (!det) { try { await loadJs('https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js'); } catch (e) { box.querySelector('#qrMsg').textContent = 'ما گدرت أحمّل قارئ الباركود. تأكد من الإنترنت.'; return; } }
+  const cv = document.createElement('canvas'), cx = cv.getContext('2d', {willReadFrequently: true});
+  const hit = t => { if (!t || done) return false; if (!/#join/.test(t)) { box.querySelector('#qrMsg').textContent = 'هذا مو باركود القاعة. وجّه الكاميرا على الباركود اللي بشاشة القاعة.'; return false; } close(); try { navigator.vibrate && navigator.vibrate(120); } catch (e) {} note('دخلت الجلسة ✓'); go('tlive'); return true; };
+  const loop = async () => {
+    if (done) return;
+    try {
+      if (v.readyState >= 2) {
+        if (det) { const r = await det.detect(v); if (r && r[0] && hit(r[0].rawValue)) return; }
+        else if (window.jsQR) { const w = v.videoWidth, h = v.videoHeight, k = Math.min(1, 640 / Math.max(w, h)); cv.width = Math.round(w * k); cv.height = Math.round(h * k); cx.drawImage(v, 0, 0, cv.width, cv.height); const d = cx.getImageData(0, 0, cv.width, cv.height), r = jsQR(d.data, d.width, d.height, {inversionAttempts: 'dontInvert'}); if (r && hit(r.data)) return; }
+      }
+    } catch (e) {}
+    setTimeout(loop, 250);
+  };
+  loop();
+}
 async function vTLive() {
   loading();
   const sess = await activeSession();
-  if (!sess) { C().innerHTML = '<div class="card" style="text-align:center;padding:32px 18px"><span class="live" style="background:#E6ECF8;color:#13306B"><i style="background:#9AA6BF;animation:none"></i>بالانتظار</span><h2 style="margin:14px 0 6px">ماكو جلسة مباشرة هسه</h2><p class="muted">من يبدي المدرب الجلسة، تنفتح هنا تلقائياً. خلّي الصفحة مفتوحة.</p></div>'; LV.t = setInterval(async () => { if (await activeSession()) go('tlive'); }, 5000); return; }
+  if (!sess) { C().innerHTML = '<div class="card" style="text-align:center;padding:32px 18px"><span class="live" style="background:#E6ECF8;color:#13306B"><i style="background:#9AA6BF;animation:none"></i>بالانتظار</span><h2 style="margin:14px 0 6px">ماكو جلسة مباشرة هسه</h2><p class="muted">من يبدي المدرب الجلسة، تنفتح هنا تلقائياً. خلّي الصفحة مفتوحة.</p><button class="btn gold big" id="qrGo" style="margin-top:12px">📷 امسح باركود القاعة</button></div>'; $('#qrGo').onclick = qrScan; LV.t = setInterval(async () => { if (await activeSession()) go('tlive'); }, 5000); return; }
   const {data: lec} = await sb.from('lectures').select('id,title,video_path,video_url').eq('id', sess.lecture_id).single();
   let qs = (await sb.from('lecture_questions').select('*').eq('lecture_id', sess.lecture_id)).data || [];
   const mine = {}, chat = []; let lastQ = null;
@@ -3759,14 +3792,14 @@ async function vTLive() {
     if (s.qid && !q) { qs = (await sb.from('lecture_questions').select('*').eq('lecture_id', sess.lecture_id)).data || qs; q = qs.find(x => x.id === s.qid); }
     let h;
     if (s.status === 'question' && q) { const my = mine[q.id]; if (lastQ !== q.id) { lastQ = q.id; try { navigator.vibrate && navigator.vibrate([150, 80, 150]); } catch (e) {} }
-      h = '<div class="card" style="border:2px solid #D9A441"><div class="row sp"><span class="pill p-gold" style="font-size:14px">سؤال ' + ((s.qi || 0) + 1) + (s.nq ? ' من ' + s.nq : '') + '</span><b id="tcd" style="font-size:22px;color:#B4441A"></b></div><div style="display:flex;gap:10px;align-items:center"><img src="mared-think.webp" alt="" style="height:90px;flex:none"><p style="font-weight:800;font-size:20px;line-height:1.6;margin:12px 0">' + esc(q.question) + '</p></div><div class="ans">' + q.options.map((o, k) => '<button data-a="' + k + '" aria-pressed="' + (my === k) + '" ' + (my !== undefined ? 'disabled' : '') + ' style="min-height:64px;font-size:17px"><span class="lt" style="width:44px;height:44px;font-size:20px">' + L4[k] + '</span>' + esc(o) + '</button>').join('') + '</div>' + (my !== undefined ? '<p class="msg good" style="text-align:center">انحفظ جوابك ✓ شوف النتيجة على الشاشة</p>' : '') + '</div>'; }
+      h = '<div class="card" style="border:2px solid #D9A441"><div class="row sp"><span class="pill p-gold" style="font-size:14px">سؤال ' + ((s.qi || 0) + 1) + (s.nq ? ' من ' + s.nq : '') + '</span><b id="tcd" style="font-size:22px;color:#B4441A"></b></div><div style="display:flex;gap:10px;align-items:center"><img src="mared-think.webp" alt="" style="height:90px;flex:none"><p style="font-weight:800;font-size:20px;line-height:1.6;margin:12px 0">' + esc(q.question) + '</p></div>' + (s.qopen === false ? '<p style="background:#FFF4DD;border-radius:12px;padding:10px 12px;font-weight:800;color:#7A4E00;margin:6px 0">🔒 اسمع السؤال للآخر، والأجوبة تنفتح وحدها من يكمل المحاضر</p>' : '') + '<div class="ans">' + q.options.map((o, k) => '<button data-a="' + k + '" aria-pressed="' + (my === k) + '" ' + (my !== undefined || s.qopen === false ? 'disabled' : '') + ' style="min-height:64px;font-size:17px"><span class="lt" style="width:44px;height:44px;font-size:20px">' + L4[k] + '</span>' + esc(o) + '</button>').join('') + '</div>' + (my !== undefined ? '<p class="msg good" style="text-align:center">انحفظ جوابك ✓ شوف النتيجة على الشاشة</p>' : '') + '</div>'; }
     else if (s.status === 'results' && q) { const my = mine[q.id], ok = my === q.correct; h = '<div class="card" style="text-align:center;border:2px solid ' + (ok ? '#1E8E5A' : '#E07B39') + '"><img src="mared-' + (ok ? 'welcome' : my === undefined ? 'idle' : 'sad') + '.webp" alt="مارد الأماني" style="height:150px;display:block;margin:0 auto 4px"><h2 style="margin:4px 0">' + (ok ? 'جوابك صحيح' : my === undefined ? 'ما جاوبت على هالسؤال' : 'جوابك غلط') + '</h2><p style="font-size:17px">الجواب الصحيح: <b>' + L4[q.correct] + ') ' + esc(q.options[q.correct]) + '</b></p>' + (q.explanation ? '<p class="muted">' + esc(q.explanation) + '</p>' : '') + '</div>'; }
     else h = '<div class="card" style="text-align:center"><b style="color:var(--navy)">' + (STATUS[s.status] || 'الجلسة راح تبدي بعد شوية') + '</b>' + (s.slide ? '<img src="' + esc(s.slide) + '" alt="" style="width:100%;border-radius:12px;margin-top:10px;border:1px solid var(--line)">' : s.stitle ? '<div style="margin-top:10px;padding:14px;border-radius:12px;background:#FBF8F1;border:1px solid #EADFC4;text-align:right"><small style="color:#8a7a55">' + esc(s.sn || '') + '</small><div style="font-weight:800;font-size:18px;color:#0B1F4B;margin-top:4px">' + esc(s.stitle) + '</div></div>' : '') + (s.ai ? '<div class="aibox" style="margin-top:10px;text-align:right">' + esc(s.ai) + '</div>' : '') + (s.status === 'ended' ? '<p class="muted">نتيجتك انحفظت بمسارك.</p>' : '') + '</div>';
     $('#tlQ').innerHTML = h;
     showStage(s.status === 'stage' ? s.stage : null);
     $$('[data-a]').forEach(b => b.onclick = async () => { const k = +b.dataset.a; $$('[data-a]').forEach(x => x.disabled = true); b.setAttribute('aria-pressed', 'true'); const r = await sb.from('session_answers').insert({session_id: sess.id, question_id: q.id, choice: k}); if (r.error && !/duplicate/i.test(r.error.message)) { alertMsg(err(r.error)); $$('[data-a]').forEach(x => x.disabled = false); return; } mine[q.id] = k; render(); });
   };
-  clearInterval(LV.t); LV.t = setInterval(() => { const s = sess.state || {}, el = $('#tcd'); if (el && s.ends_at) el.textContent = fmt(Math.max(0, (s.ends_at - Date.now()) / 1000)); }, 500);
+  clearInterval(LV.t); LV.t = setInterval(() => { const s = sess.state || {}, el = $('#tcd'); if (el && s.qopen === false) el.textContent = '🔒'; else if (el && s.ends_at) el.textContent = fmt(Math.max(0, (s.ends_at - Date.now()) / 1000)); }, 500);
   const join = () => ctrl.send({type: 'broadcast', event: 'join', payload: {uid: me.id, name: me.full_name}});
   $('#askB').onclick = async () => {
     const t = $('#askT').value.trim(); if (!t) return; $('#askT').value = ''; const c = {q: t, a: '🧞 مارد الأماني يفكر...'}; chat.unshift(c); rChat();
@@ -3798,7 +3831,7 @@ sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { me = null; show('pu
   const showBtns = on => document.querySelectorAll('.inst').forEach(b => b.hidden = !on);
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
   /* تحديث تلقائي: إذا نزلت نسخة جديدة، الصفحة تتحدث وحدها من يرجع المستخدم للتطبيق */
-  const BUILD = '2026-12-28c';
+  const BUILD = '2026-12-29a';
   const chkUpd = async () => { try { if (!/^https?:/.test(location.protocol) || document.getElementById('hall') && !document.getElementById('hall').hidden) return; const t = await (await fetch(location.pathname + '?u=' + Date.now(), {cache: 'no-store'})).text(); const m = t.match(/const BUILD = '([^']+)'/); if (m && m[1] !== BUILD) location.reload(); } catch (e) {} };
   setTimeout(chkUpd, 3000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') chkUpd(); }); setInterval(chkUpd, 5 * 60000);
   if (!standalone && ios) showBtns(true);

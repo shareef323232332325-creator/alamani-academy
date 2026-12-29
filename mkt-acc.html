@@ -221,11 +221,17 @@ if(ACAD){
   const wav=(b64,rate)=>{const bin=atob(b64),n=bin.length,b=new ArrayBuffer(44+n),v=new DataView(b),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
     w(0,"RIFF");v.setUint32(4,36+n,true);w(8,"WAVE");w(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,n,true);
     const u=new Uint8Array(b,44);for(let i=0;i<n;i++)u[i]=bin.charCodeAt(i);return new Blob([b],{type:"audio/wav"})};
-  const tts=(()=>{let cur=null,cb=null,gen=0;const cache=new Map(),st=s=>{try{cb&&cb({state:s})}catch(e){}};
+  if(window.COURSE&&window.COURSE.tvid)VID.trainer=window.COURSE.tvid;
+  /* مشغّل صوت واحد يتفتح من أول لمسة، حتى الموبايلات (خصوصاً الآيفون) تشغّل الصوت اللي يوصل بعدين */
+  const AEL=new Audio();AEL.setAttribute("playsinline","");let aelOk=false;
+  const unlockA=()=>{if(aelOk||cur)return;aelOk=true;try{AEL.muted=true;AEL.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";const r=AEL.play();if(r&&r.then)r.then(()=>{if(!cur)AEL.pause();AEL.muted=false}).catch(()=>{AEL.muted=false;aelOk=false});else AEL.muted=false}catch(e){AEL.muted=false}};
+  document.addEventListener("pointerdown",unlockA,true);document.addEventListener("keydown",unlockA,true);
+  let cur=null;
+  const tts=(()=>{let cb=null,gen=0;const cache=new Map(),st=s=>{try{cb&&cb({state:s})}catch(e){}};
     return{
       async speak(text,o){this.stop();const my=++gen,vid=VID[(o&&o.voice)||"rounded"]||VID.rounded,k=vid+"|"+text;let url=cache.get(k);
         if(!url){const r=await ACAD.ai("tts",{text:String(text).slice(0,1500),vid},60000);if(!r||!r.audio)throw{code:"failed"};url=URL.createObjectURL(wav(r.audio,r.rate||24000));cache.set(k,url)}
-        if(my!==gen)return;const a=new Audio(url);cur=a;st("speaking");
+        if(my!==gen)return;const a=AEL;try{a.pause()}catch(e){}a.muted=false;a.src=url;cur=a;st("speaking");
         await new Promise(res=>{a._r=res;a.onended=res;a.onerror=res;a.play().catch(res)});if(cur===a){cur=null;st("idle")}},
       stop(){gen++;if(cur){const a=cur;cur=null;try{a.pause()}catch(e){}a._r&&a._r()}st("idle")},
       onState(f){cb=f}}})();
@@ -430,7 +436,7 @@ const ROLES=[
  {c:"خليها بالمتوسط، وآني ما أعرف بالماركات.",o:["أرشحلك خيارين إلى ثلاثة من ماركات الشركة المعتمدة حسب احتياجك، ونقارن بين مواصفاتها وأسعارها.","خذ هذا وبس، لا تحير نفسك بالخيارات.","كلها زينة، اختار إنت اللي يعجبك."],b:"كلتلك ما أعرف، ساعدني.",r:["u2","الترشيح"],k:['خيار|ثلاث|اثنين|رشح|منتجين|2|3','ماركات|معتمد|مواصفات|احتياج|sevenics|joway|aspor|iniu|apacer|جوي|قارن|ننصح']},
  {n:"الزبون اختار، وشرحتله الضمان والترويج والـ QR والتوصيل. باقي خطوة وحدة قبل الفاتورة.",c:"خلصنا؟ أكو شي بعد؟",o:["عدكم ملصق بظهر الكارتون بي شروط الضمان، وبي كود تخلوه بموقع شركة الأماني حتى تربحون ويانا بجوائز أسبوعية.","لا خلصنا، الله وياك.","بس الفاتورة، والكارتونة إذا تريد ذبها."],b:"زين، الله وياكم.",r:["u3","سجل واربح"],k:['ملصق|كود|سجل|موقع','جوايز|ربح|ضمان']}]}
 ];
-window.COURSE={key:'acc',title:'التسويق: قسم الإكسسوارات',short:'أكاديمية الأماني',dept:'الإكسسوارات',booklet:'ملزمة التسويق',tn:'كرار',cats:true,UNITS,SITE,META,NEED,RUBRIC,CRITICAL,ROLES};
+window.COURSE={key:'acc',title:'التسويق: قسم الإكسسوارات',short:'أكاديمية الأماني',dept:'الإكسسوارات',booklet:'ملزمة التسويق',tn:'كرار',tvid:'YrIKcQpKdh3tu1twGlTD',cats:true,UNITS,SITE,META,NEED,RUBRIC,CRITICAL,ROLES};
 })();
 </script>
 <script>
@@ -845,7 +851,7 @@ function renderLog(){const l=$("#log");if(!l)return;l.innerHTML=call.transcript.
 async function speak(text){
   if(!tts||muted){setState("turn");return}
   setState("speaking");
-  try{await tts.speak(String(text).slice(0,1900),{voice,language:"ar"})}catch(e){}
+  try{await tts.speak(String(text).slice(0,1900),{voice:C.tvid?"trainer":voice,language:"ar"})}catch(e){}
   if(uiState==="speaking")setState("turn");
 }
 function micClick(){
