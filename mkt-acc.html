@@ -503,7 +503,7 @@ const courseDone=t=>doneCount(t)===UNITS.length;
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const topBar=(title,back)=>`<div class="bar"><div class="brand">${LOGO}<span>${title}</span></div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">${back?`<button class="ghost" id="back">${back}</button>`:""}${ACADX&&!STAFFX?"":`<button class="ghost" id="btnTrainer">لوحة المدرب</button>`}</div></div>`;
 /* رابط صفحة فئات المنتجات */
-const CATS_LINK=`<a class="catlink" href="mkt-cats.html"><img src="img/cat1.jpg" alt=""><span><b>فئات المنتجات</b><span class="small">16 قسم بالصور ورينج الأسعار وأسئلة الملزمة، مع بحث عن مكان أي منتج</span></span><span class="go">افتح</span></a>`;
+const CATS_LINK=`<a class="catlink" href="mkt-cats.html"><img src="img/cat1.jpg" alt=""><span><b>فئات المنتجات</b><span class="small">15 قسم بالصور ورينج الأسعار وأسئلة الملزمة، مع بحث عن مكان أي منتج</span></span><span class="go">افتح</span></a>`;
 function wireTop(onBack){const bt=$("#btnTrainer");if(bt)bt.onclick=STAFFX?()=>{trainerOn=true;staff=ACAD_STAFF();tab="trainees";renderTrainer()}:openPin;const b=$("#back");if(b)b.onclick=onBack}
 
 /* ---------- قفل الغش: اللي يطلع من الصفحة أثناء التمارين أو الاختبار أو المحادثة أو المكالمة ينقفل عنده البرنامج ---------- */
