@@ -2178,6 +2178,36 @@ const mkvClose = () => { const id = MKV; MKV = null; if (id) sb.from('mkt_visits
 window.addEventListener('pagehide', mkvClose);
 const mktWire = () => $$('[data-mks]').forEach(b => b.onclick = async () => { const S = MKT_SYS.find(x => x.k === b.dataset.mks); openViewer(S.url, S.t); mkvClose();
   const r = await sb.from('mkt_visits').insert({user_id: me.id, sys: S.k, sys_title: S.t}).select('id').single(); if (r.data) MKV = r.data.id; });
+/* ▶ زر واحد: تختار المتدرب والنظام وينفتحله التسويق، ويتأشّر التسويق بمساره */
+function mktStart(tr) {
+  const o = document.createElement('div'); o.className = 'delOv';
+  o.innerHTML = '<div class="delBx" role="dialog" aria-modal="true" aria-labelledby="msH" style="max-width:520px"><h3 id="msH" style="color:#13306B">▶ ابدأ التسويق ويا متدرب</h3>'
+    + '<label for="msQ">١. منو المتدرب؟</label><input id="msQ" placeholder="🔎 اكتب اسمه" autocomplete="off"><div id="msL" class="libl" style="max-height:230px;overflow:auto;margin:6px 0 10px"></div>'
+    + '<b>٢. أي نظام؟</b><div class="inl" style="flex-wrap:wrap;gap:6px;margin:6px 0 10px">' + MKT_SYS.map(S => '<label style="display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;cursor:pointer;min-height:44px"><input type="checkbox" data-mss="' + S.k + '" style="width:20px;height:20px"> ' + esc(S.t.replace(/^التسويق: /, '')) + '</label>').join('') + '</div>'
+    + '<p class="msg" id="msM" role="status"></p><div class="row" style="justify-content:flex-end"><button class="btn" id="msN">إلغاء</button><button class="btn gold" id="msY" disabled>▶ ابدأ</button></div></div>';
+  document.body.appendChild(o); let pick = null;
+  const ok = () => { o.querySelector('#msY').disabled = !(pick && o.querySelectorAll('[data-mss]:checked').length); };
+  const draw = () => { const q = normA(o.querySelector('#msQ').value), L = tr.filter(p => !q || normA(p.full_name).includes(q));
+    o.querySelector('#msL').innerHTML = L.length ? L.map(p => '<button type="button" class="li" data-msp="' + p.id + '" aria-pressed="' + !!(pick && pick.id === p.id) + '"' + (pick && pick.id === p.id ? ' style="background:#E8EEFF;outline:2px solid #13306B"' : '') + '><span class="num" style="background:#13306B">' + esc(initials(p.full_name)) + '</span><span class="t"><b>' + esc(p.full_name) + '</b><small class="muted">' + esc(p.department || '') + (p.mkt_open ? ' · التسويق مفتوح إله' : '') + '</small></span>' + (pick && pick.id === p.id ? '<span aria-hidden="true">✓</span>' : '') + '</button>').join('') : '<p class="muted" style="margin:6px">ماكو متدرب بهالاسم.</p>';
+    o.querySelectorAll('[data-msp]').forEach(b => b.onclick = () => { pick = tr.find(x => x.id === b.dataset.msp); o.querySelectorAll('[data-mss]').forEach(c => { c.checked = mkHas(pick.mkt_units, c.dataset.mss); }); draw(); ok(); }); };
+  draw(); o.querySelector('#msQ').oninput = draw; o.querySelector('#msQ').focus();
+  o.querySelectorAll('[data-mss]').forEach(c => c.onchange = ok);
+  o.querySelector('#msN').onclick = () => o.remove(); o.onclick = e => { if (e.target === o) o.remove(); };
+  o.querySelector('#msY').onclick = async () => {
+    const ks = [...o.querySelectorAll('[data-mss]:checked')].map(c => c.dataset.mss), Ss = MKT_SYS.filter(S => ks.includes(S.k));
+    const keep = (pick.mkt_units || []).filter(x => ks.some(k => mkHas([x], k)));
+    const units = [...new Set([...keep, ...Ss.flatMap(S => S.u.map(([id]) => mkUK(S.k, id)))])];
+    o.querySelector('#msY').disabled = true; msg(o.querySelector('#msM'), 'لحظة...', true);
+    const r = await sb.from('profiles').update({mkt_open: true, mkt_units: units}).eq('id', pick.id);
+    if (r.error) { o.querySelector('#msY').disabled = false; return msg(o.querySelector('#msM'), err(r.error)); }
+    /* يتأشّر التسويق بمسار المتدرب أوتوماتيكياً */
+    let marked = 0; try { const u = await sb.from('trainee_items').update({status: 'done', grade: 'بدأ التسويق: ' + Ss.map(S => S.t.replace(/^التسويق: /, '')).join('، '), done_by: me.id, done_at: new Date().toISOString()}).eq('trainee_id', pick.id).eq('section', 'mkt').eq('type', 'lecture').neq('status', 'done').select('id'); marked = (u.data || []).length; } catch (e) {}
+    log('بدء التسويق', pick.full_name + ': ' + Ss.map(S => S.t).join('، '));
+    o.querySelector('.delBx').innerHTML = '<h3 style="color:#1E8E5A">✓ انفتح التسويق لـ ' + esc(pick.full_name) + '</h3><p>ينفتحله: <b>' + Ss.map(S => esc(S.t)).join('، ') + '</b>.</p>' + (marked ? '<p>✓ تأشّر التسويق بمساره.</p>' : '') + '<p class="muted">هسه يدخل من حسابه لخانة التسويق ويبدي من المحطة الأولى. وكل ما يخلص محطة، توافق عليها من «لوحة المدرب» داخل النظام.</p><div class="row" style="justify-content:flex-end;flex-wrap:wrap">' + Ss.map(S => '<button class="btn" data-msgo="' + S.k + '">افتح ' + esc(S.t.replace(/^التسويق: /, '')) + '</button>').join('') + '<button class="btn pri" id="msDone">تمام</button></div>';
+    o.querySelectorAll('[data-msgo]').forEach(b => b.onclick = () => { o.remove(); const S = MKT_SYS.find(x => x.k === b.dataset.msgo); openViewer(S.url, S.t); });
+    o.querySelector('#msDone').onclick = () => { o.remove(); vMkt(); };
+  };
+}
 /* 👀 منو دخل التسويق */
 async function mktVisitsUI(box) {
   const days = +(box.dataset.d || 7), since = new Date(Date.now() - days * 864e5).toISOString();
@@ -2200,6 +2230,8 @@ async function vMkt() {
   if (!['admin', 'trainer', 'marketer'].includes(me.role)) return;
   C().insertAdjacentHTML('beforeend', '<div class="card simple" id="mkVis"><p class="muted">لحظة...</p></div>'); mktVisitsUI($('#mkVis'));
   const {data: tr} = await sb.from('profiles').select('id,full_name,department,mkt_open,mkt_units').eq('role', 'trainee').order('full_name');
+  C().insertAdjacentHTML('afterbegin', '<div class="card simple" style="border:2px solid #F7941D"><div class="row sp" style="flex-wrap:wrap;gap:8px"><div><h3 style="margin:0">▶ ابدأ التسويق ويا متدرب</h3><small class="muted">تختار الشخص والنظام، وينفتحله كلشي بضغطة وحدة، ويتأشّر التسويق بمساره.</small></div><button class="btn gold" id="mkStartB" style="min-height:48px;font-size:17px">▶ اختار الشخص وابدأ</button></div></div>');
+  $('#mkStartB').onclick = () => mktStart(tr || []);
   C().insertAdjacentHTML('beforeend', '<div class="card simple"><h3 style="margin:0 0 4px">🔓 فتح التسويق للمتدربين</h3><p class="muted" style="margin:0 0 8px">الخانة مقفولة للمتدرب لحد ما تفتحها إله، وبعدها تختار من كل نظام الدروس اللي تنفتحله. المتدرب يشوف بس الأنظمة اللي فتحتله بيها دروس.</p>'
     + ((tr || []).length ? (tr || []).map(p => { const u = p.mkt_units || []; return '<div style="padding:10px 0;border-bottom:1px solid var(--line)"><label class="row sp" style="cursor:pointer"><span><b>' + esc(p.full_name) + '</b> <small class="muted">' + esc(p.department || '') + '</small></span><span class="inl"><small class="muted" id="mkS' + p.id + '">' + (p.mkt_open ? 'مفتوحة' : 'مقفولة') + '</small><input type="checkbox" data-mko="' + p.id + '"' + (p.mkt_open ? ' checked' : '') + ' style="width:22px;height:22px"></span></label>'
       + '<div id="mkU' + p.id + '" style="margin-top:8px' + (p.mkt_open ? '' : ';display:none') + '">' + MKT_SYS.map(S => '<details style="margin:6px 0"' + (mkHas(u, S.k) ? ' open' : '') + '><summary style="cursor:pointer;font-weight:600">' + esc(S.t) + ' <small class="muted">(' + S.u.filter(([id]) => u.includes(mkUK(S.k, id))).length + '/' + S.u.length + ')</small></summary><div class="inl" style="flex-wrap:wrap;gap:6px;margin-top:6px">' + S.u.map(([id, t], i) => '<label style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;cursor:pointer"><input type="checkbox" data-mku="' + p.id + '" value="' + mkUK(S.k, id) + '"' + (u.includes(mkUK(S.k, id)) ? ' checked' : '') + '> ' + (i + 1) + '. ' + esc(t) + '</label>').join('') + '</div></details>').join('') + '</div></div>'; }).join('') : '<p class="muted">ماكو متدربين.</p>') + '<p class="msg" id="mkM"></p></div>');
@@ -3923,7 +3955,7 @@ sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { me = null; show('pu
   const showBtns = on => document.querySelectorAll('.inst').forEach(b => b.hidden = !on);
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
   /* تحديث تلقائي: إذا نزلت نسخة جديدة، الصفحة تتحدث وحدها من يرجع المستخدم للتطبيق */
-  const BUILD = '2026-12-30b';
+  const BUILD = '2026-12-30c';
   const chkUpd = async () => { try { if (!/^https?:/.test(location.protocol) || document.getElementById('hall') && !document.getElementById('hall').hidden) return; const t = await (await fetch(location.pathname + '?u=' + Date.now(), {cache: 'no-store'})).text(); const m = t.match(/const BUILD = '([^']+)'/); if (m && m[1] !== BUILD) location.reload(); } catch (e) {} };
   setTimeout(chkUpd, 3000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') chkUpd(); }); setInterval(chkUpd, 5 * 60000);
   if (!standalone && ios) showBtns(true);
