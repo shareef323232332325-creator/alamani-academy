@@ -492,6 +492,7 @@ let trainees={}, me=null, curUnit=null;
 const localTr=()=>{try{return JSON.parse(ls.get("karar_trainees")||"{}")}catch(e){return{}}};
 const tid=n=>{let h=0;for(const ch of key(n))h=(h*31+ch.codePointAt(0))>>>0;return "t"+h.toString(36)};
 function saveT(t){
+  if(t&&t.preview)return Promise.resolve(true);
   t.updated=Math.max(Date.now(),(t.updated||0)+1);trainees[t.id]=t; /* ساعة الأجهزة تختلف، آخر حفظ لازم يغلب */
   const all=localTr();all[t.id]=t;ls.set("karar_trainees",JSON.stringify(all));
   const copy=JSON.parse(JSON.stringify(t));
@@ -521,7 +522,7 @@ function endExam(){exam=null;uncover();if(wake){wake.release().catch(()=>{});wak
 const GUARD=()=>`<div class="gnote">${IC.lock}<span><b>لا تطلع من هذي الصفحة لحد ما تخلص.</b> إذا فتحت صفحة أو برنامج ثاني، أو سديت الصفحة أو حدّثتها، تنسجل حالة غش وينقفل البرنامج.</span></div>`;
 function addCheat(t,L){t.lock=L;if(!(t.cheats||[]).some(c=>c.id===L.id))t.cheats=[...(t.cheats||[]),{...L}].slice(-50)}
 function doLock(how){
-  if(!exam||!me)return;
+  if(!exam||!me||me.preview)return;
   const L={id:"k"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),tid:me.id,name:me.name,at:Date.now(),where:exam.where,how,keep:exam.keep};
   endExam();setLock(L);lockPushed=false;
   me=trainees[me.id]||me;addCheat(me,L);saveT(me);
@@ -575,7 +576,7 @@ const ST_N=UNITS.length+2;
 function stations(t){
   const L=UNITS.map((u,i)=>({k:u.id,title:u.title,done:uDone(t,u.id),open:i===0||(uDone(t,UNITS[i-1].id)&&!!t.ok?.[UNITS[i-1].id])||uDone(t,u.id)||!!t.units?.[u.id]?.started}));
   L.push({k:"chat",title:"محادثة ويا الزبائن",done:rolesDone(t),open:chatOpen(t)},{k:"call",title:"المكالمة ويا "+TN,done:callDone(t),open:callAllowed(t)},{k:"exam",title:"امتحان المنتجات",done:examDone(t),open:examAllowed(t)});
-  L.forEach((x,i)=>x.n=i+1);return L}
+  L.forEach((x,i)=>{x.n=i+1;if(t&&t.preview)x.open=true});return L}
 /* المحطة اللي خلصها وينتظر موافقة كرار حتى يعبر منها */
 const stWait=t=>{const L=stations(t),i=L.findIndex((x,i)=>x.done&&L[i+1]&&!L[i+1].done&&!L[i+1].open);return i<0?null:{from:L[i],to:L[i+1]}};
 const stName=x=>x.k==="exam"?"امتحان المنتجات":"المحطة "+x.n+": "+x.title;
@@ -859,7 +860,7 @@ const localLives=()=>{try{return JSON.parse(ls.get("karar_live")||"{}")}catch(e)
 const cut=(t,n=220)=>{t=String(t??"");return t.length>n?t.slice(0,n)+"…":t};
 /* p المكان · st الخطوة · e جواب {k,q,a,s: ok|bad|half|"" } نفس k ينعدل بدل ما ينضاف */
 function trk(p,st,e){
-  if(!me||trainerOn)return;
+  if(!me||trainerOn||me.preview)return;
   const L=lives[me.id]||(lives[me.id]={id:me.id,log:[]});
   if(!e&&L.p===p&&L.st===st&&Date.now()-(L.at||0)<50000)return;
   L.name=me.name;L.p=p;L.st=st;L.at=Date.now();
@@ -921,7 +922,7 @@ function loginAs(a){
 const ACAD_STAFF=()=>({user:"acad",name:(PROFX&&PROFX.full_name)||"المدرب",role:"trainer",active:true});
 function acadEnter(){
   if(!PROFX)return false;
-  if(STAFFX){me=null;staff=ACAD_STAFF();trainerOn=true;tab="trainees";renderTrainer();return true}
+  if(STAFFX){const nm=(PROFX.full_name||"المدرب");me={id:"prev_"+String(PROFX.id).slice(0,8),user:"prev",name:nm,nameKey:key(nm),preview:true,created:Date.now(),units:{},chatOpen:true,callOpen:true,examOpen:true,ok:{}};staff=ACAD_STAFF();trainerOn=false;renderHome();return true}
   const u="p"+String(PROFX.id).slice(0,8),id=accId(u),nm=PROFX.full_name||("متدرب "+u);
   me=trainees[id]||{id,user:u,name:nm,nameKey:key(nm),created:Date.now(),units:{}};
   me.user=u;me.acad=PROFX.id;if(me.name!==nm){me.name=nm;me.nameKey=key(nm)}
@@ -1553,7 +1554,7 @@ function renderTrainer(){
    <div id="tabBody">${trackId?`<div class="panel"><div class="mrow" style="border:0;padding:0"><h2>تتبع ${esc(trainees[trackId]?.name||"")}</h2><span><button id="trackBack">رجوع للقائمة</button></span></div><div id="track">${trackHTML(trackId)}</div></div>`:tab==="accounts"?trAccounts():tab==="trainees"?trTrainees(tlist):tab==="cheats"?trCheats(tlist):tab==="exam"?trExam(tlist):tab==="roles"?trRoles(tlist):tab==="calls"?trCalls(list):tab==="content"?trContent():trSettings()}</div>
    <p class="small">الرمز حماية بسيطة من الاستخدام العرضي فقط.</p>
   </div></div>`;
-  $("#out").onclick=()=>{trainerOn=false;staff=null;trackId=null;me?renderHome():(ACADX&&!STAFFX?acadEnter():renderStart())};
+  $("#out").onclick=()=>{trainerOn=false;staff=null;trackId=null;me?renderHome():(ACADX?acadEnter():renderStart())};
   wirePass(app);
   const xb=$("#xbank");if(xb)xb.onclick=()=>{exBank=!exBank;renderTrainer()};
   app.querySelectorAll("[data-xc]").forEach(b=>b.onclick=()=>{exCat=b.dataset.xc;renderTrainer()});
