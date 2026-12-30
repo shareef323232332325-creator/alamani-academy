@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>أكاديمية الأماني للإكسسوارات (Copy)</title>
+<title>أكاديمية الأماني للإكسسوارات</title>
 <meta name="claude:search" content="أكاديمية تدريب لقسم الإكسسوارات بثماني محطات متسلسلة: ستة دروس من ملزمة التسويق بصور وكلايش واختبارات، بعدها محادثة ويا زبائن بالكتابة أو الصوت، ومكالمة صوتية ويا مدرب ذكي، وبالأخير امتحان منتجات من 150 سؤال تصحيحه تلقائي. واجهة زرقاء مثل منصة تعليمية، ومعها لوحة مدرب للمتابعة، وقفل ينسجل كحالة غش إذا المتدرب طلع من الصفحة أثناء الاختبار.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
@@ -248,14 +248,14 @@ select.ain{font:inherit;color:var(--ink);background:#1b2860;border:1px solid var
 const ACAD=(()=>{try{return window.parent!==window&&window.parent.__ACAD?window.parent.__ACAD:null}catch(e){return null}})();
 if(ACAD){
   const SB=ACAD.sb;
-  const T="mkt_kv";
+  const T="mkt_kv";const PF=(window.COURSE&&window.COURSE.key&&window.COURSE.key!=="acc")?"_"+window.COURSE.key:"";const PX=p=>{const i=p.indexOf("/");return i<0?p+PF:p.slice(0,i)+PF+p.slice(i)};
   const db={
-    doc(p){return{
+    doc(p0){const p=PX(p0);return{
       async get(){const r=await SB.from(T).select("data").eq("path",p).maybeSingle();if(r.error)throw r.error;return{exists:!!r.data,data:()=>r.data?r.data.data:undefined}},
       async set(o){const r=await SB.from(T).upsert({path:p,coll:p.split("/")[0],data:o,updated_at:new Date().toISOString()},{onConflict:"path"});if(r.error)throw r.error},
       async delete(){const r=await SB.from(T).delete().eq("path",p);if(r.error)throw r.error}
     }},
-    collection(c){return{onSnapshot(cb,err){
+    collection(c0){const c=c0+PF;return{onSnapshot(cb,err){
       const run=async()=>{const r=await SB.from(T).select("path,data").eq("coll",c);if(r.error){err&&err(r.error);return}
         cb({docs:(r.data||[]).map(x=>({id:x.path.split("/").slice(1).join("/"),data:()=>x.data})),metadata:{fromCache:false}})};
       run();const t=setInterval(run,30000);return()=>clearInterval(t)}}}
